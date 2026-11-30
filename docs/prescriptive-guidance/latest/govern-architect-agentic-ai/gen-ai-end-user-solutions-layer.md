@@ -3,7 +3,6 @@ source_url: https://docs.aws.amazon.com/prescriptive-guidance/latest/govern-arch
 ---
 
 # Applications layer – generative AI end-user solutions
-<a name="gen-ai-end-user-solutions-layer"></a>
 
 This layer includes user-facing applications that enable interaction with agentic AI systems. The components within this layer serve as the primary interface between end users and the underlying agentic infrastructure, providing conversational interfaces for natural language interaction, productivity features that augment workflows with AI assistance, and no-code tools that allow business users to create and deploy custom agents. They also provide interfaces to schedule and monitor the execution of agents.
 
@@ -47,12 +46,11 @@ Organizations can implement this layer using these AWS solutions:
 [AWS provides guidance](https://aws.amazon.com/solutions/guidance/claude-code-with-amazon-bedrock/) that demonstrates how organizations can implement Claude Code with secure enterprise authentication using industry-standard protocols and AWS services. The solution enables terminal-integrated development through conversational commands, replaces long-term access keys with temporary session-based credentials through standardized federation protocols, supports Model Context Protocol (MCP) for connecting external tools and data sources, and provides observability into developer productivity patterns and usage metrics.
 
 ### Custom-built solutions
-<a name="custom-built-solutions.9330c18c-6d2c-53bc-96ee-19c987836e20"></a>
+<a name="custom-built-solutions.81aca070-b112-595d-b80a-2e68b3bc3af6"></a>
 
 Organizations requiring tailored implementations can leverage:
-+ AWS Bedrock Chat ([https://github.com/aws-samples/bedrock-chat](https://aws.amazon.com/solutions/guidance/claude-code-with-amazon-bedrock/)) as an open-source foundation for self-managed deployments
 + Custom enterprise portals integrated with existing systems using AWS services
-+ Bespoke applications built on Amazon Bedrock for domain-specific requirements leveraging 3rd party frontend solutions such as [v0 AI SDK](https://ai-sdk.dev/docs/introduction), [CopilotKit](https://webflow.copilotkit.ai/), and [Open WebUI.](https://github.com/open-webui/open-webui)
++ Bespoke applications built on Amazon Bedrock for domain-specific requirements
 
 ## Integration patterns
 <a name="integration-patterns"></a>

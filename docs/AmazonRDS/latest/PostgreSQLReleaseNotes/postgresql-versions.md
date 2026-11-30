@@ -263,6 +263,7 @@ For version information on all extensions, see [Extensions supported for RDS for
 <a name="postgresql-version18"></a>
 
 **Topics**
++ [PostgreSQL version 18.7 on Amazon RDS](#postgresql-versions-version187)
 + [PostgreSQL version 18.6 on Amazon RDS](#postgresql-versions-version186)
 + [PostgreSQL version 18.4-R2 on Amazon RDS](#postgresql-versions-version184R2)
 + [PostgreSQL version 18.4 on Amazon RDS](#postgresql-versions-version184)
@@ -275,6 +276,35 @@ For version information on all extensions, see [Extensions supported for RDS for
 + [PostgreSQL version 18 Beta 3 in the Amazon RDS Preview environment](#postgresql-versions-version18Beta3)
 + [PostgreSQL version 18 Beta 2 in the Amazon RDS Preview environment](#postgresql-versions-version18Beta2)
 + [PostgreSQL version 18 Beta 1 in the Amazon RDS Preview environment](#postgresql-versions-version18Beta1)
+
+### PostgreSQL version 18.7 on Amazon RDS
+<a name="postgresql-versions-version187"></a>
+
+PostgreSQL version 18.7 is now available on Amazon RDS. This release contains fixes for critical Common Vulnerabilities and Exposures (CVE) and improvements announced in the [PostgreSQL 18.7 release](https://www.postgresql.org/about/news/postgresql-187-1712-1616-1520-1425-and-19-rc-2-released-3442/).
+
+This version also includes the following extension changes:
++ The `hll` extension was updated to version 2.21.
++ The `orafce` extension was updated to version 4.17.
++ The `pg_hint_plan` extension was updated to version 1.8.1.
++ The `pg_partman` extension was updated to version 5.5.0.
++ The `roaring bitmap` extension was updated to version 1.2.
++ The `vector` extension was updated to version 0.8.6.
+
+This release also affects the following extensions in the following ways:
++ **PgActive**: Nodes on an engine version without the fix for [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460) (for RDS for PostgreSQL, 18.6, 17.11, 16.15, 15.19, 14.24 or earlier) can't join a pgactive group that includes a node with the fix.
+
+  Upgrade the joining node first.
++ **Pglogical**: A subscriber on an engine version without the fix for [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460) (for RDS for PostgreSQL, 18.6, 17.11, 16.15, 15.19, 14.24 or earlier) can't use `synchronize_structure := true` with a provider that has the fix.
+
+  Upgrade the subscriber first, or create the schema on the subscriber and set `synchronize_structure := false`.
++ **Pg\_transport**: You can't transport a database from an engine version with the fix for [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460) to one without it (for RDS for PostgreSQL, 18.6, 17.11, 16.15, 15.19, 14.24 or earlier). Upgrade the destination first.
+
+  The destination reports `remote user must have superuser (or rds_superuser if on RDS)`; the source's log shows the actual reason: `destination server does not support attribute versioning`.
+
+  A transport is refused if a table, materialized view, or index on the source stores values of a composite type (directly, or in an array, domain, or range), and that type was created or changed more recently than the destination's write-ahead log position. This is most likely when the destination is newer or less active than the source.
+
+  The error names the affected types. Change those columns to non-composite types, or move those tables with `pg_dump`.
++ **Rdkit**: If a database has `rdkit` with version earlier than 4.6.1 installed, a major version upgrade to RDS for PostgreSQL versions 18.7, 17.12, 16.16, 15.20, 14.25 or higher will fail. Contact AWS Support before upgrading.
 
 ### PostgreSQL version 18.6 on Amazon RDS
 <a name="postgresql-versions-version186"></a>
@@ -568,6 +598,7 @@ For version information on all extensions, see [Extensions supported for RDS for
 <a name="postgresql-version17"></a>
 
 **Topics**
++ [PostgreSQL version 17.12 on Amazon RDS](#postgresql-versions-version1712)
 + [PostgreSQL version 17.11 on Amazon RDS](#postgresql-versions-version1711)
 + [PostgreSQL version 17.10-R2 on Amazon RDS](#postgresql-versions-version1710R2)
 + [PostgreSQL version 17.10 on Amazon RDS](#postgresql-versions-version1710)
@@ -591,6 +622,34 @@ For version information on all extensions, see [Extensions supported for RDS for
 + [PostgreSQL version 17 Beta 3 in the Amazon RDS Preview environment](#postgresql-versions-version17Beta3)
 + [PostgreSQL version 17 Beta 2 in the Amazon RDS Preview environment](#postgresql-versions-version17Beta2)
 + [PostgreSQL version 17 Beta 1 in the Amazon RDS Preview environment](#postgresql-versions-version17Beta1)
+
+### PostgreSQL version 17.12 on Amazon RDS
+<a name="postgresql-versions-version1712"></a>
+
+PostgreSQL version 17.12 is now available on Amazon RDS. This release contains fixes for critical Common Vulnerabilities and Exposures (CVE) and improvements announced in the [PostgreSQL 17.12 release](https://www.postgresql.org/about/news/postgresql-187-1712-1616-1520-1425-and-19-rc-2-released-3442/).
+
+This version also includes the following extension changes:
++ The `hll` extension was updated to version 2.21.
++ The `orafce` extension was updated to version 4.17.
++ The `pg_hint_plan` extension was updated to version 1.7.2.
++ The `pg_partman` extension was updated to version 5.5.0.
++ The `vector` extension was updated to version 0.8.6.
+
+This release also affects the following extensions in the following ways:
++ **PgActive**: Nodes on an engine version without the fix for [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460) (for RDS for PostgreSQL, 18.6, 17.11, 16.15, 15.19, 14.24 or earlier) can't join a pgactive group that includes a node with the fix.
+
+  Upgrade the joining node first.
++ **Pglogical**: A subscriber on an engine version without the fix for [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460) (for RDS for PostgreSQL, 18.6, 17.11, 16.15, 15.19, 14.24 or earlier) can't use `synchronize_structure := true` with a provider that has the fix.
+
+  Upgrade the subscriber first, or create the schema on the subscriber and set `synchronize_structure := false`.
++ **Pg\_transport**: You can't transport a database from an engine version with the fix for [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460) to one without it (for RDS for PostgreSQL, 18.6, 17.11, 16.15, 15.19, 14.24 or earlier). Upgrade the destination first.
+
+  The destination reports `remote user must have superuser (or rds_superuser if on RDS)`; the source's log shows the actual reason: `destination server does not support attribute versioning`.
+
+  A transport is refused if a table, materialized view, or index on the source stores values of a composite type (directly, or in an array, domain, or range), and that type was created or changed more recently than the destination's write-ahead log position. This is most likely when the destination is newer or less active than the source.
+
+  The error names the affected types. Change those columns to non-composite types, or move those tables with `pg_dump`.
++ **Rdkit**: If a database has `rdkit` with version earlier than 4.6.1 installed, a major version upgrade to RDS for PostgreSQL versions 18.7, 17.12, 16.16, 15.20, 14.25 or higher will fail. Contact AWS Support before upgrading.
 
 ### PostgreSQL version 17.11 on Amazon RDS
 <a name="postgresql-versions-version1711"></a>
@@ -953,6 +1012,7 @@ For version information on all extensions, see [Extensions supported for RDS for
 <a name="postgresql-version16"></a>
 
 **Topics**
++ [PostgreSQL version 16.16 on Amazon RDS](#postgresql-versions-version1616)
 + [PostgreSQL version 16.15 on Amazon RDS](#postgresql-versions-version1615)
 + [PostgreSQL version 16.14-R3 on Amazon RDS](#postgresql-versions-version1614R3)
 + [PostgreSQL version 16.14-R2 on Amazon RDS](#postgresql-versions-version1614R2)
@@ -989,6 +1049,34 @@ For version information on all extensions, see [Extensions supported for RDS for
 + [PostgreSQL version 16 Beta 3 in the Amazon RDS Preview environment](#postgresql-versions-version16Beta3)
 + [PostgreSQL version 16 Beta 2 in the Amazon RDS Preview environment](#postgresql-versions-version16Beta2)
 + [PostgreSQL version 16 Beta 1 in the Amazon RDS Preview environment](#postgresql-versions-version16Beta1)
+
+### PostgreSQL version 16.16 on Amazon RDS
+<a name="postgresql-versions-version1616"></a>
+
+PostgreSQL version 16.16 is now available on Amazon RDS. This release contains fixes for critical Common Vulnerabilities and Exposures (CVE) and improvements announced in the [PostgreSQL 16.16 release](https://www.postgresql.org/about/news/postgresql-187-1712-1616-1520-1425-and-19-rc-2-released-3442/).
+
+This version also includes the following extension changes:
++ The `hll` extension was updated to version 2.21.
++ The `orafce` extension was updated to version 4.17.
++ The `pg_hint_plan` extension was updated to version 1.6.3.
++ The `pg_partman` extension was updated to version 5.5.0.
++ The `vector` extension was updated to version 0.8.6.
+
+This release also affects the following extensions in the following ways:
++ **PgActive**: Nodes on an engine version without the fix for [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460) (for RDS for PostgreSQL, 18.6, 17.11, 16.15, 15.19, 14.24 or earlier) can't join a pgactive group that includes a node with the fix.
+
+  Upgrade the joining node first.
++ **Pglogical**: A subscriber on an engine version without the fix for [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460) (for RDS for PostgreSQL, 18.6, 17.11, 16.15, 15.19, 14.24 or earlier) can't use `synchronize_structure := true` with a provider that has the fix.
+
+  Upgrade the subscriber first, or create the schema on the subscriber and set `synchronize_structure := false`.
++ **Pg\_transport**: You can't transport a database from an engine version with the fix for [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460) to one without it (for RDS for PostgreSQL, 18.6, 17.11, 16.15, 15.19, 14.24 or earlier). Upgrade the destination first.
+
+  The destination reports `remote user must have superuser (or rds_superuser if on RDS)`; the source's log shows the actual reason: `destination server does not support attribute versioning`.
+
+  A transport is refused if a table, materialized view, or index on the source stores values of a composite type (directly, or in an array, domain, or range), and that type was created or changed more recently than the destination's write-ahead log position. This is most likely when the destination is newer or less active than the source.
+
+  The error names the affected types. Change those columns to non-composite types, or move those tables with `pg_dump`.
++ **Rdkit**: If a database has `rdkit` with version earlier than 4.6.1 installed, a major version upgrade to RDS for PostgreSQL versions 18.7, 17.12, 16.16, 15.20, 14.25 or higher will fail. Contact AWS Support before upgrading.
 
 ### PostgreSQL version 16.15 on Amazon RDS
 <a name="postgresql-versions-version1615"></a>
@@ -1495,6 +1583,7 @@ For version information on all extensions, see [Extensions supported for RDS for
 <a name="postgresql-version15"></a>
 
 **Topics**
++ [PostgreSQL version 15.20 on Amazon RDS](#postgresql-versions-version1520)
 + [PostgreSQL version 15.19 on Amazon RDS](#postgresql-versions-version1519)
 + [PostgreSQL version 15.18-R3 on Amazon RDS](#postgresql-versions-version1518R3)
 + [PostgreSQL version 15.18-R2 on Amazon RDS](#postgresql-versions-version1518R2)
@@ -1533,6 +1622,34 @@ For version information on all extensions, see [Extensions supported for RDS for
 + [PostgreSQL version 15.3 on Amazon RDS (Deprecated)](#postgresql-versions-version153)
 + [PostgreSQL version 15.2-R2 on Amazon RDS (Deprecated)](#postgresql-versions-version152R2)
 + [PostgreSQL version 15.2 on Amazon RDS (Deprecated)](#postgresql-versions-version152)
+
+### PostgreSQL version 15.20 on Amazon RDS
+<a name="postgresql-versions-version1520"></a>
+
+PostgreSQL version 15.20 is now available on Amazon RDS. This release contains fixes for critical Common Vulnerabilities and Exposures (CVE) and improvements announced in the [PostgreSQL 15.20 release](https://www.postgresql.org/about/news/postgresql-187-1712-1616-1520-1425-and-19-rc-2-released-3442/).
+
+This version also includes the following extension changes:
++ The `hll` extension was updated to version 2.21.
++ The `orafce` extension was updated to version 4.17.
++ The `pg_hint_plan` extension was updated to version 1.5.4.
++ The `pg_partman` extension was updated to version 5.5.0.
++ The `vector` extension was updated to version 0.8.6.
+
+This release also affects the following extensions in the following ways:
++ **PgActive**: Nodes on an engine version without the fix for [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460) (for RDS for PostgreSQL, 18.6, 17.11, 16.15, 15.19, 14.24 or earlier) can't join a pgactive group that includes a node with the fix.
+
+  Upgrade the joining node first.
++ **Pglogical**: A subscriber on an engine version without the fix for [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460) (for RDS for PostgreSQL, 18.6, 17.11, 16.15, 15.19, 14.24 or earlier) can't use `synchronize_structure := true` with a provider that has the fix.
+
+  Upgrade the subscriber first, or create the schema on the subscriber and set `synchronize_structure := false`.
++ **Pg\_transport**: You can't transport a database from an engine version with the fix for [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460) to one without it (for RDS for PostgreSQL, 18.6, 17.11, 16.15, 15.19, 14.24 or earlier). Upgrade the destination first.
+
+  The destination reports `remote user must have superuser (or rds_superuser if on RDS)`; the source's log shows the actual reason: `destination server does not support attribute versioning`.
+
+  A transport is refused if a table, materialized view, or index on the source stores values of a composite type (directly, or in an array, domain, or range), and that type was created or changed more recently than the destination's write-ahead log position. This is most likely when the destination is newer or less active than the source.
+
+  The error names the affected types. Change those columns to non-composite types, or move those tables with `pg_dump`.
++ **Rdkit**: If a database has `rdkit` with version earlier than 4.6.1 installed, a major version upgrade to RDS for PostgreSQL versions 18.7, 17.12, 16.16, 15.20, 14.25 or higher will fail. Contact AWS Support before upgrading.
 
 ### PostgreSQL version 15.19 on Amazon RDS
 <a name="postgresql-versions-version1519"></a>
@@ -2058,6 +2175,7 @@ For version information on all extensions, see [Extensions supported for RDS for
 <a name="postgresql-versions-version14"></a>
 
 **Topics**
++ [PostgreSQL version 14.25 on Amazon RDS](#postgresql-versions-version1425)
 + [PostgreSQL version 14.24 on Amazon RDS](#postgresql-versions-version1424)
 + [PostgreSQL version 14.23-R3 on Amazon RDS](#postgresql-versions-version1423R3)
 + [PostgreSQL version 14.23-R2 on Amazon RDS](#postgresql-versions-version1423R2)
@@ -2102,6 +2220,34 @@ For version information on all extensions, see [Extensions supported for RDS for
 + [PostgreSQL version 14.3 on Amazon RDS (Deprecated)](#postgresql-versions-version143)
 + [PostgreSQL version 14.2 on Amazon RDS (Deprecated)](#postgresql-versions-version142)
 + [PostgreSQL version 14.1 on Amazon RDS (Deprecated)](#postgresql-versions-version141)
+
+### PostgreSQL version 14.25 on Amazon RDS
+<a name="postgresql-versions-version1425"></a>
+
+PostgreSQL version 14.25 is now available on Amazon RDS. This release contains fixes for critical Common Vulnerabilities and Exposures (CVE) and improvements announced in the [PostgreSQL 14.25 release](https://www.postgresql.org/about/news/postgresql-187-1712-1616-1520-1425-and-19-rc-2-released-3442/).
+
+This version also includes the following extension changes:
++ The `hll` extension was updated to version 2.21.
++ The `orafce` extension was updated to version 4.17.
++ The `pg_hint_plan` extension was updated to version 1.4.5.
++ The `pg_partman` extension was updated to version 5.5.0.
++ The `vector` extension was updated to version 0.8.6.
+
+This release also affects the following extensions in the following ways:
++ **PgActive**: Nodes on an engine version without the fix for [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460) (for RDS for PostgreSQL, 18.6, 17.11, 16.15, 15.19, 14.24 or earlier) can't join a pgactive group that includes a node with the fix.
+
+  Upgrade the joining node first.
++ **Pglogical**: A subscriber on an engine version without the fix for [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460) (for RDS for PostgreSQL, 18.6, 17.11, 16.15, 15.19, 14.24 or earlier) can't use `synchronize_structure := true` with a provider that has the fix.
+
+  Upgrade the subscriber first, or create the schema on the subscriber and set `synchronize_structure := false`.
++ **Pg\_transport**: You can't transport a database from an engine version with the fix for [CVE-2026-6460](https://www.postgresql.org/support/security/CVE-2026-6460) to one without it (for RDS for PostgreSQL, 18.6, 17.11, 16.15, 15.19, 14.24 or earlier). Upgrade the destination first.
+
+  The destination reports `remote user must have superuser (or rds_superuser if on RDS)`; the source's log shows the actual reason: `destination server does not support attribute versioning`.
+
+  A transport is refused if a table, materialized view, or index on the source stores values of a composite type (directly, or in an array, domain, or range), and that type was created or changed more recently than the destination's write-ahead log position. This is most likely when the destination is newer or less active than the source.
+
+  The error names the affected types. Change those columns to non-composite types, or move those tables with `pg_dump`.
++ **Rdkit**: If a database has `rdkit` with version earlier than 4.6.1 installed, a major version upgrade to RDS for PostgreSQL versions 18.7, 17.12, 16.16, 15.20, 14.25 or higher will fail. Contact AWS Support before upgrading.
 
 ### PostgreSQL version 14.24 on Amazon RDS
 <a name="postgresql-versions-version1424"></a>

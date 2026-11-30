@@ -136,6 +136,15 @@ When a session is revoked, AWS Sign-In prevents further renewal of access tokens
 **Note**
 Session revocation can take up to one hour to take effect. Revoking a session affects only the targeted session and does not automatically revoke other sessions associated with the same IAM user or role.
 
+## Control sign-in duration with IAM policies and AWS Organizations
+<a name="oauth-sign-in-session-control-duration"></a>
+
+You can use IAM policies and AWS Organizations service control policies (SCPs) to establish guardrails for extended OAuth sign-in sessions. AWS provides two condition keys to control how sign-in duration is configured and enforced.
++ `iam:RequestSigninSessionDuration` restricts the duration administrators can specify when creating or updating IAM roles or IAM user login profiles. For example, an SCP can deny requests to configure a duration longer than 5 days. See [IAM condition context keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html).
++ `signin:MaxSigninSessionDuration` restricts the duration of OAuth sign-in sessions when tokens are issued or renewed. For example, if an IAM role is configured for 7 days and an applicable policy imposes a 5-day limit, the OAuth session is limited to 5 days. See [OAuth condition keys](reference-signin-condition-keys.md#reference-signin-condition-keys-oauth).
+
+You can use both condition keys together: one to prevent administrators from configuring durations that exceed your organization's policy and the other to enforce a limit when OAuth sessions are used. These controls apply to supported AWS Sign-In OAuth workflows and do not change AWS Management Console session durations.
+
 ## Monitor sign-in sessions using AWS CloudTrail
 <a name="oauth-sign-in-session-monitor-cloudtrail"></a>
 
@@ -157,55 +166,57 @@ The following example shows a AWS CloudTrail event recorded when AWS Sign-In cre
 
 ```json
 {
-   "eventVersion":"1.11",
-   "userIdentity":{
-      "type":"AssumedRole",
-      "principalId":"AROA123456789EXAMPLE:example-session",
-      "arn":"arn:aws:sts::123456789012:assumed-role/DeveloperRole/example-session",
-      "accountId":"123456789012",
-      "sessionContext":{
-         "sessionIssuer":{
-            "type":"Role",
-            "principalId":"AROA123456789EXAMPLE",
-            "arn":"arn:aws:iam::123456789012:role/DeveloperRole",
-            "accountId":"123456789012",
-            "userName":"DeveloperRole"
-         },
-         "attributes":{
-            "creationDate":"2026-11-17T06:18:21Z",
-            "mfaAuthenticated":"false"
-         }
-      }
-   },
-   "eventTime":"2026-11-17T06:18:22Z",
-   "eventSource":"signin.amazonaws.com",
-   "eventName":"CreateOAuth2Token",
-   "awsRegion":"us-east-1",
-   "sourceIPAddress":"192.0.2.0",
-   "userAgent":"Python-urllib/3.12",
-   "requestParameters":{
-      "resource":"https://signin-mcp.us-east-1.api.aws/mcp",
-      "client_id":"arn:aws:signin:us-east-1::external-client/dcr/a1b2c3d4-5678-90ab-cdef-EXAMPLE11111"
-   },
-   "responseElements":null,
-   "additionalEventData":{
-      "signInSessionArn":"arn:aws:signin:us-east-1:123456789012:session/my-session-id",
-      "SignInSessionExtended":"true",
-      "grant_type":"authorization_code",
-      "success":"true"
-   },
-   "requestID":"0905655e-04d6-471f-bcf8-EXAMPLE14ff",
-   "eventID":"4f4eaa15-7d87-47eb-a9df-EXAMPLE25bd",
-   "readOnly":true,
-   "eventType":"AwsApiCall",
-   "managementEvent":true,
-   "recipientAccountId":"123456789012",
-   "eventCategory":"Management",
-   "tlsDetails":{
-      "tlsVersion":"TLSv1.3",
-      "cipherSuite":"TLS_AES_128_GCM_SHA256",
-      "clientProvidedHostHeader":"us-east-1.oauth.signin.aws"
-   }
+    "eventVersion": "1.11",
+    "userIdentity": {
+        "type": "AssumedRole",
+        "principalId": "AROAEXAMPLEROLEID12345:example-session",
+        "arn": "arn:aws:sts::111122223333:assumed-role/ExampleRole/example-session",
+        "accountId": "111122223333",
+        "sessionContext": {
+            "sessionIssuer": {
+                "type": "Role",
+                "principalId": "AROAEXAMPLEROLEID12345",
+                "arn": "arn:aws:iam::111122223333:role/ExampleRole",
+                "accountId": "111122223333",
+                "userName": "ExampleRole"
+            },
+            "attributes": {
+                "creationDate": "2026-01-01T00:00:00Z",
+                "mfaAuthenticated": "false"
+            },
+            "signInSessionArn": "arn:aws:signin:us-east-1:111122223333:session/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee"
+        }
+    },
+    "eventTime": "2026-01-01T00:00:06Z",
+    "eventSource": "signin.amazonaws.com",
+    "eventName": "CreateOAuth2Token",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "192.0.2.10",
+    "userAgent": "curl/8.3.0",
+    "requestParameters": {
+        "resource": "https://aws-mcp.us-east-1.api.aws/mcp",
+        "client_id": "arn:aws:signin:us-east-1::external-client/dcr/11111111-2222-3333-4444-555555555555"
+    },
+    "responseElements": null,
+    "additionalEventData": {
+        "signInSessionArn": "arn:aws:signin:us-east-1:111122223333:session/aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee",
+        "SignInSessionExtended": "true",
+        "grant_type": "refresh_token",
+        "success": "true",
+        "SignInDuration": "7775999"
+    },
+    "requestID": "00000000-0000-0000-0000-000000000001",
+    "eventID": "00000000-0000-0000-0000-000000000002",
+    "readOnly": true,
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "111122223333",
+    "eventCategory": "Management",
+    "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.oauth.signin.aws"
+    }
 }
 ```
 
@@ -221,49 +232,50 @@ The following example shows a `CreateOAuth2Token` event. The `additionalEventDat
 
 ```json
 {
-   "eventVersion":"1.11",
-   "userIdentity":{
-      "type":"IAMUser",
-      "principalId":"AIDA123456789EXAMPLE",
-      "arn":"arn:aws:iam::111122223333:user/example-user",
-      "accountId":"111122223333",
-      "userName":"example-user",
-      "sessionContext":{
-         "attributes":{
-            "creationDate":"2026-11-19T02:28:36Z",
-            "mfaAuthenticated":"false"
-         }
-      }
-   },
-   "eventTime":"2026-11-19T02:29:07Z",
-   "eventSource":"signin.amazonaws.com",
-   "eventName":"CreateOAuth2Token",
-   "awsRegion":"us-west-2",
-   "sourceIPAddress":"192.0.2.1",
-   "userAgent":"curl/8.3.0",
-   "requestParameters":{
-      "resource":"https://signin-mcp.us-west-2.api.aws/mcp",
-      "client_id":"arn:aws:signin:us-west-2::external-client/dcr/a1b2c3d4-5678-90ab-cdef-EXAMPLE33333"
-   },
-   "responseElements":null,
-   "additionalEventData":{
-      "signInSessionArn":"arn:aws:signin:us-west-2:111122223333:session/a1b2c3d4-5678-90ab-cdef-EXAMPLE44444",
-      "SignInSessionExtended":"true",
-      "grant_type":"authorization_code",
-      "success":"true",
-      "SignInDuration":"7775999"
-   },
-   "requestID":"a1b2c3d4-5678-90ab-cdef-EXAMPLE55555",
-   "eventID":"a1b2c3d4-5678-90ab-cdef-EXAMPLE66666",
-   "readOnly":true,
-   "eventType":"AwsApiCall",
-   "managementEvent":true,
-   "recipientAccountId":"111122223333",
-   "eventCategory":"Management",
-   "tlsDetails":{
-      "tlsVersion":"TLSv1.3",
-      "cipherSuite":"TLS_AES_128_GCM_SHA256",
-      "clientProvidedHostHeader":"us-west-2.oauth.signin.aws"
-   }
+    "eventVersion": "1.11",
+    "userIdentity": {
+        "type": "IAMUser",
+        "principalId": "AIDAEXAMPLEUSERID12345",
+        "arn": "arn:aws:iam::111122223333:user/example-user",
+        "accountId": "111122223333",
+        "userName": "example-user",
+        "sessionContext": {
+            "attributes": {
+                "creationDate": "2026-01-01T00:00:00Z",
+                "mfaAuthenticated": "false"
+            },
+            "signInSessionArn": "arn:aws:signin:us-east-1:111122223333:session/ffffffff-1111-2222-3333-444444444444"
+        }
+    },
+    "eventTime": "2026-01-01T00:00:54Z",
+    "eventSource": "signin.amazonaws.com",
+    "eventName": "CreateOAuth2Token",
+    "awsRegion": "us-east-1",
+    "sourceIPAddress": "192.0.2.20",
+    "userAgent": "curl/8.3.0",
+    "requestParameters": {
+        "resource": "https://aws-mcp.us-east-1.api.aws/mcp",
+        "client_id": "arn:aws:signin:us-east-1::external-client/dcr/66666666-7777-8888-9999-000000000000"
+    },
+    "responseElements": null,
+    "additionalEventData": {
+        "signInSessionArn": "arn:aws:signin:us-east-1:111122223333:session/ffffffff-1111-2222-3333-444444444444",
+        "SignInSessionExtended": "true",
+        "grant_type": "refresh_token",
+        "success": "true",
+        "SignInDuration": "7775999"
+    },
+    "requestID": "00000000-0000-0000-0000-000000000003",
+    "eventID": "00000000-0000-0000-0000-000000000004",
+    "readOnly": true,
+    "eventType": "AwsApiCall",
+    "managementEvent": true,
+    "recipientAccountId": "111122223333",
+    "eventCategory": "Management",
+    "tlsDetails": {
+        "tlsVersion": "TLSv1.3",
+        "cipherSuite": "TLS_AES_128_GCM_SHA256",
+        "clientProvidedHostHeader": "us-east-1.oauth.signin.aws"
+    }
 }
 ```

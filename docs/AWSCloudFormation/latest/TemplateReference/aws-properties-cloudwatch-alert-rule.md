@@ -20,6 +20,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
+  "[SloRule](#cfn-cloudwatch-alert-rule-slorule)" : {{SloRule}},
   "[TelemetryRule](#cfn-cloudwatch-alert-rule-telemetryrule)" : {{TelemetryRule}}
 }
 ```
@@ -28,6 +29,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-cloudwatch-alert-rule-syntax.yaml"></a>
 
 ```yaml
+  [SloRule](#cfn-cloudwatch-alert-rule-slorule): {{
+    SloRule}}
   [TelemetryRule](#cfn-cloudwatch-alert-rule-telemetryrule): {{
     TelemetryRule}}
 ```
@@ -35,8 +38,14 @@ To declare this entity in your CloudFormation template, use the following syntax
 ## Properties
 <a name="aws-properties-cloudwatch-alert-rule-properties"></a>
 
+`SloRule`  <a name="cfn-cloudwatch-alert-rule-slorule"></a>
+Property description not available.
+*Required*: No
+*Type*: [SloRule](aws-properties-cloudwatch-alert-slorule.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
 `TelemetryRule`  <a name="cfn-cloudwatch-alert-rule-telemetryrule"></a>
 Property description not available.
-*Required*: Yes
+*Required*: No
 *Type*: [TelemetryRule](aws-properties-cloudwatch-alert-telemetryrule.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

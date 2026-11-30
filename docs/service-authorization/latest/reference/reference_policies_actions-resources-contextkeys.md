@@ -132,7 +132,7 @@ The **condition keys** table lists all of the condition keys that you can use in
 + [AWS Elastic Beanstalk (elasticbeanstalk)](list_elasticbeanstalk.md)
 + [AWS Elastic Disaster Recovery (drs)](list_drs.md)
 + [AWS Elastic Load Balancing (elasticloadbalancing)](list_elb.md)
-+ [AWS Elastic Load Balancing V2 (elasticloadbalancing)](list_elbv2.md)
++ [AWS Elastic Load Balancing V2 (elasticloadbalancing)](list_elb-v2.md)
 + [AWS Elemental Appliances and Software (elemental-appliances-software)](list_elemental-appliances-software.md)
 + [AWS Elemental Appliances and Software Activation Service (elemental-activations)](list_elemental-activations.md)
 + [AWS Elemental Inference (elemental-inference)](list_elementalinference.md)

@@ -38,7 +38,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-cloudwatch-alert-target-properties"></a>
 
 `Arn`  <a name="cfn-cloudwatch-alert-target-arn"></a>
-The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration.
+The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and pagerduty, the ARN of a CloudWatch Omni integration. For investigation, the ARN of an external agent integration in the same account and Region; the rule's StateValues must list one or more of WARNING, CRITICAL and NODATA.
 *Required*: Yes
 *Type*: String
 *Pattern*: `^arn:.+$`
@@ -47,7 +47,7 @@ The ARN of the target. For sns, the ARN of the Amazon SNS topic. For slack and p
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Metadata`  <a name="cfn-cloudwatch-alert-target-metadata"></a>
-Settings specific to the target, as key-value pairs (up to 20). The keys depend on the integration type. Not used for sns targets.
+Settings specific to the target, as key-value pairs (up to 20). The keys depend on the integration type. Not used for sns and investigation targets.
 *Required*: No
 *Type*: Object of String
 *Pattern*: `.+`
@@ -55,8 +55,8 @@ Settings specific to the target, as key-value pairs (up to 20). The keys depend 
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Type`  <a name="cfn-cloudwatch-alert-target-type"></a>
-The target type. Valid values: sns, slack, pagerduty.
+The target type. Valid values: sns, slack, pagerduty, investigation.
 *Required*: Yes
 *Type*: String
-*Allowed values*: `sns | slack | pagerduty`
+*Allowed values*: `sns | slack | pagerduty | investigation`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

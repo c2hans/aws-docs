@@ -802,13 +802,6 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [bedrock:UpdateMarketplaceModelEndpoint](#list_bedrock-action-UpdateMarketplaceModelEndpoint)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** bedrock.amazonaws.com / **Access level:** Write
 
-- **   UpdateProject  **
-  - **SDK client:** bedrock
-  - **IAM action:**  [bedrock:UpdateProject](#list_bedrock-action-UpdateProject)
-  - **Condition key:**
-  - **Possible value(s):**
-  - **Access level:** Write
-
 - **   UpdateProvisionedModelThroughput  **
   - **SDK client:** bedrock
   - **IAM action:**  [bedrock:CallWithBearerToken](#list_bedrock-action-CallWithBearerToken)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
