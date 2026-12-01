@@ -9,6 +9,12 @@ An object representing a repository.
 ## Contents
 <a name="API_Repository_Contents"></a>
 
+ ** associatedRepositories **   <a name="ecrpublic-Type-Repository-associatedRepositories"></a>
+The repositories that are associated with this repository.
+Type: Array of [AssociatedRepository](API_AssociatedRepository.md) objects
+Array Members: Minimum number of 0 items. Maximum number of 1 item.
+Required: No
+
  ** createdAt **   <a name="ecrpublic-Type-Repository-createdAt"></a>
 The date and time, in JavaScript date format, when the repository was created.
 Type: Timestamp
@@ -30,7 +36,7 @@ Required: No
 The name of the repository.
 Type: String
 Length Constraints: Minimum length of 2. Maximum length of 205.
-Pattern: `(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*`
+Pattern: `[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*`
 Required: No
 
  ** repositoryUri **   <a name="ecrpublic-Type-Repository-repositoryUri"></a>

@@ -61,6 +61,9 @@ x-amz-expected-bucket-owner: {{ExpectedBucketOwner}}
          <Bucket>{{string}}</Bucket>
          <EncryptionConfiguration>
             <ReplicaKmsKeyID>{{string}}</ReplicaKmsKeyID>
+            <UseSourceMultiRegionKey>
+               <Status>{{string}}</Status>
+            </UseSourceMultiRegionKey>
          </EncryptionConfiguration>
          <Metrics>
             <EventThreshold>
@@ -81,6 +84,22 @@ x-amz-expected-bucket-owner: {{ExpectedBucketOwner}}
       </ExistingObjectReplication>
       <Filter>
          <And>
+            <Not>
+               <Or>
+                  <Prefix>{{string}}</Prefix>
+                  ...
+                  <Tag>
+                     <Key>{{string}}</Key>
+                     <Value>{{string}}</Value>
+                  </Tag>
+                  ...
+               </Or>
+               <Prefix>{{string}}</Prefix>
+               <Tag>
+                  <Key>{{string}}</Key>
+                  <Value>{{string}}</Value>
+               </Tag>
+            </Not>
             <Prefix>{{string}}</Prefix>
             <Tag>
                <Key>{{string}}</Key>
@@ -88,6 +107,22 @@ x-amz-expected-bucket-owner: {{ExpectedBucketOwner}}
             </Tag>
             ...
          </And>
+         <Not>
+            <Or>
+               <Prefix>{{string}}</Prefix>
+               ...
+               <Tag>
+                  <Key>{{string}}</Key>
+                  <Value>{{string}}</Value>
+               </Tag>
+               ...
+            </Or>
+            <Prefix>{{string}}</Prefix>
+            <Tag>
+               <Key>{{string}}</Key>
+               <Value>{{string}}</Value>
+            </Tag>
+         </Not>
          <Prefix>{{string}}</Prefix>
          <Tag>
             <Key>{{string}}</Key>

@@ -31,7 +31,7 @@ Pattern: `^[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}$`
 Required: Yes
 
  ** [Scope](#API_GetEventActor_RequestSyntax) **   <a name="WAF-GetEventActor-request-Scope"></a>
-Specifies whether this is for a global resource type, such as a Amazon CloudFront distribution. For an AWS Amplify application, use `CLOUDFRONT`.
+Specifies whether this is for a global resource type, such as a Amazon CloudFront distribution. For an AWS Amplify or AWS Amplify Gen 3 application, use `CLOUDFRONT`.
 To work with CloudFront, you must also specify the Region US East (N. Virginia) as follows:
 + CLI - Specify the Region when you use the CloudFront scope: `--scope=CLOUDFRONT --region=us-east-1`.
 + API and SDKs - For all calls, use the Region endpoint us-east-1.

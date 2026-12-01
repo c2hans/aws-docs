@@ -56,7 +56,34 @@ Creates a new catalog in the AWS Glue Data Catalog.
       "FederatedCatalog": {
          "ConnectionName": "{{string}}",
          "ConnectionType": "{{string}}",
-         "Identifier": "{{string}}"
+         "Identifier": "{{string}}",
+         "SyncConfiguration": {
+            "AssetsSyncConfiguration": {
+               "ManagedCrawlerDetails": {
+                  "CrawlerArn": "{{string}}",
+                  "Error": {
+                     "ErrorCode": "{{string}}",
+                     "ErrorMessage": "{{string}}"
+                  },
+                  "Status": "{{string}}"
+               },
+               "RefreshIntervalMinutes": {{number}},
+               "Status": "{{string}}"
+            },
+            "LineageSyncConfiguration": {
+               "ManagedCrawlerDetails": {
+                  "CrawlerArn": "{{string}}",
+                  "Error": {
+                     "ErrorCode": "{{string}}",
+                     "ErrorMessage": "{{string}}"
+                  },
+                  "Status": "{{string}}"
+               },
+               "RefreshIntervalMinutes": {{number}},
+               "Status": "{{string}}"
+            },
+            "RoleArn": "{{string}}"
+         }
       },
       "OverwriteChildResourcePermissionsWithDefault": "{{string}}",
       "Parameters": {

@@ -59,7 +59,7 @@ Domains and access grants that are scoped to an organization use the `organizati
 
 **Service roles.** CloudWatch Omni uses IAM roles that it assumes to read your telemetry and to operate on your resources. It creates most of them for you, and accepts a role that you supply for an organization domain and for agent evaluations. See the "Service roles used for setup" section of this page.
 
-**Service-linked roles.** CloudWatch Omni uses a service-linked role, `AWSServiceRoleForCloudWatch_Omni`, which carries the `AWSCloudWatchOmniServiceRolePolicy` managed policy. It assumes that role to create the setup roles it manages in your account, and to attach their policies.
+**Service-linked roles.** CloudWatch Omni uses a service-linked role, `AWSServiceRoleForCloudWatch_Omni`, which carries the `AWSCloudWatchOmniServiceRolePolicy` managed policy. It assumes that role to create the setup roles it manages in your account, and to attach their policies. In member accounts, it also creates the roles for member account setup when an organization administrator calls `CreateProvisioningRolesForOrganization`, only from role templates that AWS owns. It can't delete those roles or change their trust policies.
 
 ## Domains and spaces
 <a name="omni-identity-and-access-management-for-cloudwatch-omni-domains-and-spaces"></a>

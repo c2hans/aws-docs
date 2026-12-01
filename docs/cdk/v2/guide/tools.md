@@ -15,3 +15,8 @@ The [AWS Toolkit for Visual Studio Code](https://aws.amazon.com/visualstudiocode
 <a name="sam"></a>
 
 Use the AWS CDK and the AWS Serverless Application Model (AWS SAM) together to locally build and test serverless applications defined in the CDK. For complete information, see [AWS Cloud Development Kit (AWS CDK)](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-cdk.html) in the * AWS Serverless Application Model Developer Guide*. To install the AWS SAM CLI, see [Install the AWS SAM CLI](https://docs.aws.amazon.com/serverless-application-model/latest/developerguide/serverless-sam-cli-install.html).
+
+## AWS Emulator integration
+<a name="aws-emulator"></a>
+
+Use the AWS CDK with the AWS Emulator to deploy and test CDK applications locally, without an AWS account. For complete information, see [Locally deploy and test AWS CDK applications with the AWS Emulator](testing-locally-aws-emulator.md). To install and start the emulator, see [Getting started](https://docs.aws.amazon.com/emulator/latest/userguide/getting-started.html) in the * AWS Emulator User Guide*.

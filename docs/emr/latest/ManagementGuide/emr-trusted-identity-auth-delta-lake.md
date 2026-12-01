@@ -9,6 +9,9 @@ source_url: https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-trusted-i
 
 This tutorial demonstrates how to use trusted identity with an EMR on EC2 cluster to propagate user identities to AWS Lake Formation for data access authorization for Delta Lake tables. The IDC user will use EMR Studio to run analysis on the table. We will see permission management using Named Data Catalog Resource, but Tag Based permission is supported as well.
 
+**Note**
+This tutorial uses the earlier version of trusted identity propagation. We recommend simplified trusted identity propagation. For more information, see [Simplified trusted identity propagation](emr-tip-simplified.md).
+
 ### Prerequisites
 <a name="identity-federation-delta-prereqs"></a>
 

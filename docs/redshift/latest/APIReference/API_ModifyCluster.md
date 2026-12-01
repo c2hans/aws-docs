@@ -129,6 +129,11 @@ Type: String
 Length Constraints: Maximum length of 2147483647.
 Required: No
 
+ ** IdentityConfiguration **
+The identity configuration for the cluster.
+Type: [IdentityConfiguration](API_IdentityConfiguration.md) object
+Required: No
+
  ** IpAddressType **
 The IP address types that the cluster supports. Possible values are `ipv4` and `dualstack`.
 Type: String
@@ -168,6 +173,7 @@ Required: No
  ** MasterUserPassword **
 The new password for the cluster admin user. This change is asynchronously applied as soon as possible. Between the time of the request and the completion of the request, the `MasterUserPassword` element exists in the `PendingModifiedValues` element of the operation response.
 You can't use `MasterUserPassword` if `ManageMasterPassword` is `true`.
+If your admin user account is locked, this operation also unlocks your account and resets the failed-login counter. This option is available only when account lockout security is enabled for the cluster.
 Operations never return the password, so this operation provides a way to regain access to the admin user account for a cluster if the password is lost.
 Default: Uses existing setting.
 Constraints:
@@ -200,7 +206,7 @@ Required: No
  ** NodeType **
 The new node type of the cluster. If you specify a new node type, you must also specify the number of nodes parameter.
  For more information about resizing clusters, go to [Resizing Clusters in Amazon Redshift](https://docs.aws.amazon.com/redshift/latest/mgmt/rs-resize-tutorial.html) in the *Amazon Redshift Cluster Management Guide*.
-Valid Values: `dc2.large` \| `dc2.8xlarge`\| `rg.xlarge` \| `rg.4xlarge` \| `ra3.large` \| `ra3.xlplus` \| `ra3.4xlarge` \| `ra3.16xlarge`
+Valid Values: `dc2.large` \| `dc2.8xlarge` \| `rg.large` \| `rg.xlarge` \| `rg.4xlarge` \| `rg.12xlarge` \| `ra3.large` \| `ra3.xlplus` \| `ra3.4xlarge` \| `ra3.16xlarge`
 Type: String
 Length Constraints: Maximum length of 2147483647.
 Required: No

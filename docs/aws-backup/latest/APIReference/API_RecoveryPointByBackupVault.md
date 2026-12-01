@@ -156,7 +156,7 @@ Required: No
  ** VaultType **   <a name="Backup-Type-RecoveryPointByBackupVault-VaultType"></a>
 The type of vault in which the described recovery point is stored.
 Type: String
-Valid Values: `BACKUP_VAULT | LOGICALLY_AIR_GAPPED_BACKUP_VAULT | RESTORE_ACCESS_BACKUP_VAULT`
+Valid Values: `BACKUP_VAULT | LOGICALLY_AIR_GAPPED_BACKUP_VAULT | RESTORE_ACCESS_BACKUP_VAULT | LOCAL_BACKUP_VAULT`
 Required: No
 
 ## See Also

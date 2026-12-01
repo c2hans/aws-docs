@@ -7,6 +7,7 @@ source_url: https://docs.aws.amazon.com/AmazonS3/latest/API/API_Operations_Amazo
 The following actions are supported by Amazon S3 Files:
 +  [CreateAccessPoint](API_S3Files_CreateAccessPoint.md)
 +  [CreateFileSystem](API_S3Files_CreateFileSystem.md)
++  [CreateMountSession](API_S3Files_CreateMountSession.md)
 +  [CreateMountTarget](API_S3Files_CreateMountTarget.md)
 +  [DeleteAccessPoint](API_S3Files_DeleteAccessPoint.md)
 +  [DeleteFileSystem](API_S3Files_DeleteFileSystem.md)

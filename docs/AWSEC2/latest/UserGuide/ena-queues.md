@@ -561,6 +561,7 @@ For ENA queue values for all instance types, including types that do not support
 | r9gd.24xlarge | 1 | 24 | 16 | 128 | 384 |
 | r9gd.48xlarge | 1 | 24 | 32 | 128 | 768 |
 | r9gd.metal-48xl | 1 | 24 | 32 | 128 | 768 |
+| u8inh-48tb.516xlarge | 3 | 8 | 32 | 128 | 1536 |
 | x8aedz.large | 1 | 4 | 2 | 2 | 8 |
 | x8aedz.xlarge | 1 | 4 | 4 | 4 | 16 |
 | x8aedz.3xlarge | 1 | 8 | 4 | 16 | 48 |

@@ -9,20 +9,21 @@ A single search result item representing a matched asset.
 ## Contents
 <a name="API_SearchResultItem_Contents"></a>
 
- ** AssetDescription **   <a name="Glue-Type-SearchResultItem-AssetDescription"></a>
-The description of the matched asset.
-Type: String
-Required: No
-
- ** AssetName **   <a name="Glue-Type-SearchResultItem-AssetName"></a>
-The name of the matched asset.
-Type: String
-Required: No
-
  ** AssetTypeId **   <a name="Glue-Type-SearchResultItem-AssetTypeId"></a>
 The identifier of the asset type for the matched asset.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
+Required: No
+
+ ** CreatedAt **   <a name="Glue-Type-SearchResultItem-CreatedAt"></a>
+The timestamp at which the matched asset was created.
+Type: Timestamp
+Required: No
+
+ ** Description **   <a name="Glue-Type-SearchResultItem-Description"></a>
+The description of the matched asset.
+Type: String
+Length Constraints: Minimum length of 0. Maximum length of 2048.
 Required: No
 
  ** Id **   <a name="Glue-Type-SearchResultItem-Id"></a>
@@ -30,6 +31,12 @@ The unique identifier of the matched asset.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1087.
 Pattern: `[a-zA-Z0-9\-\:\/\.\_\*]+`
+Required: No
+
+ ** Name **   <a name="Glue-Type-SearchResultItem-Name"></a>
+The name of the matched asset.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 256.
 Required: No
 
  ** UpdatedAt **   <a name="Glue-Type-SearchResultItem-UpdatedAt"></a>

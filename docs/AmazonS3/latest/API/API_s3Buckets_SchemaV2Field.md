@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_Schema
 
 # SchemaV2Field
 
-Contains details about a schema field in the V2 format. This field format supports nested and complex data types such as `struct`, `list`, and `map`, in addition to primitive types.
+Contains details about a schema field. This field format supports nested and complex data types such as `struct`, `list`, and `map`, in addition to primitive types.
 
 ## Contents
 <a name="API_s3Buckets_SchemaV2Field_Contents"></a>

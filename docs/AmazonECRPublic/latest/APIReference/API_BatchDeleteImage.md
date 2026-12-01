@@ -22,7 +22,8 @@ You can completely delete an image (and all of its tags) by specifying the diges
       }
    ],
    "registryId": "{{string}}",
-   "repositoryName": "{{string}}"
+   "repositoryName": "{{string}}",
+   "repositoryType": "{{string}}"
 }
 ```
 
@@ -49,8 +50,16 @@ Required: No
 The repository in a public registry that contains the image to delete.
 Type: String
 Length Constraints: Minimum length of 2. Maximum length of 205.
-Pattern: `(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*`
+Pattern: `[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*`
 Required: Yes
+
+ ** [repositoryType](#API_BatchDeleteImage_RequestSyntax) **   <a name="ecrpublic-BatchDeleteImage-request-repositoryType"></a>
+The type of the repository. If you don't specify a type, Amazon ECR uses `FREE`. Valid values:
++  `FREE`: A free repository.
++  `PREMIUM`: A premium repository that holds paid content.
+Type: String
+Valid Values: `FREE | PREMIUM`
+Required: No
 
 ## Response Syntax
 <a name="API_BatchDeleteImage_ResponseSyntax"></a>
@@ -97,20 +106,34 @@ Array Members: Minimum number of 1 item. Maximum number of 100 items.
 
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
+ ** DeletionNotAllowedException **
+You can't delete this image directly because the premium repository is no longer in the `DRAFT` state. To remove the image, use `SetImageStatus` to deprecate it.
+ ** message **
+The error message associated with the exception.
+HTTP Status Code: 400
+
  ** InvalidParameterException **
 The specified parameter is invalid. Review the available parameters for the API request.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** RepositoryNotFoundException **
 The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on the correct registry.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** ServerException **
-These errors are usually caused by a server-side issue.
+These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact AWS Support.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 500
 
  ** UnsupportedCommandException **
-The action isn't supported in this Region.
+The action isn't supported in this Region. Check that the action is available in the AWS Region that you're using, and try again in a supported Region.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
 ## See Also

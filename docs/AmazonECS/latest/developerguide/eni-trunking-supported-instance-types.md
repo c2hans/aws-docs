@@ -1022,6 +1022,7 @@ The `c5n`, `d3`, `d3en`, `g3`, `g3s`, `g4dn`, `i3`, `i3en`, `inf1`, `m5dn`, `m5n
 | u7in-24tb.224xlarge | 15 | 120 |
 | u7in-32tb.224xlarge | 15 | 120 |
 | u7inh-32tb.480xlarge | 15 | 120 |
+| u8inh-48tb.516xlarge | 23 | 120 |
 | x2gd.medium | 1 | 10 |
 | x2gd.large | 2 | 10 |
 | x2gd.xlarge | 3 | 20 |

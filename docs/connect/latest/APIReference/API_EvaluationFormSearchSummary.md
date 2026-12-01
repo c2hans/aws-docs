@@ -72,6 +72,12 @@ Whether automated evaluation is enabled.
 Type: Boolean
 Required: No
 
+ ** AutomatedParticipantRole **   <a name="connect-Type-EvaluationFormSearchSummary-AutomatedParticipantRole"></a>
+The role of the automated participant that this evaluation form targets. This applies when the `ContactInteractionType` is `AUTOMATED`, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (`LEX_BOT`), an AI agent (`AI_AGENT`), or the system (`SYSTEM`).
+Type: String
+Valid Values: `LEX_BOT | AI_AGENT | SYSTEM`
+Required: No
+
  ** ContactInteractionType **   <a name="connect-Type-EvaluationFormSearchSummary-ContactInteractionType"></a>
 The contact interaction type for this evaluation form.
 Type: String

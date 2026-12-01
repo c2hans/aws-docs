@@ -45,7 +45,7 @@ This table lists the supported schema combinations.
 | cloudwatch\_logs | eks\_audit: | 1.5 | 1.5.0 |
 | cloudwatch\_logs | aws\_waf: | 1.5 | 1.5.0 |
 | cloudwatch\_logs | nlb\_access\_logs: | 1.5 | 1.5.0 |
-| s3 | Any OCSF schema | Any | Any |
+| s3 | Any OCSF schema | 1.5 | 1.5.0 |
 | microsoft\_office365 | microsoft\_office365: | 1.5 | 1.5.0 |
 | microsoft\_entraid | microsoft\_entraid: | 1.5 | 1.5.0 |
 | microsoft\_windows\_event | microsoft\_windows\_event: | 1.5 | 1.5.0 |

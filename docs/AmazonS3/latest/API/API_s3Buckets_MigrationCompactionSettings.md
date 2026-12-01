@@ -10,7 +10,7 @@ The compaction settings that a migration applies to the destination table.
 <a name="API_s3Buckets_MigrationCompactionSettings_Contents"></a>
 
  ** strategy **   <a name="AmazonS3-Type-s3Buckets_MigrationCompactionSettings-strategy"></a>
-The compaction strategy. The only valid value is `binpack`, which is the default.
+The compaction strategy. The only valid value is `binpack`, which is the default. The request fails if you specify `auto`, `sort`, or `z-order`.
 Type: String
 Valid Values: `auto | binpack | sort | z-order`
 Required: No

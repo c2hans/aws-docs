@@ -27,12 +27,41 @@ Content-type: application/json
       "VoiceCallEntryPointParameters": {
          "DestinationPhoneNumber": "{{string}}",
          "FlowId": "{{string}}",
-         "SourcePhoneNumber": "{{string}}"
+         "SourcePhoneNumber": "{{string}}",
+         "TranscriptionLanguageCodes": [ "{{string}}" ]
       }
    },
    "InitializationData": "{{string}}",
    "Name": "{{string}}",
    "Status": "{{string}}",
+   "SyntheticCustomerConfiguration": {
+      "Enabled": {{boolean}},
+      "Persona": {
+         "CommunicationStyle": "{{string}}",
+         "Cooperativeness": "{{string}}",
+         "DomainKnowledge": "{{string}}",
+         "EmotionalState": "{{string}}",
+         "Language": "{{string}}",
+         "Name": "{{string}}",
+         "Voice": "{{string}}",
+         "VoiceEngine": "{{string}}"
+      },
+      "Scenario": {
+         "ExpectedOutcome": "{{string}}",
+         "Goal": "{{string}}",
+         "InitialQuery": "{{string}}",
+         "KnownInputs": [
+            {
+               "InputName": "{{string}}",
+               "InputValue": "{{string}}"
+            }
+         ],
+         "Name": "{{string}}",
+         "StopConditions": {
+            "MaxTurns": {{number}}
+         }
+      }
+   },
    "Tags": {
       "{{string}}" : "{{string}}"
    }
@@ -96,6 +125,11 @@ Required: Yes
 Indicates the test status as either SAVED or PUBLISHED. The PUBLISHED status will initiate validation on the content. The SAVED status does not initiate validation of the content.
 Type: String
 Valid Values: `PUBLISHED | SAVED`
+Required: No
+
+ ** [SyntheticCustomerConfiguration](#API_CreateTestCase_RequestSyntax) **   <a name="connect-CreateTestCase-request-SyntheticCustomerConfiguration"></a>
+The configuration of an AI-driven synthetic customer that you use to simulate the customer side of the test. If you set `Enabled` to `true` and the test case status to `PUBLISHED`, you must provide a `Persona` with a `Name`, and a `Scenario` with a `Name`, `Goal`, and `ExpectedOutcome`. If the test case status is `SAVED`, you can provide a partial configuration.
+Type: [SyntheticCustomerConfiguration](API_SyntheticCustomerConfiguration.md) object
 Required: No
 
  ** [Tags](#API_CreateTestCase_RequestSyntax) **   <a name="connect-CreateTestCase-request-Tags"></a>

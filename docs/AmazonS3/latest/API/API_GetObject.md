@@ -422,7 +422,7 @@ The following data is returned in binary format by the service.
 <a name="API_GetObject_Errors"></a>
 
  ** InvalidObjectState **
-Object is archived and inaccessible until restored.
+Object is archived and inaccessible until restored. Use `GetObject` to retrieve once restored.
 If the object you are retrieving is stored in the S3 Glacier Flexible Retrieval storage class, the S3 Glacier Deep Archive storage class, the S3 Intelligent-Tiering Archive Access tier, or the S3 Intelligent-Tiering Deep Archive Access tier, before you can retrieve the object you must first restore a copy using [RestoreObject](https://docs.aws.amazon.com/AmazonS3/latest/API/API_RestoreObject.html). Otherwise, this operation returns an `InvalidObjectState` error. For information about restoring archived objects, see [Restoring Archived Objects](https://docs.aws.amazon.com/AmazonS3/latest/dev/restoring-objects.html) in the *Amazon S3 User Guide*.
 HTTP Status Code: 403
 
@@ -553,7 +553,7 @@ Notice that the delete marker returns a 404 Not Found error.
 ```
             HTTP/1.1 404 Not Found
             x-amz-request-id: 318BC8BC148832E5
-            x-amz-id-2: eftixk72aD6Ap51Tnqzj7UDNEHGran
+            x-amz-id-2: eftixk72aD6Ap51TnqcoF8eFidJG9Z/2mkiDFu8yU9AS1ed4OpIszj7UDNEHGran
             x-amz-version-id: 3GL4kqtJlcpXroDTDm3vjVBH40Nr8X8g
             x-amz-delete-marker:  true
             Date: Wed, 28 Oct 2009 22:32:00 GMT

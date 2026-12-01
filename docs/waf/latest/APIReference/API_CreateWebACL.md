@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/waf/latest/APIReference/API_CreateWebACL
 
 Creates a [WebACL](API_WebACL.md) per the specifications provided.
 
- A web ACL defines a collection of rules to use to inspect and control web requests. Each rule has a statement that defines what to look for in web requests and an action that AWS WAF applies to requests that match the statement. In the web ACL, you assign a default action to take (allow, block) for any request that does not match any of the rules. The rules in a web ACL can be a combination of the types [Rule](API_Rule.md), [RuleGroup](API_RuleGroup.md), and managed rule group. You can associate a web ACL with one or more AWS resources to protect. The resource types include Amazon CloudFront distribution, Amazon API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy proxy, AWS AppSync GraphQL API, Amazon Cognito user pool, AWS App Runner service, AWS Amplify application, AWS Verified Access instance, and Amazon Bedrock AgentCore Gateway.
+ A web ACL defines a collection of rules to use to inspect and control web requests. Each rule has a statement that defines what to look for in web requests and an action that AWS WAF applies to requests that match the statement. In the web ACL, you assign a default action to take (allow, block) for any request that does not match any of the rules. The rules in a web ACL can be a combination of the types [Rule](API_Rule.md), [RuleGroup](API_RuleGroup.md), and managed rule group. You can associate a web ACL with one or more AWS resources to protect. The resource types include Amazon CloudFront distribution, Amazon API Gateway REST API, Application Load Balancer, Elastic Load Balancing for Envoy proxy, AWS AppSync GraphQL API, Amazon Cognito user pool, AWS App Runner service, AWS Amplify application, AWS Amplify Gen 3 application, AWS Verified Access instance, and Amazon Bedrock AgentCore Gateway.
 
 ## Request Syntax
 <a name="API_CreateWebACL_RequestSyntax"></a>
@@ -1163,7 +1163,7 @@ Type: Array of [Rule](API_Rule.md) objects
 Required: No
 
  ** [Scope](#API_CreateWebACL_RequestSyntax) **   <a name="WAF-CreateWebACL-request-Scope"></a>
-Specifies whether this is for a global resource type, such as a Amazon CloudFront distribution. For an AWS Amplify application, use `CLOUDFRONT`.
+Specifies whether this is for a global resource type, such as a Amazon CloudFront distribution. For an AWS Amplify or AWS Amplify Gen 3 application, use `CLOUDFRONT`.
 To work with CloudFront, you must also specify the Region US East (N. Virginia) as follows:
 + CLI - Specify the Region when you use the CloudFront scope: `--scope=CLOUDFRONT --region=us-east-1`.
 + API and SDKs - For all calls, use the Region endpoint us-east-1.

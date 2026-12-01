@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/toolkit-for-jetbrains/latest/userguide/s
 
 The following topics describe how to use the AWS Toolkit for JetBrains to work with Amazon Simple Queue Service queues and messages.
 
-Standard and FIFO (First-In-Last-Out) are the two kinds of messages you can send using Amazon SQS in the AWS Toolkit for JetBrains.
+Standard and FIFO (First-In-First-Out) are the two kinds of messages you can send using Amazon SQS in the AWS Toolkit for JetBrains.
 
 **To create an Amazon SQS queue**
 

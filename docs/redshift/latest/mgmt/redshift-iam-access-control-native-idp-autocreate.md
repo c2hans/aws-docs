@@ -64,7 +64,7 @@ ALTER IDENTITY PROVIDER <{{idp_name}}>
 ```
 
 ## Examples
-<a name="sso-autocreate-filtering"></a>
+<a name="sso-autocreate-examples"></a>
 
 The following example shows how to turn on auto-create roles with no filtering.
 

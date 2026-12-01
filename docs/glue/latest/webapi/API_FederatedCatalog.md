@@ -30,6 +30,11 @@ Length Constraints: Minimum length of 1. Maximum length of 512.
 Pattern: `[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*`
 Required: No
 
+ ** SyncConfiguration **   <a name="Glue-Type-FederatedCatalog-SyncConfiguration"></a>
+Configuration for synchronizing assets and lineage from the external data source into the federated catalog.
+Type: [SyncConfiguration](API_SyncConfiguration.md) object
+Required: No
+
 ## See Also
 <a name="API_FederatedCatalog_SeeAlso"></a>
 

@@ -28,13 +28,13 @@ Length Constraints: Maximum length of 2147483647.
 Required: No
 
  ** LogDestinationType **
-The log destination type. An enum with possible values of `s3` and `cloudwatch`.
+The log destination type. An enum with possible values of `s3`, `cloudwatch`, and `s3table`.
 Type: String
-Valid Values: `s3 | cloudwatch`
+Valid Values: `s3 | cloudwatch | s3table`
 Required: No
 
  **LogExports.member.N**
-The collection of exported log types. Possible values are `connectionlog`, `useractivitylog`, and `userlog`.
+The collection of exported log types. When `LogDestinationType` is `s3` or `cloudwatch`, possible values are `connectionlog`, `useractivitylog`, and `userlog`. When `LogDestinationType` is `s3table`, the values are the names of the system tables to publish. Omitting this parameter, passing an empty list, or including the value `all` publishes all current and future system tables.
 Type: Array of strings
 Length Constraints: Maximum length of 2147483647.
 Required: No
@@ -45,6 +45,18 @@ Valid characters are any letter from any language, any whitespace character, any
 Type: String
 Length Constraints: Maximum length of 256.
 Pattern: `[\p{L}\p{Z}\p{N}_.:/=+\-@]*`
+Required: No
+
+ ** S3TableGranularity **
+The scope of system table publishing. Valid values are `cluster` and `account`. A value of `cluster` scopes publishing to the individual cluster. A value of `account` scopes publishing to the AWS account. This parameter is valid only when `LogDestinationType` is `s3table`.
+Type: String
+Length Constraints: Maximum length of 2147483647.
+Required: No
+
+ ** S3TableKmsKeyId **
+The identifier of a customer managed AWS KMS key used to encrypt the S3 tables. This parameter is valid only when `LogDestinationType` is `s3table`.
+Type: String
+Length Constraints: Maximum length of 2147483647.
 Required: No
 
 ## Response Elements
@@ -71,12 +83,12 @@ The last time that logs were delivered.
 Type: Timestamp
 
  ** LogDestinationType **
-The log destination type. An enum with possible values of `s3` and `cloudwatch`.
+The log destination type. An enum with possible values of `s3`, `cloudwatch`, and `s3table`.
 Type: String
-Valid Values: `s3 | cloudwatch`
+Valid Values: `s3 | cloudwatch | s3table`
 
  **LogExports.member.N**
-The collection of exported log types. Possible values are `connectionlog`, `useractivitylog`, and `userlog`.
+The collection of exported log types. When `LogDestinationType` is `s3` or `cloudwatch`, possible values are `connectionlog`, `useractivitylog`, and `userlog`. When `LogDestinationType` is `s3table`, the values are the names of the system tables being published.
 Type: Array of strings
 Length Constraints: Maximum length of 2147483647.
 
@@ -89,6 +101,10 @@ The prefix applied to the log file names.
 Type: String
 Length Constraints: Maximum length of 256.
 Pattern: `[\p{L}\p{Z}\p{N}_.:/=+\-@]*`
+
+ ** S3Tables **
+The status of system table publishing to S3 Tables. This field is populated only when system table publishing is active.
+Type: [S3TablePublishStatus](API_S3TablePublishStatus.md) object
 
 ## Errors
 <a name="API_EnableLogging_Errors"></a>

@@ -12,7 +12,9 @@ Retrieves catalog metadata for a public registry.
 ```
 {
    "registryCatalogData": {
-      "displayName": "string"
+      "description": "string",
+      "displayName": "string",
+      "logoUrl": "string"
    }
 }
 ```
@@ -34,11 +36,15 @@ Type: [RegistryCatalogData](API_RegistryCatalogData.md) object
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** ServerException **
-These errors are usually caused by a server-side issue.
+These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact AWS Support.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 500
 
  ** UnsupportedCommandException **
-The action isn't supported in this Region.
+The action isn't supported in this Region. Check that the action is available in the AWS Region that you're using, and try again in a supported Region.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
 ## See Also

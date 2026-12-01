@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/lake-formation/latest/dg/aws-lake-format
 
 # IAM Identity Center integration APIs
 
-This section contains the operations for creating and managing Lake Formation integration with IAM Identity Center.
+This section contains the operations for creating and managing Lake Formation integration with IAM Identity Center. For trusted identity propagation concepts and setup, see [Granting permissions to users and groups](identity-center-integration.md).
 
 ## Operations
 <a name="aws-lake-formation-api-Identity-center-integ-actions"></a>

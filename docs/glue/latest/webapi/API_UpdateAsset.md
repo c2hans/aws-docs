@@ -35,6 +35,7 @@ Required: No
  ** [Description](#API_UpdateAsset_RequestSyntax) **   <a name="Glue-UpdateAsset-request-Description"></a>
 The new description of the asset.
 Type: String
+Length Constraints: Minimum length of 0. Maximum length of 2048.
 Required: No
 
  ** [Identifier](#API_UpdateAsset_RequestSyntax) **   <a name="Glue-UpdateAsset-request-Identifier"></a>
@@ -47,6 +48,7 @@ Required: Yes
  ** [Name](#API_UpdateAsset_RequestSyntax) **   <a name="Glue-UpdateAsset-request-Name"></a>
 The new name of the asset.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 256.
 Required: No
 
 ## Response Syntax
@@ -71,6 +73,7 @@ The following data is returned in JSON format by the service.
  ** [Description](#API_UpdateAsset_ResponseSyntax) **   <a name="Glue-UpdateAsset-response-Description"></a>
 The description of the asset.
 Type: String
+Length Constraints: Minimum length of 0. Maximum length of 2048.
 
  ** [Id](#API_UpdateAsset_ResponseSyntax) **   <a name="Glue-UpdateAsset-response-Id"></a>
 The unique identifier of the asset.
@@ -81,6 +84,7 @@ Pattern: `[a-zA-Z0-9\-\:\/\.\_\*]+`
  ** [Name](#API_UpdateAsset_ResponseSyntax) **   <a name="Glue-UpdateAsset-response-Name"></a>
 The name of the asset.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 256.
 
  ** [UpdatedAt](#API_UpdateAsset_ResponseSyntax) **   <a name="Glue-UpdateAsset-response-UpdatedAt"></a>
 The timestamp at which the asset was last updated.
@@ -137,19 +141,19 @@ HTTP Status Code: 400
 ### Example
 <a name="API_UpdateAsset_Example_1"></a>
 
-The following example updates the name and description of an asset.
+The following example updates the name and description of a reference link asset.
 
 ```
 aws glue update-asset \
-    --identifier quarterly-sales-2026q1 \
-    --name "Quarterly Sales 2026 Q1 (Revised)" \
-    --description "Revised aggregated quarterly sales metrics"
+    --identifier sales-tables-guide \
+    --name sales-and-returns-tables-guide \
+    --description "How to query the sales and returns tables."
 
 {
-    "Id": "quarterly-sales-2026q1",
-    "Name": "Quarterly Sales 2026 Q1 (Revised)",
-    "Description": "Revised aggregated quarterly sales metrics",
-    "UpdatedAt": "2026-06-19T22:07:42.000Z"
+    "Id": "sales-tables-guide",
+    "Name": "sales-and-returns-tables-guide",
+    "Description": "How to query the sales and returns tables.",
+    "UpdatedAt": "2026-10-09T22:07:42.000Z"
 }
 ```
 

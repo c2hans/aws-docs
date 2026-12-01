@@ -40,7 +40,7 @@ If the action is successful, the service sends back an HTTP 200 response with an
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** AccessDeniedException **
- You do not have sufficient access to perform this action.
+ The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again.
 HTTP Status Code: 400
 
  ** DataUnavailableException **

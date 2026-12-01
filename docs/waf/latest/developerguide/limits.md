@@ -38,6 +38,8 @@ AWS WAF has default quotas on the maximum number of entities you can have per ac
 
 The maximum requests per second (RPS) allowed for AWS WAF on CloudFront is set by CloudFront and described in the [CloudFront Developer Guide](https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/cloudfront-limits.html).
 
+The number of web ACLs that you can use with AWS Amplify is determined by your Amplify plan. A web ACL that your plan covers is dedicated to a single app and can't be associated with another app or resource type. For the available plans and their web ACL allowances, see [AWS Amplify pricing](https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html).
+
 AWS WAF has fixed quotas on the following entity settings per account per Region. These quotas can't be changed.
 
 | Resource | Quota per account per Region |

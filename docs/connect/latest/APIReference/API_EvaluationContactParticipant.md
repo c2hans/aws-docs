@@ -18,7 +18,7 @@ Required: No
  ** ContactParticipantRole **   <a name="connect-Type-EvaluationContactParticipant-ContactParticipantRole"></a>
 The role of the contact participant.
 Type: String
-Valid Values: `AGENT | SYSTEM | CUSTOM_BOT | CUSTOMER`
+Valid Values: `AGENT | SYSTEM | CUSTOM_BOT | CUSTOMER | LEX_BOT | AI_AGENT`
 Required: No
 
 ## See Also

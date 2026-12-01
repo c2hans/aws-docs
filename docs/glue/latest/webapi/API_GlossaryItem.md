@@ -9,6 +9,11 @@ A summary of a business glossary.
 ## Contents
 <a name="API_GlossaryItem_Contents"></a>
 
+ ** CreatedAt **   <a name="Glue-Type-GlossaryItem-CreatedAt"></a>
+The timestamp at which the glossary was created.
+Type: Timestamp
+Required: No
+
  ** Description **   <a name="Glue-Type-GlossaryItem-Description"></a>
 The description of the glossary.
 Type: String
@@ -18,12 +23,19 @@ Required: No
  ** Id **   <a name="Glue-Type-GlossaryItem-Id"></a>
 The unique identifier of the glossary.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 Required: No
 
  ** Name **   <a name="Glue-Type-GlossaryItem-Name"></a>
 The name of the glossary.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
+Required: No
+
+ ** UpdatedAt **   <a name="Glue-Type-GlossaryItem-UpdatedAt"></a>
+The timestamp at which the glossary was last updated.
+Type: Timestamp
 Required: No
 
 ## See Also

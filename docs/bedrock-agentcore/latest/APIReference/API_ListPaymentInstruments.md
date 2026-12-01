@@ -57,7 +57,7 @@ Required: No
 The ID of the payment connector to filter by.
 Type: String
 Length Constraints: Minimum length of 12. Maximum length of 211.
-Pattern: `([0-9a-z][-]?){1,100}-[0-9a-z]{10}`
+Pattern: `([0-9a-z_][-]?){1,100}-[0-9a-z]{10}`
 Required: No
 
  ** [paymentManagerArn](#API_ListPaymentInstruments_RequestSyntax) **   <a name="BedrockAgentCore-ListPaymentInstruments-request-paymentManagerArn"></a>

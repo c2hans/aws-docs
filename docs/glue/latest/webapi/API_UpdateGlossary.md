@@ -33,14 +33,16 @@ Pattern: `[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*`
 Required: No
 
  ** [Description](#API_UpdateGlossary_RequestSyntax) **   <a name="Glue-UpdateGlossary-request-Description"></a>
-The updated description of the glossary.
+The updated description of the glossary. Omit it to keep the current description; set it to an empty string to clear it.
 Type: String
-Length Constraints: Minimum length of 1. Maximum length of 2048.
+Length Constraints: Minimum length of 0. Maximum length of 2048.
 Required: No
 
  ** [Identifier](#API_UpdateGlossary_RequestSyntax) **   <a name="Glue-UpdateGlossary-request-Identifier"></a>
 The unique identifier of the glossary to update.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 Required: Yes
 
  ** [Name](#API_UpdateGlossary_RequestSyntax) **   <a name="Glue-UpdateGlossary-request-Name"></a>
@@ -75,6 +77,8 @@ Length Constraints: Minimum length of 1. Maximum length of 2048.
  ** [Id](#API_UpdateGlossary_ResponseSyntax) **   <a name="Glue-UpdateGlossary-response-Id"></a>
 The unique identifier of the glossary.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 
  ** [Name](#API_UpdateGlossary_ResponseSyntax) **   <a name="Glue-UpdateGlossary-response-Name"></a>
 The name of the glossary.

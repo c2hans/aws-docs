@@ -29,7 +29,7 @@ Required: Yes
 The identifier of the directory used by the pool.
 Type: String
 Length Constraints: Minimum length of 10. Maximum length of 65.
-Pattern: `^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)`
+Pattern: `^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))`
 Required: Yes
 
  ** PoolArn **   <a name="WorkSpaces-Type-WorkspacesPool-PoolArn"></a>

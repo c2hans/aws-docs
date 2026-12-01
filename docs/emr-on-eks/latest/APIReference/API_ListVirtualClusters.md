@@ -47,7 +47,7 @@ Pattern: `.*\S.*`
  ** [states](#API_ListVirtualClusters_RequestSyntax) **   <a name="emroneks-ListVirtualClusters-request-uri-states"></a>
 The states of the requested virtual clusters.
 Array Members: Minimum number of 0 items. Maximum number of 10 items.
-Valid Values: `RUNNING | TERMINATING | TERMINATED | ARRESTED`
+Valid Values: `RUNNING | TERMINATING | TERMINATED | ARRESTED | SUBMITTED | BOOTSTRAPPING | TERMINATED_WITH_ERRORS`
 
 ## Request Body
 <a name="API_ListVirtualClusters_RequestBody"></a>
@@ -72,6 +72,7 @@ Content-type: application/json
             "type": "string"
          },
          "createdAt": "string",
+         "failureReason": "string",
          "id": "string",
          "name": "string",
          "schedulerConfiguration": {
@@ -85,6 +86,7 @@ Content-type: application/json
          "securityConfigurationId": "string",
          "sessionEnabled": boolean,
          "state": "string",
+         "stateDetails": "string",
          "tags": {
             "string" : "string"
          }

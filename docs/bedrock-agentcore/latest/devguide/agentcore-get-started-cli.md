@@ -274,7 +274,7 @@ Deep dives for the capabilities you can attach:
 +  [AgentCore Evaluations](evaluations.md) – automated assessment of how well your agents and tools perform tasks
 +  [AgentCore Optimization](optimization.md) – continuous agent improvement with Insights, recommendations, and A/B tests
 +  [AgentCore VPC](agentcore-vpc.md) – run agents inside your VPC
-+  [AgentCore Payments](payments.md) – microtransaction payments for agents via x402
++  [AgentCore payments](payments.md) – agent payments for paid resources over x402 and MPP, and agentic commerce payments through Amazon Pay, Stripe, and PayPal
 
 ## View logs and traces
 <a name="agentcore-get-started-cli-logs"></a>

@@ -48,7 +48,7 @@ Required: No
  ** upstreamRegistry **   <a name="ECR-Type-PullThroughCacheRule-upstreamRegistry"></a>
 The name of the upstream source registry associated with the pull through cache rule.
 Type: String
-Valid Values: `ecr | ecr-public | quay | k8s | docker-hub | github-container-registry | azure-container-registry | gitlab-container-registry | chainguard`
+Valid Values: `ecr | ecr-public | ecr-public-premium | quay | k8s | docker-hub | github-container-registry | azure-container-registry | gitlab-container-registry | chainguard`
 Required: No
 
  ** upstreamRegistryUrl **   <a name="ECR-Type-PullThroughCacheRule-upstreamRegistryUrl"></a>
@@ -61,6 +61,12 @@ The upstream repository prefix associated with the pull through cache rule.
 Type: String
 Length Constraints: Minimum length of 2. Maximum length of 30.
 Pattern: `^([a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*\/?|ROOT)$`
+Required: No
+
+ ** upstreamRoleArn **   <a name="ECR-Type-PullThroughCacheRule-upstreamRoleArn"></a>
+The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.
+Type: String
+Length Constraints: Maximum length of 2048.
 Required: No
 
 ## See Also

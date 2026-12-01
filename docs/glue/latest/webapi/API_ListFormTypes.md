@@ -26,7 +26,7 @@ The request accepts the following data in JSON format.
  ** [MaxResults](#API_ListFormTypes_RequestSyntax) **   <a name="Glue-ListFormTypes-request-MaxResults"></a>
 The maximum number of results to return in the response.
 Type: Integer
-Valid Range: Minimum value of 1. Maximum value of 1000.
+Valid Range: Minimum value of 1. Maximum value of 100.
 Required: No
 
  ** [NextToken](#API_ListFormTypes_RequestSyntax) **   <a name="Glue-ListFormTypes-request-NextToken"></a>
@@ -42,7 +42,8 @@ Required: No
    "Items": [
       {
          "Id": "string",
-         "Name": "string"
+         "Name": "string",
+         "UpdatedAt": number
       }
    ],
    "NextToken": "string"

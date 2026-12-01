@@ -19,6 +19,9 @@ Content-type: application/json
    "ResourceTypeManagementPreference": {
       "{{string}}" : {{boolean}}
    },
+   "ResourceTypeOptInIncremental": {
+      "{{string}}" : {{boolean}}
+   },
    "ResourceTypeOptInPreference": {
       "{{string}}" : {{boolean}}
    }
@@ -37,6 +40,13 @@ The request accepts the following data in JSON format.
 
  ** [ResourceTypeManagementPreference](#API_UpdateRegionSettings_RequestSyntax) **   <a name="Backup-UpdateRegionSettings-request-ResourceTypeManagementPreference"></a>
 Enables or disables full AWS Backup management of backups for a resource type. To enable full AWS Backup management for DynamoDB along with [AWS Backup's advanced DynamoDB backup features](https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html), follow the procedure to [ enable advanced DynamoDB backup programmatically](https://docs.aws.amazon.com/aws-backup/latest/devguide/advanced-ddb-backup.html#advanced-ddb-backup-enable-cli).
+Type: String to boolean map
+Key Pattern: `^[a-zA-Z0-9\-\_\.]{1,50}$`
+Required: No
+
+ ** [ResourceTypeOptInIncremental](#API_UpdateRegionSettings_RequestSyntax) **   <a name="Backup-UpdateRegionSettings-request-ResourceTypeOptInIncremental"></a>
+Specifies whether you opt in to incremental backups for each resource type in the Region. Opt in when you want to reduce backup storage and backup time for large resources that change infrequently. Incremental backup opt-in is currently available for Amazon DynamoDB.
+To view your current incremental backup settings, use the `DescribeRegionSettings` API. For the resource types that each AWS Backup feature supports, see the [Feature availability by resource](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-feature-availability.html#features-by-resource) table.
 Type: String to boolean map
 Key Pattern: `^[a-zA-Z0-9\-\_\.]{1,50}$`
 Required: No

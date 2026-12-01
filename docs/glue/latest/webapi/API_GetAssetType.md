@@ -35,7 +35,7 @@ Required: Yes
 {
    "Forms": {
       "string" : {
-         "FormTypeIdentifier": "string"
+         "FormTypeId": "string"
       }
    },
    "Id": "string",
@@ -52,8 +52,7 @@ The following data is returned in JSON format by the service.
 
  ** [Forms](#API_GetAssetType_ResponseSyntax) **   <a name="Glue-GetAssetType-response-Forms"></a>
 The forms that make up the asset type, keyed by form name.
-Type: String to [AssetTypeFormReference](API_AssetTypeFormReference.md) object map
-Map Entries: Maximum number of 100 items.
+Type: String to [AssetTypeFormOutput](API_AssetTypeFormOutput.md) object map
 Key Length Constraints: Minimum length of 1. Maximum length of 128.
 Key Pattern: `^(?![0-9_])\w+$|^_\w*[a-zA-Z0-9]\w*$`
 
@@ -113,17 +112,23 @@ HTTP Status Code: 400
 ### Example
 <a name="API_GetAssetType_Example_1"></a>
 
-The following example retrieves an asset type by its identifier.
+The following example retrieves the built-in reference link asset type, whose `amazon::ReferenceLink` form holds the URI of the content a reference link points to.
 
 ```
-aws glue get-asset-type --identifier DataSet
+aws glue get-asset-type --identifier amazon::ReferenceLink
 
 {
-    "Id": "DataSet",
-    "Name": "DataSet",
+    "Id": "amazon::ReferenceLink",
+    "Name": "ReferenceLink",
     "Forms": {
-        "DataClassification": {
-            "FormTypeIdentifier": "DataClassification"
+        "amazon::GlueBasic": {
+            "FormTypeId": "amazon::GlueBasic"
+        },
+        "catalog::Resource": {
+            "FormTypeId": "catalog::Resource"
+        },
+        "amazon::ReferenceLink": {
+            "FormTypeId": "amazon::ReferenceLink"
         }
     }
 }

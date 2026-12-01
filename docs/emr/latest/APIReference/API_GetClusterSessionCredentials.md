@@ -32,6 +32,7 @@ Required: Yes
 
  ** [ExecutionRoleArn](#API_GetClusterSessionCredentials_RequestSyntax) **   <a name="EMR-GetClusterSessionCredentials-request-ExecutionRoleArn"></a>
 The Amazon Resource Name (ARN) of the runtime role for interactive workload submission on the cluster. The runtime role can be a cross-account IAM role. The runtime role ARN is a combination of account ID, role name, and role type using the following format: `arn:partition:service:region:account:resource`.
+For a request without this role, on a cluster where `EnableApplicationScopedIAMRole` is `false`, Amazon EMR returns credentials for the cluster's `DefaultApplicationScopedIAMRole`. If that field isn't set, the request uses `IAMRoleForEMRIdentityCenterApplicationARN` on a cluster that uses IAM Identity Center, or the instance profile on a cluster without IAM Identity Center. When `EnableApplicationScopedIAMRole` is `true`, the request must include this role. For callers that use simplified trusted identity propagation (Amazon EMR release 8.2 and higher), the returned credentials carry the caller's identity.
 Type: String
 Length Constraints: Minimum length of 20. Maximum length of 2048.
 Required: No

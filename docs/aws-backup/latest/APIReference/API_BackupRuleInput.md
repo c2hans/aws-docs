@@ -52,6 +52,12 @@ This parameter has a maximum value of 100 years (36,500 days).
 Type: [Lifecycle](API_Lifecycle.md) object
 Required: No
 
+ ** LocalBackupConfiguration **   <a name="Backup-Type-BackupRuleInput-LocalBackupConfiguration"></a>
+Contains the backup settings for resources that you register with a backup appliance. These settings apply only to registered resources, which always back up to the local backup vault of their appliance. For other resources, AWS Backup ignores this setting.
+If you don't specify this setting, local backups are copied to the target backup vault of the rule and are retained in the local backup vault for the number of days in the rule's `Lifecycle`. For snapshot backups, AWS Backup also deletes a local backup earlier if a newer backup of the same resource exists in the local backup vault and the copy to the target backup vault has completed successfully.
+Type: [LocalBackupConfiguration](API_LocalBackupConfiguration.md) object
+Required: No
+
  ** RecoveryPointTags **   <a name="Backup-Type-BackupRuleInput-RecoveryPointTags"></a>
 The tags to assign to the resources.
 Type: String to string map

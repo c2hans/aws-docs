@@ -245,7 +245,7 @@ Connection: keep-alive
         },
         {
             "Name": "preferred_username",
-            "Value": "John Doe"
+            "Value": "johndoe"
         },
         {
             "Name": "locale",

@@ -67,7 +67,7 @@ A unique identifier for the federated catalog.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `SyncConfiguration`  <a name="cfn-glue-catalog-federatedcatalog-syncconfiguration"></a>
-Property description not available.
+Configuration for synchronizing assets and lineage from the external data source into the federated catalog.
 *Required*: No
 *Type*: [SyncConfiguration](aws-properties-glue-catalog-syncconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

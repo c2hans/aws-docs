@@ -22,8 +22,9 @@ Required: No
 
  ** DeleteAfterEvent **   <a name="Backup-Type-Lifecycle-DeleteAfterEvent"></a>
 The event after which a recovery point is deleted. A recovery point with both `DeleteAfterDays` and `DeleteAfterEvent` will delete after whichever condition is satisfied first. Not valid as an input.
+Valid values: `DELETE_AFTER_COPY` \| `DELETE_AFTER_NEXT_BACKUP`.
 Type: String
-Valid Values: `DELETE_AFTER_COPY`
+Valid Values: `DELETE_AFTER_COPY | DELETE_AFTER_NEXT_BACKUP`
 Required: No
 
  ** MoveToColdStorageAfterDays **   <a name="Backup-Type-Lifecycle-MoveToColdStorageAfterDays"></a>

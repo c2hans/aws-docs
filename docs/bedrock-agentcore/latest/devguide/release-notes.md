@@ -9,6 +9,29 @@ We recommend subscribing to the RSS feed so updates to these notes are delivered
 ## November 2026
 <a name="_november_2026"></a>
 
+### Payments: Accept payments for agentic commerce with Amazon Pay, Stripe, and PayPal
+<a name="_payments_accept_payments_for_agentic_commerce_with_amazon_pay_stripe_and_paypal_2"></a>
+
+Amazon Bedrock AgentCore payments now lets your shopping agents take payments from buyers through your own Amazon Pay, Stripe, or PayPal account. The funds go to your payment service provider account.
+
+A payment intent tracks each purchase from create to capture, with the same API for each payment service provider. Before checkout starts, the buyer approves the merchant, line items, and total in a widget that AgentCore payments hosts. You add the widget to your page with the Buyer Approval SDK (`@aws/buyer-approval-sdk-agentcore-payments`).
+
+With this launch, you can do the following:
++ Charge the buyer now (`INSTANT`), or authorize now and capture later (`FUTURE`).
++ With Stripe, save a payment method and charge it later without the buyer present, up to an approved amount (`SETUP`).
++ Take payments in `USD` or `EUR`.
++ Test the whole flow in each payment service provider’s sandbox before you take live payments.
++ Give your agent only the operations that create and track a payment, and move money from a separate checkout backend.
+
+To learn more, see [Accept payments for agentic commerce](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-agentic-commerce.html) in the *Amazon Bedrock AgentCore Developer Guide*. For the AWS Regions where agentic commerce payments are available, see [Supported AWS Regions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html).
+
+### Runtime: Mount Amazon EFS and Amazon S3 Files in PUBLIC mode (Preview)
+<a name="_runtime_mount_amazon_efs_and_amazon_s3_files_in_public_mode_preview_2"></a>
+
+Amazon Bedrock AgentCore Runtime agents in PUBLIC network mode on platform version V2 can now mount Amazon Elastic File System (Amazon EFS) and Amazon S3 Files access points. Your agents can work with data in your file systems without customer VPC networking.
+
+For more information, see [File system configurations for AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-filesystem-configurations.html) in the *Amazon Bedrock AgentCore Developer Guide*.
+
 ### Runtime: Instances available in AWS GovCloud (US-West)
 <a name="runtime_instances_available_in_shared_aws_govcloud_us_west"></a>
 
@@ -17,6 +40,13 @@ Instances is the compute type of Amazon Bedrock AgentCore Runtime that runs your
 You can use Instances in the following AWS Region: AWS GovCloud (US-West).
 
 For more information about Region support, see [Supported AWS Regions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html). For more information about AgentCore in AWS GovCloud (US), see the [AWS GovCloud (US) documentation for AgentCore](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-bedrock-agentcore.html).
+
+### Harness: Connect agents to external tools with connections (Preview)
+<a name="_harness_connect_agents_to_external_tools_with_connections_preview_2"></a>
+
+AgentCore harness now supports connections, in public preview. An administrator selects a Model Context Protocol (MCP) connector from the AWS-maintained catalog and configures a shared credential such as an API key or personal access token. Authorized developers attach the connection to a harness as a tool without handling credentials or configuring gateway resources. The connector catalog includes Atlassian, Bright Data, Exa, Firecrawl, GitHub, Linear, PagerDuty, Parallel, Smartsheet, Stripe, Tavily, and Zapier.
+
+Connections are available in all AWS Regions where AgentCore harness is supported. For more information, see [Connect harness agents to external tools with connections](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/connections.html).
 
 ### Identity: Runtime identity service-linked role policy updated
 <a name="_identity_runtime_identity_service_linked_role_policy_updated_2"></a>
@@ -478,7 +508,7 @@ For more information, see [Sharing a registry across accounts with AWS RAM](http
 ### Payments: Coinbase wallet usage is billed through AWS Marketplace
 <a name="payments_coinbase_wallet_usage_is_billed_through_shared_aws_marketplace"></a>
 
-To use Coinbase as a payment provider with AgentCore payments, subscribe to the **Coinbase Wallets for AgentCore Payments** listing in AWS Marketplace. The subscription is mandatory and is enforced when you create a Coinbase payment connector and when you perform Coinbase wallet operations, such as creating a payment instrument or processing a payment.
+To use Coinbase as a payment provider with AgentCore Payments, subscribe to the **Coinbase Wallets for AgentCore Payments** listing in AWS Marketplace. The subscription is mandatory and is enforced when you create a Coinbase payment connector and when you perform Coinbase wallet operations, such as creating a payment instrument or processing a payment.
 
 Coinbase wallet usage is metered through AWS Marketplace and billed on your AWS bill based on Coinbase’s public pricing. Your account remains eligible for the Coinbase free tier. This requirement applies to the Coinbase provider only; other providers, such as Stripe (Privy), are not affected.
 
@@ -509,20 +539,20 @@ See [Skill evaluators](https://docs.aws.amazon.com/bedrock-agentcore/latest/devg
 ### Payments: Quick create for Coinbase payment connectors
 <a name="_payments_quick_create_for_coinbase_payment_connectors_2"></a>
 
-When you create a Coinbase payment connector, you can now choose **Quick create** to have AgentCore payments provision your Coinbase CDP credentials for you. You authorize access through Coinbase in a browser, and the service creates the payment credential provider on your behalf. You do not need to generate or paste Coinbase API keys.
+When you create a Coinbase payment connector, you can now choose **Quick create** to have AgentCore Payments provision your Coinbase CDP credentials for you. You authorize access through Coinbase in a browser, and the service creates the payment credential provider on your behalf. You do not need to generate or paste Coinbase API keys.
 
 Quick create is available for the Coinbase provider only; Stripe (Privy) connectors continue to use credentials that you supply. For more information, see [Create a Payment Manager and Connector](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-create-manager.html).
 
 ### Payments: x402 upto scheme and Machine Payments Protocol (MPP) support
 <a name="_payments_x402_upto_scheme_and_machine_payments_protocol_mpp_support_2"></a>
 
-Amazon Bedrock AgentCore payments now supports the x402 `upto` scheme and the Machine Payments Protocol (MPP), in addition to the existing x402 `exact` scheme. The `upto` scheme pays a metered amount up to a ceiling and settles through the Permit2 contract.
+Amazon Bedrock AgentCore Payments now supports the x402 `upto` scheme and the Machine Payments Protocol (MPP), in addition to the existing x402 `exact` scheme. The `upto` scheme pays a metered amount up to a ceiling and settles through the Permit2 contract.
 
 MPP is an open, HTTP-native payment standard that uses the standard HTTP authentication challenge flow.
 
-With MPP, a merchant returns a `WWW-Authenticate: Payment` challenge in its `402 Payment Required` response. You forward the challenge verbatim to `ProcessPayment` with `paymentType=MPP`, and AgentCore payments parses the challenge, checks the session budget, signs with the wallet, and returns a ready-to-send credential. You retry the original request with the credential in the `Authorization` header. MPP supports the `evm`, `tempo`, and `solana` payment methods, with provider support that varies by connector type.
+With MPP, a merchant returns a `WWW-Authenticate: Payment` challenge in its `402 Payment Required` response. You forward the challenge verbatim to `ProcessPayment` with `paymentType=MPP`, and AgentCore Payments parses the challenge, checks the session budget, signs with the wallet, and returns a ready-to-send credential. You retry the original request with the credential in the `Authorization` header. MPP supports the `evm`, `tempo`, and `solana` payment methods, with provider support that varies by connector type.
 
-For more information, see [Process a payment](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-process-payment.html) and [Core concepts for AgentCore payments](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-concepts.html).
+For more information, see [Process a payment](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-process-payment.html) and [Core concepts for AgentCore Payments](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments-concepts.html).
 
 ### Evaluations: Third-party evaluators
 <a name="_evaluations_third_party_evaluators_2"></a>
@@ -779,10 +809,10 @@ Three new capabilities close the observe-evaluate-optimize-deploy loop, enabling
 
 Enterprise-grade agentic AI capabilities are now available for workloads with elevated compliance needs. With AgentCore, organizations can accelerate agents from prototype to production using any framework and any model, while maintaining the security and compliance controls required for government and regulated workloads. For details about AgentCore in AWS GovCloud (US), visit the [GovCloud Documentation](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-bedrock-agentcore.html).
 
-### Amazon Bedrock AgentCore payments is now in Preview
+### Amazon Bedrock AgentCore Payments is now in Preview
 <a name="_amazon_bedrock_agentcore_payments_is_now_in_preview_2"></a>
 
-Teams can now enable AI agents to autonomously access and pay for APIs, MCP servers, web content, and other agents. Built in partnership with Coinbase and Stripe, AgentCore payments is the first managed payment capabilities purpose-built for autonomous agents, handling the full payment lifecycle from wallet authentication through transaction execution to spending governance and observability. As AI agents become more capable and services shift to pay-per-use models built for machine consumption, developers need infrastructure that lets their agents transact without building bespoke billing integrations, credential management, orchestration logic, budgeting, and observability from scratch. See [documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html).
+Teams can now enable AI agents to autonomously access and pay for APIs, MCP servers, web content, and other agents. Built in partnership with Coinbase and Stripe, AgentCore Payments is the first managed payment capabilities purpose-built for autonomous agents, handling the full payment lifecycle from wallet authentication through transaction execution to spending governance and observability. As AI agents become more capable and services shift to pay-per-use models built for machine consumption, developers need infrastructure that lets their agents transact without building bespoke billing integrations, credential management, orchestration logic, budgeting, and observability from scratch. See [documentation](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/payments.html).
 
 ### Runtime: Custom Header Passthrough
 <a name="_runtime_custom_header_passthrough_2"></a>

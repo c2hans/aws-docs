@@ -11,14 +11,32 @@ Retrieves the current export configuration for the AWS Glue Data Catalog. The ex
 
 ```
 {
-   "CreatedAt": number,
-   "EncryptionConfiguration": {
-      "KmsKeyArn": "string",
-      "SseAlgorithm": "string"
+   "Assets": {
+      "S3TablesExport": "string",
+      "S3TablesExportState": {
+         "Status": "string"
+      }
    },
-   "ExportSetting": "string",
-   "S3TableBucketArn": "string",
-   "Status": "string",
+   "CreatedAt": number,
+   "DataQuality": {
+      "S3TablesExport": "string",
+      "S3TablesExportState": {
+         "Status": "string"
+      }
+   },
+   "Lineage": {
+      "S3TablesExport": "string",
+      "S3TablesExportState": {
+         "Status": "string"
+      }
+   },
+   "S3TablesConfiguration": {
+      "EncryptionConfiguration": {
+         "KmsKeyArn": "string",
+         "SseAlgorithm": "string"
+      },
+      "TableBucketArn": "string"
+   },
    "UpdatedAt": number
 }
 ```
@@ -30,27 +48,25 @@ If the action is successful, the service sends back an HTTP 200 response.
 
 The following data is returned in JSON format by the service.
 
+ ** [Assets](#API_GetDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-GetDataCatalogExportConfiguration-response-Assets"></a>
+The export setting and current export state for asset metadata.
+Type: [AssetsExportResult](API_AssetsExportResult.md) object
+
  ** [CreatedAt](#API_GetDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-GetDataCatalogExportConfiguration-response-CreatedAt"></a>
 The timestamp at which the export configuration was created.
 Type: Timestamp
 
- ** [EncryptionConfiguration](#API_GetDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-GetDataCatalogExportConfiguration-response-EncryptionConfiguration"></a>
-The encryption configuration for the exported data.
-Type: [ExportEncryptionConfiguration](API_ExportEncryptionConfiguration.md) object
+ ** [DataQuality](#API_GetDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-GetDataCatalogExportConfiguration-response-DataQuality"></a>
+The export setting and current export state for data quality results.
+Type: [DataQualityExportResult](API_DataQualityExportResult.md) object
 
- ** [ExportSetting](#API_GetDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-GetDataCatalogExportConfiguration-response-ExportSetting"></a>
-The export setting for the data catalog. Valid values are `ENABLED` and `DISABLED`.
-Type: String
-Valid Values: `ENABLED | DISABLED`
+ ** [Lineage](#API_GetDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-GetDataCatalogExportConfiguration-response-Lineage"></a>
+The export setting and current export state for lineage events.
+Type: [LineageExportResult](API_LineageExportResult.md) object
 
- ** [S3TableBucketArn](#API_GetDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-GetDataCatalogExportConfiguration-response-S3TableBucketArn"></a>
-The ARN of the S3 Tables bucket where catalog metadata is exported.
-Type: String
-
- ** [Status](#API_GetDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-GetDataCatalogExportConfiguration-response-Status"></a>
-The current status of the export. Valid values are `ENABLING`, `ENABLED`, `DISABLING`, `DISABLED`, and `FAILED`.
-Type: String
-Valid Values: `ENABLING | ENABLED | DISABLING | DISABLED | FAILED`
+ ** [S3TablesConfiguration](#API_GetDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-GetDataCatalogExportConfiguration-response-S3TablesConfiguration"></a>
+The S3 Tables configuration for the export, including the table bucket that holds the exported catalog metadata and its encryption configuration.
+Type: [S3TablesConfigurationResult](API_S3TablesConfigurationResult.md) object
 
  ** [UpdatedAt](#API_GetDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-GetDataCatalogExportConfiguration-response-UpdatedAt"></a>
 The timestamp at which the export configuration was last updated.
@@ -60,6 +76,12 @@ Type: Timestamp
 <a name="API_GetDataCatalogExportConfiguration_Errors"></a>
 
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
+
+ ** AccessDeniedException **
+Access to a resource was denied.
+ ** Message **
+A message describing the problem.
+HTTP Status Code: 400
 
  ** EntityNotFoundException **
 A specified entity does not exist

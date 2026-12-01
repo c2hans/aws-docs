@@ -18,6 +18,7 @@ Required: No
 
  ** ApplicationArn **   <a name="AmazonS3-Type-control_ListCallerAccessGrantsEntry-ApplicationArn"></a>
 The Amazon Resource Name (ARN) of an AWS IAM Identity Center application associated with your Identity Center instance. If the grant includes an application ARN, the grantee can only access the S3 data through this application.
+Grants with an application ARN match only users who sign in through an IAM Identity Center instance that uses the legacy experience, not the simplified experience for trusted identity propagation.
 Type: String
 Length Constraints: Minimum length of 10. Maximum length of 1224.
 Pattern: `arn:[^:]+:sso::\d{12}:application/.*$`

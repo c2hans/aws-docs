@@ -21,6 +21,6 @@ This documentation helps you understand how to apply the shared responsibility m
 + [Configuration and vulnerability analysis in CloudWatch Omni](omni-configuration-and-vulnerability-analysis-in-cloudwatch.md)
 + [Cross-service confused deputy prevention](omni-cross-service-confused-deputy-prevention.md)
 + [Security best practices for CloudWatch Omni](omni-security-best-practices-for-cloudwatch-omni.md)
-+ [Opting out of using your data for service improvement](omni-opting-out-of-using-your-data-for-service-improvement.md)
++ [Other AWS services that process your content](omni-other-aws-services-that-process-your-content.md)
 + [IAM policies to use CloudWatch Omni](omni-iam-policies-to-use-cloudwatch-omni.md)
 + [Cross-Region inference in CloudWatch Omni](omni-cross-region-inference-in-cloudwatch-omni.md)

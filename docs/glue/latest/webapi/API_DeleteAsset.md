@@ -77,10 +77,10 @@ HTTP Status Code: 400
 ### Example
 <a name="API_DeleteAsset_Example_1"></a>
 
-The following example deletes an asset by its identifier.
+The following example deletes a reference link asset by its identifier.
 
 ```
-aws glue delete-asset --identifier quarterly-sales-2026q1
+aws glue delete-asset --identifier sales-tables-guide
 ```
 
 ## See Also

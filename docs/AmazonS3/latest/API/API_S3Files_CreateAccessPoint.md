@@ -169,7 +169,7 @@ Type: [RootDirectory](API_S3Files_RootDirectory.md) object
  ** [status](#API_S3Files_CreateAccessPoint_ResponseSyntax) **   <a name="AmazonS3-S3Files_CreateAccessPoint-response-status"></a>
 The current status of the access point.
 Type: String
-Valid Values: `available | creating | deleting | deleted | error | updating`
+Valid Values: `available | creating | deleting | deleted | error | updating | misconfigured`
 
  ** [tags](#API_S3Files_CreateAccessPoint_ResponseSyntax) **   <a name="AmazonS3-S3Files_CreateAccessPoint-response-tags"></a>
 The tags associated with the access point.

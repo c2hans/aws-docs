@@ -6,14 +6,13 @@ source_url: https://docs.aws.amazon.com/waf/latest/developerguide/what-is-aws-wa
 
 You can now use the updated experience to access AWS WAF functionality anywhere in the console. For more details, see [Working with the console](https://docs.aws.amazon.com/waf/latest/developerguide/working-with-console.html).
 
-# What are AWS WAF, AWS Shield Advanced, AWS Shield network security director and AWS Firewall Manager?
+# What are AWS WAF, AWS Shield Advanced, and AWS Firewall Manager?
 
 You can use [AWS WAF](waf-chapter.md), [AWS Shield](shield-chapter.md), and [AWS Firewall Manager](fms-chapter.md) together to create a comprehensive security solution. AWS WAF is a web application firewall that you can use to monitor web requests that your end users send to your applications and to control access to your content. Shield Advanced provides protection against distributed denial of service (DDoS) attacks for AWS resources, at the network and transport layers (layer 3 and 4) and the application layer (layer 7). AWS Firewall Manager provides management of protections like AWS WAF and Shield Advanced across accounts and resources, even as new resources are added.
 
 **Topics**
 + [What is AWS WAF?](#waf-intro)
 + [What is AWS Shield Advanced?](#ddos-intro)
-+ [What is AWS Shield network security director?](#nsd-intro)
 + [What is AWS Firewall Manager?](#fms-intro)
 
 ## What is AWS WAF?
@@ -62,13 +61,6 @@ If you want granular control over the protections that you add to your resources
 You can use AWS WAF web access control lists (web ACLs) to help minimize the effects of a Distributed Denial of Service (DDoS) attack. For additional protection against DDoS attacks, AWS also provides AWS Shield Standard and AWS Shield Advanced. AWS Shield Standard is automatically included at no extra cost beyond what you already pay for AWS WAF and your other AWS services.
 
 Shield Advanced provides expanded DDoS attack protection for your Amazon EC2 instances, Elastic Load Balancing load balancers, CloudFront distributions, Route 53 hosted zones, and AWS Global Accelerator standard accelerators. Shield Advanced incurs additional charges. Shield Advanced options and features include automatic application layer DDoS mitigation, advanced event visibility, and dedicated support from the Shield Response Team (SRT). If you own high visibility websites or are otherwise prone to frequent DDoS attacks, consider purchasing the additional protections that Shield Advanced provides. For additional information, see [AWS Shield Advanced capabilities and options](ddos-advanced-summary-capabilities.md) and [Deciding whether to subscribe to AWS Shield Advanced and apply additional protections](ddos-advanced-summary-deciding.md).
-
-## What is AWS Shield network security director?
-<a name="nsd-intro"></a>
-
-AWS Shield network security director helps secure your AWS environment by discovering your compute, networking, and network security resources across your account. network security director evaluates each resource's security configuration by analyzing network topology and security configurations against AWS best practices and threat intelligence. To help you strengthen your security, network security director rates its findings from low to critical severity and shares specific remediation steps, which you can explore using natural language queries through Amazon Q Developer.
-
-For more information about AWS Shield network security director, see [AWS Shield network security director (preview)](nsd-chapter.md).
 
 ## What is AWS Firewall Manager?
 <a name="fms-intro"></a>

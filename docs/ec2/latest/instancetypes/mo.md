@@ -74,6 +74,7 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
 | U7in-24tb | u7in-24tb.224xlarge |
 | U7in-32tb | u7in-32tb.224xlarge |
 | U7inh-32tb | u7inh-32tb.480xlarge |
+| U8inh-48tb | u8inh-48tb.516xlarge |
 | X1 | x1.16xlarge \| x1.32xlarge |
 | X1e | x1e.xlarge \| x1e.2xlarge \| x1e.4xlarge \| x1e.8xlarge \| x1e.16xlarge \| x1e.32xlarge |
 | X2gd | x2gd.medium \| x2gd.large \| x2gd.xlarge \| x2gd.2xlarge \| x2gd.4xlarge \| x2gd.8xlarge \| x2gd.12xlarge \| x2gd.16xlarge \| x2gd.metal |
@@ -136,6 +137,7 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
 | U7in-24tb | [Nitro v4](ec2-nitro-instances.md) | Intel (x86\_64) | ✗ No | ✓ Yes | ✗ No | ✗ No | Windows \| Linux |
 | U7in-32tb | [Nitro v4](ec2-nitro-instances.md) | Intel (x86\_64) | ✗ No | ✓ Yes | ✗ No | ✗ No | Windows \| Linux |
 | U7inh-32tb | [Nitro v4](ec2-nitro-instances.md) | Intel (x86\_64) | ✗ No | ✓ Yes | ✗ No | ✗ No | Linux |
+| U8inh-48tb | [Nitro v6](ec2-nitro-instances.md) | Intel (x86\_64) | ✗ No | ✓ Yes | ✗ No | ✗ No | Linux |
 | X1 | Xen | Intel (x86\_64) | ✗ No | ✓ Yes | ✓ Yes | ✗ No | Windows \| Linux |
 | X1e | Xen | Intel (x86\_64) | ✗ No | ✓ Yes | ✓ Yes | ✗ No | Windows \| Linux |
 | X2gd | [Nitro v2](ec2-nitro-instances.md) | AWS Graviton (arm64) | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | Linux |
@@ -568,6 +570,8 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
   <tr><td>u7in-32tb.224xlarge</td><td>32768.00</td><td>Intel Xeon Sapphire Rapids</td><td>896</td><td>448</td><td>2</td><td>✗ No</td><td>✗ No</td></tr>
   <tr><td colspan="8"><b>U7inh-32tb</b></td></tr>
   <tr><td>u7inh-32tb.480xlarge</td><td>32768.00</td><td>Intel Xeon Sapphire Rapids</td><td>1920</td><td>960</td><td>2</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td colspan="8"><b>U8inh-48tb</b></td></tr>
+  <tr><td>u8inh-48tb.516xlarge</td><td>49152.00</td><td>Intel Xeon Granite Rapids</td><td>2064</td><td>1032</td><td>2</td><td>✗ No</td><td>✗ No</td></tr>
   <tr><td colspan="8"><b>X1</b></td></tr>
   <tr><td>x1.16xlarge</td><td>976.00</td><td>Intel Xeon E7 8880 v3</td><td>64</td><td>32</td><td>2</td><td>✗ No</td><td>✗ No</td></tr>
   <tr><td>x1.32xlarge</td><td>1952.00</td><td>Intel Xeon E7 8880 v3</td><td>128</td><td>64</td><td>2</td><td>✗ No</td><td>✗ No</td></tr>
@@ -661,7 +665,7 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
 <a name="mo_network"></a>
 
 **Note**
-R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, X8g, X8aedz, X8i instance types support configurable bandwidth weightings. With these instance types, you can optimize an instance's bandwidth for either networking performance or Amazon EBS performance. The following table shows the default networking bandwidth performance for these instance types. For the supported configurable weightings, see [ Configurable bandwidth weighting preferences](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configure-bandwidth-weighting.html).
+R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, U8inh-48tb, X8g, X8aedz, X8i instance types support configurable bandwidth weightings. With these instance types, you can optimize an instance's bandwidth for either networking performance or Amazon EBS performance. The following table shows the default networking bandwidth performance for these instance types. For the supported configurable weightings, see [ Configurable bandwidth weighting preferences](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configure-bandwidth-weighting.html).
 
 <table>
 <thead>
@@ -1081,6 +1085,8 @@ R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, X8g, X8aedz, X8i instance types 
   <tr><td>u7in-32tb.224xlarge <sup>2</sup></td><td>200 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>16</td><td>2</td><td>16</td><td>50</td><td>✓ Yes</td></tr>
   <tr><td colspan="10"><b>U7inh-32tb</b></td></tr>
   <tr><td>u7inh-32tb.480xlarge <sup>2</sup></td><td>200 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>16</td><td>2</td><td>16</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td colspan="10"><b>U8inh-48tb</b></td></tr>
+  <tr><td>u8inh-48tb.516xlarge</td><td>300 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32 / 128</td><td>3</td><td>24</td><td>50</td><td>✓ Yes</td></tr>
   <tr><td colspan="10"><b>X1</b></td></tr>
   <tr><td>x1.16xlarge <sup>2</sup></td><td>10 Gigabit</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>8</td><td>1</td><td>8</td><td>30</td><td>✓ Yes</td></tr>
   <tr><td>x1.32xlarge <sup>2</sup></td><td>25 Gigabit</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>8</td><td>1</td><td>8</td><td>30</td><td>✓ Yes</td></tr>
@@ -1188,7 +1194,7 @@ An instance's EBS performance is bounded by the instance's performance limits, o
 We recommend that you choose an EBS–optimized instance type that provides more dedicated Amazon EBS throughput than your application needs; otherwise, the connection between Amazon EBS and Amazon EC2 can become a performance bottleneck.
 
 **Note**
-R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, X8g, X8aedz, X8i virtualized instance types support configurable bandwidth weightings. With these instance types, you can optimize an instance's bandwidth for either networking performance or Amazon EBS performance. The following table shows the default networking bandwidth performance for these instance types. Bare metal instance types are not supported. For the supported configurable weightings, see [ Configurable bandwidth weighting preferences](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configure-bandwidth-weighting.html).
+R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, U8inh-48tb, X8g, X8aedz, X8i virtualized instance types support configurable bandwidth weightings. With these instance types, you can optimize an instance's bandwidth for either networking performance or Amazon EBS performance. The following table shows the default networking bandwidth performance for these instance types. Bare metal instance types are not supported. For the supported configurable weightings, see [ Configurable bandwidth weighting preferences](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configure-bandwidth-weighting.html).
 For maximum IOPS performance with U7i instances, we recommend that you use io2 BlockExpress volumes.
 
 <table>
@@ -1609,6 +1615,8 @@ For maximum IOPS performance with U7i instances, we recommend that you use io2 B
   <tr><td>u7in-32tb.224xlarge</td><td>100000.00</td><td>12500.00</td><td>560000.00</td><td>✓ Yes</td><td>✗ No</td><td>128 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
   <tr><td colspan="7"><b>U7inh-32tb</b></td></tr>
   <tr><td>u7inh-32tb.480xlarge</td><td>160000.00</td><td>20000.00</td><td>840000.00</td><td>✓ Yes</td><td>✗ No</td><td>128 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td colspan="7"><b>U8inh-48tb</b></td></tr>
+  <tr><td>u8inh-48tb.516xlarge</td><td>240000.00</td><td>30000.00</td><td>1200000.00</td><td>✓ Yes</td><td>✓ Yes (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ebs_cards.html">3 EBS cards</a>)</td><td>126 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
   <tr><td colspan="7"><b>X1</b></td></tr>
   <tr><td>x1.16xlarge</td><td>7000.00</td><td>875.00</td><td>40000.00</td><td>✗ No</td><td>✗ No</td><td>Up to 40 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#xen-limits">Xen-based limit</a>)</td></tr>
   <tr><td>x1.32xlarge</td><td>14000.00</td><td>1750.00</td><td>80000.00</td><td>✗ No</td><td>✗ No</td><td>Up to 40 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#xen-limits">Xen-based limit</a>)</td></tr>
@@ -2328,6 +2336,8 @@ The following table shows the instance store volume configuration for supported 
   <tr><td>u7in-32tb.224xlarge</td><td>✓ Yes</td><td>Instance store not supported</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td></tr>
   <tr><td colspan="7"><b>U7inh-32tb</b></td></tr>
   <tr><td>u7inh-32tb.480xlarge</td><td>✓ Yes</td><td>Instance store not supported</td><td>✓ Yes</td><td>✗ No</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td colspan="7"><b>U8inh-48tb</b></td></tr>
+  <tr><td>u8inh-48tb.516xlarge</td><td>✓ Yes</td><td>Instance store not supported</td><td>✓ Yes</td><td>✗ No</td><td>✗ No</td><td>✗ No</td></tr>
   <tr><td colspan="7"><b>X1</b></td></tr>
   <tr><td>x1.16xlarge</td><td>✓ Yes</td><td>✗ No</td><td>✗ No</td><td>✗ No</td><td>✗ No</td><td>✗ No</td></tr>
   <tr><td>x1.32xlarge</td><td>✓ Yes</td><td>✗ No</td><td>✗ No</td><td>✗ No</td><td>✗ No</td><td>✗ No</td></tr>

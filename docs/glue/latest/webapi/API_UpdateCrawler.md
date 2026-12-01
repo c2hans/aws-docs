@@ -84,6 +84,11 @@ Updates a crawler. If a crawler is running, you must stop it using `StopCrawler`
             "Path": "{{string}}"
          }
       ],
+      "LineageTargets": [
+         {
+            "ConnectionName": "{{string}}"
+         }
+      ],
       "MongoDBTargets": [
          {
             "ConnectionName": "{{string}}",

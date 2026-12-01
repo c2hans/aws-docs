@@ -26,6 +26,10 @@ Content-type: application/json
       "DataLakePrincipalIdentifier": "{{string}}"
    },
    "Resource": {
+      "AnyResource": {
+         "CatalogId": "{{string}}",
+         "ResourceType": "{{string}}"
+      },
       "Catalog": {
          "Id": "{{string}}"
       },
@@ -82,6 +86,13 @@ Content-type: application/json
          },
          "DatabaseName": "{{string}}",
          "Name": "{{string}}"
+      },
+      "UserDefinedFunction": {
+         "CatalogId": "{{string}}",
+         "DatabaseName": "{{string}}",
+         "Name": "{{string}}",
+         "UserDefinedFunctionWildcard": {
+         }
       }
    },
    "ResourceType": "{{string}}"
@@ -138,7 +149,7 @@ Required: No
  ** [ResourceType](#API_ListPermissions_RequestSyntax) **   <a name="lakeformation-ListPermissions-request-ResourceType"></a>
 Specifies a resource type to filter the permissions returned.
 Type: String
-Valid Values: `CATALOG | DATABASE | TABLE | DATA_LOCATION | LF_TAG | LF_TAG_POLICY | LF_TAG_POLICY_DATABASE | LF_TAG_POLICY_TABLE | LF_NAMED_TAG_EXPRESSION`
+Valid Values: `ANY_RESOURCE | CATALOG | DATABASE | TABLE | DATA_LOCATION | LF_TAG | LF_TAG_POLICY | LF_TAG_POLICY_DATABASE | LF_TAG_POLICY_TABLE | LF_NAMED_TAG_EXPRESSION | USER_DEFINED_FUNCTION`
 Required: No
 
 ## Response Syntax
@@ -166,6 +177,10 @@ Content-type: application/json
             "DataLakePrincipalIdentifier": "string"
          },
          "Resource": {
+            "AnyResource": {
+               "CatalogId": "string",
+               "ResourceType": "string"
+            },
             "Catalog": {
                "Id": "string"
             },
@@ -222,6 +237,13 @@ Content-type: application/json
                },
                "DatabaseName": "string",
                "Name": "string"
+            },
+            "UserDefinedFunction": {
+               "CatalogId": "string",
+               "DatabaseName": "string",
+               "Name": "string",
+               "UserDefinedFunctionWildcard": {
+               }
             }
          }
       }

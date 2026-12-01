@@ -27,6 +27,14 @@ Type: String
 Pattern: `\\+[1-9]\\d{1,14}$`
 Required: No
 
+ ** TranscriptionLanguageCodes **   <a name="connect-Type-VoiceCallEntryPointParameters-TranscriptionLanguageCodes"></a>
+The language codes that Amazon Connect uses to transcribe the voice call during the test, for example `en-US`. You can specify up to 5 unique codes. If you specify more than one code, Amazon Connect identifies the language automatically from those codes.
+Type: Array of strings
+Array Members: Maximum number of 5 items.
+Length Constraints: Minimum length of 1. Maximum length of 20.
+Pattern: `^[a-z]{2,3}-[A-Z]{2}$`
+Required: No
+
 ## See Also
 <a name="API_VoiceCallEntryPointParameters_SeeAlso"></a>
 

@@ -6,6 +6,8 @@ source_url: https://docs.aws.amazon.com/aws-backup/latest/devguide/creating-a-ba
 
 With AWS Backup, you can create backups automatically using backup plans or manually by initiating an on-demand backup.
 
+For on-premises and self-managed resources, see the following pages for per-workload backup instructions.
+
 ## Creating automatic backups
 <a name="creating-automatic-backups"></a>
 
@@ -82,3 +84,4 @@ AWS Backup retains previously-created backups consistent with your lifecycle pol
 + [Amazon Timestream backups](timestream-backup.md)
 + [Virtual machine backups](vm-backups.md)
 + [Create Windows VSS backups](windows-backups.md)
++ [On-premises and self-managed resource backups](creating-backup-onprem.md)

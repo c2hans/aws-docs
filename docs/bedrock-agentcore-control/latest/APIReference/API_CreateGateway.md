@@ -36,7 +36,11 @@ Content-type: application/json
             }
          },
          "interceptionPoints": [ "{{string}}" ],
-         "interceptor": { ... }
+         "interceptor": { ... },
+         "responseInterceptionMode": "{{string}}",
+         "responseStreamingConfiguration": {
+            "maxEventsPerInvocation": {{number}}
+         }
       }
    ],
    "kmsKeyArn": "{{string}}",
@@ -194,7 +198,11 @@ Content-type: application/json
             }
          },
          "interceptionPoints": [ "string" ],
-         "interceptor": { ... }
+         "interceptor": { ... },
+         "responseInterceptionMode": "string",
+         "responseStreamingConfiguration": {
+            "maxEventsPerInvocation": number
+         }
       }
    ],
    "kmsKeyArn": "string",

@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/
 
 # BatchDeleteWorkloadEstimateUsage
 
- Delete usage that you have created in a Workload estimate. You can only delete usage that you had added and cannot model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see [ BatchUpdateWorkloadEstimateUsage](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchUpdateWorkloadEstimateUsage.html).
+ Delete usage that you have created in a Workload estimate. You can only delete usage that you had added and can't model deletion (or removal) of a existing usage. If you want model removal of an existing usage, see [ BatchUpdateWorkloadEstimateUsage](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchUpdateWorkloadEstimateUsage.html).
 
 **Note**
 The `BatchDeleteWorkloadEstimateUsage` operation doesn't have its own IAM permission. To authorize this operation for AWS principals, include the permission `bcm-pricing-calculator:DeleteWorkloadEstimateUsage` in your policies.
@@ -64,7 +64,7 @@ If the action is successful, the service sends back an HTTP 200 response.
 The following data is returned in JSON format by the service.
 
  ** [errors](#API_AWSBCMPricingCalculator_BatchDeleteWorkloadEstimateUsage_ResponseSyntax) **   <a name="awscostmanagement-AWSBCMPricingCalculator_BatchDeleteWorkloadEstimateUsage-response-errors"></a>
- Returns the list of errors reason and the usage item keys that cannot be deleted from the Workload estimate.
+ Returns the list of errors reason and the usage item keys that can't be deleted from the Workload estimate.
 Type: Array of [BatchDeleteWorkloadEstimateUsageError](API_AWSBCMPricingCalculator_BatchDeleteWorkloadEstimateUsageError.md) objects
 
 ## Errors
@@ -73,7 +73,7 @@ Type: Array of [BatchDeleteWorkloadEstimateUsageError](API_AWSBCMPricingCalculat
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** AccessDeniedException **
- You do not have sufficient access to perform this action.
+ The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again.
 HTTP Status Code: 400
 
  ** DataUnavailableException **
@@ -87,11 +87,11 @@ HTTP Status Code: 400
 HTTP Status Code: 500
 
  ** ResourceNotFoundException **
- The specified resource was not found.
+ The specified resource wasn't found.
  ** resourceId **
- The identifier of the resource that was not found.
+ The identifier of the resource that wasn't found.
  ** resourceType **
- The type of the resource that was not found.
+ The type of the resource that wasn't found.
 HTTP Status Code: 400
 
  ** ServiceQuotaExceededException **

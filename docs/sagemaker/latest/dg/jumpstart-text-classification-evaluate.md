@@ -7,7 +7,7 @@ source_url: https://docs.aws.amazon.com/sagemaker/latest/dg/jumpstart-text-class
 Evaluate your deployed text classification models using the evaluation framework. The framework supports both supervised and unsupervised evaluation modes through a notebook-based approach.
 
 ## Using built-in datasets
-<a name="w2aac37c15c23b5"></a>
+<a name="w2aac41c17c23b5"></a>
 
 **We recommend using the built-in supervised evaluation dataset** for this tutorial, as most users don't have labeled evaluation data readily available. The built-in datasets provide comprehensive performance analysis across different scenarios:
 + **Balanced datasets**: Equal class distribution for baseline performance.
@@ -17,7 +17,7 @@ Evaluate your deployed text classification models using the evaluation framework
 The evaluation generates key metrics including accuracy, precision, recall, F1-score, Matthews Correlation Coefficient (MCC), and Area Under the Curve Receiver Operating Characteristic scores with visual curves for model comparison.
 
 ## Using custom data
-<a name="w2aac37c15c23b7"></a>
+<a name="w2aac41c17c23b7"></a>
 
 If you have your own labeled dataset, you can substitute it in the notebook. The framework automatically adapts to your data format and generates the same comprehensive metrics.
 
@@ -27,7 +27,7 @@ If you have your own labeled dataset, you can substitute it in the notebook. The
 + **Unsupervised:** Single `text` column for confidence analysis
 
 ## Set up your evaluation environment
-<a name="w2aac37c15c23b9"></a>
+<a name="w2aac41c17c23b9"></a>
 
 Create a JupyterLab space in SageMaker Amazon SageMaker Studio to run the evaluation notebook.
 
@@ -46,7 +46,7 @@ Create a JupyterLab space in SageMaker Amazon SageMaker Studio to run the evalua
    1. When the space has been created, choose **Open JupyterLab**.
 
 ### Access the evaluation notebook
-<a name="w2aac37c15c23b9b7"></a>
+<a name="w2aac41c17c23b9b7"></a>
 
 Download the [zip file](samples/sagemaker-text-classification-evaluation-2.zip) and extract it to your local machine. Upload the entire extracted folder to your JupyterLab space to begin testing your models. The package contains the main evaluation notebook, sample datasets, supporting Python modules, and detailed instructions for the complete evaluation framework.
 

@@ -58,7 +58,7 @@ Required: No
  ** Visibility **   <a name="connect-Type-WorkspaceSearchSummary-Visibility"></a>
 The visibility setting of the workspace.
 Type: String
-Valid Values: `ALL | ASSIGNED | NONE`
+Valid Values: `ALL | ASSIGNED | PUBLIC | NONE`
 Required: No
 
 ## See Also

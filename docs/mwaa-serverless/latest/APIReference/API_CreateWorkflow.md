@@ -37,6 +37,7 @@ Creates a new workflow in Amazon Managed Workflows for Apache Airflow Serverless
       "SecurityGroupIds": [ "{{string}}" ],
       "SubnetIds": [ "{{string}}" ]
    },
+   "OnBehalfOf": "{{string}}",
    "RoleArn": "{{string}}",
    "Tags": {
       "{{string}}" : "{{string}}"
@@ -107,6 +108,15 @@ Required: Yes
  ** [NetworkConfiguration](#API_CreateWorkflow_RequestSyntax) **   <a name="mwaaserverless-CreateWorkflow-request-NetworkConfiguration"></a>
 Network configuration for the workflow execution environment, including VPC security groups and subnets for secure network access. When specified, Amazon Managed Workflows for Apache Airflow Serverless deploys ECS worker tasks in your customer VPC to provide secure connectivity to your resources. If not specified, tasks run in the service's default worker VPC with network isolation from other customers. This configuration enables secure access to VPC-only resources like RDS databases or private endpoints.
 Type: [NetworkConfiguration](API_NetworkConfiguration.md) object
+Required: No
+
+ ** [OnBehalfOf](#API_CreateWorkflow_RequestSyntax) **   <a name="mwaaserverless-CreateWorkflow-request-OnBehalfOf"></a>
+Specifies whether scheduled runs of the workflow carry your identity context in addition to the execution role. Identity context is information about your user identity that AWS propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:
++  `EXECUTION_ROLE` – If you specify this value, scheduled runs use only the execution role that you specify in `RoleArn`. This is the default value.
++  `ORIGIN_IDENTITY` – If you specify this value, scheduled runs use the execution role that you specify in `RoleArn`, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.
+If you don't specify this parameter, scheduled runs use `EXECUTION_ROLE`.
+Type: String
+Valid Values: `EXECUTION_ROLE | ORIGIN_IDENTITY`
 Required: No
 
  ** [RoleArn](#API_CreateWorkflow_RequestSyntax) **   <a name="mwaaserverless-CreateWorkflow-request-RoleArn"></a>

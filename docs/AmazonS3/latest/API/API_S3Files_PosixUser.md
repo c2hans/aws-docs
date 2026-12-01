@@ -24,6 +24,7 @@ Required: Yes
  ** secondaryGids **   <a name="AmazonS3-Type-S3Files_PosixUser-secondaryGids"></a>
 An array of secondary POSIX group IDs.
 Type: Array of longs
+Array Members: Minimum number of 0 items. Maximum number of 16 items.
 Valid Range: Minimum value of 0. Maximum value of 4294967295.
 Required: No
 

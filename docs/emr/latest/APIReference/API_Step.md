@@ -17,6 +17,11 @@ Type: String
 Valid Values: `TERMINATE_JOB_FLOW | TERMINATE_CLUSTER | CANCEL_AND_WAIT | CONTINUE`
 Required: No
 
+ ** AdditionalInfo **   <a name="EMR-Type-Step-AdditionalInfo"></a>
+Additional information about the step, including the YARN application IDs associated with the step and the resource manager that processed it.
+Type: [StepAdditionalInfo](API_StepAdditionalInfo.md) object
+Required: No
+
  ** Config **   <a name="EMR-Type-Step-Config"></a>
 The Hadoop job configuration of the cluster step.
 Type: [HadoopStepConfig](API_HadoopStepConfig.md) object

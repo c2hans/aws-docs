@@ -1,0 +1,44 @@
+---
+source_url: https://docs.aws.amazon.com/workspaces/latest/api/API_WorkspaceEnforcedPolicySummary.html
+---
+
+# WorkspaceEnforcedPolicySummary
+
+Summary information about a WorkSpace-enforced policy.
+
+## Contents
+<a name="API_WorkspaceEnforcedPolicySummary_Contents"></a>
+
+ ** CreatedAt **   <a name="WorkSpaces-Type-WorkspaceEnforcedPolicySummary-CreatedAt"></a>
+The time when the WorkSpace-enforced policy was created.
+Type: Timestamp
+Required: Yes
+
+ ** Id **   <a name="WorkSpaces-Type-WorkspaceEnforcedPolicySummary-Id"></a>
+The identifier of the WorkSpace-enforced policy.
+Type: String
+Length Constraints: Minimum length of 13. Maximum length of 64.
+Pattern: `^wsep-[0-9a-z]{8,59}$`
+Required: Yes
+
+ ** Name **   <a name="WorkSpaces-Type-WorkspaceEnforcedPolicySummary-Name"></a>
+The name of the WorkSpace-enforced policy.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 64.
+Required: Yes
+
+ ** Owner **   <a name="WorkSpaces-Type-WorkspaceEnforcedPolicySummary-Owner"></a>
+The owner of the WorkSpace-enforced policy:
++  `SELF` – Your account owns the policy.
++  `AMAZON` – Amazon owns the policy. You can use it, but you can't change or delete it.
+Type: String
+Valid Values: `SELF | AMAZON`
+Required: Yes
+
+## See Also
+<a name="API_WorkspaceEnforcedPolicySummary_SeeAlso"></a>
+
+For more information about using this API in one of the language-specific AWS SDKs, see the following:
++  [AWS SDK for C\+\+](https://docs.aws.amazon.com/goto/SdkForCpp/workspaces-2015-04-08/WorkspaceEnforcedPolicySummary)
++  [AWS SDK for Java V2](https://docs.aws.amazon.com/goto/SdkForJavaV2/workspaces-2015-04-08/WorkspaceEnforcedPolicySummary)
++  [AWS SDK for Ruby V3](https://docs.aws.amazon.com/goto/SdkForRubyV3/workspaces-2015-04-08/WorkspaceEnforcedPolicySummary)

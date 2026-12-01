@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/AmazonS3/latest/API/API_ReplicationRuleF
 
 # ReplicationRuleFilter
 
-A filter that identifies the subset of objects to which the replication rule applies. A `Filter` must specify exactly one `Prefix`, `Tag`, or an `And` child element.
+A filter that identifies the subset of objects to which the replication rule applies. A `Filter` must specify exactly one `Prefix`, `Tag`, `And`, or `Not` child element.
 
 ## Contents
 <a name="API_ReplicationRuleFilter_Contents"></a>
@@ -14,6 +14,11 @@ A container for specifying rule filters. The filters determine the subset of obj
 + If you specify both a `Prefix` and a `Tag` filter, wrap these filters in an `And` tag.
 + If you specify a filter based on multiple tags, wrap the `Tag` elements in an `And` tag.
 Type: [ReplicationRuleAndOperator](API_ReplicationRuleAndOperator.md) data type
+Required: No
+
+ ** Not **   <a name="AmazonS3-Type-ReplicationRuleFilter-Not"></a>
+A container for specifying filters that exclude matching objects from the replication rule.
+Type: [ReplicationRuleNotOperator](API_ReplicationRuleNotOperator.md) data type
 Required: No
 
  ** Prefix **   <a name="AmazonS3-Type-ReplicationRuleFilter-Prefix"></a>

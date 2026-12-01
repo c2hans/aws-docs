@@ -54,6 +54,11 @@ Content-type: application/json
       "capacityProviderArn": "string",
       "operatingSystemConfiguration": { ... }
    },
+   "cpuConfigurations": [
+      {
+         "architecture": "string"
+      }
+   ],
    "createdAt": "string",
    "description": "string",
    "environmentVariables": {
@@ -152,6 +157,11 @@ Type: [AuthorizerConfiguration](API_AuthorizerConfiguration.md) object
  ** [capacityProviderConfiguration](#API_GetAgentRuntime_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetAgentRuntime-response-capacityProviderConfiguration"></a>
 The capacity provider configuration for the AgentCore Runtime.
 Type: [CapacityProviderConfiguration](API_CapacityProviderConfiguration.md) object
+
+ ** [cpuConfigurations](#API_GetAgentRuntime_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetAgentRuntime-response-cpuConfigurations"></a>
+The CPU configurations for the AgentCore Runtime.
+Type: Array of [CpuConfiguration](API_CpuConfiguration.md) objects
+Array Members: Minimum number of 0 items. Maximum number of 1 item.
 
  ** [createdAt](#API_GetAgentRuntime_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetAgentRuntime-response-createdAt"></a>
 The timestamp when the AgentCore Runtime was created.

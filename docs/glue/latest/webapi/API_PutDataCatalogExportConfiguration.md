@@ -11,12 +11,22 @@ Creates or updates the export configuration for the AWS Glue Data Catalog. Use t
 
 ```
 {
-   "ClientToken": "{{string}}",
-   "EncryptionConfiguration": {
-      "KmsKeyArn": "{{string}}",
-      "SseAlgorithm": "{{string}}"
+   "Assets": {
+      "S3TablesExport": "{{string}}"
    },
-   "ExportSetting": "{{string}}"
+   "ClientToken": "{{string}}",
+   "DataQuality": {
+      "S3TablesExport": "{{string}}"
+   },
+   "Lineage": {
+      "S3TablesExport": "{{string}}"
+   },
+   "S3TablesConfiguration": {
+      "EncryptionConfiguration": {
+         "KmsKeyArn": "{{string}}",
+         "SseAlgorithm": "{{string}}"
+      }
+   }
 }
 ```
 
@@ -27,6 +37,11 @@ For information about the parameters that are common to all actions, see [Common
 
 The request accepts the following data in JSON format.
 
+ ** [Assets](#API_PutDataCatalogExportConfiguration_RequestSyntax) **   <a name="Glue-PutDataCatalogExportConfiguration-request-Assets"></a>
+The export setting for asset metadata. Set `S3TablesExport` to `ENABLED` to start exporting asset metadata to S3 Tables, or to `DISABLED` to stop exporting.
+Type: [AssetsExport](API_AssetsExport.md) object
+Required: No
+
  ** [ClientToken](#API_PutDataCatalogExportConfiguration_RequestSyntax) **   <a name="Glue-PutDataCatalogExportConfiguration-request-ClientToken"></a>
 A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
 Type: String
@@ -34,27 +49,41 @@ Length Constraints: Minimum length of 1. Maximum length of 255.
 Pattern: `[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*`
 Required: No
 
- ** [EncryptionConfiguration](#API_PutDataCatalogExportConfiguration_RequestSyntax) **   <a name="Glue-PutDataCatalogExportConfiguration-request-EncryptionConfiguration"></a>
-The encryption configuration for the exported data. If not specified, the default encryption settings are used.
-Type: [ExportEncryptionConfiguration](API_ExportEncryptionConfiguration.md) object
+ ** [DataQuality](#API_PutDataCatalogExportConfiguration_RequestSyntax) **   <a name="Glue-PutDataCatalogExportConfiguration-request-DataQuality"></a>
+The export setting for data quality results. Set `S3TablesExport` to `ENABLED` to start exporting AWS Glue Data Quality results to tables in the same `aws-catalog` table bucket and with the same encryption configuration as the catalog metadata export, or to `DISABLED` to stop exporting. Results produced before the export is enabled are not exported.
+Type: [DataQualityExport](API_DataQualityExport.md) object
 Required: No
 
- ** [ExportSetting](#API_PutDataCatalogExportConfiguration_RequestSyntax) **   <a name="Glue-PutDataCatalogExportConfiguration-request-ExportSetting"></a>
-The export setting for the data catalog. Specify `ENABLED` to start exporting catalog metadata to S3 Tables, or `DISABLED` to stop exporting. This field is required.
-Type: String
-Valid Values: `ENABLED | DISABLED`
-Required: Yes
+ ** [Lineage](#API_PutDataCatalogExportConfiguration_RequestSyntax) **   <a name="Glue-PutDataCatalogExportConfiguration-request-Lineage"></a>
+The export setting for lineage events. Set `S3TablesExport` to `ENABLED` to start exporting lineage events to the `lineage.events` table in the same `aws-catalog` table bucket and with the same encryption configuration as the catalog metadata export, or to `DISABLED` to stop exporting.
+Type: [LineageExport](API_LineageExport.md) object
+Required: No
+
+ ** [S3TablesConfiguration](#API_PutDataCatalogExportConfiguration_RequestSyntax) **   <a name="Glue-PutDataCatalogExportConfiguration-request-S3TablesConfiguration"></a>
+The S3 Tables configuration for the export. The encryption configuration applies only when AWS Glue creates the table bucket that holds the exported catalog metadata. If not specified, the default encryption settings are used.
+Type: [S3TablesConfiguration](API_S3TablesConfiguration.md) object
+Required: No
 
 ## Response Syntax
 <a name="API_PutDataCatalogExportConfiguration_ResponseSyntax"></a>
 
 ```
 {
-   "EncryptionConfiguration": {
-      "KmsKeyArn": "string",
-      "SseAlgorithm": "string"
+   "Assets": {
+      "S3TablesExport": "string"
    },
-   "ExportSetting": "string"
+   "DataQuality": {
+      "S3TablesExport": "string"
+   },
+   "Lineage": {
+      "S3TablesExport": "string"
+   },
+   "S3TablesConfiguration": {
+      "EncryptionConfiguration": {
+         "KmsKeyArn": "string",
+         "SseAlgorithm": "string"
+      }
+   }
 }
 ```
 
@@ -65,14 +94,21 @@ If the action is successful, the service sends back an HTTP 200 response.
 
 The following data is returned in JSON format by the service.
 
- ** [EncryptionConfiguration](#API_PutDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-PutDataCatalogExportConfiguration-response-EncryptionConfiguration"></a>
-The encryption configuration for the exported data.
-Type: [ExportEncryptionConfiguration](API_ExportEncryptionConfiguration.md) object
+ ** [Assets](#API_PutDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-PutDataCatalogExportConfiguration-response-Assets"></a>
+The export setting for asset metadata.
+Type: [AssetsExport](API_AssetsExport.md) object
 
- ** [ExportSetting](#API_PutDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-PutDataCatalogExportConfiguration-response-ExportSetting"></a>
-The export setting for the data catalog.
-Type: String
-Valid Values: `ENABLED | DISABLED`
+ ** [DataQuality](#API_PutDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-PutDataCatalogExportConfiguration-response-DataQuality"></a>
+The export setting for data quality results.
+Type: [DataQualityExport](API_DataQualityExport.md) object
+
+ ** [Lineage](#API_PutDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-PutDataCatalogExportConfiguration-response-Lineage"></a>
+The export setting for lineage events.
+Type: [LineageExport](API_LineageExport.md) object
+
+ ** [S3TablesConfiguration](#API_PutDataCatalogExportConfiguration_ResponseSyntax) **   <a name="Glue-PutDataCatalogExportConfiguration-response-S3TablesConfiguration"></a>
+The S3 Tables configuration for the export.
+Type: [S3TablesConfiguration](API_S3TablesConfiguration.md) object
 
 ## Errors
 <a name="API_PutDataCatalogExportConfiguration_Errors"></a>

@@ -15,7 +15,7 @@ Attaches a form to an asset or an iterable form item in AWS Glue Data Catalog. I
    "AttachmentName": "{{string}}",
    "ClientToken": "{{string}}",
    "Content": "{{string}}",
-   "FormTypeId": "{{string}}",
+   "FormTypeIdentifier": "{{string}}",
    "ItemIdentifier": "{{string}}",
    "IterableFormName": "{{string}}"
 }
@@ -54,11 +54,12 @@ The JSON content of the form, conforming to the schema of the specified form typ
 Type: String
 Required: Yes
 
- ** [FormTypeId](#API_PutAttachment_RequestSyntax) **   <a name="Glue-PutAttachment-request-FormTypeId"></a>
-The identifier of the form type for this attachment.
+ ** [FormTypeIdentifier](#API_PutAttachment_RequestSyntax) **   <a name="Glue-PutAttachment-request-FormTypeIdentifier"></a>
+The identifier of the form type for this attachment. This field is required.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
-Required: Yes
+Pattern: `^(?![\.:])([\w.]+(::))?[A-Z]\w*$`
+Required: No
 
  ** [ItemIdentifier](#API_PutAttachment_RequestSyntax) **   <a name="Glue-PutAttachment-request-ItemIdentifier"></a>
 The identifier of the item within the iterable form. Required when `iterableFormName` is specified.
@@ -78,10 +79,11 @@ Required: No
 
 ```
 {
-   "AssetIdentifier": "string",
+   "AssetId": "string",
    "AttachmentName": "string",
+   "Content": "string",
    "FormTypeId": "string",
-   "ItemIdentifier": "string",
+   "ItemId": "string",
    "IterableFormName": "string"
 }
 ```
@@ -93,7 +95,7 @@ If the action is successful, the service sends back an HTTP 200 response.
 
 The following data is returned in JSON format by the service.
 
- ** [AssetIdentifier](#API_PutAttachment_ResponseSyntax) **   <a name="Glue-PutAttachment-response-AssetIdentifier"></a>
+ ** [AssetId](#API_PutAttachment_ResponseSyntax) **   <a name="Glue-PutAttachment-response-AssetId"></a>
 The unique identifier of the asset.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1087.
@@ -105,15 +107,19 @@ Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
 Pattern: `^[a-zA-Z][a-zA-Z0-9_]*$`
 
+ ** [Content](#API_PutAttachment_ResponseSyntax) **   <a name="Glue-PutAttachment-response-Content"></a>
+The JSON content of the form that was attached.
+Type: String
+
  ** [FormTypeId](#API_PutAttachment_ResponseSyntax) **   <a name="Glue-PutAttachment-response-FormTypeId"></a>
 The identifier of the form type for this attachment.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
+Pattern: `^(?![\.:])([\w.]+(::))?[A-Z]\w*$`
 
- ** [ItemIdentifier](#API_PutAttachment_ResponseSyntax) **   <a name="Glue-PutAttachment-response-ItemIdentifier"></a>
+ ** [ItemId](#API_PutAttachment_ResponseSyntax) **   <a name="Glue-PutAttachment-response-ItemId"></a>
 The identifier of the item within the iterable form, if applicable.
 Type: String
-Length Constraints: Minimum length of 1. Maximum length of 1087.
 
  ** [IterableFormName](#API_PutAttachment_ResponseSyntax) **   <a name="Glue-PutAttachment-response-IterableFormName"></a>
 The name of the iterable form, if the attachment targets an item.
@@ -172,17 +178,36 @@ HTTP Status Code: 400
 ### Example
 <a name="API_PutAttachment_Example_1"></a>
 
-The following example attaches a form to an asset.
+The following example attaches a reference link to a Glue table asset. The `amazon::RelatedTo` form names the reference link asset, so a search for either asset also returns the other.
 
 ```
 aws glue put-attachment \
-    --asset-identifier quarterly-sales-2026q1 \
+    --asset-identifier arn:aws:glue:us-east-1:123456789012:table/sales/orders \
+    --attachment-name relatedTo \
+    --form-type-identifier amazon::RelatedTo \
+    --content '{"assetIdentifiers":["sales-tables-guide"]}'
+
+{
+    "AssetId": "arn:aws:glue:us-east-1:123456789012:table/sales/orders",
+    "AttachmentName": "relatedTo",
+    "FormTypeId": "amazon::RelatedTo"
+}
+```
+
+### Example
+<a name="API_PutAttachment_Example_2"></a>
+
+The following example attaches a form of a custom form type to a Glue table asset.
+
+```
+aws glue put-attachment \
+    --asset-identifier arn:aws:glue:us-east-1:123456789012:table/sales/orders \
     --attachment-name reviewNote \
-    --form-type-id DataClassification \
+    --form-type-identifier DataClassification \
     --content '{"classification":"internal","owner":"analytics-team"}'
 
 {
-    "AssetIdentifier": "quarterly-sales-2026q1",
+    "AssetId": "arn:aws:glue:us-east-1:123456789012:table/sales/orders",
     "AttachmentName": "reviewNote",
     "FormTypeId": "DataClassification"
 }

@@ -242,6 +242,11 @@ A list of AWS Identity and Access Management (IAM) roles that can be used by the
 Type: Array of [ClusterIamRole](API_ClusterIamRole.md) objects
 Required: No
 
+ ** IdentityConfiguration **
+The identity configuration of the cluster.
+Type: [IdentityConfiguration](API_IdentityConfiguration.md) object
+Required: No
+
  ** IpAddressType **
 The IP address type for the cluster. Possible values are `ipv4` and `dualstack`.
 Type: String
@@ -258,6 +263,11 @@ Required: No
 The status of the lakehouse registration for the cluster. Indicates whether the cluster is successfully registered with Amazon Redshift federated permissions.
 Type: String
 Length Constraints: Maximum length of 2147483647.
+Required: No
+
+ ** LoggingPublishStatus **
+The status of system table publishing for the cluster. This field is present only when system table publishing is configured.
+Type: [LoggingPublishStatus](API_LoggingPublishStatus.md) object
 Required: No
 
  ** MaintenanceTrackName **

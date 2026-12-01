@@ -76,7 +76,7 @@ The Amazon ECR repository prefix associated with the pull through cache rule.
 The name of the upstream source registry associated with the pull through cache rule.
 *Required*: No
 *Type*: String
-*Allowed values*: `ecr | ecr-public | quay | k8s | docker-hub | github-container-registry | azure-container-registry | gitlab-container-registry | chainguard`
+*Allowed values*: `ecr | ecr-public | ecr-public-premium | quay | k8s | docker-hub | github-container-registry | azure-container-registry | gitlab-container-registry | chainguard`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `UpstreamRegistryUrl`  <a name="cfn-ecr-pullthroughcacherule-upstreamregistryurl"></a>

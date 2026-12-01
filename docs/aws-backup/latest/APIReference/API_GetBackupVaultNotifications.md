@@ -39,6 +39,12 @@ Content-type: application/json
    "BackupVaultArn": "string",
    "BackupVaultEvents": [ "string" ],
    "BackupVaultName": "string",
+   "ReportsInS3": {
+      "BucketName": "string",
+      "ExpectedBucketOwner": "string",
+      "KeyPrefix": "string",
+      "ResourceTypes": [ "string" ]
+   },
    "SNSTopicArn": "string"
 }
 ```
@@ -57,12 +63,16 @@ Type: String
  ** [BackupVaultEvents](#API_GetBackupVaultNotifications_ResponseSyntax) **   <a name="Backup-GetBackupVaultNotifications-response-BackupVaultEvents"></a>
 An array of events that indicate the status of jobs to back up resources to the backup vault.
 Type: Array of strings
-Valid Values: `BACKUP_JOB_STARTED | BACKUP_JOB_COMPLETED | BACKUP_JOB_SUCCESSFUL | BACKUP_JOB_FAILED | BACKUP_JOB_EXPIRED | RESTORE_JOB_STARTED | RESTORE_JOB_COMPLETED | RESTORE_JOB_SUCCESSFUL | RESTORE_JOB_FAILED | COPY_JOB_STARTED | COPY_JOB_SUCCESSFUL | COPY_JOB_FAILED | RECOVERY_POINT_MODIFIED | BACKUP_PLAN_CREATED | BACKUP_PLAN_MODIFIED | S3_BACKUP_OBJECT_FAILED | S3_RESTORE_OBJECT_FAILED | CONTINUOUS_BACKUP_INTERRUPTED | RECOVERY_POINT_INDEX_COMPLETED | RECOVERY_POINT_INDEX_DELETED | RECOVERY_POINT_INDEXING_FAILED | EKS_RESTORE_OBJECT_FAILED | EKS_RESTORE_OBJECT_SKIPPED | EKS_BACKUP_OBJECT_FAILED | ACCESS_POINT_AVAILABLE | ACCESS_POINT_CREATION_FAILED | ACCESS_POINT_DELETED | ACCESS_POINT_DELETION_FAILED | ACCESS_POINT_EXPIRED | ACCESS_POINT_DISASSOCIATED`
+Valid Values: `BACKUP_JOB_STARTED | BACKUP_JOB_COMPLETED | BACKUP_JOB_SUCCESSFUL | BACKUP_JOB_FAILED | BACKUP_JOB_EXPIRED | RESTORE_JOB_STARTED | RESTORE_JOB_COMPLETED | RESTORE_JOB_SUCCESSFUL | RESTORE_JOB_FAILED | COPY_JOB_STARTED | COPY_JOB_SUCCESSFUL | COPY_JOB_FAILED | RECOVERY_POINT_MODIFIED | BACKUP_PLAN_CREATED | BACKUP_PLAN_MODIFIED | S3_BACKUP_OBJECT_FAILED | S3_RESTORE_OBJECT_FAILED | CONTINUOUS_BACKUP_INTERRUPTED | RECOVERY_POINT_INDEX_COMPLETED | RECOVERY_POINT_INDEX_DELETED | RECOVERY_POINT_INDEXING_FAILED | EKS_RESTORE_OBJECT_FAILED | EKS_RESTORE_OBJECT_SKIPPED | EKS_BACKUP_OBJECT_FAILED | EKS_RESTORE_MODIFICATION_SUCCESS | EKS_RESTORE_MODIFICATION_FAILED | LOG_BACKUP_PENDING | LOG_BACKUP_CAPTURING | LOG_BACKUP_NOT_CAPTURING | LOG_BACKUP_UNKNOWN | LOG_BACKUP_RANGE_BREAK | ACCESS_POINT_AVAILABLE | ACCESS_POINT_CREATION_FAILED | ACCESS_POINT_DELETED | ACCESS_POINT_DELETION_FAILED | ACCESS_POINT_EXPIRED | ACCESS_POINT_DISASSOCIATED`
 
  ** [BackupVaultName](#API_GetBackupVaultNotifications_ResponseSyntax) **   <a name="Backup-GetBackupVaultNotifications-response-BackupVaultName"></a>
 The name of a logical container where backups are stored. Backup vaults are identified by names that are unique to the account used to create them and the Region where they are created.
 Type: String
 Pattern: `^[a-zA-Z0-9\-\_]{2,50}$`
+
+ ** [ReportsInS3](#API_GetBackupVaultNotifications_ResponseSyntax) **   <a name="Backup-GetBackupVaultNotifications-response-ReportsInS3"></a>
+The configuration that AWS Backup uses to deliver file-level error reports for jobs in this local backup vault to an Amazon S3 bucket. This value is returned only for local backup vaults that have reports configured.
+Type: [ReportsInS3Configuration](API_ReportsInS3Configuration.md) object
 
  ** [SNSTopicArn](#API_GetBackupVaultNotifications_ResponseSyntax) **   <a name="Backup-GetBackupVaultNotifications-response-SNSTopicArn"></a>
 An ARN that uniquely identifies an Amazon Simple Notification Service (Amazon SNS) topic; for example, `arn:aws:sns:us-west-2:111122223333:MyTopic`.

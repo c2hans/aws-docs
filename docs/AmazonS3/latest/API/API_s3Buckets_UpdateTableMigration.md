@@ -6,7 +6,9 @@ source_url: https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_Update
 
 Requests a state change for a migration. Identify the migration by its `migrationId` or by the `tableARN` of its destination table.
 
-Set `requestedState` to `queued` to continue a migration in the `pendingReview` state; the migration moves to `queued` or `migrating`. Set it to `cancelled` to cancel a migration in the `new`, `planning`, `pendingReview`, `queued` or `migrating` state; the migration moves to `cancelling`, finishes the work in progress, and then ends in the `cancelled` state, or in the `failed` state if any objects failed to migrate. Data that the migration already committed stays in the destination table.
+Set `requestedState` to `queued` to continue a migration in the `pendingReview` state. The migration then moves to `queued` or `migrating`. Set it to `cancelled` to cancel a migration that's `new`, `planning`, `pendingReview`, `queued`, or `migrating`. A migration in the `new` state moves directly to `cancelled`. From the other states, the migration moves to `cancelling` and finishes the work in progress. It then ends in the `cancelled` state, or in the `failed` state if any objects failed to migrate. Data that the migration already committed stays in the destination table.
+
+If you request `queued` for a migration that's already `queued` or `migrating`, the request fails with a `ConflictException`. From any other state except `pendingReview`, it fails with a `BadRequestException`.
 
 Permissions
 + You must have the `s3tables:UpdateTableMigration` permission to use this operation.
@@ -45,7 +47,7 @@ Pattern: `(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,
 The request accepts the following data in JSON format.
 
  ** [requestedState](#API_s3Buckets_UpdateTableMigration_RequestSyntax) **   <a name="AmazonS3-s3Buckets_UpdateTableMigration-request-requestedState"></a>
-The state to move the migration to: `queued` to continue a migration in the `pendingReview` state, or `cancelled` to cancel a migration in the `new`, `planning`, `pendingReview`, `queued` or `migrating` state.
+The state to move the migration to: `queued` to continue a migration in the `pendingReview` state, or `cancelled` to cancel a migration in the `new`, `planning`, `pendingReview`, `queued`, or `migrating` state.
 Type: String
 Valid Values: `queued | cancelled`
 Required: Yes
@@ -106,7 +108,7 @@ The request is invalid or malformed.
 HTTP Status Code: 400
 
  ** ConflictException **
-The request failed because there is a conflict with a previous write. You can retry the request.
+The request conflicts with the resource's current state, such as a previous write, an existing table, or a migration that's in progress or already in the requested state. If the conflict is with a concurrent write, you can retry the request.
 HTTP Status Code: 409
 
  ** ForbiddenException **

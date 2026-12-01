@@ -1572,10 +1572,9 @@ AWS Config includes inline policies with the configuration details that it recor
 <a name="awssecretsmanager"></a>
 
 - **AWS Secrets Manager**
-  - **Resource Type Value:** AWS::SecretsManager::Secret / **Relationship:** is associated with / **Related Resource:** Lambda function / **Notes:**
+  - **Resource Type Value:** AWS::SecretsManager::Secret
+  - **Relationship:** is associated with / **Related Resource:** Lambda function / **Notes:**
   - **Relationship:** is associated with / **Related Resource:** KMS Key / **Notes:**
-  - **Resource Type Value:** AWS::SecretsManager::ResourcePolicy / **Relationship:** NA / **Related Resource:** NA / **Notes:**
-  - **Resource Type Value:** AWS::SecretsManager::RotationSchedule / **Relationship:** NA / **Related Resource:** NA / **Notes:**
 
 ## AWS Security Hub CSPM
 <a name="awssecurityhub"></a>

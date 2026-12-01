@@ -57,6 +57,12 @@ Type: Array of [DataLakePrincipal](API_DataLakePrincipal.md) objects
 Array Members: Minimum number of 0 items. Maximum number of 30 items.
 Required: No
 
+ ** IdpSettings **   <a name="lakeformation-Type-DataLakeSettings-IdpSettings"></a>
+Use these settings to control access for a session with a propagated identity from an external identity provider (IdP).
+If you omit `IdpSettings` from a `PutDataLakeSettings` request, Lake Formation preserves your stored IdP settings.
+Type: [IdpSettings](API_IdpSettings.md) object
+Required: No
+
  ** Parameters **   <a name="lakeformation-Type-DataLakeSettings-Parameters"></a>
 A key-value map that provides an additional configuration on your data lake. The following key-value pairs are supported:
 +  `CROSS_ACCOUNT_VERSION` - Accepted values are 1, 2, 3, 4, and 5.

@@ -17,7 +17,8 @@ Creates a pull through cache rule. A pull through cache rule provides a way to c
    "registryId": "{{string}}",
    "upstreamRegistry": "{{string}}",
    "upstreamRegistryUrl": "{{string}}",
-   "upstreamRepositoryPrefix": "{{string}}"
+   "upstreamRepositoryPrefix": "{{string}}",
+   "upstreamRoleArn": "{{string}}"
 }
 ```
 
@@ -29,14 +30,15 @@ For information about the parameters that are common to all actions, see [Common
 The request accepts the following data in JSON format.
 
  ** [credentialArn](#API_CreatePullThroughCacheRule_RequestSyntax) **   <a name="ECR-CreatePullThroughCacheRule-request-credentialArn"></a>
-The Amazon Resource Name (ARN) of the AWS Secrets Manager secret that identifies the credentials to authenticate to the upstream registry.
+The Amazon Resource Name (ARN) of the AWS Secrets Manager secret that identifies the credentials to authenticate to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream registry.
 Type: String
 Length Constraints: Minimum length of 50. Maximum length of 612.
 Pattern: `^arn:aws(-\w+)*:secretsmanager:[a-zA-Z0-9-:]+:secret:ecr\-pullthroughcache\/[a-zA-Z0-9\/_+=.@-]+$`
 Required: No
 
  ** [customRoleArn](#API_CreatePullThroughCacheRule_RequestSyntax) **   <a name="ECR-CreatePullThroughCacheRule-request-customRoleArn"></a>
-Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to the ECR upstream registry. This role must be in the same account as the registry that you are configuring.
+The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the upstream registry. This role must be in the same account as the registry that you are configuring.
+For an Amazon ECR Public Premium upstream registry, specify this role together with `upstreamRoleArn`. If you specify neither role, Amazon ECR uses its service-linked role.
 Type: String
 Length Constraints: Maximum length of 2048.
 Required: No
@@ -58,13 +60,14 @@ Required: No
  ** [upstreamRegistry](#API_CreatePullThroughCacheRule_RequestSyntax) **   <a name="ECR-CreatePullThroughCacheRule-request-upstreamRegistry"></a>
 The name of the upstream registry.
 Type: String
-Valid Values: `ecr | ecr-public | quay | k8s | docker-hub | github-container-registry | azure-container-registry | gitlab-container-registry | chainguard`
+Valid Values: `ecr | ecr-public | ecr-public-premium | quay | k8s | docker-hub | github-container-registry | azure-container-registry | gitlab-container-registry | chainguard`
 Required: No
 
  ** [upstreamRegistryUrl](#API_CreatePullThroughCacheRule_RequestSyntax) **   <a name="ECR-CreatePullThroughCacheRule-request-upstreamRegistryUrl"></a>
 The registry URL of the upstream public registry to use as the source for the pull through cache rule. The following is the syntax to use for each supported upstream registry.
 + Amazon ECR (`ecr`) – `<accountId>.dkr.ecr.<region>.amazonaws.com`
 + Amazon ECR Public (`ecr-public`) – `public.ecr.aws`
++ Amazon ECR Public Premium (`ecr-public-premium`) – `ecr-premium.aws.com`, the registry endpoint for Amazon ECR Public Premium images
 + Docker Hub (`docker-hub`) – `registry-1.docker.io`
 + GitHub Container Registry (`github-container-registry`) – `ghcr.io`
 + GitLab Container Registry (`gitlab-container-registry`) – `registry.gitlab.com`
@@ -81,6 +84,12 @@ Length Constraints: Minimum length of 2. Maximum length of 30.
 Pattern: `^([a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*\/?|ROOT)$`
 Required: No
 
+ ** [upstreamRoleArn](#API_CreatePullThroughCacheRule_RequestSyntax) **   <a name="ECR-CreatePullThroughCacheRule-request-upstreamRoleArn"></a>
+The Amazon Resource Name (ARN) of the IAM role in the `aws` partition that Amazon ECR assumes through `customRoleArn` to authenticate to the Amazon ECR Public Premium upstream registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it requires `customRoleArn`.
+Type: String
+Length Constraints: Maximum length of 2048.
+Required: No
+
 ## Response Syntax
 <a name="API_CreatePullThroughCacheRule_ResponseSyntax"></a>
 
@@ -93,7 +102,8 @@ Required: No
    "registryId": "string",
    "upstreamRegistry": "string",
    "upstreamRegistryUrl": "string",
-   "upstreamRepositoryPrefix": "string"
+   "upstreamRepositoryPrefix": "string",
+   "upstreamRoleArn": "string"
 }
 ```
 
@@ -133,7 +143,7 @@ Pattern: `[0-9]{12}`
  ** [upstreamRegistry](#API_CreatePullThroughCacheRule_ResponseSyntax) **   <a name="ECR-CreatePullThroughCacheRule-response-upstreamRegistry"></a>
 The name of the upstream registry associated with the pull through cache rule.
 Type: String
-Valid Values: `ecr | ecr-public | quay | k8s | docker-hub | github-container-registry | azure-container-registry | gitlab-container-registry | chainguard`
+Valid Values: `ecr | ecr-public | ecr-public-premium | quay | k8s | docker-hub | github-container-registry | azure-container-registry | gitlab-container-registry | chainguard`
 
  ** [upstreamRegistryUrl](#API_CreatePullThroughCacheRule_ResponseSyntax) **   <a name="ECR-CreatePullThroughCacheRule-response-upstreamRegistryUrl"></a>
 The upstream registry URL associated with the pull through cache rule.
@@ -144,6 +154,11 @@ The upstream repository prefix associated with the pull through cache rule.
 Type: String
 Length Constraints: Minimum length of 2. Maximum length of 30.
 Pattern: `^([a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*\/?|ROOT)$`
+
+ ** [upstreamRoleArn](#API_CreatePullThroughCacheRule_ResponseSyntax) **   <a name="ECR-CreatePullThroughCacheRule-response-upstreamRoleArn"></a>
+The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.
+Type: String
+Length Constraints: Maximum length of 2048.
 
 ## Errors
 <a name="API_CreatePullThroughCacheRule_Errors"></a>

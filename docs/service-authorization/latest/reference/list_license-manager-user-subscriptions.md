@@ -24,8 +24,10 @@ References:
 The following table maps API operations to the IAM actions they authorize. Only condition keys that have static values for the given API and action are listed; for the full set of condition keys supported by each action, see the [Actions table](#list_license-manager-user-subscriptions-actions-as-permissions).
 
 - **   AssociateUser  **
-  - **IAM action:**  [license-manager-user-subscriptions:AssociateUser](#list_license-manager-user-subscriptions-action-AssociateUser)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
-  - **IAM action:**  [license-manager-user-subscriptions:TagResource](#list_license-manager-user-subscriptions-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [license-manager-user-subscriptions:AssociateUser](#list_license-manager-user-subscriptions-action-AssociateUser)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
 
 - **   CreateLicenseServerEndpoint  **
   - **IAM action:**  [license-manager-user-subscriptions:CreateLicenseServerEndpoint](#list_license-manager-user-subscriptions-action-CreateLicenseServerEndpoint)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write

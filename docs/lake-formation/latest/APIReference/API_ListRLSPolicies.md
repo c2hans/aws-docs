@@ -59,7 +59,9 @@ Content-type: application/json
          ],
          "CatalogId": "string",
          "FilterExpression": "string",
-         "Name": "string"
+         "Name": "string",
+         "Status": "string",
+         "StatusReason": "string"
       }
    ]
 }

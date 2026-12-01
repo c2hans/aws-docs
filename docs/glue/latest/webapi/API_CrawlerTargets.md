@@ -39,6 +39,11 @@ Specifies JDBC targets.
 Type: Array of [JdbcTarget](API_JdbcTarget.md) objects
 Required: No
 
+ ** LineageTargets **   <a name="Glue-Type-CrawlerTargets-LineageTargets"></a>
+Specifies lineage targets.
+Type: Array of [LineageTarget](API_LineageTarget.md) objects
+Required: No
+
  ** MongoDBTargets **   <a name="Glue-Type-CrawlerTargets-MongoDBTargets"></a>
 Specifies Amazon DocumentDB or MongoDB targets.
 Type: Array of [MongoDBTarget](API_MongoDBTarget.md) objects

@@ -3,14 +3,13 @@ source_url: https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practi
 ---
 
 # Use release and version control for constructs
-<a name="version-control-best-practices"></a>
 
 ## Version control for the AWS CDK
-<a name="version-control-for-the-9999999999999999cdk-.e875239c-5911-50c7-9b5e-05b22db76def"></a>
+<a name="version-control-for-the-9999999999999999cdk-.a7006722-6624-5223-a5bf-035e86906692"></a>
 
-AWS CDK common constructs can be created by multiple teams and shared across an organization for consumption. Typically, developers release new features or bug fixes in their common AWS CDK constructs. These constructs are used by AWS CDK applications or any other existing AWS CDK constructs as part of a dependency. For this reason, it's crucial that developers update and release their construct with proper semantic versions independently. Downstream AWS CDK applications or other AWS CDK constructs can update their dependency to use the newly released AWS CDK construct version.
+Multiple teams can create common AWS CDK constructs and share them across an organization. Typically, developers release new features or bug fixes in their common AWS CDK constructs. AWS CDK applications or any other existing AWS CDK constructs use these constructs as dependencies. For this reason, it's important that developers update and release their constructs independently with proper semantic versions. Downstream AWS CDK applications or other AWS CDK constructs can update their dependency to use the newly released AWS CDK construct version.
 
-Semantic versioning (Semver) is a set of rules, or method, for providing unique software numbers to computer software. Versions are defined as follows:
+Semantic versioning (SemVer) is a set of rules for assigning unique version numbers to software. The version number format is as follows:
 + A MAJOR version consists of incompatible API changes or a breaking change.
 + A MINOR version consists of functionality that's added in a backwards-compatible manner.
 + A PATCH version consists of backwards-compatible bug fixes.
@@ -18,22 +17,22 @@ Semantic versioning (Semver) is a set of rules, or method, for providing unique 
 For more information on semantic versioning, see [Semantic Versioning Specification (SemVer)](https://semver.org/) in the Semantic Versioning documentation.
 
 ## Repository and packaging for AWS CDK constructs
-<a name="repository-and-packaging-for-9999999999999999cdk--constructs.c5358614-8e24-5c53-8a29-9e30ee3fdc1a"></a>
+<a name="repository-and-packaging-for-9999999999999999cdk--constructs.15718dcc-e597-5b67-8eac-352e54d4c210"></a>
 
 As AWS CDK constructs are developed by different teams and are used by multiple AWS CDK applications, you can use a separate repository for each AWS CDK construct. This also can help you enforce access control. Each repository could contain all the source code related to the same AWS CDK construct along with all of its dependencies. By keeping a single application (that is, an AWS CDK construct) in a single repository, you can decrease the scope of impact of changes during deployment.
 
-The AWS CDK not only generates CloudFormation templates for deploying infrastructure, but it also bundles runtime assets like Lambda functions and Docker images and deploys them alongside your infrastructure. It's not only possible to combine the code that defines your infrastructure and the code that implements your runtime logic into a single construct—it's a best practice. These two kinds of code don't need to live in separate repositories or even in separate packages.
+The AWS CDK not only generates CloudFormation templates for deploying infrastructure, but it also bundles runtime assets like Lambda functions and Docker images and deploys them alongside your infrastructure. You can combine the code that defines your infrastructure and the code that implements your runtime logic into a single construct, and we recommend this approach. These two kinds of code don't need to live in separate repositories or even in separate packages.
 
-To consume packages across repository boundaries, you must have a private package repository—similar to npm, PyPi, or Maven Central, but internal to your organization. You must also have a release process that builds, tests, and publishes the package to the private package repository. You can create private repositories, such as PyPi server, by using a local virtual machine (VM) or Amazon S3. When you design or create a private package registry, it's crucial to consider the risk of service disruption due to high availability and scalability. A serverless managed service that's hosted in the cloud to store packages can greatly decrease the maintenance overhead. For example, you can use [AWS CodeArtifact](https://docs.aws.amazon.com/codeartifact/latest/ug/) to host packages for most popular programming languages. You can also use CodeArtifact to set external repository connections and replicate them within CodeArtifact.
+To consume packages across repository boundaries, you must have a private package repository—similar to npm, PyPI, or Maven Central, but internal to your organization. You must also have a release process that builds, tests, and publishes the package to the private package repository. You can create private repositories, such as a PyPI server, by using a local virtual machine (VM) or Amazon S3. When you design or create a private package registry, consider the availability and scalability requirements to reduce the risk of service disruption. A serverless managed service that's hosted in the cloud to store packages can help reduce the maintenance overhead. For example, you can use [AWS CodeArtifact](https://docs.aws.amazon.com/codeartifact/latest/ug/) to host packages for many popular programming languages. You can also use CodeArtifact to set external repository connections and replicate them within CodeArtifact.
 
 Dependencies on packages in the package repository are managed by your language's package manager (for example, npm for TypeScript or JavaScript applications). Your package manager makes sure that builds are repeatable by recording the specific versions of every package your application depends on and then lets you upgrade those dependencies in a controlled manner, as the following diagram shows.
 
 ![Dependencies](https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practices-cdk-typescript-iac/images/guide-img/b7d5d887-7172-4d47-9f1f-1cf7ae181482/images/5a85d0ba-77f0-4553-be4e-711b03e14933.png)
 
 ## Construct releasing for the AWS CDK
-<a name="construct-releasing-for-the-9999999999999999cdk-.390fdd6d-098a-59bd-805a-98b29b1e7509"></a>
+<a name="construct-releasing-for-the-9999999999999999cdk-.f67e22c1-7f10-55bb-881a-4bc4f4d24634"></a>
 
-We recommend that you create your own automated pipeline to build and release new AWS CDK construct versions. If you put a proper pull request approval process in place, then once you commit and push your source code into the main branch of the repository, the pipeline can build and create a release candidate version. That version can be pushed to CodeArtifact and tested before releasing the production-ready version. Optionally, you can test your new AWS CDK construct version locally before merging the code with the main branch. This causes the pipeline to release the production-ready version. Take into consideration that shared constructs and packages must be tested independently of the consuming application, as if they were being released to the public.
+We recommend that you create your own automated pipeline to build and release new AWS CDK construct versions. If you have a pull request approval process in place, when you commit and push your source code into the main branch of the repository, the pipeline can build and create a release candidate version. The pipeline can push that version to CodeArtifact for testing before you release the production-ready version. Optionally, you can test your new AWS CDK construct version locally before you merge the code into the main branch. Merging the code causes the pipeline to release the production-ready version. Test shared constructs and packages independently of the consuming application, as if you were releasing them to the public.
 
 The following diagram shows a sample AWS CDK version release pipeline.
 

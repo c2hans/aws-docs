@@ -48,7 +48,7 @@ Required: Yes
 
  ** NodeType **
 The node type to be provisioned for the cluster. For information about node types, go to [ Working with Clusters](https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html#how-many-nodes) in the *Amazon Redshift Cluster Management Guide*.
-Valid Values: `dc2.large` \| `dc2.8xlarge`\| `rg.xlarge` \| `rg.4xlarge` \| `ra3.large` \| `ra3.xlplus` \| `ra3.4xlarge` \| `ra3.16xlarge`
+Valid Values: `dc2.large` \| `dc2.8xlarge` \| `rg.large` \| `rg.xlarge` \| `rg.4xlarge` \| `rg.12xlarge` \| `ra3.large` \| `ra3.xlplus` \| `ra3.4xlarge` \| `ra3.16xlarge`
 Type: String
 Length Constraints: Maximum length of 2147483647.
 Required: Yes
@@ -211,6 +211,11 @@ A list of AWS Identity and Access Management (IAM) roles that can be used by the
 The maximum number of IAM roles that you can associate is subject to a quota. For more information, go to [Quotas and limits](https://docs.aws.amazon.com/redshift/latest/mgmt/amazon-redshift-limits.html) in the *Amazon Redshift Cluster Management Guide*.
 Type: Array of strings
 Length Constraints: Maximum length of 2147483647.
+Required: No
+
+ ** IdentityConfiguration **
+The identity configuration for the cluster.
+Type: [IdentityConfiguration](API_IdentityConfiguration.md) object
 Required: No
 
  ** IpAddressType **

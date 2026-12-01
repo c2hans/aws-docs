@@ -151,7 +151,7 @@ Pattern: `(sg-[0-9a-f]{8,40})`
  ** [status](#API_S3Files_CreateMountTarget_ResponseSyntax) **   <a name="AmazonS3-S3Files_CreateMountTarget-response-status"></a>
 The lifecycle state of the mount target. Valid values are: `AVAILABLE` (the mount target is available for use), `CREATING` (the mount target is being created), `DELETING` (the mount target is being deleted), `DELETED` (the mount target has been deleted), or `ERROR` (the mount target is in an error state), or `UPDATING` (the mount target is being updated).
 Type: String
-Valid Values: `available | creating | deleting | deleted | error | updating`
+Valid Values: `available | creating | deleting | deleted | error | updating | misconfigured`
 
  ** [statusMessage](#API_S3Files_CreateMountTarget_ResponseSyntax) **   <a name="AmazonS3-S3Files_CreateMountTarget-response-statusMessage"></a>
 Additional information about the mount target status. This field provides more details when the status is `ERROR`, or during state transitions.

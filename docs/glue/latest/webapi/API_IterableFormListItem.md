@@ -17,7 +17,8 @@ Required: No
  ** GlossaryTerms **   <a name="Glue-Type-IterableFormListItem-GlossaryTerms"></a>
 The identifiers of the glossary terms associated with the item.
 Type: Array of strings
-Array Members: Minimum number of 1 item. Maximum number of 10 items.
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 Required: No
 
  ** ItemId **   <a name="Glue-Type-IterableFormListItem-ItemId"></a>

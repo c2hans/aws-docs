@@ -39,7 +39,7 @@ Required: No
 The name of the repository to delete.
 Type: String
 Length Constraints: Minimum length of 2. Maximum length of 205.
-Pattern: `(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*`
+Pattern: `[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*`
 Required: Yes
 
 ## Response Syntax
@@ -48,6 +48,12 @@ Required: Yes
 ```
 {
    "repository": {
+      "associatedRepositories": [
+         {
+            "repositoryName": "string",
+            "repositoryType": "string"
+         }
+      ],
       "createdAt": number,
       "registryId": "string",
       "repositoryArn": "string",
@@ -75,22 +81,32 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** InvalidParameterException **
 The specified parameter is invalid. Review the available parameters for the API request.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** RepositoryNotEmptyException **
-The specified repository contains images. To delete a repository that contains images, you must force the deletion with the `force` parameter.
+The specified repository contains images. Remove the images from the repository, then try again. For a free repository, you can also delete the repository and its images with the `force` parameter of `DeleteRepository`. `DeletePremiumRepository` doesn't support `force`.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** RepositoryNotFoundException **
 The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on the correct registry.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** ServerException **
-These errors are usually caused by a server-side issue.
+These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact AWS Support.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 500
 
  ** UnsupportedCommandException **
-The action isn't supported in this Region.
+The action isn't supported in this Region. Check that the action is available in the AWS Region that you're using, and try again in a supported Region.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
 ## See Also

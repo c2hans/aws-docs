@@ -11,11 +11,25 @@ This operation supports the following parameter combinations:
 +  `TypeArn` only: Returns summaries for a specific Hook.
 +  `TypeArn` and `Status`: Returns summaries for a specific Hook filtered by status.
 +  `TargetId` and `TargetType`: Returns summaries for a specific Hook invocation target.
++  `HookCategory` only: Returns summaries for the specified category.
++  `HookCategory`, `TargetId`, and `TargetType` set to `CHANGE_SET`: Returns summaries for the specified category and change set.
+
+A response can contain no results and a `NextToken`. Continue calling with `NextToken` until no token is returned.
 
 ## Request Parameters
 <a name="API_ListHookResults_RequestParameters"></a>
 
  For information about the parameters that are common to all actions, see [Common Parameters](CommonParameters.md).
+
+ ** HookCategory **
+Filters results by Hook category. Can be used alone or with a `CHANGE_SET` target. Can't be used with `TypeArn` or `Status`. Valid values are:
+ `MANAGED`
+Results from Hooks managed by AWS.
+ `CUSTOM`
+Results from all other Hooks, including AWS published Hooks that you activate.
+Type: String
+Valid Values: `MANAGED | CUSTOM`
+Required: No
 
  ** NextToken **
 The token for the next set of items to return. (You received this token from a previous call.)

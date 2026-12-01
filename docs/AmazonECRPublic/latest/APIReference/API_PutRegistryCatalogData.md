@@ -11,7 +11,9 @@ Create or update the catalog data for a public registry.
 
 ```
 {
-   "displayName": "{{string}}"
+   "description": "{{string}}",
+   "displayName": "{{string}}",
+   "logoImageBlob": {{blob}}
 }
 ```
 
@@ -22,11 +24,23 @@ For information about the parameters that are common to all actions, see [Common
 
 The request accepts the following data in JSON format.
 
+ ** [description](#API_PutRegistryCatalogData_RequestSyntax) **   <a name="ecrpublic-PutRegistryCatalogData-request-description"></a>
+A description of the public registry. This description is shown in the Amazon ECR Public Gallery.
+Type: String
+Length Constraints: Maximum length of 1024.
+Required: No
+
  ** [displayName](#API_PutRegistryCatalogData_RequestSyntax) **   <a name="ecrpublic-PutRegistryCatalogData-request-displayName"></a>
 The display name for a public registry. The display name is shown as the repository author in the Amazon ECR Public Gallery.
 The registry display name is only publicly visible in the Amazon ECR Public Gallery for verified accounts.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 100.
+Required: No
+
+ ** [logoImageBlob](#API_PutRegistryCatalogData_RequestSyntax) **   <a name="ecrpublic-PutRegistryCatalogData-request-logoImageBlob"></a>
+The base64-encoded logo image for the public registry. This logo is shown in the Amazon ECR Public Gallery.
+Type: Base64-encoded binary data object
+Length Constraints: Minimum length of 0. Maximum length of 512000.
 Required: No
 
 ## Response Syntax
@@ -35,7 +49,9 @@ Required: No
 ```
 {
    "registryCatalogData": {
-      "displayName": "string"
+      "description": "string",
+      "displayName": "string",
+      "logoUrl": "string"
    }
 }
 ```
@@ -58,14 +74,20 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** InvalidParameterException **
 The specified parameter is invalid. Review the available parameters for the API request.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** ServerException **
-These errors are usually caused by a server-side issue.
+These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact AWS Support.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 500
 
  ** UnsupportedCommandException **
-The action isn't supported in this Region.
+The action isn't supported in this Region. Check that the action is available in the AWS Region that you're using, and try again in a supported Region.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
 ## See Also

@@ -40,7 +40,7 @@ Required: Yes
  ** status **   <a name="AmazonS3-Type-S3Files_ListAccessPointsDescription-status"></a>
 The current status of the access point.
 Type: String
-Valid Values: `available | creating | deleting | deleted | error | updating`
+Valid Values: `available | creating | deleting | deleted | error | updating | misconfigured`
 Required: Yes
 
  ** name **   <a name="AmazonS3-Type-S3Files_ListAccessPointsDescription-name"></a>

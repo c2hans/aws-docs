@@ -35,7 +35,18 @@ Required: No
 The name of the repository that's associated with the image.
 Type: String
 Length Constraints: Minimum length of 2. Maximum length of 205.
-Pattern: `(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*`
+Pattern: `[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*`
+Required: No
+
+ ** repositoryType **   <a name="ecrpublic-Type-Image-repositoryType"></a>
+The type of the repository.
+Type: String
+Valid Values: `FREE | PREMIUM`
+Required: No
+
+ ** subjectManifestDigest **   <a name="ecrpublic-Type-Image-subjectManifestDigest"></a>
+The digest of the manifest that this image refers to as its subject.
+Type: String
 Required: No
 
 ## See Also

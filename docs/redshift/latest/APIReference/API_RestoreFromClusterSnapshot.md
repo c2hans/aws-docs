@@ -155,6 +155,11 @@ Type: Array of strings
 Length Constraints: Maximum length of 2147483647.
 Required: No
 
+ ** IdentityConfiguration **
+The identity configuration for the restored cluster.
+Type: [IdentityConfiguration](API_IdentityConfiguration.md) object
+Required: No
+
  ** IpAddressType **
 The IP address type for the cluster. Possible values are `ipv4` and `dualstack`.
 Type: String

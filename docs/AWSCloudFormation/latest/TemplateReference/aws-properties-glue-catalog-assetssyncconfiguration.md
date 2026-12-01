@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::Glue::Catalog AssetsSyncConfiguration
 
-<a name="aws-properties-glue-catalog-assetssyncconfiguration-description"></a>The `AssetsSyncConfiguration` property type specifies Property description not available. for an [AWS::Glue::Catalog](aws-resource-glue-catalog.md).
+Configuration for synchronizing assets from the external data source.
 
 ## Syntax
 <a name="aws-properties-glue-catalog-assetssyncconfiguration-syntax"></a>
@@ -38,13 +38,13 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-glue-catalog-assetssyncconfiguration-properties"></a>
 
 `ManagedCrawlerDetails`  <a name="cfn-glue-catalog-assetssyncconfiguration-managedcrawlerdetails"></a>
-Property description not available.
+Details of the managed crawler that performs assets synchronization.
 *Required*: No
 *Type*: [ManagedCrawlerDetails](aws-properties-glue-catalog-managedcrawlerdetails.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `RefreshIntervalMinutes`  <a name="cfn-glue-catalog-assetssyncconfiguration-refreshintervalminutes"></a>
-Property description not available.
+How often assets are synchronized, in minutes. The minimum is 1440 (one day) and the maximum is 10080 (seven days).
 *Required*: No
 *Type*: Integer
 *Minimum*: `15`
@@ -52,7 +52,7 @@ Property description not available.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Status`  <a name="cfn-glue-catalog-assetssyncconfiguration-status"></a>
-Property description not available.
+Whether assets synchronization is `ENABLED` or `DISABLED`.
 *Required*: Yes
 *Type*: String
 *Allowed values*: `ENABLED | DISABLED`

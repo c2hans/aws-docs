@@ -20,6 +20,7 @@ AWS Systems Manager helps you centrally view, manage, and operate nodes at scale
 - [User Guide](/systems-manager/latest/userguide/): Provides detailed descriptions of AWS Systems Manager concepts and includes instructions for using both the console and the command line interface. Learn how to configure, manage, and automate tasks on groups of AWS instances and resources.
 - [Automation Runbook Reference](/systems-manager-automation-runbooks/latest/userguide/): Describes the predefined runbooks for Automation, a capability of AWS Systems Manager, in detail.
 - [API Reference](/systems-manager/latest/APIReference/): Describes the API operations for AWS Systems Manager in detail. In addition, the API Reference provides sample requests, responses, and errors for the supported web service protocols.
+- [Cloud Extensions API Reference](/systems-manager-cloud-extensions/latest/APIReference/): Describes the API operations for managing profiles, profile entries, and extensions in Cloud Extensions, a capability of AWS Systems Manager. In addition, the API Reference provides sample requests, responses, and errors for the supported web service protocols.
 - [AWS Systems Manager in the AWS CLI Reference](/cli/latest/reference/ssm/): Describes the AWS CLI commands that you can use to automate systems management tasks.
 
 ## AWS AppConfig

@@ -25,6 +25,8 @@ The request accepts the following data in JSON format.
  ** [Identifier](#API_DeleteGlossary_RequestSyntax) **   <a name="Glue-DeleteGlossary-request-Identifier"></a>
 The unique identifier of the glossary to delete.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 Required: Yes
 
 ## Response Elements

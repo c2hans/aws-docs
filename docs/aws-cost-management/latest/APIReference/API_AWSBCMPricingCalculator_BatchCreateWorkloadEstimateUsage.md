@@ -169,7 +169,7 @@ If the action is successful, the service sends back an HTTP 200 response.
 The following data is returned in JSON format by the service.
 
  ** [errors](#API_AWSBCMPricingCalculator_BatchCreateWorkloadEstimateUsage_ResponseSyntax) **   <a name="awscostmanagement-AWSBCMPricingCalculator_BatchCreateWorkloadEstimateUsage-response-errors"></a>
- Returns the list of errors reason and the usage item keys that cannot be created in the Workload estimate.
+ Returns the list of errors reason and the usage item keys that can't be created in the Workload estimate.
 Type: Array of [BatchCreateWorkloadEstimateUsageError](API_AWSBCMPricingCalculator_BatchCreateWorkloadEstimateUsageError.md) objects
 
  ** [items](#API_AWSBCMPricingCalculator_BatchCreateWorkloadEstimateUsage_ResponseSyntax) **   <a name="awscostmanagement-AWSBCMPricingCalculator_BatchCreateWorkloadEstimateUsage-response-items"></a>
@@ -182,15 +182,15 @@ Type: Array of [BatchCreateWorkloadEstimateUsageItem](API_AWSBCMPricingCalculato
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** AccessDeniedException **
- You do not have sufficient access to perform this action.
+ The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again.
 HTTP Status Code: 400
 
  ** ConflictException **
- The request could not be processed because of conflict in the current state of the resource.
+ The request couldn't be processed because the resource is in a conflicting state. Verify the resource's current state and retry the request.
  ** resourceId **
- The identifier of the resource that was not found.
+ The identifier of the resource that is in a conflicting state.
  ** resourceType **
- The type of the resource that was not found.
+ The type of the resource that is in a conflicting state.
 HTTP Status Code: 400
 
  ** DataUnavailableException **
@@ -204,11 +204,11 @@ HTTP Status Code: 400
 HTTP Status Code: 500
 
  ** ResourceNotFoundException **
- The specified resource was not found.
+ The specified resource wasn't found.
  ** resourceId **
- The identifier of the resource that was not found.
+ The identifier of the resource that wasn't found.
  ** resourceType **
- The type of the resource that was not found.
+ The type of the resource that wasn't found.
 HTTP Status Code: 400
 
  ** ServiceQuotaExceededException **

@@ -13,6 +13,7 @@ The following actions are supported by AWS Backup:
 +  [CreateBackupVault](API_CreateBackupVault.md)
 +  [CreateFramework](API_CreateFramework.md)
 +  [CreateLegalHold](API_CreateLegalHold.md)
++  [CreateLocalBackupVault](API_CreateLocalBackupVault.md)
 +  [CreateLogicallyAirGappedBackupVault](API_CreateLogicallyAirGappedBackupVault.md)
 +  [CreateReportPlan](API_CreateReportPlan.md)
 +  [CreateRestoreAccessBackupVault](API_CreateRestoreAccessBackupVault.md)

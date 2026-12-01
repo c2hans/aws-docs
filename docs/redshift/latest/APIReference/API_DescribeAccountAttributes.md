@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/redshift/latest/APIReference/API_Describ
 
 # DescribeAccountAttributes
 
-Returns a list of attributes attached to an account
+Returns the attributes and account-level settings of your Amazon Redshift account, grouped by functional area.
 
 ## Request Parameters
 <a name="API_DescribeAccountAttributes_RequestParameters"></a>
@@ -20,11 +20,15 @@ Required: No
 ## Response Elements
 <a name="API_DescribeAccountAttributes_ResponseElements"></a>
 
-The following element is returned by the service.
+The following elements are returned by the service.
 
  **AccountAttributes.AccountAttribute.N**
 A list of attributes assigned to an account.
 Type: Array of [AccountAttribute](API_AccountAttribute.md) objects
+
+ ** IdentityConfiguration **
+The account-level identity configuration. Account-level settings are the default for provisioned clusters and Redshift Serverless namespaces in the Region that don't override them.
+Type: [AccountIdentityConfiguration](API_AccountIdentityConfiguration.md) object
 
 ## Errors
 <a name="API_DescribeAccountAttributes_Errors"></a>
@@ -60,11 +64,19 @@ https://redshift.us-east-2.amazonaws.com/
 ```
 <DescribeAccountAttributesResponse xmlns="http://redshift.amazonaws.com/doc/2012-12-01/">
   <DescribeAccountAttributesResult>
+    <IdentityConfiguration>
+      <SystemRolesFederation>
+        <Roles/>
+      </SystemRolesFederation>
+      <IdentityFederation>
+        <Mode>DEFAULT</Mode>
+      </IdentityFederation>
+    </IdentityConfiguration>
     <AccountAttributes>
       <AccountAttribute>
         <AttributeValues>
           <AttributeValueTarget>
-            <AttributeValue>45</AttributeValue>
+            <AttributeValue>60</AttributeValue>
           </AttributeValueTarget>
         </AttributeValues>
         <AttributeName>max-defer-maintenance-duration</AttributeName>
@@ -72,7 +84,7 @@ https://redshift.us-east-2.amazonaws.com/
     </AccountAttributes>
   </DescribeAccountAttributesResult>
   <ResponseMetadata>
-    <RequestId>fbb48802-283d-11ea-9467-b9a67a99da45</RequestId>
+    <RequestId>9bb9ea39-111f-49f1-bd7d-510fa00b8f67</RequestId>
   </ResponseMetadata>
 </DescribeAccountAttributesResponse>
 ```

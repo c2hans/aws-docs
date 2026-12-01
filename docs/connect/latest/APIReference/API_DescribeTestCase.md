@@ -58,7 +58,8 @@ Content-type: application/json
          "VoiceCallEntryPointParameters": {
             "DestinationPhoneNumber": "string",
             "FlowId": "string",
-            "SourcePhoneNumber": "string"
+            "SourcePhoneNumber": "string",
+            "TranscriptionLanguageCodes": [ "string" ]
          }
       },
       "Id": "string",
@@ -67,6 +68,34 @@ Content-type: application/json
       "LastModifiedTime": number,
       "Name": "string",
       "Status": "string",
+      "SyntheticCustomerConfiguration": {
+         "Enabled": boolean,
+         "Persona": {
+            "CommunicationStyle": "string",
+            "Cooperativeness": "string",
+            "DomainKnowledge": "string",
+            "EmotionalState": "string",
+            "Language": "string",
+            "Name": "string",
+            "Voice": "string",
+            "VoiceEngine": "string"
+         },
+         "Scenario": {
+            "ExpectedOutcome": "string",
+            "Goal": "string",
+            "InitialQuery": "string",
+            "KnownInputs": [
+               {
+                  "InputName": "string",
+                  "InputValue": "string"
+               }
+            ],
+            "Name": "string",
+            "StopConditions": {
+               "MaxTurns": number
+            }
+         }
+      },
       "Tags": {
          "string" : "string"
       },

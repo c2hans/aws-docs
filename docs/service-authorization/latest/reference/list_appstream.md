@@ -217,6 +217,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   DeleteThemeForStack  **
+  - **IAM action:**  [appstream:DeleteThemeForStack](#list_appstream-action-DeleteThemeForStack)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   DeleteUsageReportSubscription  **
   - **IAM action:**  [appstream:DeleteUsageReportSubscription](#list_appstream-action-DeleteUsageReportSubscription)
   - **Condition key:**

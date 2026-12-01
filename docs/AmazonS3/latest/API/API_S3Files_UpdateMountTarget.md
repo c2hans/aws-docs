@@ -119,7 +119,7 @@ Pattern: `(sg-[0-9a-f]{8,40})`
  ** [status](#API_S3Files_UpdateMountTarget_ResponseSyntax) **   <a name="AmazonS3-S3Files_UpdateMountTarget-response-status"></a>
 The current status of the mount target.
 Type: String
-Valid Values: `available | creating | deleting | deleted | error | updating`
+Valid Values: `available | creating | deleting | deleted | error | updating | misconfigured`
 
  ** [statusMessage](#API_S3Files_UpdateMountTarget_ResponseSyntax) **   <a name="AmazonS3-S3Files_UpdateMountTarget-response-statusMessage"></a>
 Additional information about the mount target status.

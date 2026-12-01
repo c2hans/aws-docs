@@ -105,7 +105,12 @@ Content-type: application/json
             "Subject": "{{string}}"
          },
          "SubmitAutoEvaluationAction": {
-            "EvaluationFormId": "{{string}}"
+            "EvaluationFormId": "{{string}}",
+            "ParticipantSelection": {
+               "ParticipantIdentifiers": [ "{{string}}" ],
+               "ParticipantType": "{{string}}",
+               "SelectionMode": "{{string}}"
+            }
          },
          "TaskAction": {
             "ContactFlowId": "{{string}}",

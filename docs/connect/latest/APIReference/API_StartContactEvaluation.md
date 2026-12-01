@@ -19,6 +19,10 @@ Content-type: application/json
    },
    "ClientToken": "{{string}}",
    "ContactId": "{{string}}",
+   "ContactParticipant": {
+      "ContactParticipantId": "{{string}}",
+      "ContactParticipantRole": "{{string}}"
+   },
    "EvaluationFormId": "{{string}}",
    "Tags": {
       "{{string}}" : "{{string}}"
@@ -57,6 +61,11 @@ The identifier of the contact in this instance of Connect Customer.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
 Required: Yes
+
+ ** [ContactParticipant](#API_StartContactEvaluation_RequestSyntax) **   <a name="connect-StartContactEvaluation-request-ContactParticipant"></a>
+The target contact participant in this evaluation. Specify this when you need to evaluate a particular automated participant, such as an AI agent or an Amazon Lex bot.
+Type: [EvaluationContactParticipant](API_EvaluationContactParticipant.md) object
+Required: No
 
  ** [EvaluationFormId](#API_StartContactEvaluation_RequestSyntax) **   <a name="connect-StartContactEvaluation-request-EvaluationFormId"></a>
 The unique identifier for the evaluation form.

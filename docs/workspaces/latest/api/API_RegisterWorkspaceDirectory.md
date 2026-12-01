@@ -52,7 +52,7 @@ Required: No
 The identifier of the directory. You cannot register a directory if it does not have a status of Active. If the directory does not have a status of Active, you will receive an InvalidResourceStateException error. If you have already registered the maximum number of directories that you can register with Amazon WorkSpaces, you will receive a ResourceLimitExceededException error. Deregister directories that you are not using for WorkSpaces, and try again.
 Type: String
 Length Constraints: Minimum length of 10. Maximum length of 65.
-Pattern: `^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)`
+Pattern: `^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))`
 Required: No
 
  ** [EnableSelfService](#API_RegisterWorkspaceDirectory_RequestSyntax) **   <a name="WorkSpaces-RegisterWorkspaceDirectory-request-EnableSelfService"></a>
@@ -141,7 +141,7 @@ The following data is returned in JSON format by the service.
 The identifier of the directory.
 Type: String
 Length Constraints: Minimum length of 10. Maximum length of 65.
-Pattern: `^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)`
+Pattern: `^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))`
 
  ** [State](#API_RegisterWorkspaceDirectory_ResponseSyntax) **   <a name="WorkSpaces-RegisterWorkspaceDirectory-response-State"></a>
 The registration status of the WorkSpace directory.
@@ -191,6 +191,8 @@ The resource could not be found.
 The resource could not be found.
  ** ResourceId **
 The ID of the resource that could not be found.
+ ** ResourceType **
+The type of the resource that wasn't found. This field is present only when known.
 HTTP Status Code: 400
 
  ** UnsupportedNetworkConfigurationException **

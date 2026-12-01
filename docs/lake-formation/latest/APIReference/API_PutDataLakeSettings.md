@@ -47,6 +47,14 @@ Content-type: application/json
             "DataLakePrincipalIdentifier": "{{string}}"
          }
       ],
+      "IdpSettings": {
+         "Scope": [
+            {
+               "DataLakePrincipalIdentifier": "{{string}}"
+            }
+         ],
+         "UseIAMRoleGrants": {{boolean}}
+      },
       "Parameters": {
          "{{string}}" : "{{string}}"
       },

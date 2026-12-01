@@ -128,7 +128,7 @@ The title displayed for the workspace.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Visibility`  <a name="cfn-connect-workspace-visibility"></a>
-Controls who can access the workspace. Valid values are: `ALL` (all users), `ASSIGNED` (only assigned users and routing profiles), and `NONE` (not visible).
+Controls who can access the workspace. Valid values are: `ALL` (all users), `ASSIGNED` (only assigned users and routing profiles), `PUBLIC` (end customers who sign in with a customer profile), and `NONE` (not visible).
 *Required*: No
 *Type*: String
 *Allowed values*: `ALL | ASSIGNED | NONE`

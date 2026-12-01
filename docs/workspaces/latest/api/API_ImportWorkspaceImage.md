@@ -132,6 +132,8 @@ The resource could not be found.
 The resource could not be found.
  ** ResourceId **
 The ID of the resource that could not be found.
+ ** ResourceType **
+The type of the resource that wasn't found. This field is present only when known.
 HTTP Status Code: 400
 
 ## See Also

@@ -67,9 +67,9 @@ Pattern: `^[\\P{C}]*$`
 Required: No
 
  ** Visibility **   <a name="connect-Type-Workspace-Visibility"></a>
-Controls who can access the workspace. Valid values are: `ALL` (all users), `ASSIGNED` (only assigned users and routing profiles), and `NONE` (not visible).
+Controls who can access the workspace. Valid values are: `ALL` (all users), `ASSIGNED` (only assigned users and routing profiles), `PUBLIC` (end customers who sign in with a customer profile), and `NONE` (not visible).
 Type: String
-Valid Values: `ALL | ASSIGNED | NONE`
+Valid Values: `ALL | ASSIGNED | PUBLIC | NONE`
 Required: No
 
 ## See Also

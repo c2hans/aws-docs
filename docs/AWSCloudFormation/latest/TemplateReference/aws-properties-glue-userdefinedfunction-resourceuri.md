@@ -37,7 +37,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-glue-userdefinedfunction-resourceuri-properties"></a>
 
 `LastModified`  <a name="cfn-glue-userdefinedfunction-resourceuri-lastmodified"></a>
-Property description not available.
+The time at which the resource was last modified in Amazon S3. AWS Glue records this value when you create or update a function whose `GovernanceMode` is `LAKE_FORMATION`. Analytics engines use it to verify that the resource hasn't changed. This is an output-only field.
 *Required*: No
 *Type*: String
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

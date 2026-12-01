@@ -49,6 +49,16 @@ Required: No
          "dbName": "string",
          "defaultIamRoleArn": "string",
          "iamRoles": [ "string" ],
+         "identityConfiguration": {
+            "identityFederation": {
+               "inherited": boolean,
+               "mode": "string"
+            },
+            "systemRolesFederation": {
+               "inherited": boolean,
+               "roles": [ "string" ]
+            }
+         },
          "kmsKeyId": "string",
          "lakehouseRegistrationStatus": "string",
          "logExports": [ "string" ],

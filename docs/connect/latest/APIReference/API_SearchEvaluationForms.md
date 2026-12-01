@@ -138,6 +138,7 @@ Content-type: application/json
          "ActiveVersion": number,
          "AIVersion": "string",
          "AutoEvaluationEnabled": boolean,
+         "AutomatedParticipantRole": "string",
          "ContactInteractionType": "string",
          "CreatedBy": "string",
          "CreatedTime": number,

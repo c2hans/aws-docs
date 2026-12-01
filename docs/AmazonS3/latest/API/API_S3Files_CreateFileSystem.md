@@ -175,9 +175,9 @@ Length Constraints: Minimum length of 0. Maximum length of 2048.
 Pattern: `arn:(aws[a-zA-Z-]*)?:iam::\d{12}:role/?[a-zA-Z_0-9+=,.@\-_/]+`
 
  ** [status](#API_S3Files_CreateFileSystem_ResponseSyntax) **   <a name="AmazonS3-S3Files_CreateFileSystem-response-status"></a>
-The lifecycle state of the file system. Valid values are: `AVAILABLE` (the file system is available for use), `CREATING` (the file system is being created), `DELETING` (the file system is being deleted), `DELETED` (the file system has been deleted), `ERROR` (the file system is in an error state), or `UPDATING` (the file system is being updated).
+The lifecycle state of the file system. Valid values are: `AVAILABLE` (the file system is available for use), `CREATING` (the file system is being created), `DELETING` (the file system is being deleted), `DELETED` (the file system has been deleted), `ERROR` (the file system is in an error state), `MISCONFIGURED` (the file system has a misconfiguration), or `UPDATING` (the file system is being updated).
 Type: String
-Valid Values: `available | creating | deleting | deleted | error | updating`
+Valid Values: `available | creating | deleting | deleted | error | updating | misconfigured`
 
  ** [statusMessage](#API_S3Files_CreateFileSystem_ResponseSyntax) **   <a name="AmazonS3-S3Files_CreateFileSystem-response-statusMessage"></a>
 Additional information about the file system status. This field provides more details when the status is `ERROR`, or during state transitions.

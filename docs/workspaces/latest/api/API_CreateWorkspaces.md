@@ -21,6 +21,7 @@ Review your running mode to ensure you are using one that is optimal for your ne
 {
    "Workspaces": [
       {
+         "AgenticPersonaConfigurationId": "{{string}}",
          "BundleId": "{{string}}",
          "DirectoryId": "{{string}}",
          "Ipv6Address": "{{string}}",
@@ -75,6 +76,7 @@ Required: Yes
          "ErrorCode": "string",
          "ErrorMessage": "string",
          "WorkspaceRequest": {
+            "AgenticPersonaConfigurationId": "string",
             "BundleId": "string",
             "DirectoryId": "string",
             "Ipv6Address": "string",
@@ -146,6 +148,7 @@ Required: Yes
          "UserName": "string",
          "UserVolumeEncryptionEnabled": boolean,
          "VolumeEncryptionKey": "string",
+         "WorkspaceCategory": "string",
          "WorkspaceId": "string",
          "WorkspaceName": "string",
          "WorkspaceProperties": {

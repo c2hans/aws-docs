@@ -696,7 +696,6 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **SDK client:** cloudwatchomni
   - **IAM action:**  [cloudwatch:GetRecords](#list_cloudwatch-action-GetRecords)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [cloudwatch:ListMetrics](#list_cloudwatch-action-ListMetrics)  / **Condition key:**  / **Possible value(s):**  / **Access level:** List
-  - **IAM action:**  [cloudwatch:ListTelemetryFields](#list_cloudwatch-action-ListTelemetryFields)  / **Condition key:**  / **Possible value(s):**  / **Access level:** List
 
 - **   ListTelemetryQuerySessions  **
   - **SDK client:** cloudwatchomni

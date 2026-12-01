@@ -10,7 +10,7 @@ Removes the specified user-defined tags from an Amazon S3 Tables resource. You c
 For a list of S3 resources that support tagging, see [Managing tags for Amazon S3 resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags).
 
 Permissions
-For tables and table buckets, you must have the `s3tables:UntagResource` permission to use this operation.
+For tables, table buckets, and S3 Storage Lens for Tables configurations, you must have the `s3tables:UntagResource` permission to use this operation.
 
 ## Request Syntax
 <a name="API_s3Buckets_UntagResource_RequestSyntax"></a>
@@ -25,9 +25,9 @@ DELETE /tag/{{resourceArn}}?tagKeys={{tagKeys}} HTTP/1.1
 The request uses the following URI parameters.
 
  ** [resourceArn](#API_s3Buckets_UntagResource_RequestSyntax) **   <a name="AmazonS3-s3Buckets_UntagResource-request-uri-resourceArn"></a>
-The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you're removing tags from. The tagged resource can be a table bucket or a table. For a list of all S3 resources that support tagging, see [Managing tags for Amazon S3 resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags).
+The Amazon Resource Name (ARN) of the Amazon S3 Tables resource that you're removing tags from. The tagged resource can be a table bucket, a table, or an S3 Storage Lens for Tables configuration. For a list of all S3 resources that support tagging, see [Managing tags for Amazon S3 resources](https://docs.aws.amazon.com/AmazonS3/latest/userguide/tagging.html#manage-tags).
 Length Constraints: Minimum length of 1. Maximum length of 2048.
-Pattern: `arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/.+`
+Pattern: `arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:(bucket|storage-lens)/.+`
 Required: Yes
 
  ** [tagKeys](#API_s3Buckets_UntagResource_RequestSyntax) **   <a name="AmazonS3-s3Buckets_UntagResource-request-uri-tagKeys"></a>
@@ -60,7 +60,7 @@ The request is invalid or malformed.
 HTTP Status Code: 400
 
  ** ConflictException **
-The request failed because there is a conflict with a previous write. You can retry the request.
+The request conflicts with the resource's current state, such as a previous write, an existing table, or a migration that's in progress or already in the requested state. If the conflict is with a concurrent write, you can retry the request.
 HTTP Status Code: 409
 
  ** ForbiddenException **

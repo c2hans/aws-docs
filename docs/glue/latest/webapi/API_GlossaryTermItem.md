@@ -9,9 +9,16 @@ A summary of a glossary term.
 ## Contents
 <a name="API_GlossaryTermItem_Contents"></a>
 
+ ** CreatedAt **   <a name="Glue-Type-GlossaryTermItem-CreatedAt"></a>
+The timestamp at which the glossary term was created.
+Type: Timestamp
+Required: No
+
  ** Id **   <a name="Glue-Type-GlossaryTermItem-Id"></a>
 The unique identifier of the glossary term.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 Required: No
 
  ** Name **   <a name="Glue-Type-GlossaryTermItem-Name"></a>
@@ -24,6 +31,11 @@ Required: No
 The short description of the glossary term.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
+Required: No
+
+ ** UpdatedAt **   <a name="Glue-Type-GlossaryTermItem-UpdatedAt"></a>
+The timestamp at which the glossary term was last updated.
+Type: Timestamp
 Required: No
 
 ## See Also

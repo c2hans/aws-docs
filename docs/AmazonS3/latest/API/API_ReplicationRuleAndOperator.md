@@ -13,6 +13,11 @@ For example:
 ## Contents
 <a name="API_ReplicationRuleAndOperator_Contents"></a>
 
+ ** Not **   <a name="AmazonS3-Type-ReplicationRuleAndOperator-Not"></a>
+A container for specifying filters that exclude matching objects from the replication rule.
+Type: [ReplicationRuleNotOperator](API_ReplicationRuleNotOperator.md) data type
+Required: No
+
  ** Prefix **   <a name="AmazonS3-Type-ReplicationRuleAndOperator-Prefix"></a>
 An object key name prefix that identifies the subset of objects to which the rule applies.
 Type: String

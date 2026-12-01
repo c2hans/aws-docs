@@ -32,6 +32,7 @@ Required: Yes
 
  ** [SecurityConfiguration](#API_CreateSecurityConfiguration_RequestSyntax) **   <a name="EMR-CreateSecurityConfiguration-request-SecurityConfiguration"></a>
 The security configuration details in JSON format. For JSON parameters and examples, see [Use Security Configurations to Set Up Cluster Security](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-security-configurations.html) in the *Amazon EMR Management Guide*.
+For simplified trusted identity propagation on Amazon EMR release 8.2 and higher, the `IAMConfiguration` section supports `DefaultApplicationScopedIAMRole`. Amazon EMR uses this role for a request without an execution role, on a cluster where `EnableApplicationScopedIAMRole` is `false`. When `EnableApplicationScopedIAMRole` is `true`, a request without an execution role is rejected. Identity Center configuration is not needed for the simplified version.
 Type: String
 Required: Yes
 

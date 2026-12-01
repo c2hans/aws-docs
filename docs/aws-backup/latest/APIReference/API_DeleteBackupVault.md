@@ -44,6 +44,14 @@ If the action is successful, the service sends back an HTTP 200 response with an
 
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
+ ** ConflictException **
+ AWS Backup can't perform the action that you requested until it finishes performing a previous action. Try again later.
+ ** Context **
+
+ ** Type **
+
+HTTP Status Code: 400
+
  ** InvalidParameterValueException **
 Indicates that something is wrong with a parameter's value. For example, the value is out of range.
  ** Context **

@@ -68,7 +68,7 @@ Required: No
  ** ContactParticipantRole **   <a name="connect-Type-EvaluationSearchMetadata-ContactParticipantRole"></a>
 Role of a contact participant in the evaluation.
 Type: String
-Valid Values: `AGENT | SYSTEM | CUSTOM_BOT | CUSTOMER`
+Valid Values: `AGENT | SYSTEM | CUSTOM_BOT | CUSTOMER | LEX_BOT | AI_AGENT`
 Required: No
 
  ** EarnedPoints **   <a name="connect-Type-EvaluationSearchMetadata-EarnedPoints"></a>

@@ -7,6 +7,7 @@ source_url: https://docs.aws.amazon.com/linux/al2023/release-notes/relnotes-2023
 The following releases are updates to the 12th quarterly release of AL2023.
 
 **Topics**
++ [AL2023 version 2023.12.20261127](relnotes-2023.12.20261127.md)
 + [AL2023 version 2023.12.20261120](relnotes-2023.12.20261120.md)
 + [AL2023 version 2023.12.20261119](relnotes-2023.12.20261119.md)
 + [AL2023 version 2023.12.20261118](relnotes-2023.12.20261118.md)

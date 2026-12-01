@@ -26,7 +26,7 @@ The request accepts the following data in JSON format.
  ** [MaxResults](#API_ListAssetTypes_RequestSyntax) **   <a name="Glue-ListAssetTypes-request-MaxResults"></a>
 The maximum number of results to return in the response.
 Type: Integer
-Valid Range: Minimum value of 1. Maximum value of 1000.
+Valid Range: Minimum value of 1. Maximum value of 100.
 Required: No
 
  ** [NextToken](#API_ListAssetTypes_RequestSyntax) **   <a name="Glue-ListAssetTypes-request-NextToken"></a>
@@ -109,8 +109,12 @@ aws glue list-asset-types --max-results 20
 {
     "Items": [
         {
-            "Id": "DataSet",
-            "Name": "DataSet"
+            "Id": "amazon::ReferenceLink",
+            "Name": "ReferenceLink"
+        },
+        {
+            "Id": "amazon.glue::Table",
+            "Name": "Table"
         }
     ]
 }

@@ -44,6 +44,8 @@ Required: No
 The list of glossary term identifiers to disassociate from the asset.
 Type: Array of strings
 Array Members: Minimum number of 1 item. Maximum number of 10 items.
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 Required: Yes
 
  ** [ItemIdentifier](#API_DisassociateGlossaryTerms_RequestSyntax) **   <a name="Glue-DisassociateGlossaryTerms-request-ItemIdentifier"></a>
@@ -64,9 +66,9 @@ Required: No
 
 ```
 {
-   "AssetIdentifier": "string",
+   "AssetId": "string",
    "GlossaryTerms": [ "string" ],
-   "ItemIdentifier": "string",
+   "ItemId": "string",
    "IterableFormName": "string"
 }
 ```
@@ -78,7 +80,7 @@ If the action is successful, the service sends back an HTTP 200 response.
 
 The following data is returned in JSON format by the service.
 
- ** [AssetIdentifier](#API_DisassociateGlossaryTerms_ResponseSyntax) **   <a name="Glue-DisassociateGlossaryTerms-response-AssetIdentifier"></a>
+ ** [AssetId](#API_DisassociateGlossaryTerms_ResponseSyntax) **   <a name="Glue-DisassociateGlossaryTerms-response-AssetId"></a>
 The unique identifier of the asset.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1087.
@@ -87,12 +89,12 @@ Pattern: `[a-zA-Z0-9\-\:\/\.\_\*]+`
  ** [GlossaryTerms](#API_DisassociateGlossaryTerms_ResponseSyntax) **   <a name="Glue-DisassociateGlossaryTerms-response-GlossaryTerms"></a>
 The remaining glossary terms associated with the asset.
 Type: Array of strings
-Array Members: Minimum number of 1 item. Maximum number of 10 items.
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 
- ** [ItemIdentifier](#API_DisassociateGlossaryTerms_ResponseSyntax) **   <a name="Glue-DisassociateGlossaryTerms-response-ItemIdentifier"></a>
+ ** [ItemId](#API_DisassociateGlossaryTerms_ResponseSyntax) **   <a name="Glue-DisassociateGlossaryTerms-response-ItemId"></a>
 The identifier of the item within the iterable form, if applicable.
 Type: String
-Length Constraints: Minimum length of 1. Maximum length of 1087.
 
  ** [IterableFormName](#API_DisassociateGlossaryTerms_ResponseSyntax) **   <a name="Glue-DisassociateGlossaryTerms-response-IterableFormName"></a>
 The name of the iterable form, if the disassociation targets an item.
@@ -155,11 +157,11 @@ The following example removes a glossary term from an asset.
 
 ```
 aws glue disassociate-glossary-terms \
-    --asset-identifier quarterly-sales-2026q1 \
+    --asset-identifier arn:aws:glue:us-east-1:123456789012:table/sales/orders \
     --glossary-term-identifiers avugvxvsul6izr
 
 {
-    "AssetIdentifier": "quarterly-sales-2026q1",
+    "AssetId": "arn:aws:glue:us-east-1:123456789012:table/sales/orders",
     "GlossaryTerms": []
 }
 ```

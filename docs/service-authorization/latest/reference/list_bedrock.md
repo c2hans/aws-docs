@@ -66,8 +66,10 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   CreateAutomatedReasoningPolicyTestCase  **
   - **SDK client:** bedrock
-  - **IAM action:**  [bedrock:CallWithBearerToken](#list_bedrock-action-CallWithBearerToken)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
-  - **IAM action:**  [bedrock:CreateAutomatedReasoningPolicyTestCase](#list_bedrock-action-CreateAutomatedReasoningPolicyTestCase)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [bedrock:CreateAutomatedReasoningPolicyTestCase](#list_bedrock-action-CreateAutomatedReasoningPolicyTestCase)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
 
 - **   CreateAutomatedReasoningPolicyVersion  **
   - **SDK client:** bedrock
@@ -512,8 +514,10 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   ListAutomatedReasoningPolicyTestResults  **
   - **SDK client:** bedrock
-  - **IAM action:**  [bedrock:CallWithBearerToken](#list_bedrock-action-CallWithBearerToken)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
-  - **IAM action:**  [bedrock:ListAutomatedReasoningPolicyTestResults](#list_bedrock-action-ListAutomatedReasoningPolicyTestResults)  / **Condition key:**  / **Possible value(s):**  / **Access level:** List
+  - **IAM action:**  [bedrock:ListAutomatedReasoningPolicyTestResults](#list_bedrock-action-ListAutomatedReasoningPolicyTestResults)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
 
 - **   ListCustomModelDeployments  **
   - **SDK client:** bedrock
@@ -708,7 +712,6 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   StartAutomatedReasoningPolicyTestWorkflow  **
   - **SDK client:** bedrock
-  - **IAM action:**  [bedrock:CallWithBearerToken](#list_bedrock-action-CallWithBearerToken)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [bedrock:InvokeAutomatedReasoningPolicy](#list_bedrock-action-InvokeAutomatedReasoningPolicy)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Read
   - **IAM action:**  [bedrock:StartAutomatedReasoningPolicyTestWorkflow](#list_bedrock-action-StartAutomatedReasoningPolicyTestWorkflow)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 

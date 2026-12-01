@@ -3,12 +3,11 @@ source_url: https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practi
 ---
 
 # Develop reusable patterns
-<a name="reusable-patterns-best-practices"></a>
 
-Software design patterns are reusable solutions to common problems in software development. They act as a guide or paradigm to help software engineers create products that follow best practices. This section provides an overview of two reusable patterns that you can use in your AWS CDK codebase: the Abstract Factory pattern and the Chain of Responsibility pattern. You can use each pattern as a blueprint and customize it for the particular design problem in your code. For more information on design patterns, see [Design Patterns](https://refactoring.guru/design-patterns) in the Refactoring.Guru documentation.
+Software design patterns are reusable solutions to common problems in software development. They act as a guide or paradigm to help software engineers create products that follow best practices. This section provides an overview of two reusable patterns that you can use in your AWS CDK codebase (see [What is the AWS CDK?](https://docs.aws.amazon.com/cdk/v2/guide/)): the Abstract Factory pattern and the Chain of Responsibility pattern. You can use each pattern as a blueprint and customize it for the particular design problem in your code. For more information on design patterns, see [Design Patterns](https://refactoring.guru/design-patterns) in the Refactoring.Guru documentation.
 
 ## Abstract Factory
-<a name="abstract-factory.776a8889-7abe-5013-9cc0-1d2c268e464f"></a>
+<a name="abstract-factory.59ea556a-175e-5519-a704-1be3ce70f21e"></a>
 
 The Abstract Factory pattern provides interfaces for creating families of related or dependent objects without specifying their concrete classes. This pattern applies to the following use cases:
 + When the client is independent of how you create and compose the objects in the system
@@ -17,7 +16,7 @@ The Abstract Factory pattern provides interfaces for creating families of relate
 
 For more information about the Abstract Factory pattern, see [Abstract Factory in TypeScript](https://refactoring.guru/design-patterns/abstract-factory/typescript/example) in the Refactoring.Guru documentation.
 
-The following code example shows how the Abstract Factory pattern can be used to build an Amazon Elastic Block Store (Amazon EBS) storage factory.
+The following code example shows how to use the Abstract Factory pattern to build an Amazon Elastic Block Store (Amazon EBS) storage factory.
 
 ```
 abstract class EBSStorage {
@@ -47,7 +46,7 @@ ebs.createEbs();
 ```
 
 ## Chain of Responsibility
-<a name="chain-of-responsibility.a2d1b771-e9d7-57c2-9282-7614c6999771"></a>
+<a name="chain-of-responsibility.6434a52f-f0da-5857-baf7-17c7b8d15961"></a>
 
 Chain of Responsibility is a behavioral design pattern that enables you to pass a request along the chain of potential handlers until one of them handles the request. The Chain of Responsibility pattern applies to the following use cases:
 + When multiple objects, determined at runtime, are candidates to handle a request
@@ -56,7 +55,7 @@ Chain of Responsibility is a behavioral design pattern that enables you to pass 
 
 For more information about the Chain of Responsibility pattern, see [Chain of Responsibility in TypeScript](https://refactoring.guru/design-patterns/chain-of-responsibility/typescript/example) in the Refactoring.Guru documentation.
 
-The following code shows an example of how the Chain of Responsibility pattern is used to build a series of actions that are required for completing the task.
+The following code example shows how to use the Chain of Responsibility pattern to build a series of actions that complete a task.
 
 ```
 interface Handler {

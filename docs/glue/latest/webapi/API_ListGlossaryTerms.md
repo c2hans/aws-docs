@@ -27,12 +27,14 @@ The request accepts the following data in JSON format.
  ** [GlossaryIdentifier](#API_ListGlossaryTerms_RequestSyntax) **   <a name="Glue-ListGlossaryTerms-request-GlossaryIdentifier"></a>
 The unique identifier of the glossary whose terms to list.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 Required: Yes
 
  ** [MaxResults](#API_ListGlossaryTerms_RequestSyntax) **   <a name="Glue-ListGlossaryTerms-request-MaxResults"></a>
 The maximum number of results to return in the response.
 Type: Integer
-Valid Range: Minimum value of 1. Maximum value of 1000.
+Valid Range: Minimum value of 1. Maximum value of 100.
 Required: No
 
  ** [NextToken](#API_ListGlossaryTerms_RequestSyntax) **   <a name="Glue-ListGlossaryTerms-request-NextToken"></a>
@@ -47,9 +49,11 @@ Required: No
 {
    "Items": [
       {
+         "CreatedAt": number,
          "Id": "string",
          "Name": "string",
-         "ShortDescription": "string"
+         "ShortDescription": "string",
+         "UpdatedAt": number
       }
    ],
    "NextToken": "string"

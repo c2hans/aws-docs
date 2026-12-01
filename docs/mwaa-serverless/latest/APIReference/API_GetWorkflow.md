@@ -61,6 +61,11 @@ Required: No
          "string" : "string"
       }
    },
+   "IdentityContextStatus": {
+      "ExpiresAt": "string",
+      "Reason": "string",
+      "Status": "string"
+   },
    "LoggingConfiguration": {
       "LogGroupName": "string"
    },
@@ -69,6 +74,9 @@ Required: No
    "NetworkConfiguration": {
       "SecurityGroupIds": [ "string" ],
       "SubnetIds": [ "string" ]
+   },
+   "OnBehalfOf": {
+      "Subject": "string"
    },
    "RoleArn": "string",
    "ScheduleConfiguration": {
@@ -124,6 +132,10 @@ Type: Integer
 The environment variables that tasks in the workflow use during execution.
 Type: [Environment](API_Environment.md) object
 
+ ** [IdentityContextStatus](#API_GetWorkflow_ResponseSyntax) **   <a name="mwaaserverless-GetWorkflow-response-IdentityContextStatus"></a>
+The status of the identity context that scheduled runs of the workflow carry. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has `OnBehalfOf` set to `ORIGIN_IDENTITY`.
+Type: [IdentityContextStatus](API_IdentityContextStatus.md) object
+
  ** [LoggingConfiguration](#API_GetWorkflow_ResponseSyntax) **   <a name="mwaaserverless-GetWorkflow-response-LoggingConfiguration"></a>
 The logging configuration for the workflow.
 Type: [LoggingConfiguration](API_LoggingConfiguration.md) object
@@ -141,6 +153,10 @@ Pattern: `[a-zA-Z0-9]+[a-zA-Z0-9\.\-_]*`
  ** [NetworkConfiguration](#API_GetWorkflow_ResponseSyntax) **   <a name="mwaaserverless-GetWorkflow-response-NetworkConfiguration"></a>
 The network configuration for the workflow execution environment.
 Type: [NetworkConfiguration](API_NetworkConfiguration.md) object
+
+ ** [OnBehalfOf](#API_GetWorkflow_ResponseSyntax) **   <a name="mwaaserverless-GetWorkflow-response-OnBehalfOf"></a>
+Details about the identity context that scheduled runs of the workflow carry in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only when the workflow has `OnBehalfOf` set to `ORIGIN_IDENTITY`.
+Type: [OnBehalfOfDetails](API_OnBehalfOfDetails.md) object
 
  ** [RoleArn](#API_GetWorkflow_ResponseSyntax) **   <a name="mwaaserverless-GetWorkflow-response-RoleArn"></a>
 The Amazon Resource Name (ARN) of the IAM role used for workflow execution.

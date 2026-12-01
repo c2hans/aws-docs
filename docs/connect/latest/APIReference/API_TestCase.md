@@ -63,6 +63,11 @@ Type: String
 Valid Values: `PUBLISHED | SAVED`
 Required: No
 
+ ** SyntheticCustomerConfiguration **   <a name="connect-Type-TestCase-SyntheticCustomerConfiguration"></a>
+The configuration of the AI-driven synthetic customer that you use to simulate the customer side of the test.
+Type: [SyntheticCustomerConfiguration](API_SyntheticCustomerConfiguration.md) object
+Required: No
+
  ** Tags **   <a name="connect-Type-TestCase-Tags"></a>
 The tags used to organize, track, or control access for this resource.
 Type: String to string map

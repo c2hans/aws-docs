@@ -15,6 +15,11 @@ Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
 Required: Yes
 
+ ** ParticipantSelection **   <a name="connect-Type-SubmitAutoEvaluationActionDefinition-ParticipantSelection"></a>
+The automated participants in the contact to evaluate. Amazon Connect submits one evaluation for each selected participant. This field is required when `TriggerEventSource` is `OnAIAgentLogAvailable`, and is not supported for any other event source.
+Type: [AutoEvaluationParticipantSelection](API_AutoEvaluationParticipantSelection.md) object
+Required: No
+
 ## See Also
 <a name="API_SubmitAutoEvaluationActionDefinition_SeeAlso"></a>
 

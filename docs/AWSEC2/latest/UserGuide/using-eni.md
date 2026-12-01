@@ -167,3 +167,4 @@ The following instance types support multiple network cards. For information abo
 | u7in-24tb.224xlarge | 2 |
 | u7in-32tb.224xlarge | 2 |
 | u7inh-32tb.480xlarge | 2 |
+| u8inh-48tb.516xlarge | 3 |

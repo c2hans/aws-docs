@@ -66,7 +66,7 @@ The identifier of the bundle for the WorkSpace.
 The identifier of the Directory Service directory for the WorkSpace.
 *Required*: Yes
 *Type*: String
-*Pattern*: `^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)`
+*Pattern*: `^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))`
 *Minimum*: `10`
 *Maximum*: `65`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)

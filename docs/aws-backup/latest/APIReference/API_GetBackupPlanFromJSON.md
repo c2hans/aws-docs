@@ -77,6 +77,11 @@ Content-type: application/json
                "MoveToColdStorageAfterDays": number,
                "OptInToArchiveForSupportedResources": boolean
             },
+            "LocalBackupConfiguration": {
+               "BackupToLocalVaultOnly": boolean,
+               "DeleteAfterDays": number,
+               "DeleteAfterNextBackup": boolean
+            },
             "RecoveryPointTags": {
                "string" : "string"
             },

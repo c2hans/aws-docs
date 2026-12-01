@@ -34,7 +34,7 @@ Required: Yes
 The directory identifier of the WorkSpace for which you want to delete client branding.
 Type: String
 Length Constraints: Minimum length of 10. Maximum length of 65.
-Pattern: `^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)`
+Pattern: `^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))`
 Required: Yes
 
 ## Response Elements
@@ -63,6 +63,8 @@ The resource could not be found.
 The resource could not be found.
  ** ResourceId **
 The ID of the resource that could not be found.
+ ** ResourceType **
+The type of the resource that wasn't found. This field is present only when known.
 HTTP Status Code: 400
 
 ## See Also

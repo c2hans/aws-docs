@@ -27,7 +27,7 @@ Creates the specified tags for the specified WorkSpaces resource.
 The request accepts the following data in JSON format.
 
  ** [ResourceId](#API_CreateTags_RequestSyntax) **   <a name="WorkSpaces-CreateTags-request-ResourceId"></a>
-The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, and connection aliases.
+The identifier of the WorkSpaces resource. The supported resource types are WorkSpaces, registered directories, images, custom bundles, IP access control groups, connection aliases, agentic persona configurations, agentic contexts (Markdown content files for agents), WorkSpace-enforced policies, and agent-enforced policies.
 Type: String
 Length Constraints: Minimum length of 1.
 Required: Yes
@@ -65,6 +65,8 @@ The resource could not be found.
 The resource could not be found.
  ** ResourceId **
 The ID of the resource that could not be found.
+ ** ResourceType **
+The type of the resource that wasn't found. This field is present only when known.
 HTTP Status Code: 400
 
 ## See Also

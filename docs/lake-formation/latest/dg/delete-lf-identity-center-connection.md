@@ -24,7 +24,7 @@ source_url: https://docs.aws.amazon.com/lake-formation/latest/dg/delete-lf-ident
 
 You can delete IAM Identity Center integration by running the following AWS CLI command.
 
-```
+```bash
  aws lakeformation delete-lake-formation-identity-center-configuration \
      --catalog-id {{<123456789012>}}
 ```

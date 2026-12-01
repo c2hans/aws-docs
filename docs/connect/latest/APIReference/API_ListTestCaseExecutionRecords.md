@@ -61,6 +61,7 @@ Content-type: application/json
       {
          "ObservationId": "string",
          "Record": "string",
+         "RecordType": "string",
          "Status": "string",
          "Timestamp": number
       }

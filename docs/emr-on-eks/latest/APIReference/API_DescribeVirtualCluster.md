@@ -45,6 +45,7 @@ Content-type: application/json
          "type": "string"
       },
       "createdAt": "string",
+      "failureReason": "string",
       "id": "string",
       "name": "string",
       "schedulerConfiguration": {
@@ -58,6 +59,7 @@ Content-type: application/json
       "securityConfigurationId": "string",
       "sessionEnabled": boolean,
       "state": "string",
+      "stateDetails": "string",
       "tags": {
          "string" : "string"
       }

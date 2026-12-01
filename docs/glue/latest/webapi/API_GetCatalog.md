@@ -86,7 +86,34 @@ Required: Yes
       "FederatedCatalog": {
          "ConnectionName": "string",
          "ConnectionType": "string",
-         "Identifier": "string"
+         "Identifier": "string",
+         "SyncConfiguration": {
+            "AssetsSyncConfiguration": {
+               "ManagedCrawlerDetails": {
+                  "CrawlerArn": "string",
+                  "Error": {
+                     "ErrorCode": "string",
+                     "ErrorMessage": "string"
+                  },
+                  "Status": "string"
+               },
+               "RefreshIntervalMinutes": number,
+               "Status": "string"
+            },
+            "LineageSyncConfiguration": {
+               "ManagedCrawlerDetails": {
+                  "CrawlerArn": "string",
+                  "Error": {
+                     "ErrorCode": "string",
+                     "ErrorMessage": "string"
+                  },
+                  "Status": "string"
+               },
+               "RefreshIntervalMinutes": number,
+               "Status": "string"
+            },
+            "RoleArn": "string"
+         }
       },
       "Name": "string",
       "Parameters": {

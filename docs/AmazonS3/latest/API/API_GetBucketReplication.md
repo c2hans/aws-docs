@@ -73,6 +73,9 @@ HTTP/1.1 200
          <Bucket>string</Bucket>
          <EncryptionConfiguration>
             <ReplicaKmsKeyID>string</ReplicaKmsKeyID>
+            <UseSourceMultiRegionKey>
+               <Status>string</Status>
+            </UseSourceMultiRegionKey>
          </EncryptionConfiguration>
          <Metrics>
             <EventThreshold>
@@ -93,6 +96,22 @@ HTTP/1.1 200
       </ExistingObjectReplication>
       <Filter>
          <And>
+            <Not>
+               <Or>
+                  <Prefix>string</Prefix>
+                  ...
+                  <Tag>
+                     <Key>string</Key>
+                     <Value>string</Value>
+                  </Tag>
+                  ...
+               </Or>
+               <Prefix>string</Prefix>
+               <Tag>
+                  <Key>string</Key>
+                  <Value>string</Value>
+               </Tag>
+            </Not>
             <Prefix>string</Prefix>
             <Tag>
                <Key>string</Key>
@@ -100,6 +119,22 @@ HTTP/1.1 200
             </Tag>
             ...
          </And>
+         <Not>
+            <Or>
+               <Prefix>string</Prefix>
+               ...
+               <Tag>
+                  <Key>string</Key>
+                  <Value>string</Value>
+               </Tag>
+               ...
+            </Or>
+            <Prefix>string</Prefix>
+            <Tag>
+               <Key>string</Key>
+               <Value>string</Value>
+            </Tag>
+         </Not>
          <Prefix>string</Prefix>
          <Tag>
             <Key>string</Key>

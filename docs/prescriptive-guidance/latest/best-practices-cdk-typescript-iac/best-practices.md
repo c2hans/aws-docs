@@ -3,7 +3,6 @@ source_url: https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practi
 ---
 
 # Best practices
-<a name="best-practices"></a>
 
 This section provides an overview of the following best practices:
 + [Organize code for large-scale projects](organizing-code-best-practices.md)

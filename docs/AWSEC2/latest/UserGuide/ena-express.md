@@ -538,6 +538,7 @@ The following instance types support ENA Express.
 | u7in-24tb.224xlarge | x86\_64 |
 | u7in-32tb.224xlarge | x86\_64 |
 | u7inh-32tb.480xlarge | x86\_64 |
+| u8inh-48tb.516xlarge | x86\_64 |
 | x2idn.16xlarge | x86\_64 |
 | x2idn.24xlarge | x86\_64 |
 | x2idn.32xlarge | x86\_64 |

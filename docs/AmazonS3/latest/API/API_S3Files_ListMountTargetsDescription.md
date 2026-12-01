@@ -63,7 +63,7 @@ Required: No
  ** status **   <a name="AmazonS3-Type-S3Files_ListMountTargetsDescription-status"></a>
 The current status of the mount target.
 Type: String
-Valid Values: `available | creating | deleting | deleted | error | updating`
+Valid Values: `available | creating | deleting | deleted | error | updating | misconfigured`
 Required: No
 
  ** statusMessage **   <a name="AmazonS3-Type-S3Files_ListMountTargetsDescription-statusMessage"></a>

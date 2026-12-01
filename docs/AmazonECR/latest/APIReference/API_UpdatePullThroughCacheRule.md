@@ -14,7 +14,8 @@ Updates an existing pull through cache rule.
    "credentialArn": "{{string}}",
    "customRoleArn": "{{string}}",
    "ecrRepositoryPrefix": "{{string}}",
-   "registryId": "{{string}}"
+   "registryId": "{{string}}",
+   "upstreamRoleArn": "{{string}}"
 }
 ```
 
@@ -26,14 +27,15 @@ For information about the parameters that are common to all actions, see [Common
 The request accepts the following data in JSON format.
 
  ** [credentialArn](#API_UpdatePullThroughCacheRule_RequestSyntax) **   <a name="ECR-UpdatePullThroughCacheRule-request-credentialArn"></a>
-The Amazon Resource Name (ARN) of the AWS Secrets Manager secret that identifies the credentials to authenticate to the upstream registry.
+The Amazon Resource Name (ARN) of the AWS Secrets Manager secret that identifies the credentials to authenticate to the upstream registry. You can't use this parameter with the Amazon ECR Public Premium upstream registry.
 Type: String
 Length Constraints: Minimum length of 50. Maximum length of 612.
 Pattern: `^arn:aws(-\w+)*:secretsmanager:[a-zA-Z0-9-:]+:secret:ecr\-pullthroughcache\/[a-zA-Z0-9\/_+=.@-]+$`
 Required: No
 
  ** [customRoleArn](#API_UpdatePullThroughCacheRule_RequestSyntax) **   <a name="ECR-UpdatePullThroughCacheRule-request-customRoleArn"></a>
-Amazon Resource Name (ARN) of the IAM role to be assumed by Amazon ECR to authenticate to the ECR upstream registry. This role must be in the same account as the registry that you are configuring.
+The Amazon Resource Name (ARN) of the IAM role that Amazon ECR assumes to authenticate to the upstream registry. This role must be in the same account as the registry that you are configuring.
+For an Amazon ECR Public Premium upstream registry, specify this role together with `upstreamRoleArn`. If you specify neither role, Amazon ECR uses its service-linked role.
 Type: String
 Length Constraints: Maximum length of 2048.
 Required: No
@@ -51,6 +53,12 @@ Type: String
 Pattern: `[0-9]{12}`
 Required: No
 
+ ** [upstreamRoleArn](#API_UpdatePullThroughCacheRule_RequestSyntax) **   <a name="ECR-UpdatePullThroughCacheRule-request-upstreamRoleArn"></a>
+The Amazon Resource Name (ARN) of the IAM role in the `aws` partition that Amazon ECR assumes through `customRoleArn` to authenticate to the Amazon ECR Public Premium upstream registry. You can use this parameter only for the Amazon ECR Public Premium upstream registry, and it requires `customRoleArn`. If you omit both `customRoleArn` and `upstreamRoleArn`, Amazon ECR uses its service-linked role.
+Type: String
+Length Constraints: Maximum length of 2048.
+Required: No
+
 ## Response Syntax
 <a name="API_UpdatePullThroughCacheRule_ResponseSyntax"></a>
 
@@ -61,7 +69,8 @@ Required: No
    "ecrRepositoryPrefix": "string",
    "registryId": "string",
    "updatedAt": number,
-   "upstreamRepositoryPrefix": "string"
+   "upstreamRepositoryPrefix": "string",
+   "upstreamRoleArn": "string"
 }
 ```
 
@@ -103,6 +112,11 @@ The upstream repository prefix associated with the pull through cache rule.
 Type: String
 Length Constraints: Minimum length of 2. Maximum length of 30.
 Pattern: `^([a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*\/?|ROOT)$`
+
+ ** [upstreamRoleArn](#API_UpdatePullThroughCacheRule_ResponseSyntax) **   <a name="ECR-UpdatePullThroughCacheRule-response-upstreamRoleArn"></a>
+The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.
+Type: String
+Length Constraints: Maximum length of 2048.
 
 ## Errors
 <a name="API_UpdatePullThroughCacheRule_Errors"></a>

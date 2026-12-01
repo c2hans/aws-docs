@@ -66,6 +66,7 @@ The following data is returned in JSON format by the service.
 The identifier of the form type.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
+Pattern: `^(?![\.:])([\w.]+(::))?[A-Z]\w*$`
 
  ** [Name](#API_PutFormType_ResponseSyntax) **   <a name="Glue-PutFormType-response-Name"></a>
 The name of the form type.

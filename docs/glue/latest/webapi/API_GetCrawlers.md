@@ -129,6 +129,11 @@ Required: No
                   "Path": "string"
                }
             ],
+            "LineageTargets": [
+               {
+                  "ConnectionName": "string"
+               }
+            ],
             "MongoDBTargets": [
                {
                   "ConnectionName": "string",

@@ -38,6 +38,7 @@ HTTP/1.1 200
 Content-type: application/json
 
 {
+   "ApplianceArn": "string",
    "BackupVaultArn": "string",
    "BackupVaultName": "string",
    "CreationDate": number,
@@ -70,6 +71,10 @@ Content-type: application/json
 If the action is successful, the service sends back an HTTP 200 response.
 
 The following data is returned in JSON format by the service.
+
+ ** [ApplianceArn](#API_DescribeBackupVault_ResponseSyntax) **   <a name="Backup-DescribeBackupVault-response-ApplianceArn"></a>
+The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is associated with. This value is returned only for local backup vaults.
+Type: String
 
  ** [BackupVaultArn](#API_DescribeBackupVault_ResponseSyntax) **   <a name="Backup-DescribeBackupVault-response-BackupVaultArn"></a>
 An Amazon Resource Name (ARN) that uniquely identifies a backup vault; for example, `arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault`.
@@ -145,7 +150,7 @@ Valid Values: `CREATING | AVAILABLE | FAILED`
  ** [VaultType](#API_DescribeBackupVault_ResponseSyntax) **   <a name="Backup-DescribeBackupVault-response-VaultType"></a>
 The type of vault described.
 Type: String
-Valid Values: `BACKUP_VAULT | LOGICALLY_AIR_GAPPED_BACKUP_VAULT | RESTORE_ACCESS_BACKUP_VAULT`
+Valid Values: `BACKUP_VAULT | LOGICALLY_AIR_GAPPED_BACKUP_VAULT | RESTORE_ACCESS_BACKUP_VAULT | LOCAL_BACKUP_VAULT`
 
 ## Errors
 <a name="API_DescribeBackupVault_Errors"></a>

@@ -12,17 +12,20 @@ A full iterable form item with its forms.
  ** Attachments **   <a name="Glue-Type-IterableFormItem-Attachments"></a>
 Additional attachments on the item for more context, keyed by attachment name.
 Type: String to [AssetFormEntry](API_AssetFormEntry.md) object map
+Key Length Constraints: Minimum length of 1. Maximum length of 128.
 Required: No
 
  ** Forms **   <a name="Glue-Type-IterableFormItem-Forms"></a>
 The forms on the item, keyed by form name.
 Type: String to [AssetFormEntry](API_AssetFormEntry.md) object map
+Key Length Constraints: Minimum length of 1. Maximum length of 128.
 Required: No
 
  ** GlossaryTerms **   <a name="Glue-Type-IterableFormItem-GlossaryTerms"></a>
 The identifiers of the glossary terms associated with the item.
 Type: Array of strings
-Array Members: Minimum number of 1 item. Maximum number of 10 items.
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 Required: No
 
  ** ItemId **   <a name="Glue-Type-IterableFormItem-ItemId"></a>

@@ -12,7 +12,7 @@ Permissions granted to a principal.
  ** Permissions **   <a name="lakeformation-Type-PrincipalPermissions-Permissions"></a>
 The permissions that are granted to the principal.
 Type: Array of strings
-Valid Values: `ALL | SELECT | ALTER | DROP | DELETE | INSERT | DESCRIBE | CREATE_DATABASE | CREATE_TABLE | DATA_LOCATION_ACCESS | CREATE_LF_TAG | ASSOCIATE | GRANT_WITH_LF_TAG_EXPRESSION | CREATE_LF_TAG_EXPRESSION | CREATE_CATALOG | SUPER_USER`
+Valid Values: `ALL | SELECT | ALTER | DROP | DELETE | INSERT | DESCRIBE | CREATE_DATABASE | CREATE_TABLE | DATA_LOCATION_ACCESS | CREATE_LF_TAG | ASSOCIATE | GRANT_WITH_LF_TAG_EXPRESSION | CREATE_LF_TAG_EXPRESSION | CREATE_CATALOG | SUPER_USER | EXECUTE`
 Required: No
 
  ** Principal **   <a name="lakeformation-Type-PrincipalPermissions-Principal"></a>

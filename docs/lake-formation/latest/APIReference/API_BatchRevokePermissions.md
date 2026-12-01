@@ -27,6 +27,10 @@ Content-type: application/json
             "DataLakePrincipalIdentifier": "{{string}}"
          },
          "Resource": {
+            "AnyResource": {
+               "CatalogId": "{{string}}",
+               "ResourceType": "{{string}}"
+            },
             "Catalog": {
                "Id": "{{string}}"
             },
@@ -83,6 +87,13 @@ Content-type: application/json
                },
                "DatabaseName": "{{string}}",
                "Name": "{{string}}"
+            },
+            "UserDefinedFunction": {
+               "CatalogId": "{{string}}",
+               "DatabaseName": "{{string}}",
+               "Name": "{{string}}",
+               "UserDefinedFunctionWildcard": {
+               }
             }
          }
       }
@@ -137,6 +148,10 @@ Content-type: application/json
                "DataLakePrincipalIdentifier": "string"
             },
             "Resource": {
+               "AnyResource": {
+                  "CatalogId": "string",
+                  "ResourceType": "string"
+               },
                "Catalog": {
                   "Id": "string"
                },
@@ -193,6 +208,13 @@ Content-type: application/json
                   },
                   "DatabaseName": "string",
                   "Name": "string"
+               },
+               "UserDefinedFunction": {
+                  "CatalogId": "string",
+                  "DatabaseName": "string",
+                  "Name": "string",
+                  "UserDefinedFunctionWildcard": {
+                  }
                }
             }
          }

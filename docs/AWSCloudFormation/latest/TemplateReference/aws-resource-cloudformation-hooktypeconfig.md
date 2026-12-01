@@ -109,6 +109,7 @@ The Amazon Resource Number (ARN) of the activated Hook type configuration in thi
 **Topics**
 + [Specifying the configuration of a Hook using TypeName](#aws-resource-cloudformation-hooktypeconfig--examples--Specifying_the_configuration_of_a_Hook_using_TypeName)
 + [Specifying the configuration of a Hook using TypeArn](#aws-resource-cloudformation-hooktypeconfig--examples--Specifying_the_configuration_of_a_Hook_using_TypeArn)
++ [Enable an AWS-managed proactive control in FAIL mode](#aws-resource-cloudformation-hooktypeconfig--examples--Enable_an_-managed_proactive_control_in_FAIL_mode)
 
 ### Specifying the configuration of a Hook using TypeName
 <a name="aws-resource-cloudformation-hooktypeconfig--examples--Specifying_the_configuration_of_a_Hook_using_TypeName"></a>
@@ -180,4 +181,38 @@ Resources:
     Properties:
       TypeArn: arn:aws:cloudformation:us-west-2:123456789012:type/hook/My-Sample-Hook
       Configuration: '{"CloudFormationConfiguration":{"HookConfiguration":{"HookInvocationStatus":"ENABLED","FailureMode":"WARN","Properties":{"limitSize": "1","encryptionAlgorithm": "aws:kms"}}}}'
+```
+
+### Enable an AWS-managed proactive control in FAIL mode
+<a name="aws-resource-cloudformation-hooktypeconfig--examples--Enable_an_-managed_proactive_control_in_FAIL_mode"></a>
+
+The following example enables the `AWS::Controls::IAMRoleInUseRemoved`AWS-managed proactive control in `FAIL` mode.
+
+#### JSON
+<a name="aws-resource-cloudformation-hooktypeconfig--examples--Enable_an_-managed_proactive_control_in_FAIL_mode--json"></a>
+
+```json
+{
+    "Resources": {
+        "IAMRoleInUseRemovedConfig": {
+            "Type": "AWS::CloudFormation::HookTypeConfig",
+            "Properties": {
+                "TypeName": "AWS::Controls::IAMRoleInUseRemoved",
+                "Configuration": "{\"CloudFormationConfiguration\":{\"HookConfiguration\":{\"HookInvocationStatus\":\"ENABLED\",\"FailureMode\":\"FAIL\"}}}"
+            }
+        }
+    }
+}
+```
+
+#### YAML
+<a name="aws-resource-cloudformation-hooktypeconfig--examples--Enable_an_-managed_proactive_control_in_FAIL_mode--yaml"></a>
+
+```yaml
+Resources:
+  IAMRoleInUseRemovedConfig:
+    Type: AWS::CloudFormation::HookTypeConfig
+    Properties:
+      TypeName: AWS::Controls::IAMRoleInUseRemoved
+      Configuration: '{"CloudFormationConfiguration":{"HookConfiguration":{"HookInvocationStatus":"ENABLED","FailureMode":"FAIL"}}}'
 ```

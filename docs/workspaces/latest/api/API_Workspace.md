@@ -29,7 +29,7 @@ Required: No
 The identifier of the Directory Service directory for the WorkSpace.
 Type: String
 Length Constraints: Minimum length of 10. Maximum length of 65.
-Pattern: `^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)`
+Pattern: `^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))`
 Required: No
 
  ** ErrorCode **   <a name="WorkSpaces-Type-Workspace-ErrorCode"></a>
@@ -118,6 +118,12 @@ Required: No
  ** VolumeEncryptionKey **   <a name="WorkSpaces-Type-Workspace-VolumeEncryptionKey"></a>
 The ARN of the symmetric AWS KMS key used to encrypt data stored on your WorkSpace. Amazon WorkSpaces does not support asymmetric KMS keys.
 Type: String
+Required: No
+
+ ** WorkspaceCategory **   <a name="WorkSpaces-Type-Workspace-WorkspaceCategory"></a>
+The category of the WorkSpace: `PERSONAL` or `AGENTIC`.
+Type: String
+Valid Values: `PERSONAL | AGENTIC`
 Required: No
 
  ** WorkspaceId **   <a name="WorkSpaces-Type-Workspace-WorkspaceId"></a>

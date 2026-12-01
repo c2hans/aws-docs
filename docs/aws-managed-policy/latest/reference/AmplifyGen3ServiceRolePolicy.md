@@ -17,13 +17,13 @@ You can attach `AmplifyGen3ServiceRolePolicy` to your users, groups, and roles.
 <a name="AmplifyGen3ServiceRolePolicy-details"></a>
 + **Type**: Service role policy
 + **Creation time**: November 25, 2026, 18:57 UTC
-+ **Edited time:** November 25, 2026, 18:57 UTC
++ **Edited time:** November 27, 2026, 05:17 UTC
 + **ARN**: `arn:aws:iam::aws:policy/service-role/AmplifyGen3ServiceRolePolicy`
 
 ## Policy version
 <a name="AmplifyGen3ServiceRolePolicy-version"></a>
 
-**Policy version:** v1 (default)
+**Policy version:** v2 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request.
 
@@ -133,12 +133,111 @@ The policy's default version is the version that defines the permissions for the
       "Resource" : "arn:aws:amplifygen3:*:*:app/*/environment/*"
     },
     {
-      "Sid" : "IdcInstanceDiscovery",
+      "Sid" : "IdcDiscovery",
       "Effect" : "Allow",
       "Action" : [
-        "sso:ListInstances"
+        "sso:ListInstances",
+        "sso:DescribeInstance"
       ],
       "Resource" : "*"
+    },
+    {
+      "Sid" : "IdcApplicationProvisioning",
+      "Effect" : "Allow",
+      "Action" : [
+        "sso:CreateApplication"
+      ],
+      "Resource" : [
+        "arn:aws:sso::*:application/*",
+        "arn:aws:sso:::instance/*",
+        "arn:aws:sso::aws:applicationProvider/amplifygen3"
+      ],
+      "Condition" : {
+        "StringEquals" : {
+          "aws:RequestTag/ManagedByAmplifyGen3" : "true"
+        },
+        "ForAllValues:StringEquals" : {
+          "aws:TagKeys" : [
+            "ManagedByAmplifyGen3"
+          ]
+        }
+      }
+    },
+    {
+      "Sid" : "IdcApplicationTagOnCreate",
+      "Effect" : "Allow",
+      "Action" : [
+        "sso:TagResource"
+      ],
+      "Resource" : [
+        "arn:aws:sso:::instance/*",
+        "arn:aws:sso::aws:applicationProvider/amplifygen3"
+      ],
+      "Condition" : {
+        "StringEquals" : {
+          "aws:RequestTag/ManagedByAmplifyGen3" : "true"
+        },
+        "ForAllValues:StringEquals" : {
+          "aws:TagKeys" : [
+            "ManagedByAmplifyGen3"
+          ]
+        }
+      }
+    },
+    {
+      "Sid" : "IdcApplicationTagManagement",
+      "Effect" : "Allow",
+      "Action" : [
+        "sso:TagResource"
+      ],
+      "Resource" : "arn:aws:sso::*:application/*",
+      "Condition" : {
+        "StringEquals" : {
+          "aws:RequestTag/ManagedByAmplifyGen3" : "true",
+          "aws:ResourceTag/ManagedByAmplifyGen3" : "true"
+        },
+        "ForAllValues:StringEquals" : {
+          "aws:TagKeys" : [
+            "ManagedByAmplifyGen3"
+          ]
+        }
+      }
+    },
+    {
+      "Sid" : "IdcApplicationConfigurationSameAccount",
+      "Effect" : "Allow",
+      "Action" : [
+        "sso:PutApplicationAssignmentConfiguration",
+        "sso:PutApplicationGrant",
+        "sso:PutApplicationAuthenticationMethod",
+        "sso:CreateApplicationAssignment",
+        "sso:DeleteApplication"
+      ],
+      "Resource" : "arn:aws:sso::*:application/*",
+      "Condition" : {
+        "StringEquals" : {
+          "aws:ResourceAccount" : "${aws:PrincipalAccount}",
+          "aws:ResourceTag/ManagedByAmplifyGen3" : "true"
+        }
+      }
+    },
+    {
+      "Sid" : "IdcApplicationConfigurationSameOrganization",
+      "Effect" : "Allow",
+      "Action" : [
+        "sso:PutApplicationAssignmentConfiguration",
+        "sso:PutApplicationGrant",
+        "sso:PutApplicationAuthenticationMethod",
+        "sso:CreateApplicationAssignment",
+        "sso:DeleteApplication"
+      ],
+      "Resource" : "arn:aws:sso::*:application/*",
+      "Condition" : {
+        "StringEquals" : {
+          "aws:ResourceOrgID" : "${aws:PrincipalOrgID}",
+          "aws:ResourceTag/ManagedByAmplifyGen3" : "true"
+        }
+      }
     },
     {
       "Sid" : "IdcAdminGroupResolution",
@@ -146,7 +245,10 @@ The policy's default version is the version that defines the permissions for the
       "Action" : [
         "identitystore:GetGroupId"
       ],
-      "Resource" : "arn:aws:identitystore::*:identitystore/*"
+      "Resource" : [
+        "arn:aws:identitystore::*:identitystore/*",
+        "arn:aws:identitystore:::group/*"
+      ]
     },
     {
       "Sid" : "Route53HostedZoneDiscoveryAndCreation",

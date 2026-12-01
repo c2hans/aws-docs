@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/reference-architecture-diagrams/latest/aerospace/video-stream-cloud-satellite-internet.html
 ---
 
-# Video Stream from Cloud to Satellite and Internet
+# Video stream from cloud to satellite and internet
 
 Publication date: **March 28, 2023 ([Diagram history](diagram-history.md))**
 

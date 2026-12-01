@@ -20,6 +20,17 @@ The details of the executed record.
 Type: String
 Required: No
 
+ ** RecordType **   <a name="connect-Type-ExecutionRecord-RecordType"></a>
+The type of the execution record. Valid values:
++  `INITIATION` - The test case execution was requested. If the execution couldn't start, the record includes an error message.
++  `EXECUTION_START` - The test case execution started.
++  `OBSERVATION` - An observation in the test case was evaluated.
++  `MESSAGE` - A message was exchanged during the test, such as a turn between the synthetic customer and your flow.
++  `COMPLETION` - The test case execution ended. This includes executions that passed, failed, timed out, or were stopped. The record includes the final status.
+Type: String
+Valid Values: `INITIATION | EXECUTION_START | OBSERVATION | COMPLETION | MESSAGE`
+Required: No
+
  ** Status **   <a name="connect-Type-ExecutionRecord-Status"></a>
 The status of the action execution.
 Type: String

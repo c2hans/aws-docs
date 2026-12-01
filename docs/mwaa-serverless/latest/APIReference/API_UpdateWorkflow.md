@@ -31,6 +31,7 @@ Updates an existing workflow with new configuration settings. This operation all
       "SecurityGroupIds": [ "{{string}}" ],
       "SubnetIds": [ "{{string}}" ]
    },
+   "OnBehalfOf": "{{string}}",
    "RoleArn": "{{string}}",
    "TriggerMode": "{{string}}",
    "WorkflowArn": "{{string}}"
@@ -81,6 +82,15 @@ Required: No
  ** [NetworkConfiguration](#API_UpdateWorkflow_RequestSyntax) **   <a name="mwaaserverless-UpdateWorkflow-request-NetworkConfiguration"></a>
 Updated network configuration for the workflow execution environment.
 Type: [NetworkConfiguration](API_NetworkConfiguration.md) object
+Required: No
+
+ ** [OnBehalfOf](#API_UpdateWorkflow_RequestSyntax) **   <a name="mwaaserverless-UpdateWorkflow-request-OnBehalfOf"></a>
+Specifies whether scheduled runs of the new workflow version carry your identity context in addition to the execution role. Identity context is information about your user identity that AWS propagates with your credentials, for example when you sign in through IAM Identity Center. Specify one of the following values:
++  `EXECUTION_ROLE` – If you specify this value, scheduled runs use only the execution role that you specify in `RoleArn`.
++  `ORIGIN_IDENTITY` – If you specify this value, scheduled runs use the execution role that you specify in `RoleArn`, with your identity context attached. To use this value, the workflow definition must include a schedule. The credentials that you sign the request with must also include identity context.
+If you don't specify this parameter, the new workflow version uses `EXECUTION_ROLE`, and its scheduled runs no longer carry your identity context. To keep your identity context attached to scheduled runs, specify `ORIGIN_IDENTITY` again. Scheduled runs of the new version then carry the identity context from your update request.
+Type: String
+Valid Values: `EXECUTION_ROLE | ORIGIN_IDENTITY`
 Required: No
 
  ** [RoleArn](#API_UpdateWorkflow_RequestSyntax) **   <a name="mwaaserverless-UpdateWorkflow-request-RoleArn"></a>

@@ -26,7 +26,7 @@ For information about the parameters that are common to all actions, see [Common
 The request accepts the following data in JSON format.
 
  ** [force](#API_SetRepositoryPolicy_RequestSyntax) **   <a name="ecrpublic-SetRepositoryPolicy-request-force"></a>
-If the policy that you want to set on a repository policy would prevent you from setting another policy in the future, you must force the [SetRepositoryPolicy](API_SetRepositoryPolicy.md) operation. This prevents accidental repository lockouts.
+If the policy that you want to set on a repository policy would prevent you from setting another policy in the future, you must force the `SetRepositoryPolicy` operation. This prevents accidental repository lockouts.
 Type: Boolean
 Required: No
 
@@ -46,7 +46,7 @@ Required: No
 The name of the repository to receive the policy.
 Type: String
 Length Constraints: Minimum length of 2. Maximum length of 205.
-Pattern: `(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*`
+Pattern: `[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*`
 Required: Yes
 
 ## Response Syntax
@@ -81,7 +81,7 @@ Pattern: `[0-9]{12}`
 The repository name that's associated with the request.
 Type: String
 Length Constraints: Minimum length of 2. Maximum length of 205.
-Pattern: `(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*`
+Pattern: `[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*`
 
 ## Errors
 <a name="API_SetRepositoryPolicy_Errors"></a>
@@ -90,18 +90,26 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** InvalidParameterException **
 The specified parameter is invalid. Review the available parameters for the API request.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** RepositoryNotFoundException **
 The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on the correct registry.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** ServerException **
-These errors are usually caused by a server-side issue.
+These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact AWS Support.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 500
 
  ** UnsupportedCommandException **
-The action isn't supported in this Region.
+The action isn't supported in this Region. Check that the action is available in the AWS Region that you're using, and try again in a supported Region.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
 ## See Also

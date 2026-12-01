@@ -50,6 +50,11 @@ Resource types that can transition to cold storage are listed in the [Feature av
 Type: [Lifecycle](API_Lifecycle.md) object
 Required: No
 
+ ** LocalBackupConfiguration **   <a name="Backup-Type-BackupRule-LocalBackupConfiguration"></a>
+Contains the backup settings for resources that you register with a backup appliance. These settings apply only to registered resources, which always back up to the local backup vault of their appliance. For other resources, AWS Backup ignores this setting.
+Type: [LocalBackupConfiguration](API_LocalBackupConfiguration.md) object
+Required: No
+
  ** RecoveryPointTags **   <a name="Backup-Type-BackupRule-RecoveryPointTags"></a>
 The tags that are assigned to resources that are associated with this rule when restored from backup.
 Type: String to string map

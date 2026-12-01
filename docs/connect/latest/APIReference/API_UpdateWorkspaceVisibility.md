@@ -39,9 +39,9 @@ Required: Yes
 The request accepts the following data in JSON format.
 
  ** [Visibility](#API_UpdateWorkspaceVisibility_RequestSyntax) **   <a name="connect-UpdateWorkspaceVisibility-request-Visibility"></a>
-The visibility setting for the workspace. Valid values are: `ALL` (available to all users), `ASSIGNED` (available only to assigned users and routing profiles), and `NONE` (not visible to any users).
+The visibility setting for the workspace. Valid values are: `ALL` (available to all users), `ASSIGNED` (available only to assigned users and routing profiles), `PUBLIC` (available to end customers who sign in with a customer profile), and `NONE` (not visible to any users).
 Type: String
-Valid Values: `ALL | ASSIGNED | NONE`
+Valid Values: `ALL | ASSIGNED | PUBLIC | NONE`
 Required: Yes
 
 ## Response Syntax

@@ -14,6 +14,7 @@ Creates a repository in a public registry. For more information, see [Public rep
    "catalogData": {
       "aboutText": "{{string}}",
       "architectures": [ "{{string}}" ],
+      "categories": [ "{{string}}" ],
       "description": "{{string}}",
       "logoImageBlob": {{blob}},
       "operatingSystems": [ "{{string}}" ],
@@ -45,7 +46,7 @@ Required: No
 The name to use for the repository. This appears publicly in the Amazon ECR Public Gallery. The repository name can be specified on its own (for example `nginx-web-app`) or prepended with a namespace to group the repository into a category (for example `project-a/nginx-web-app`).
 Type: String
 Length Constraints: Minimum length of 2. Maximum length of 205.
-Pattern: `(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*`
+Pattern: `[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*`
 Required: Yes
 
  ** [tags](#API_CreateRepository_RequestSyntax) **   <a name="ecrpublic-CreateRepository-request-tags"></a>
@@ -62,6 +63,9 @@ Required: No
    "catalogData": {
       "aboutText": "string",
       "architectures": [ "string" ],
+      "artifactTypes": [ "string" ],
+      "badges": [ "string" ],
+      "categories": [ "string" ],
       "description": "string",
       "logoUrl": "string",
       "marketplaceCertified": boolean,
@@ -69,6 +73,12 @@ Required: No
       "usageText": "string"
    },
    "repository": {
+      "associatedRepositories": [
+         {
+            "repositoryName": "string",
+            "repositoryType": "string"
+         }
+      ],
       "createdAt": number,
       "registryId": "string",
       "repositoryArn": "string",
@@ -86,7 +96,7 @@ If the action is successful, the service sends back an HTTP 200 response.
 The following data is returned in JSON format by the service.
 
  ** [catalogData](#API_CreateRepository_ResponseSyntax) **   <a name="ecrpublic-CreateRepository-response-catalogData"></a>
-The catalog data for a repository. This data is publicly visible in the Amazon ECR Public Gallery.
+The catalog data for the repository that was created.
 Type: [RepositoryCatalogData](API_RepositoryCatalogData.md) object
 
  ** [repository](#API_CreateRepository_ResponseSyntax) **   <a name="ecrpublic-CreateRepository-response-repository"></a>
@@ -100,30 +110,44 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** InvalidParameterException **
 The specified parameter is invalid. Review the available parameters for the API request.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** InvalidTagParameterException **
 An invalid parameter has been specified. Tag keys can have a maximum character length of 128 characters, and tag values can have a maximum length of 256 characters.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** LimitExceededException **
 The operation didn't succeed because it would have exceeded a service limit for your account. For more information, see [Amazon ECR Public service quotas](https://docs.aws.amazon.com/AmazonECR/latest/public/public-service-quotas.html) in the Amazon Elastic Container Registry Public User Guide.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** RepositoryAlreadyExistsException **
-The specified repository already exists in the specified registry.
+The specified repository already exists in the specified registry. Choose a different repository name, or use the existing repository.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** ServerException **
-These errors are usually caused by a server-side issue.
+These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact AWS Support.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 500
 
  ** TooManyTagsException **
-The list of tags on the repository is over the limit. The maximum number of tags that can be applied to a repository is 50.
+The list of tags on the repository is over the limit. A repository can have up to 50 tags. Remove tags with `UntagResource`, or specify fewer tags, then try again.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** UnsupportedCommandException **
-The action isn't supported in this Region.
+The action isn't supported in this Region. Check that the action is available in the AWS Region that you're using, and try again in a supported Region.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
 ## See Also

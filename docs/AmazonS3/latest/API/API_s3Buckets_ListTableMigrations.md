@@ -24,7 +24,7 @@ GET /list-table-migrations?hasValidPlan={{hasValidPlan}}&maxResults={{maxResults
 The request uses the following URI parameters.
 
  ** [hasValidPlan](#API_s3Buckets_ListTableMigrations_RequestSyntax) **   <a name="AmazonS3-s3Buckets_ListTableMigrations-request-uri-hasValidPlan"></a>
-The `hasValidPlan` value to filter the list by. Migrations that are still planning aren't listed, whichever value you specify.
+The `hasValidPlan` value to filter the list by. Whichever value you specify, `ListTableMigrations` lists a migration only after planning records a result.
 
  ** [maxResults](#API_s3Buckets_ListTableMigrations_RequestSyntax) **   <a name="AmazonS3-s3Buckets_ListTableMigrations-request-uri-maxResults"></a>
 The maximum number of migrations to return, from 1 to 1,000. If you don't specify a value, the default is 100.

@@ -42,6 +42,9 @@ Required: Yes
 
 ```
 {
+   "OnBehalfOf": {
+      "Subject": "string"
+   },
    "OverrideParameters": {
       "string" : JSON value
    },
@@ -72,6 +75,10 @@ Required: Yes
 If the action is successful, the service sends back an HTTP 200 response.
 
 The following data is returned in JSON format by the service.
+
+ ** [OnBehalfOf](#API_GetWorkflowRun_ResponseSyntax) **   <a name="mwaaserverless-GetWorkflowRun-response-OnBehalfOf"></a>
+Details about the identity context that the workflow run carries in addition to the execution role. Amazon Managed Workflows for Apache Airflow Serverless returns this field only for runs that execute with identity context, such as scheduled runs of a workflow that has `OnBehalfOf` set to `ORIGIN_IDENTITY`. A run that you start with credentials that include identity context can also return this field, whatever the `OnBehalfOf` value of the workflow is.
+Type: [OnBehalfOfDetails](API_OnBehalfOfDetails.md) object
 
  ** [OverrideParameters](#API_GetWorkflowRun_ResponseSyntax) **   <a name="mwaaserverless-GetWorkflowRun-response-OverrideParameters"></a>
 Parameters that were overridden for this specific workflow run.

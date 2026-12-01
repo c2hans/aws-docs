@@ -178,7 +178,7 @@ Type: String
 Required: No
 
  ** VaultType **   <a name="Backup-Type-BackupJob-VaultType"></a>
-The type of backup vault where the recovery point is stored. Valid values are `BACKUP_VAULT` for standard backup vaults and `LOGICALLY_AIR_GAPPED_BACKUP_VAULT` for logically air-gapped vaults.
+The type of backup vault where the recovery point is stored. Valid values are `BACKUP_VAULT` for standard backup vaults, `LOGICALLY_AIR_GAPPED_BACKUP_VAULT` for logically air-gapped vaults, and `LOCAL_BACKUP_VAULT` for local backup vaults on a backup appliance.
 Type: String
 Required: No
 

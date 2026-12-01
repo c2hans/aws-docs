@@ -243,3 +243,8 @@ Example output:
 ```
 
 For a description of the fields in the response, see [GetHookResult](https://docs.aws.amazon.com/AWSCloudFormation/latest/APIReference/API_GetHookResult.html) in the *AWS CloudFormation API Reference*.
+
+## View findings from controls
+<a name="hooks-view-invocations-aws-managed"></a>
+
+Findings from these controls appear on the **Validation results** tab on the CloudFormation console and in `DescribeEvents` output. For more information, see [View findings from controls](aws-managed-proactive-controls-findings.md).

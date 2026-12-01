@@ -83,11 +83,11 @@ The user is not authorized to access a resource.
 HTTP Status Code: 400
 
  ** InternalServerException **
-Unexpected server error occured.
+An unexpected server error occurred. Retry your request.
 HTTP Status Code: 400
 
  ** ValidationException **
-You either haven't provided a `TargetAccountId` or are using the same value for `TargetAccountId` and `SourceAccountId`.
+Your request failed validation. Check the error message for the parameter that isn't valid.
 HTTP Status Code: 400
 
 ## See Also

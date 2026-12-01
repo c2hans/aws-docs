@@ -12,6 +12,8 @@ To use [Rule-based redaction for screen recordings](rule-based-redaction-screen-
 **Topics**
 + [Windows](#windows-client)
 + [Chrome OS](#chrome-os)
++ [System and network requirements for screen recording in Connect Customer](sr-system-req.md)
++ [Download the Connect Customer Client Application log files for troubleshooting](troubleshoot-sr.md)
 + [Release notes](release-notes.md)
 
 ## Windows

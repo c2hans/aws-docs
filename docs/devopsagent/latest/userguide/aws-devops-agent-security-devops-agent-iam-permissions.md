@@ -22,8 +22,11 @@ These actions control access to Agent Space configuration and management:
 + **aidevops:DisassociateService** – Allows users to remove an association from an Agent Space.
 + **aidevops:ValidateAwsAssociations** – Allows users to check that the AWS account associations of an Agent Space are configured correctly.
 + **aidevops:ListWebhooks** – Allows users to list the webhooks that belong to an association.
++ **aidevops:InitiateServiceRegistration** – Allows users to start the registration of a third-party service, such as GitHub. When you choose **Submit** to register the service, the console calls this action.
++ **aidevops:SearchServiceAccessibleResource** – Allows users to search the resources that a registered service can access, such as GitHub repositories. When you add repositories to an Agent Space, the console calls this action.
 
-**Resource-level permissions for association actions**
+### Resource-level permissions for association actions
+<a name="resource-level-permissions-for-association-actions"></a>
 
 Association actions authorize against the Agent Space, and some also authorize against the association itself. Use the request to determine which resources an action checks:
 + An action that targets one association, identified by an association ID in the request (for example, GetAssociation), authorizes against two resources: the association ARN, `arn:aws:aidevops:region:account-id:agentspace/agent-space-id/association/association-id`, and the Agent Space ARN. A statement that allows such an action must cover both ARNs.
@@ -264,7 +267,8 @@ This policy grants access to investigation and prevention features without admin
         "aidevops:DeleteTrigger",
         "aidevops:ListTriggers",
         "aidevops:DescribeSupportLevel",
-        "aidevops:ListPendingMessages"
+        "aidevops:ListPendingMessages",
+        "aidevops:SearchServiceAccessibleResource"
       ],
       "Resource": "*"
     }
@@ -306,7 +310,8 @@ This policy grants view-only access to investigations and recommendations:
         "aidevops:ListCatalogCapabilityTypes",
         "aidevops:GetTrigger",
         "aidevops:ListTriggers",
-        "aidevops:GetAccountUsage"
+        "aidevops:GetAccountUsage",
+        "aidevops:SearchServiceAccessibleResource"
       ],
       "Resource": "*"
     }
@@ -911,6 +916,7 @@ Provides permissions required by the AWS DevOps Agent to conduct investigations 
         "cloudwatch:GetMetricStatistics",
         "cloudwatch:GetMetricStream",
         "cloudwatch:GetOTelEnrichment",
+        "cloudwatch:GetProfileRecords",
         "cloudwatch:GetService",
         "cloudwatch:GetServiceLevelObjective",
         "cloudwatch:List*",
@@ -1047,7 +1053,9 @@ Provides permissions required by the AWS DevOps Agent to conduct investigations 
         "dynamodb:GetResourcePolicy",
         "dynamodb:List*",
         "ec2:Describe*",
+        "ec2:GetActiveVpnTunnelStatus",
         "ec2:GetAssociatedEnclaveCertificateIamRoles",
+        "ec2:GetAwsNetworkPerformanceData",
         "ec2:GetCapacityManagerAttributes",
         "ec2:GetCapacityManagerMetricData",
         "ec2:GetCapacityManagerMonitoredTagKeys",
@@ -1062,6 +1070,8 @@ Provides permissions required by the AWS DevOps Agent to conduct investigations 
         "ec2:GetVerifiedAccessEndpointPolicy",
         "ec2:GetVerifiedAccessGroupPolicy",
         "ec2:GetVerifiedAccessInstanceWebAcl",
+        "ec2:GetVpnConnectionDeviceTypes",
+        "ec2:GetVpnTunnelReplacementStatus",
         "ec2:SearchLocalGatewayRoutes",
         "ec2:SearchTransitGatewayRoutes",
         "ecr:Describe*",
@@ -1221,7 +1231,11 @@ Provides permissions required by the AWS DevOps Agent to conduct investigations 
         "inspector2:SearchVulnerabilities",
         "inspector:Describe*",
         "inspector:List*",
+        "internetmonitor:GetHealthEvent",
+        "internetmonitor:GetInternetEvent",
         "internetmonitor:GetMonitor",
+        "internetmonitor:GetQueryResults",
+        "internetmonitor:GetQueryStatus",
         "internetmonitor:List*",
         "iot:Describe*",
         "iot:GetPackage",
@@ -1370,6 +1384,17 @@ Provides permissions required by the AWS DevOps Agent to conduct investigations 
         "mq:List*",
         "network-firewall:Describe*",
         "network-firewall:List*",
+        "networkflowmonitor:GetMonitor",
+        "networkflowmonitor:GetQueryResultsMonitorTopContributors",
+        "networkflowmonitor:GetQueryResultsWorkloadInsightsTopContributors",
+        "networkflowmonitor:GetQueryResultsWorkloadInsightsTopContributorsData",
+        "networkflowmonitor:GetQueryStatusMonitorTopContributors",
+        "networkflowmonitor:GetQueryStatusWorkloadInsightsTopContributors",
+        "networkflowmonitor:GetQueryStatusWorkloadInsightsTopContributorsData",
+        "networkflowmonitor:GetScope",
+        "networkflowmonitor:ListMonitors",
+        "networkflowmonitor:ListScopes",
+        "networkflowmonitor:ListTagsForResource",
         "networkmanager:Describe*",
         "networkmanager:GetConnectAttachment",
         "networkmanager:GetConnectPeer",
@@ -1386,6 +1411,10 @@ Provides permissions required by the AWS DevOps Agent to conduct investigations 
         "networkmanager:GetTransitGatewayRouteTableAttachment",
         "networkmanager:GetVpcAttachment",
         "networkmanager:List*",
+        "networkmonitor:GetMonitor",
+        "networkmonitor:GetProbe",
+        "networkmonitor:ListMonitors",
+        "networkmonitor:ListTagsForResource",
         "oam:GetLink",
         "oam:GetSink",
         "oam:GetSinkPolicy",

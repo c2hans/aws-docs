@@ -24,6 +24,10 @@ Content-type: application/json
       "DataLakePrincipalIdentifier": "{{string}}"
    },
    "Resource": {
+      "AnyResource": {
+         "CatalogId": "{{string}}",
+         "ResourceType": "{{string}}"
+      },
       "Catalog": {
          "Id": "{{string}}"
       },
@@ -80,6 +84,13 @@ Content-type: application/json
          },
          "DatabaseName": "{{string}}",
          "Name": "{{string}}"
+      },
+      "UserDefinedFunction": {
+         "CatalogId": "{{string}}",
+         "DatabaseName": "{{string}}",
+         "Name": "{{string}}",
+         "UserDefinedFunctionWildcard": {
+         }
       }
    }
 }
@@ -110,13 +121,13 @@ Required: No
  ** [Permissions](#API_RevokePermissions_RequestSyntax) **   <a name="lakeformation-RevokePermissions-request-Permissions"></a>
 The permissions revoked to the principal on the resource. For information about permissions, see [Security and Access Control to Metadata and Data](https://docs.aws.amazon.com/lake-formation/latest/dg/security-data-access.html).
 Type: Array of strings
-Valid Values: `ALL | SELECT | ALTER | DROP | DELETE | INSERT | DESCRIBE | CREATE_DATABASE | CREATE_TABLE | DATA_LOCATION_ACCESS | CREATE_LF_TAG | ASSOCIATE | GRANT_WITH_LF_TAG_EXPRESSION | CREATE_LF_TAG_EXPRESSION | CREATE_CATALOG | SUPER_USER`
+Valid Values: `ALL | SELECT | ALTER | DROP | DELETE | INSERT | DESCRIBE | CREATE_DATABASE | CREATE_TABLE | DATA_LOCATION_ACCESS | CREATE_LF_TAG | ASSOCIATE | GRANT_WITH_LF_TAG_EXPRESSION | CREATE_LF_TAG_EXPRESSION | CREATE_CATALOG | SUPER_USER | EXECUTE`
 Required: Yes
 
  ** [PermissionsWithGrantOption](#API_RevokePermissions_RequestSyntax) **   <a name="lakeformation-RevokePermissions-request-PermissionsWithGrantOption"></a>
 Indicates a list of permissions for which to revoke the grant option allowing the principal to pass permissions to other principals.
 Type: Array of strings
-Valid Values: `ALL | SELECT | ALTER | DROP | DELETE | INSERT | DESCRIBE | CREATE_DATABASE | CREATE_TABLE | DATA_LOCATION_ACCESS | CREATE_LF_TAG | ASSOCIATE | GRANT_WITH_LF_TAG_EXPRESSION | CREATE_LF_TAG_EXPRESSION | CREATE_CATALOG | SUPER_USER`
+Valid Values: `ALL | SELECT | ALTER | DROP | DELETE | INSERT | DESCRIBE | CREATE_DATABASE | CREATE_TABLE | DATA_LOCATION_ACCESS | CREATE_LF_TAG | ASSOCIATE | GRANT_WITH_LF_TAG_EXPRESSION | CREATE_LF_TAG_EXPRESSION | CREATE_CATALOG | SUPER_USER | EXECUTE`
 Required: No
 
  ** [Principal](#API_RevokePermissions_RequestSyntax) **   <a name="lakeformation-RevokePermissions-request-Principal"></a>

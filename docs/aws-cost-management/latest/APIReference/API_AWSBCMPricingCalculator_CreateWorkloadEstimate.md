@@ -42,7 +42,7 @@ Pattern: `[a-zA-Z0-9-]+`
 Required: Yes
 
  ** [rateType](#API_AWSBCMPricingCalculator_CreateWorkloadEstimate_RequestSyntax) **   <a name="awscostmanagement-AWSBCMPricingCalculator_CreateWorkloadEstimate-request-rateType"></a>
- The type of pricing rates to use for the estimate.
+ The type of pricing rates for the estimate. You can only use a rate type that your Pricing Calculator rate preferences allow. If you use billing transfer as a bill source account, you can only use BEFORE\_DISCOUNTS.
 Type: String
 Valid Values: `BEFORE_DISCOUNTS | AFTER_DISCOUNTS | AFTER_DISCOUNTS_AND_COMMITMENTS`
 Required: No
@@ -135,15 +135,15 @@ Type: Double
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** AccessDeniedException **
- You do not have sufficient access to perform this action.
+ The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again.
 HTTP Status Code: 400
 
  ** ConflictException **
- The request could not be processed because of conflict in the current state of the resource.
+ The request couldn't be processed because the resource is in a conflicting state. Verify the resource's current state and retry the request.
  ** resourceId **
- The identifier of the resource that was not found.
+ The identifier of the resource that is in a conflicting state.
  ** resourceType **
- The type of the resource that was not found.
+ The type of the resource that is in a conflicting state.
 HTTP Status Code: 400
 
  ** DataUnavailableException **

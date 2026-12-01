@@ -89,7 +89,7 @@ For using this parameter with Amazon S3 on Outposts with the REST API, you must 
 For using this parameter with S3 on Outposts with the AWS SDK and CLI, you must specify the ARN of the bucket accessed in the format `arn:aws:s3-outposts:<Region>:<account-id>:outpost/<outpost-id>/bucket/<my-bucket-name>`. For example, to access the bucket `reports` through Outpost `my-outpost` owned by account `123456789012` in Region `us-west-2`, use the URL encoding of `arn:aws:s3-outposts:us-west-2:123456789012:outpost/my-outpost/bucket/reports`. The value must be URL encoded.
 Type: String
 Length Constraints: Minimum length of 3. Maximum length of 255.
-Required: No
+Required: Yes
 
  ** [BucketAccountId](#API_control_CreateAccessPoint_RequestSyntax) **   <a name="AmazonS3-control_CreateAccessPoint-request-BucketAccountId"></a>
 The AWS account ID associated with the S3 bucket associated with this access point.

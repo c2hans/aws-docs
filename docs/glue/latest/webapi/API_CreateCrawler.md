@@ -87,6 +87,11 @@ Creates a new crawler with specified targets, role, configuration, and optional 
             "Path": "{{string}}"
          }
       ],
+      "LineageTargets": [
+         {
+            "ConnectionName": "{{string}}"
+         }
+      ],
       "MongoDBTargets": [
          {
             "ConnectionName": "{{string}}",

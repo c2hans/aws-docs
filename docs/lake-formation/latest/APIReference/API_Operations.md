@@ -6,6 +6,7 @@ source_url: https://docs.aws.amazon.com/lake-formation/latest/APIReference/API_O
 
 The following actions are supported:
 +  [AddLFTagsToResource](API_AddLFTagsToResource.md)
++  [AnalyzeAccess](API_AnalyzeAccess.md)
 +  [AssumeDecoratedRoleWithSAML](API_AssumeDecoratedRoleWithSAML.md)
 +  [AttachRLSPolicy](API_AttachRLSPolicy.md)
 +  [BatchGrantPermissions](API_BatchGrantPermissions.md)
@@ -35,6 +36,7 @@ The following actions are supported:
 +  [GetDataLakePrincipal](API_GetDataLakePrincipal.md)
 +  [GetDataLakeSettings](API_GetDataLakeSettings.md)
 +  [GetEffectivePermissionsForPath](API_GetEffectivePermissionsForPath.md)
++  [GetGlueFunctionSessionContext](API_GetGlueFunctionSessionContext.md)
 +  [GetLFTag](API_GetLFTag.md)
 +  [GetLFTagExpression](API_GetLFTagExpression.md)
 +  [GetQueryState](API_GetQueryState.md)
@@ -43,6 +45,7 @@ The following actions are supported:
 +  [GetRLSPolicy](API_GetRLSPolicy.md)
 +  [GetTableObjects](API_GetTableObjects.md)
 +  [GetTemporaryDataLocationCredentials](API_GetTemporaryDataLocationCredentials.md)
++  [GetTemporaryGlueFunctionCredentials](API_GetTemporaryGlueFunctionCredentials.md)
 +  [GetTemporaryGluePartitionCredentials](API_GetTemporaryGluePartitionCredentials.md)
 +  [GetTemporaryGlueTableCredentials](API_GetTemporaryGlueTableCredentials.md)
 +  [GetWorkUnitResults](API_GetWorkUnitResults.md)

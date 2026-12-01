@@ -9,6 +9,11 @@ A structure for the resource.
 ## Contents
 <a name="API_Resource_Contents"></a>
 
+ ** AnyResource **   <a name="lakeformation-Type-Resource-AnyResource"></a>
+All resources of the specified type in a Data Catalog. When you grant or revoke permissions on this resource, the principal must be a user-defined function whose `GovernanceMode` is `LAKE_FORMATION`, and the Data Catalog must be in your account.
+Type: [AnyResource](API_AnyResource.md) object
+Required: No
+
  ** Catalog **   <a name="lakeformation-Type-Resource-Catalog"></a>
 The identifier for the Data Catalog. By default, the account ID. The Data Catalog is the persistent metadata store. It contains database definitions, table definitions, and other control information to manage your AWS Lake Formation environment.
 Type: [CatalogResource](API_CatalogResource.md) object
@@ -57,6 +62,16 @@ Required: No
  ** TableWithColumns **   <a name="lakeformation-Type-Resource-TableWithColumns"></a>
 The table with columns for the resource. A principal with permissions to this resource can select metadata from the columns of a table in the Data Catalog and the underlying data in Amazon S3.
 Type: [TableWithColumnsResource](API_TableWithColumnsResource.md) object
+Required: No
+
+ ** UserDefinedFunction **   <a name="lakeformation-Type-Resource-UserDefinedFunction"></a>
+The user-defined function that you want to grant or revoke permissions on. The function's `GovernanceMode` must be `LAKE_FORMATION`. You can grant the following permissions:
++  `EXECUTE` – Use the function in a job, and get credentials to download its artifacts.
++  `DESCRIBE` – View the function's definition.
++  `ALTER` – Update the function.
++  `DROP` – Delete the function.
++  `ALL` – All of the preceding permissions.
+Type: [UserDefinedFunctionResource](API_UserDefinedFunctionResource.md) object
 Required: No
 
 ## See Also

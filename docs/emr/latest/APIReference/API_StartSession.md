@@ -85,6 +85,7 @@ Required: No
 
  ** [ExecutionRoleArn](#API_StartSession_RequestSyntax) **   <a name="EMR-StartSession-request-ExecutionRoleArn"></a>
 The execution role ARN for the session. Amazon EMR uses this role to access AWS resources on your behalf during session execution.
+On clusters that use simplified trusted identity propagation (Amazon EMR release 8.2 and higher), Amazon EMR propagates the identity of the caller on this role, including on clusters that are enabled for IAM Identity Center. For a request without this role, on a cluster where `EnableApplicationScopedIAMRole` is `false`, Amazon EMR uses the cluster's `DefaultApplicationScopedIAMRole`. If that field isn't set, the request uses `IAMRoleForEMRIdentityCenterApplicationARN` on a cluster that uses IAM Identity Center, or the instance profile on a cluster without IAM Identity Center. When `EnableApplicationScopedIAMRole` is `true`, the request must include this role.
 Type: String
 Length Constraints: Minimum length of 20. Maximum length of 2048.
 Pattern: `^arn:(aws[a-zA-Z0-9-]*):iam::(\d{12})?:(role((\u002F)|(\u002F[\u0021-\u007F]+\u002F))[\w+=,.@-]+)$`

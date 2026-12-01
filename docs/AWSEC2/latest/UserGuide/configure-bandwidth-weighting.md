@@ -32,7 +32,7 @@ The following are some considerations that might affect your bandwidth weighting
 Instance types in the following instance families support configurable bandwidth weighting.
 + **General purpose:** M8a, M8g, M8gd, M8i, M8id, M8i-flex, M9g, M9gd
 + **Compute optimized:** C8a, C8g, C8gd, C8i, C8id, C8i-flex, C9g, C9gd
-+ **Memory optimized:** R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, X8g, X8aedz, X8i
++ **Memory optimized:** R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, U8inh-48tb, X8g, X8aedz, X8i
 
 ## Check current bandwidth settings
 <a name="config-bw-check-settings"></a>
@@ -517,6 +517,7 @@ The following table shows the networking performance, in Gbps, that can be achie
 | r9gd.24xlarge | 50.0 | 62.5 | 41.0 |
 | r9gd.48xlarge | 100.0 | 125.0 | 82.0 |
 | r9gd.metal-48xl | 100.0 | 125.0 | 82.0 |
+| u8inh-48tb.516xlarge | 100.0 | 125.0 | 80.0 |
 | x8g.medium | 0.52 / 12.5 | 0.65 / 12.5 | 0.441 / 10.0 |
 | x8g.large | 0.937 / 12.5 | 1.171 / 12.5 | 0.779 / 10.0 |
 | x8g.xlarge | 1.875 / 12.5 | 2.344 / 12.5 | 1.562 / 10.0 |
@@ -832,6 +833,7 @@ The following table shows the Amazon EBS performance, in Gbps, that can be achie
 | r9gd.24xlarge | 36.0 | 23.5 | 45.0 |
 | r9gd.48xlarge | 72.0 | 47.0 | 90.0 |
 | r9gd.metal-48xl | 72.0 | 47.0 | 90.0 |
+| u8inh-48tb.516xlarge | 80.0 | 55.0 | 100.0 |
 | x8g.medium | 0.315 / 10.0 | 0.185 / 6.25 | 0.394 / 10.0 |
 | x8g.large | 0.63 / 10.0 | 0.396 / 6.25 | 0.788 / 10.0 |
 | x8g.xlarge | 1.25 / 10.0 | 0.781 / 6.25 | 1.563 / 10.0 |

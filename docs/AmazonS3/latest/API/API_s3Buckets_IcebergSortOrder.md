@@ -10,12 +10,12 @@ Defines the sort order for data within an Iceberg table. Sorting data can improv
 <a name="API_s3Buckets_IcebergSortOrder_Contents"></a>
 
  ** fields **   <a name="AmazonS3-Type-s3Buckets_IcebergSortOrder-fields"></a>
-The list of sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. This field is required if `writeOrder` is provided.
+The sort fields that define how data is sorted within files. Each field specifies a source field, sort direction, and null ordering. A sort order for a migration can have at most five fields.
 Type: Array of [IcebergSortField](API_s3Buckets_IcebergSortField.md) objects
 Required: Yes
 
  ** order-id **   <a name="AmazonS3-Type-s3Buckets_IcebergSortOrder-order-id"></a>
-The unique identifier for this sort order. If not specified, defaults to `1`. The order ID is used by Apache Iceberg to track sort order evolution.
+The ID of the sort order. Use `1` for a new sort order. Apache Iceberg uses the ID to track changes to a table's sort order.
 Type: Integer
 Required: Yes
 

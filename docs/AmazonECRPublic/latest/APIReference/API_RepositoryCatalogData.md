@@ -17,10 +17,31 @@ Required: No
 
  ** architectures **   <a name="ecrpublic-Type-RepositoryCatalogData-architectures"></a>
 The architecture tags that are associated with the repository.
-Only supported operating system tags appear publicly in the Amazon ECR Public Gallery. For more information, see [RepositoryCatalogDataInput](API_RepositoryCatalogDataInput.md).
+Only supported operating system tags appear publicly in the Amazon ECR Public Gallery. For more information, see `RepositoryCatalogDataInput`.
 Type: Array of strings
 Array Members: Maximum number of 50 items.
 Length Constraints: Minimum length of 1. Maximum length of 50.
+Required: No
+
+ ** artifactTypes **   <a name="ecrpublic-Type-RepositoryCatalogData-artifactTypes"></a>
+The types of artifacts that the repository contains, such as `IMAGE` or `HELM`.
+Type: Array of strings
+Array Members: Maximum number of 2 items.
+Valid Values: `IMAGE | HELM`
+Required: No
+
+ ** badges **   <a name="ecrpublic-Type-RepositoryCatalogData-badges"></a>
+The badges that apply to the repository, such as `FIPS` or `SBOM`.
+Type: Array of strings
+Array Members: Maximum number of 5 items.
+Valid Values: `FIPS | STIG | SIGNED | SBOM | CIS`
+Required: No
+
+ ** categories **   <a name="ecrpublic-Type-RepositoryCatalogData-categories"></a>
+The categories that the repository belongs to in the Amazon ECR Public Gallery.
+Type: Array of strings
+Array Members: Maximum number of 3 items.
+Valid Values: `BASE_IMAGES | APPLICATION_RUNTIMES | DATABASES | AI_ML | NETWORKING | SECURITY | MONITORING | CI_CD_TOOLS | KUBERNETES_EXTENSIONS | WEB_SERVERS | STREAMING`
 Required: No
 
  ** description **   <a name="ecrpublic-Type-RepositoryCatalogData-description"></a>
@@ -42,7 +63,7 @@ Required: No
 
  ** operatingSystems **   <a name="ecrpublic-Type-RepositoryCatalogData-operatingSystems"></a>
 The operating system tags that are associated with the repository.
-Only supported operating system tags appear publicly in the Amazon ECR Public Gallery. For more information, see [RepositoryCatalogDataInput](API_RepositoryCatalogDataInput.md).
+Only supported operating system tags appear publicly in the Amazon ECR Public Gallery. For more information, see `RepositoryCatalogDataInput`.
 Type: Array of strings
 Array Members: Maximum number of 50 items.
 Length Constraints: Minimum length of 1. Maximum length of 50.

@@ -23,7 +23,7 @@ This parameter will sort the list of vaults by shared vaults.
 
  ** [ByVaultType](#API_ListBackupVaults_RequestSyntax) **   <a name="Backup-ListBackupVaults-request-uri-ByVaultType"></a>
 This parameter will sort the list of vaults by vault type.
-Valid Values: `BACKUP_VAULT | LOGICALLY_AIR_GAPPED_BACKUP_VAULT | RESTORE_ACCESS_BACKUP_VAULT`
+Valid Values: `BACKUP_VAULT | LOGICALLY_AIR_GAPPED_BACKUP_VAULT | RESTORE_ACCESS_BACKUP_VAULT | LOCAL_BACKUP_VAULT`
 
  ** [MaxResults](#API_ListBackupVaults_RequestSyntax) **   <a name="Backup-ListBackupVaults-request-uri-MaxResults"></a>
 The maximum number of items to be returned.
@@ -47,6 +47,7 @@ Content-type: application/json
 {
    "BackupVaultList": [
       {
+         "ApplianceArn": "string",
          "BackupVaultArn": "string",
          "BackupVaultName": "string",
          "CreationDate": number,

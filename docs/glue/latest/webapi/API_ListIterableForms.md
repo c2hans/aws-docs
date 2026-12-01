@@ -127,28 +127,26 @@ HTTP Status Code: 400
 ### Example
 <a name="API_ListIterableForms_Example_1"></a>
 
-The following example lists the columns of an asset.
+The following example lists the columns of a Glue table asset.
 
 ```
 aws glue list-iterable-forms \
-    --asset-identifier quarterly-sales-2026q1 \
+    --asset-identifier arn:aws:glue:us-east-1:123456789012:table/sales/orders \
     --iterable-form-name columns \
     --max-results 20
 
 {
-    "AssetId": "quarterly-sales-2026q1",
-    "IterableFormName": "columns",
     "Items": [
         {
-            "ItemId": "quarterly-sales-2026q1#region",
-            "ItemName": "region",
-            "Description": "AWS region of the sales record",
+            "ItemId": "arn:aws:glue:us-east-1:123456789012:table/sales/orders#order_id",
+            "ItemName": "order_id",
+            "Description": "Unique order identifier",
             "GlossaryTerms": []
         },
         {
-            "ItemId": "quarterly-sales-2026q1#amount",
-            "ItemName": "amount",
-            "Description": "Sales amount in USD",
+            "ItemId": "arn:aws:glue:us-east-1:123456789012:table/sales/orders#total_amount",
+            "ItemName": "total_amount",
+            "Description": "Order total in USD",
             "GlossaryTerms": []
         }
     ]

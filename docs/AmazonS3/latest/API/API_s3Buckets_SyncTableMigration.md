@@ -6,11 +6,13 @@ source_url: https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_SyncTa
 
 Migrates the changes in the source table since the previous start or sync, such as added and deleted source objects, into the destination table. The sync runs asynchronously: this operation returns the migration ID of the sync and its initial state, and you track progress with `GetTableMigration`.
 
-A sync uses the source, destination and data migration settings of the table's migration, and plans the work and writes its reports in the same way as `StartTableMigration`. You can sync after a start or sync that succeeded, failed or was cancelled, if an earlier start or sync of the table has a valid plan (`hasValidPlan`). You can't sync a table while a start or sync is in progress for it, and you can sync a table until you call `CompleteTableMigration` for it. If a source object that an earlier migration migrated has since been overwritten, the sync fails.
+A sync uses the source, destination, and data migration settings of the table's migration, and plans the work and writes its reports in the same way as `StartTableMigration`. You can sync after a start or sync that succeeded, failed, or was cancelled, if an earlier start or sync of the table has a valid plan (`hasValidPlan`). You can't sync a table while a start or sync is in progress for it, and you can sync a table until you call `CompleteTableMigration` for it.
+
+If you overwrite a source object after an earlier migration migrated it, the sync fails. If no earlier start or sync of the table has a valid plan, you can't sync the table. To migrate it again, delete the destination table and start a new migration.
 
 Permissions
 + You must have the `s3tables:SyncTableMigration` permission to use this operation.
-+ You must have the `iam:PassRole` permission on the role that you specify in `roleARN`, with a condition that allows passing it to `migration.s3tables.amazonaws.com`. The associated resource is the table.
++ You must have the `iam:PassRole` permission on the role that you specify in `roleARN`, with a condition that allows passing it to `migration.s3tables.amazonaws.com`. Set the `iam:AssociatedResourceArn` condition key to the table ARN.
 
 ## Request Syntax
 <a name="API_s3Buckets_SyncTableMigration_RequestSyntax"></a>
@@ -50,7 +52,9 @@ Type: [MigrationOutputConfiguration](API_s3Buckets_MigrationOutputConfiguration.
 Required: Yes
 
  ** [reviewMigrationPlan](#API_s3Buckets_SyncTableMigration_RequestSyntax) **   <a name="AmazonS3-s3Buckets_SyncTableMigration-request-reviewMigrationPlan"></a>
-Specifies whether the sync waits in the `pendingReview` state, so that you can review the compatibility reports before it migrates any data. If `true`, the migration continues when you call `UpdateTableMigration` with `requestedState` set to `queued`. If you don't continue or cancel the migration within 30 days, the migration fails. The default is `false`.
+Specifies whether the sync waits in the `pendingReview` state, so that you can review the compatibility reports before it migrates any data. Valid values:
++  `true` - The sync waits in `pendingReview` until you call `UpdateTableMigration` with `requestedState` set to `queued`. If you don't continue or cancel the sync within 30 days, the sync fails with `internalError`.
++  `false` - The sync continues without waiting for review. This is the default.
 Type: Boolean
 Required: No
 
@@ -111,7 +115,7 @@ The request is invalid or malformed.
 HTTP Status Code: 400
 
  ** ConflictException **
-The request failed because there is a conflict with a previous write. You can retry the request.
+The request conflicts with the resource's current state, such as a previous write, an existing table, or a migration that's in progress or already in the requested state. If the conflict is with a concurrent write, you can retry the request.
 HTTP Status Code: 409
 
  ** ForbiddenException **

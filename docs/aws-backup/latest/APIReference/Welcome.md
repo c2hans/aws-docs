@@ -9,6 +9,11 @@ source_url: https://docs.aws.amazon.com/aws-backup/latest/APIReference/Welcome.h
 
  AWS Backup is a unified backup service designed to protect AWS services and their associated data. AWS Backup simplifies the creation, migration, restoration, and deletion of backups, while also providing reporting and auditing.
 
+## AWS Backup External
+<a name="Welcome_AWS_Backup_External"></a>
+
+Provides operations to manage appliances, resource providers, and resource targets in AWS Backup External.
+
 ## AWS Backup gateway
 <a name="Welcome_AWS_Backup_Gateway"></a>
 

@@ -15,11 +15,11 @@ Type: String
 Length Constraints: Minimum length of 1. Maximum length of 128.
 Required: Yes
 
- ** Operator **   <a name="Glue-Type-SearchAttributeFilter-Operator"></a>
-The comparison operator. Valid values are `equals`, `greaterThan`, `greaterThanOrEquals`, `lessThan`, `lessThanOrEquals`, and `notExists`.
+ ** Comparator **   <a name="Glue-Type-SearchAttributeFilter-Comparator"></a>
+The comparison operator. Valid values are `EQUALS`, `GREATER_THAN`, `GREATER_THAN_OR_EQUALS`, `LESS_THAN`, `LESS_THAN_OR_EQUALS`, and `NOT_EXISTS`. This field is required.
 Type: String
-Valid Values: `equals | greaterThan | greaterThanOrEquals | lessThan | lessThanOrEquals | notExists`
-Required: Yes
+Valid Values: `EQUALS | GREATER_THAN | GREATER_THAN_OR_EQUALS | LESS_THAN | LESS_THAN_OR_EQUALS | NOT_EXISTS`
+Required: No
 
  ** Value **   <a name="Glue-Type-SearchAttributeFilter-Value"></a>
 The value to compare against.

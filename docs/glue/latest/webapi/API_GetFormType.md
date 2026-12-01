@@ -26,6 +26,7 @@ The request accepts the following data in JSON format.
 The identifier of the form type to retrieve.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
+Pattern: `^(?![\.:])([\w.]+(::))?[A-Z]\w*$`
 Required: Yes
 
 ## Response Syntax
@@ -35,7 +36,8 @@ Required: Yes
 {
    "Id": "string",
    "Name": "string",
-   "Schema": "string"
+   "Schema": "string",
+   "UpdatedAt": number
 }
 ```
 
@@ -50,6 +52,7 @@ The following data is returned in JSON format by the service.
 The identifier of the form type.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
+Pattern: `^(?![\.:])([\w.]+(::))?[A-Z]\w*$`
 
  ** [Name](#API_GetFormType_ResponseSyntax) **   <a name="Glue-GetFormType-response-Name"></a>
 The name of the form type.
@@ -61,6 +64,10 @@ Pattern: `^[A-Z]\w*$`
 The Smithy IDL schema of the form type.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 100000.
+
+ ** [UpdatedAt](#API_GetFormType_ResponseSyntax) **   <a name="Glue-GetFormType-response-UpdatedAt"></a>
+The timestamp at which the form type was last updated. This value is not returned for built-in form types.
+Type: Timestamp
 
 ## Errors
 <a name="API_GetFormType_Errors"></a>

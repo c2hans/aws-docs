@@ -18,6 +18,7 @@ Required: No
 The identifier of the form type that defines this form's schema.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
+Pattern: `^(?![\.:])([\w.]+(::))?[A-Z]\w*$`
 Required: No
 
 ## See Also

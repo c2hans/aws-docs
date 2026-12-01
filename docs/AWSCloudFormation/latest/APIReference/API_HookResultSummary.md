@@ -15,6 +15,12 @@ Type: String
 Valid Values: `FAIL | WARN`
 Required: No
 
+ ** HookCategory **
+The category of the Hook, either `MANAGED` or `CUSTOM`.
+Type: String
+Valid Values: `MANAGED | CUSTOM`
+Required: No
+
  ** HookExecutionTarget **
 The Amazon Resource Name (ARN) of the target stack or request token of the Cloud Control API operation.
 Only shown in responses when the request does not specify `TargetType` and `TargetId` filters.

@@ -38,7 +38,7 @@ Required: No
 The identifier of the directory. In addition, you can optionally specify a specific directory user (see `UserName`). You cannot combine this parameter with any other filter.
 Type: String
 Length Constraints: Minimum length of 10. Maximum length of 65.
-Pattern: `^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)`
+Pattern: `^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))`
 Required: No
 
  ** [Limit](#API_DescribeWorkspaces_RequestSyntax) **   <a name="WorkSpaces-DescribeWorkspaces-request-Limit"></a>
@@ -119,6 +119,7 @@ Required: No
          "UserName": "string",
          "UserVolumeEncryptionEnabled": boolean,
          "VolumeEncryptionKey": "string",
+         "WorkspaceCategory": "string",
          "WorkspaceId": "string",
          "WorkspaceName": "string",
          "WorkspaceProperties": {

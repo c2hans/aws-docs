@@ -26,6 +26,12 @@ The date and time when the virtual cluster is created.
 Type: Timestamp
 Required: No
 
+ ** failureReason **   <a name="emroneks-Type-VirtualCluster-failureReason"></a>
+The reason for the virtual cluster to be in its current state.
+Type: String
+Valid Values: `INTERNAL_ERROR | USER_ERROR | VALIDATION_ERROR | CLUSTER_UNAVAILABLE`
+Required: No
+
  ** id **   <a name="emroneks-Type-VirtualCluster-id"></a>
 The ID of the virtual cluster.
 Type: String
@@ -63,9 +69,23 @@ Type: Boolean
 Required: No
 
  ** state **   <a name="emroneks-Type-VirtualCluster-state"></a>
-The state of the virtual cluster.
+The state of the virtual cluster. Virtual clusters that are created asynchronously start in `SUBMITTED` and move through `BOOTSTRAPPING` to `RUNNING`. Valid values:
++  `SUBMITTED` - The service accepted the request to create the virtual cluster, and creation hasn't started yet.
++  `BOOTSTRAPPING` - The service is provisioning the virtual cluster.
++  `RUNNING` - The virtual cluster is ready.
++  `TERMINATING` - The virtual cluster is being deleted, or is being cleaned up after its creation failed.
++  `TERMINATED` - The virtual cluster is deleted. This is a terminal state.
++  `TERMINATED_WITH_ERRORS` - The virtual cluster terminated with errors. This is a terminal state. For the cause, see `stateDetails` and `failureReason`.
++  `ARRESTED` - The virtual cluster can't be used, and action is required before it can return to service.
 Type: String
-Valid Values: `RUNNING | TERMINATING | TERMINATED | ARRESTED`
+Valid Values: `RUNNING | TERMINATING | TERMINATED | ARRESTED | SUBMITTED | BOOTSTRAPPING | TERMINATED_WITH_ERRORS`
+Required: No
+
+ ** stateDetails **   <a name="emroneks-Type-VirtualCluster-stateDetails"></a>
+The details about the current state of the virtual cluster.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 256.
+Pattern: `.*\S.*`
 Required: No
 
  ** tags **   <a name="emroneks-Type-VirtualCluster-tags"></a>

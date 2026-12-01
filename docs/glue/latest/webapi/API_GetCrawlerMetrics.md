@@ -50,6 +50,9 @@ Required: No
 {
    "CrawlerMetricsList": [
       {
+         "AssetsCreated": number,
+         "AssetsDeleted": number,
+         "AssetsUpdated": number,
          "CrawlerName": "string",
          "LastRuntimeSeconds": number,
          "MedianRuntimeSeconds": number,

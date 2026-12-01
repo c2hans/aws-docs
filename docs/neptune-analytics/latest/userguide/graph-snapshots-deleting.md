@@ -4,6 +4,9 @@ source_url: https://docs.aws.amazon.com/neptune-analytics/latest/userguide/graph
 
 # Deleting a graph snapshot
 
+**Note**
+Snapshots aren't supported for Neptune Graph Sessions. The tasks on this page apply to provisioned graphs.
+
  Deleting a graph snapshot is an important task in managing and maintaining your Neptune graph database. The AWS Neptune Console and Command Line Interface (CLI) or Software Development Kit (SDK) provide the necessary tools to accomplish this.
 
 ------
@@ -13,7 +16,7 @@ source_url: https://docs.aws.amazon.com/neptune-analytics/latest/userguide/graph
 
 ```bash
 aws neptune-graph delete-graph-snapshot \
---snapshot-id <SNAPSHOT_ID>
+--snapshot-identifier <SNAPSHOT_ID>
 ```
 
 ------

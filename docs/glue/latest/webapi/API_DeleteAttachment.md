@@ -57,8 +57,9 @@ Required: No
 
 ```
 {
-   "AssetIdentifier": "string",
-   "ItemIdentifier": "string",
+   "AssetId": "string",
+   "AttachmentName": "string",
+   "ItemId": "string",
    "IterableFormName": "string"
 }
 ```
@@ -70,16 +71,21 @@ If the action is successful, the service sends back an HTTP 200 response.
 
 The following data is returned in JSON format by the service.
 
- ** [AssetIdentifier](#API_DeleteAttachment_ResponseSyntax) **   <a name="Glue-DeleteAttachment-response-AssetIdentifier"></a>
+ ** [AssetId](#API_DeleteAttachment_ResponseSyntax) **   <a name="Glue-DeleteAttachment-response-AssetId"></a>
 The unique identifier of the asset.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1087.
 Pattern: `[a-zA-Z0-9\-\:\/\.\_\*]+`
 
- ** [ItemIdentifier](#API_DeleteAttachment_ResponseSyntax) **   <a name="Glue-DeleteAttachment-response-ItemIdentifier"></a>
+ ** [AttachmentName](#API_DeleteAttachment_ResponseSyntax) **   <a name="Glue-DeleteAttachment-response-AttachmentName"></a>
+The name of the attachment that was deleted.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 256.
+Pattern: `^[a-zA-Z][a-zA-Z0-9_]*$`
+
+ ** [ItemId](#API_DeleteAttachment_ResponseSyntax) **   <a name="Glue-DeleteAttachment-response-ItemId"></a>
 The identifier of the item within the iterable form, if applicable.
 Type: String
-Length Constraints: Minimum length of 1. Maximum length of 1087.
 
  ** [IterableFormName](#API_DeleteAttachment_ResponseSyntax) **   <a name="Glue-DeleteAttachment-response-IterableFormName"></a>
 The name of the iterable form, if the deletion targets an item.
@@ -138,15 +144,15 @@ HTTP Status Code: 400
 ### Example
 <a name="API_DeleteAttachment_Example_1"></a>
 
-The following example deletes an attachment from an asset.
+The following example removes the attachment that relates a reference link to a Glue table asset.
 
 ```
 aws glue delete-attachment \
-    --asset-identifier quarterly-sales-2026q1 \
-    --attachment-name reviewNote
+    --asset-identifier arn:aws:glue:us-east-1:123456789012:table/sales/orders \
+    --attachment-name relatedTo
 
 {
-    "AssetIdentifier": "quarterly-sales-2026q1"
+    "AssetId": "arn:aws:glue:us-east-1:123456789012:table/sales/orders"
 }
 ```
 

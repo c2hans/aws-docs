@@ -36,6 +36,8 @@ Required: No
  ** [GlossaryIdentifier](#API_CreateGlossaryTerm_RequestSyntax) **   <a name="Glue-CreateGlossaryTerm-request-GlossaryIdentifier"></a>
 The unique identifier of the glossary in which to create the term.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 Required: Yes
 
  ** [LongDescription](#API_CreateGlossaryTerm_RequestSyntax) **   <a name="Glue-CreateGlossaryTerm-request-LongDescription"></a>
@@ -79,10 +81,14 @@ The following data is returned in JSON format by the service.
  ** [GlossaryId](#API_CreateGlossaryTerm_ResponseSyntax) **   <a name="Glue-CreateGlossaryTerm-response-GlossaryId"></a>
 The unique identifier of the glossary containing this term.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 
  ** [Id](#API_CreateGlossaryTerm_ResponseSyntax) **   <a name="Glue-CreateGlossaryTerm-response-Id"></a>
 The unique identifier of the glossary term.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 
  ** [LongDescription](#API_CreateGlossaryTerm_ResponseSyntax) **   <a name="Glue-CreateGlossaryTerm-response-LongDescription"></a>
 The long description of the glossary term.

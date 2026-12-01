@@ -76,6 +76,7 @@ Length Constraints: Minimum length of 1. Maximum length of 256.
  ** [Attachments](#API_GetAsset_ResponseSyntax) **   <a name="Glue-GetAsset-response-Attachments"></a>
 Additional attachments on the asset for more context, keyed by attachment name.
 Type: String to [AssetFormEntry](API_AssetFormEntry.md) object map
+Key Length Constraints: Minimum length of 1. Maximum length of 128.
 
  ** [CreatedAt](#API_GetAsset_ResponseSyntax) **   <a name="Glue-GetAsset-response-CreatedAt"></a>
 The timestamp at which the asset was created.
@@ -84,15 +85,18 @@ Type: Timestamp
  ** [Description](#API_GetAsset_ResponseSyntax) **   <a name="Glue-GetAsset-response-Description"></a>
 The description of the asset.
 Type: String
+Length Constraints: Minimum length of 0. Maximum length of 2048.
 
  ** [Forms](#API_GetAsset_ResponseSyntax) **   <a name="Glue-GetAsset-response-Forms"></a>
 The forms on the asset, keyed by form name.
 Type: String to [AssetFormEntry](API_AssetFormEntry.md) object map
+Key Length Constraints: Minimum length of 1. Maximum length of 128.
 
  ** [GlossaryTerms](#API_GetAsset_ResponseSyntax) **   <a name="Glue-GetAsset-response-GlossaryTerms"></a>
 The identifiers of the glossary terms associated with the asset.
 Type: Array of strings
-Array Members: Minimum number of 1 item. Maximum number of 10 items.
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 
  ** [Id](#API_GetAsset_ResponseSyntax) **   <a name="Glue-GetAsset-response-Id"></a>
 The unique identifier of the asset.
@@ -107,6 +111,7 @@ Type: String to [IterableFormEntry](API_IterableFormEntry.md) object map
  ** [Name](#API_GetAsset_ResponseSyntax) **   <a name="Glue-GetAsset-response-Name"></a>
 The name of the asset.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 256.
 
  ** [UpdatedAt](#API_GetAsset_ResponseSyntax) **   <a name="Glue-GetAsset-response-UpdatedAt"></a>
 The timestamp at which the asset was last updated.
@@ -157,22 +162,23 @@ HTTP Status Code: 400
 ### Example
 <a name="API_GetAsset_Example_1"></a>
 
-The following example retrieves an asset by its identifier.
+The following example retrieves a reference link asset by its identifier.
 
 ```
-aws glue get-asset --identifier quarterly-sales-2026q1
+aws glue get-asset --identifier sales-tables-guide
 
 {
-    "Id": "quarterly-sales-2026q1",
-    "Name": "Quarterly Sales 2026 Q1",
-    "Description": "Aggregated quarterly sales metrics",
-    "CreatedAt": "2026-06-16T06:42:00.442Z",
-    "AssetTypeId": "DataSet",
+    "Id": "sales-tables-guide",
+    "Name": "sales-tables-guide",
+    "Description": "How to query the sales tables.",
+    "CreatedAt": "2026-10-02T17:45:10.000Z",
+    "UpdatedAt": "2026-10-02T17:45:10.000Z",
+    "AssetTypeId": "amazon::ReferenceLink",
     "GlossaryTerms": [],
     "Forms": {
-        "DataClassification": {
-            "FormTypeId": "DataClassification",
-            "Content": "{\"classification\":\"internal\",\"owner\":\"data-platform-team\"}"
+        "amazon::ReferenceLink": {
+            "FormTypeId": "amazon::ReferenceLink",
+            "Content": "{\"uri\":\"s3://amzn-s3-demo-bucket/guides/sales-tables-guide.md\"}"
         }
     },
     "Attachments": {},

@@ -6,13 +6,15 @@ source_url: https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_StartT
 
 Starts migrating an AWS Glue Data Catalog table into a new table in a table bucket. The migration runs asynchronously: this operation returns the migration ID and its initial state, and you track progress with `GetTableMigration`.
 
-The namespace must already exist, and a table with the specified name must not. The migration creates the table during planning and commits data to it as it runs. Until you call `CompleteTableMigration`, you can read the table but you can't write to it. If the migration fails or is cancelled, the table and the data already committed to it remain.
+The namespace must already exist. If a table with the specified name already exists, the request fails with a `ConflictException`. The request has no client token. If a request times out, call `ListTableMigrations` to check whether the migration started before you retry.
 
-The migration first checks the source and the destination, and writes the table compatibility and object compatibility reports to the bucket that you specify in `migrationOutput`. If you set `reviewMigrationPlan` to `true`, the migration waits in the `pendingReview` state so that you can review the reports, and continues only when you call `UpdateTableMigration` with `requestedState` set to `queued`. If you don't continue or cancel the migration within 30 days, the migration fails. Otherwise it continues to migrate the data, and writes the object migration report when the migration ends. If planning fails, the migration writes no object migration report.
+The migration creates the table during planning and commits data to it as it runs. Until you call `CompleteTableMigration`, you can read the table, but you can't write to it. If the migration fails or is cancelled, the table and the data already committed to it remain.
+
+The migration first checks the source and the destination, and writes the table compatibility and object compatibility reports to the bucket that you specify in `migrationOutput`. If you set `reviewMigrationPlan` to `true`, the migration waits in the `pendingReview` state so that you can review the reports, and continues only when you call `UpdateTableMigration` with `requestedState` set to `queued`. Otherwise, it continues to migrate the data, and writes the object migration report when the migration ends. If planning fails, the migration writes no object migration report.
 
 Permissions
 + You must have the `s3tables:StartTableMigration` permission to use this operation.
-+ You must have the `iam:PassRole` permission on the role that you specify in `roleARN`, with a condition that allows passing it to `migration.s3tables.amazonaws.com`. The associated resource is the table bucket.
++ You must have the `iam:PassRole` permission on the role that you specify in `roleARN`, with a condition that allows passing it to `migration.s3tables.amazonaws.com`. Set the `iam:AssociatedResourceArn` condition key to the table bucket ARN.
 + If `destinationTable` specifies SSE-KMS encryption, you must have the `kms:DescribeKey` and `kms:GenerateDataKey` permissions on the KMS key. You must also grant the S3 Tables maintenance principal access to the key. For more information, see [Permissions requirements for S3 Tables SSE-KMS encryption](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-tables-kms-permissions.html).
 
 ## Request Syntax
@@ -126,7 +128,9 @@ Type: [MigrationOutputConfiguration](API_s3Buckets_MigrationOutputConfiguration.
 Required: Yes
 
  ** [reviewMigrationPlan](#API_s3Buckets_StartTableMigration_RequestSyntax) **   <a name="AmazonS3-s3Buckets_StartTableMigration-request-reviewMigrationPlan"></a>
-Specifies whether the migration waits in the `pendingReview` state, so that you can review the compatibility reports before it migrates any data. If `true`, the migration continues when you call `UpdateTableMigration` with `requestedState` set to `queued`. If you don't continue or cancel the migration within 30 days, the migration fails. The default is `false`.
+Specifies whether the migration waits in the `pendingReview` state, so that you can review the compatibility reports before it migrates any data. Valid values:
++  `true` - The migration waits in `pendingReview` until you call `UpdateTableMigration` with `requestedState` set to `queued`. If you don't continue or cancel the migration within 30 days, the migration fails with `internalError`.
++  `false` - The migration continues without waiting for review. This is the default.
 Type: Boolean
 Required: No
 
@@ -192,7 +196,7 @@ The request is invalid or malformed.
 HTTP Status Code: 400
 
  ** ConflictException **
-The request failed because there is a conflict with a previous write. You can retry the request.
+The request conflicts with the resource's current state, such as a previous write, an existing table, or a migration that's in progress or already in the requested state. If the conflict is with a concurrent write, you can retry the request.
 HTTP Status Code: 409
 
  ** ForbiddenException **

@@ -11,13 +11,13 @@ Creates or updates an asset in AWS Glue Data Catalog. If the asset already exist
 
 ```
 {
-   "AssetTypeId": "{{string}}",
+   "AssetTypeIdentifier": "{{string}}",
    "ClientToken": "{{string}}",
    "Description": "{{string}}",
    "Forms": {
       "{{string}}" : {
          "Content": "{{string}}",
-         "FormTypeId": "{{string}}"
+         "FormTypeIdentifier": "{{string}}"
       }
    },
    "Identifier": "{{string}}",
@@ -32,11 +32,11 @@ For information about the parameters that are common to all actions, see [Common
 
 The request accepts the following data in JSON format.
 
- ** [AssetTypeId](#API_PutAsset_RequestSyntax) **   <a name="Glue-PutAsset-request-AssetTypeId"></a>
-The identifier of the asset type for the asset.
+ ** [AssetTypeIdentifier](#API_PutAsset_RequestSyntax) **   <a name="Glue-PutAsset-request-AssetTypeIdentifier"></a>
+The identifier of the asset type for the asset. This field is required.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
-Required: Yes
+Required: No
 
  ** [ClientToken](#API_PutAsset_RequestSyntax) **   <a name="Glue-PutAsset-request-ClientToken"></a>
 A unique, case-sensitive identifier that you provide to ensure the idempotency of the request.
@@ -48,11 +48,13 @@ Required: No
  ** [Description](#API_PutAsset_RequestSyntax) **   <a name="Glue-PutAsset-request-Description"></a>
 The description of the asset.
 Type: String
+Length Constraints: Minimum length of 0. Maximum length of 2048.
 Required: No
 
  ** [Forms](#API_PutAsset_RequestSyntax) **   <a name="Glue-PutAsset-request-Forms"></a>
 The forms to set on the asset, keyed by form name. Each entry specifies the form type and its JSON content.
-Type: String to [AssetFormEntry](API_AssetFormEntry.md) object map
+Type: String to [AssetFormInput](API_AssetFormInput.md) object map
+Key Length Constraints: Minimum length of 1. Maximum length of 128.
 Required: Yes
 
  ** [Identifier](#API_PutAsset_RequestSyntax) **   <a name="Glue-PutAsset-request-Identifier"></a>
@@ -65,6 +67,7 @@ Required: Yes
  ** [Name](#API_PutAsset_RequestSyntax) **   <a name="Glue-PutAsset-request-Name"></a>
 The name of the asset.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 256.
 Required: Yes
 
 ## Response Syntax
@@ -72,6 +75,7 @@ Required: Yes
 
 ```
 {
+   "AssetTypeId": "string",
    "CreatedAt": number,
    "Description": "string",
    "Forms": {
@@ -92,6 +96,11 @@ If the action is successful, the service sends back an HTTP 200 response.
 
 The following data is returned in JSON format by the service.
 
+ ** [AssetTypeId](#API_PutAsset_ResponseSyntax) **   <a name="Glue-PutAsset-response-AssetTypeId"></a>
+The identifier of the asset type for this asset.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 256.
+
  ** [CreatedAt](#API_PutAsset_ResponseSyntax) **   <a name="Glue-PutAsset-response-CreatedAt"></a>
 The timestamp at which the asset was created.
 Type: Timestamp
@@ -99,10 +108,12 @@ Type: Timestamp
  ** [Description](#API_PutAsset_ResponseSyntax) **   <a name="Glue-PutAsset-response-Description"></a>
 The description of the asset.
 Type: String
+Length Constraints: Minimum length of 0. Maximum length of 2048.
 
  ** [Forms](#API_PutAsset_ResponseSyntax) **   <a name="Glue-PutAsset-response-Forms"></a>
 The forms attached to the asset, keyed by form name.
 Type: String to [AssetFormEntry](API_AssetFormEntry.md) object map
+Key Length Constraints: Minimum length of 1. Maximum length of 128.
 
  ** [Id](#API_PutAsset_ResponseSyntax) **   <a name="Glue-PutAsset-response-Id"></a>
 The unique identifier of the asset.
@@ -113,6 +124,7 @@ Pattern: `[a-zA-Z0-9\-\:\/\.\_\*]+`
  ** [Name](#API_PutAsset_ResponseSyntax) **   <a name="Glue-PutAsset-response-Name"></a>
 The name of the asset.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 256.
 
 ## Errors
 <a name="API_PutAsset_Errors"></a>
@@ -165,25 +177,26 @@ HTTP Status Code: 400
 ### Example
 <a name="API_PutAsset_Example_1"></a>
 
-The following example creates an asset with a form.
+The following example creates a reference link asset. A reference link's `amazon::ReferenceLink` form holds the URI of the content it points to.
 
 ```
 aws glue put-asset \
-    --asset-type-id DataSet \
-    --identifier quarterly-sales-2026q1 \
-    --name "Quarterly Sales 2026 Q1" \
-    --description "Aggregated quarterly sales metrics" \
-    --forms '{"DataClassification":{"FormTypeId":"DataClassification","Content":"{\"classification\":\"internal\",\"owner\":\"data-platform-team\"}"}}'
+    --asset-type-identifier amazon::ReferenceLink \
+    --identifier sales-tables-guide \
+    --name sales-tables-guide \
+    --description "How to query the sales tables." \
+    --forms '{"amazon::ReferenceLink":{"FormTypeIdentifier":"amazon::ReferenceLink","Content":"{\"uri\":\"s3://amzn-s3-demo-bucket/guides/sales-tables-guide.md\"}"}}'
 
 {
-    "Id": "quarterly-sales-2026q1",
-    "Name": "Quarterly Sales 2026 Q1",
-    "Description": "Aggregated quarterly sales metrics",
-    "CreatedAt": "2026-06-16T06:42:00.442Z",
+    "Id": "sales-tables-guide",
+    "Name": "sales-tables-guide",
+    "Description": "How to query the sales tables.",
+    "AssetTypeId": "amazon::ReferenceLink",
+    "CreatedAt": "2026-10-02T17:45:10.000Z",
     "Forms": {
-        "DataClassification": {
-            "FormTypeId": "DataClassification",
-            "Content": "{\"classification\":\"internal\",\"owner\":\"data-platform-team\"}"
+        "amazon::ReferenceLink": {
+            "FormTypeId": "amazon::ReferenceLink",
+            "Content": "{\"uri\":\"s3://amzn-s3-demo-bucket/guides/sales-tables-guide.md\"}"
         }
     }
 }

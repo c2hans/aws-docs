@@ -7,6 +7,7 @@ source_url: https://docs.aws.amazon.com/linux/al2027/release-notes/relnotes-2027
 These are the release notes for Amazon Linux 2027 (AL2027) preview version 2027.0.20261119.
 
 **Contents**
++ [Special Announcements](#announcements-2027.0.20261119)
 + [Release summary](#release-summary-2027.0.20261119)
 + [Repository Updates](#repository-updates-2027.0.20261119)
   + [Core New Packages](#amis-2027.0.20261119.Core-New-Packages)
@@ -20,6 +21,10 @@ These are the release notes for Amazon Linux 2027 (AL2027) preview version 2027.
 
 **AL2027 Preview**
  AL2027 is currently available for preview, for more information see the [ AL2027 User Guide](https://docs.aws.amazon.com/linux/al2027/ug/what-is.html). It is intended for evaluation and testing only and is not recommended for production workloads.
+
+## Special Announcements
+<a name="announcements-2027.0.20261119"></a>
++ The new Amazon ECS container agent for AL2027 does not install or use Docker. Before AL2027 general availability (GA), it replaces the current package and runs containers with `containerd`. You cannot use the current Amazon ECS Agent on AL2027 GA. For more information, see [AL2027 and the Amazon ECS container agent](https://docs.aws.amazon.com/linux/al2027/ug/ecs.html).
 
 ## Release summary
 <a name="release-summary-2027.0.20261119"></a>

@@ -103,6 +103,7 @@ The following actions are supported by AWS Pricing Calculator:
 +  [GetBillEstimate](API_AWSBCMPricingCalculator_GetBillEstimate.md)
 +  [GetBillScenario](API_AWSBCMPricingCalculator_GetBillScenario.md)
 +  [GetPreferences](API_AWSBCMPricingCalculator_GetPreferences.md)
++  [GetUsageLinesEstimatedCost](API_AWSBCMPricingCalculator_GetUsageLinesEstimatedCost.md)
 +  [GetWorkloadEstimate](API_AWSBCMPricingCalculator_GetWorkloadEstimate.md)
 +  [ListBillEstimateCommitments](API_AWSBCMPricingCalculator_ListBillEstimateCommitments.md)
 +  [ListBillEstimateInputCommitmentModifications](API_AWSBCMPricingCalculator_ListBillEstimateInputCommitmentModifications.md)

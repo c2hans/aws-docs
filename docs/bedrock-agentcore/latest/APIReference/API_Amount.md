@@ -18,6 +18,8 @@ Required: Yes
  ** value **   <a name="BedrockAgentCore-Type-Amount-value"></a>
 The numeric value of the amount.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 40.
+Pattern: `-?(0|[1-9][0-9]{0,17})(\.[0-9]{1,18})?`
 Required: Yes
 
 ## See Also

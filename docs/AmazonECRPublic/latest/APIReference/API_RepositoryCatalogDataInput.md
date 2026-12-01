@@ -27,6 +27,13 @@ Array Members: Maximum number of 50 items.
 Length Constraints: Minimum length of 1. Maximum length of 50.
 Required: No
 
+ ** categories **   <a name="ecrpublic-Type-RepositoryCatalogDataInput-categories"></a>
+The categories that the repository belongs to in the Amazon ECR Public Gallery. You can specify up to three categories, and each category can only be specified once.
+Type: Array of strings
+Array Members: Maximum number of 3 items.
+Valid Values: `BASE_IMAGES | APPLICATION_RUNTIMES | DATABASES | AI_ML | NETWORKING | SECURITY | MONITORING | CI_CD_TOOLS | KUBERNETES_EXTENSIONS | WEB_SERVERS | STREAMING`
+Required: No
+
  ** description **   <a name="ecrpublic-Type-RepositoryCatalogDataInput-description"></a>
 A short description of the contents of the repository. This text appears in both the image details and also when searching for repositories on the Amazon ECR Public Gallery.
 Type: String

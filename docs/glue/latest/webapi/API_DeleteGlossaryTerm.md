@@ -25,6 +25,8 @@ The request accepts the following data in JSON format.
  ** [Identifier](#API_DeleteGlossaryTerm_RequestSyntax) **   <a name="Glue-DeleteGlossaryTerm-request-Identifier"></a>
 The unique identifier of the glossary term to delete.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 Required: Yes
 
 ## Response Elements
@@ -45,6 +47,12 @@ HTTP Status Code: 400
 
  ** ConcurrentModificationException **
 Two processes are trying to modify a resource simultaneously.
+ ** Message **
+A message describing the problem.
+HTTP Status Code: 400
+
+ ** ConflictException **
+The `CreatePartitions` API was called on a table that has indexes enabled.
  ** Message **
 A message describing the problem.
 HTTP Status Code: 400

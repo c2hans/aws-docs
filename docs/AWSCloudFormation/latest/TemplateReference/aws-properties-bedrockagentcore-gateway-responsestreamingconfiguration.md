@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::BedrockAgentCore::Gateway ResponseStreamingConfiguration
 
-<a name="aws-properties-bedrockagentcore-gateway-responsestreamingconfiguration-description"></a>The `ResponseStreamingConfiguration` property type specifies Property description not available. for an [AWS::BedrockAgentCore::Gateway](aws-resource-bedrockagentcore-gateway.md).
+Specifies the settings that the gateway uses to send a streamed target response to the interceptor in batches.
 
 ## Syntax
 <a name="aws-properties-bedrockagentcore-gateway-responsestreamingconfiguration-syntax"></a>
@@ -33,7 +33,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-bedrockagentcore-gateway-responsestreamingconfiguration-properties"></a>
 
 `MaxEventsPerInvocation`  <a name="cfn-bedrockagentcore-gateway-responsestreamingconfiguration-maxeventsperinvocation"></a>
-Property description not available.
+Specifies the maximum number of response events that the gateway sends to the interceptor in one invocation. The interceptor's output for the first batch determines the status code and headers of the response. The gateway ignores the status code and headers that the interceptor returns for later batches.
 *Required*: No
 *Type*: Integer
 *Minimum*: `1`

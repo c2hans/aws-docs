@@ -142,15 +142,15 @@ Valid Values: `READY | LOCKED | FAILED | STALE`
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** AccessDeniedException **
- You do not have sufficient access to perform this action.
+ The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again.
 HTTP Status Code: 400
 
  ** ConflictException **
- The request could not be processed because of conflict in the current state of the resource.
+ The request couldn't be processed because the resource is in a conflicting state. Verify the resource's current state and retry the request.
  ** resourceId **
- The identifier of the resource that was not found.
+ The identifier of the resource that is in a conflicting state.
  ** resourceType **
- The type of the resource that was not found.
+ The type of the resource that is in a conflicting state.
 HTTP Status Code: 400
 
  ** DataUnavailableException **

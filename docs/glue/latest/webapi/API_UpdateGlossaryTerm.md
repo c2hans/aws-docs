@@ -36,12 +36,14 @@ Required: No
  ** [Identifier](#API_UpdateGlossaryTerm_RequestSyntax) **   <a name="Glue-UpdateGlossaryTerm-request-Identifier"></a>
 The unique identifier of the glossary term to update.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 Required: Yes
 
  ** [LongDescription](#API_UpdateGlossaryTerm_RequestSyntax) **   <a name="Glue-UpdateGlossaryTerm-request-LongDescription"></a>
-The updated long description of the glossary term.
+The updated long description of the glossary term. Omit it to keep the current long description; set it to an empty string to clear it.
 Type: String
-Length Constraints: Minimum length of 1. Maximum length of 4096.
+Length Constraints: Minimum length of 0. Maximum length of 4096.
 Required: No
 
  ** [Name](#API_UpdateGlossaryTerm_RequestSyntax) **   <a name="Glue-UpdateGlossaryTerm-request-Name"></a>
@@ -51,9 +53,9 @@ Length Constraints: Minimum length of 1. Maximum length of 256.
 Required: No
 
  ** [ShortDescription](#API_UpdateGlossaryTerm_RequestSyntax) **   <a name="Glue-UpdateGlossaryTerm-request-ShortDescription"></a>
-The updated short description of the glossary term.
+The updated short description of the glossary term. Omit it to keep the current short description; set it to an empty string to clear it.
 Type: String
-Length Constraints: Minimum length of 1. Maximum length of 1024.
+Length Constraints: Minimum length of 0. Maximum length of 1024.
 Required: No
 
 ## Response Syntax
@@ -79,10 +81,14 @@ The following data is returned in JSON format by the service.
  ** [GlossaryId](#API_UpdateGlossaryTerm_ResponseSyntax) **   <a name="Glue-UpdateGlossaryTerm-response-GlossaryId"></a>
 The unique identifier of the glossary containing this term.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 
  ** [Id](#API_UpdateGlossaryTerm_ResponseSyntax) **   <a name="Glue-UpdateGlossaryTerm-response-Id"></a>
 The unique identifier of the glossary term.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 
  ** [LongDescription](#API_UpdateGlossaryTerm_ResponseSyntax) **   <a name="Glue-UpdateGlossaryTerm-response-LongDescription"></a>
 The long description of the glossary term.

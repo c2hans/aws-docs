@@ -14,13 +14,16 @@ Updates an existing function definition in the Data Catalog.
    "CatalogId": "{{string}}",
    "DatabaseName": "{{string}}",
    "FunctionInput": {
+      "ArtifactLocation": "{{string}}",
       "ClassName": "{{string}}",
       "FunctionName": "{{string}}",
       "FunctionType": "{{string}}",
+      "GovernanceMode": "{{string}}",
       "OwnerName": "{{string}}",
       "OwnerType": "{{string}}",
       "ResourceUris": [
          {
+            "LastModified": {{number}},
             "ResourceType": "{{string}}",
             "Uri": "{{string}}"
          }

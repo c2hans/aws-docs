@@ -25,7 +25,7 @@ The request accepts the following data in JSON format.
  The identifier of the directory.
 Type: String
 Length Constraints: Minimum length of 10. Maximum length of 65.
-Pattern: `^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)`
+Pattern: `^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))`
 Required: Yes
 
  ** [EndpointEncryptionMode](#API_ModifyEndpointEncryptionMode_RequestSyntax) **   <a name="WorkSpaces-ModifyEndpointEncryptionMode-request-EndpointEncryptionMode"></a>
@@ -62,6 +62,8 @@ The resource could not be found.
 The resource could not be found.
  ** ResourceId **
 The ID of the resource that could not be found.
+ ** ResourceType **
+The type of the resource that wasn't found. This field is present only when known.
 HTTP Status Code: 400
 
 ## See Also

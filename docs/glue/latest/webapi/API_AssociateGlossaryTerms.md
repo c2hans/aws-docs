@@ -44,6 +44,8 @@ Required: No
 The list of glossary term identifiers to associate with the asset.
 Type: Array of strings
 Array Members: Minimum number of 1 item. Maximum number of 10 items.
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 Required: Yes
 
  ** [ItemIdentifier](#API_AssociateGlossaryTerms_RequestSyntax) **   <a name="Glue-AssociateGlossaryTerms-request-ItemIdentifier"></a>
@@ -64,9 +66,9 @@ Required: No
 
 ```
 {
-   "AssetIdentifier": "string",
+   "AssetId": "string",
    "GlossaryTerms": [ "string" ],
-   "ItemIdentifier": "string",
+   "ItemId": "string",
    "IterableFormName": "string"
 }
 ```
@@ -78,7 +80,7 @@ If the action is successful, the service sends back an HTTP 200 response.
 
 The following data is returned in JSON format by the service.
 
- ** [AssetIdentifier](#API_AssociateGlossaryTerms_ResponseSyntax) **   <a name="Glue-AssociateGlossaryTerms-response-AssetIdentifier"></a>
+ ** [AssetId](#API_AssociateGlossaryTerms_ResponseSyntax) **   <a name="Glue-AssociateGlossaryTerms-response-AssetId"></a>
 The unique identifier of the asset.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1087.
@@ -87,12 +89,12 @@ Pattern: `[a-zA-Z0-9\-\:\/\.\_\*]+`
  ** [GlossaryTerms](#API_AssociateGlossaryTerms_ResponseSyntax) **   <a name="Glue-AssociateGlossaryTerms-response-GlossaryTerms"></a>
 The glossary terms now associated with the asset.
 Type: Array of strings
-Array Members: Minimum number of 1 item. Maximum number of 10 items.
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 
- ** [ItemIdentifier](#API_AssociateGlossaryTerms_ResponseSyntax) **   <a name="Glue-AssociateGlossaryTerms-response-ItemIdentifier"></a>
+ ** [ItemId](#API_AssociateGlossaryTerms_ResponseSyntax) **   <a name="Glue-AssociateGlossaryTerms-response-ItemId"></a>
 The identifier of the item within the iterable form, if applicable.
 Type: String
-Length Constraints: Minimum length of 1. Maximum length of 1087.
 
  ** [IterableFormName](#API_AssociateGlossaryTerms_ResponseSyntax) **   <a name="Glue-AssociateGlossaryTerms-response-IterableFormName"></a>
 The name of the iterable form, if the association targets an item.
@@ -155,11 +157,11 @@ The following example associates a glossary term with an asset.
 
 ```
 aws glue associate-glossary-terms \
-    --asset-identifier quarterly-sales-2026q1 \
+    --asset-identifier arn:aws:glue:us-east-1:123456789012:table/sales/orders \
     --glossary-term-identifiers avugvxvsul6izr
 
 {
-    "AssetIdentifier": "quarterly-sales-2026q1",
+    "AssetId": "arn:aws:glue:us-east-1:123456789012:table/sales/orders",
     "GlossaryTerms": [
         "avugvxvsul6izr"
     ]

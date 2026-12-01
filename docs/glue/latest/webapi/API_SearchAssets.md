@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/glue/latest/webapi/API_SearchAssets.html
 
 # SearchAssets
 
-Searches for assets in AWS Glue Data Catalog using full-text search, filters, sorting, and aggregations. Returns matching assets with relevance-ranked results.
+Searches for assets in AWS Glue Data Catalog using full-text search, filters, and sorting. Returns matching assets with relevance-ranked results.
 
 ## Request Syntax
 <a name="API_SearchAssets_RequestSyntax"></a>
@@ -64,10 +64,11 @@ Required: No
 {
    "Items": [
       {
-         "AssetDescription": "string",
-         "AssetName": "string",
          "AssetTypeId": "string",
+         "CreatedAt": number,
+         "Description": "string",
          "Id": "string",
+         "Name": "string",
          "UpdatedAt": number
       }
    ],
@@ -135,11 +136,12 @@ aws glue search-assets --search-text "sales" --max-results 10
 {
     "Items": [
         {
-            "Id": "quarterly-sales-2026q1",
-            "AssetName": "Quarterly Sales 2026 Q1",
-            "AssetDescription": "Aggregated quarterly sales metrics",
+            "Id": "sales-tables-guide",
+            "Name": "sales-tables-guide",
+            "Description": "How to query the sales tables.",
+            "CreatedAt": "2026-06-16T06:42:00.442Z",
             "UpdatedAt": "2026-06-16T06:42:00.442Z",
-            "AssetTypeId": "DataSet"
+            "AssetTypeId": "amazon::ReferenceLink"
         }
     ]
 }
@@ -154,17 +156,18 @@ The following example searches with a filter clause and sort order.
 aws glue search-assets \
     --search-text "sales" \
     --max-results 10 \
-    --filter-clause '{"AttributeFilter":{"Attribute":"AssetTypeId","Operator":"equals","Value":{"StringValue":"DataSet"}}}' \
+    --filter-clause '{"AttributeFilter":{"Attribute":"AssetTypeId","Comparator":"EQUALS","Value":{"StringValue":"amazon::ReferenceLink"}}}' \
     --sort '{"Attribute":"name","Order":"ASCENDING"}'
 
 {
     "Items": [
         {
-            "Id": "quarterly-sales-2026q1",
-            "AssetName": "Quarterly Sales 2026 Q1",
-            "AssetDescription": "Aggregated quarterly sales metrics",
+            "Id": "sales-tables-guide",
+            "Name": "sales-tables-guide",
+            "Description": "How to query the sales tables.",
+            "CreatedAt": "2026-06-16T06:42:00.442Z",
             "UpdatedAt": "2026-06-16T06:42:00.442Z",
-            "AssetTypeId": "DataSet"
+            "AssetTypeId": "amazon::ReferenceLink"
         }
     ]
 }

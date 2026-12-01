@@ -3,15 +3,11 @@ source_url: https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practi
 ---
 
 # Resources
-<a name="resources"></a>
 
 ## References
-<a name="references.3156cc43-c4f8-5b33-95d6-65fc638359e7"></a>
-+ [AWS Solution Constructs](https://docs.aws.amazon.com/solutions/latest/constructs/welcome.html) (AWS Solutions)
-+ [AWS Cloud Development Kit (](https://github.com/aws/aws-cdk)AWS CDK[)](https://github.com/aws/aws-cdk) (GitHub)
-+ [AWS Construct Library API reference](https://docs.aws.amazon.com/cdk/api/v1/docs/aws-construct-library.html) (AWS CDK Reference Documentation)
-+ [AWS CDK Reference Documentation](https://docs.aws.amazon.com/cdk/api/v2/) (AWS CDK Reference Documentation)
-+ [AWS CDK Immersion Day Workshop](https://catalog.us-east-1.prod.workshops.aws/workshops/10141411-0192-4021-afa8-2436f3c66bd8/en-US) (AWS Workshop Studio)
+<a name="references.d6fc1373-7038-52f4-8f7d-a6cfcf0baccd"></a>
++ [AWS Solutions Constructs](https://docs.aws.amazon.com/solutions/latest/constructs/welcome.html) (AWS Solutions)
++ [AWS CDK Reference Documentation](https://docs.aws.amazon.com/cdk/api/v2/) (AWS documentation)
 
 ## Tools
 <a name="tools.252c0aa7-e5f7-5b0a-9dc5-fec88fdc25bc"></a>

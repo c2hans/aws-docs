@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/AmazonS3/latest/API/API_s3Buckets_Iceber
 
 # IcebergSchemaV2
 
-Contains details about the schema for an Iceberg table using the V2 format. This schema format supports nested and complex data types such as `struct`, `list`, and `map`, in addition to primitive types.
+Contains details about the schema for an Iceberg table. This schema format supports nested and complex data types such as `struct`, `list`, and `map`, in addition to primitive types.
 
 ## Contents
 <a name="API_s3Buckets_IcebergSchemaV2_Contents"></a>
@@ -21,12 +21,12 @@ Valid Values: `struct`
 Required: Yes
 
  ** identifier-field-ids **   <a name="AmazonS3-Type-s3Buckets_IcebergSchemaV2-identifier-field-ids"></a>
-A list of field IDs that are used as the identifier fields for the table. Identifier fields uniquely identify a row in the table.
+The IDs of the fields that uniquely identify each row in the table.
 Type: Array of integers
 Required: No
 
  ** schema-id **   <a name="AmazonS3-Type-s3Buckets_IcebergSchemaV2-schema-id"></a>
-An optional unique identifier for the schema. Schema IDs are used by Apache Iceberg to track schema evolution.
+An optional ID for the schema. Apache Iceberg uses schema IDs to track schema evolution.
 Type: Integer
 Required: No
 

@@ -10,7 +10,7 @@ Where a migration writes its reports, and the location of each report once it is
 <a name="API_s3Buckets_MigrationOutputOverview_Contents"></a>
 
  ** bucket **   <a name="AmazonS3-Type-s3Buckets_MigrationOutputOverview-bucket"></a>
-The general purpose bucket that the migration writes every report to.
+The Amazon Resource Name (ARN) of the general purpose bucket that the migration writes every report to.
 Type: String
 Length Constraints: Minimum length of 12. Maximum length of 1024.
 Pattern: `arn:aws[-a-z0-9]*:s3[a-z]*:[-a-z0-9]*:([0-9]{12})?:.+`

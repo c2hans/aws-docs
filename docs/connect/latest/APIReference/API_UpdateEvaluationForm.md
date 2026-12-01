@@ -54,6 +54,7 @@ Content-type: application/json
       "Status": "{{string}}"
    },
    "TargetConfiguration": {
+      "AutomatedParticipantRole": "{{string}}",
       "ContactInteractionType": "{{string}}"
    },
    "Title": "{{string}}"

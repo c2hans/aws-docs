@@ -12,7 +12,7 @@ An object that represents an Amazon ECR image failure.
  ** failureCode **   <a name="ecrpublic-Type-ImageFailure-failureCode"></a>
 The code that's associated with the failure.
 Type: String
-Valid Values: `InvalidImageDigest | InvalidImageTag | ImageTagDoesNotMatchDigest | ImageNotFound | MissingDigestAndTag | ImageReferencedByManifestList | KmsError`
+Valid Values: `InvalidImageDigest | InvalidImageTag | ImageTagDoesNotMatchDigest | ImageNotFound | MissingDigestAndTag | ImageReferencedByManifestList | KmsError | ImageNotEligibleForDeletion`
 Required: No
 
  ** failureReason **   <a name="ecrpublic-Type-ImageFailure-failureReason"></a>

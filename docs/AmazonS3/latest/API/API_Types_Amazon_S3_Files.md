@@ -11,6 +11,7 @@ The following data types are supported by Amazon S3 Files:
 +  [ListAccessPointsDescription](API_S3Files_ListAccessPointsDescription.md)
 +  [ListFileSystemsDescription](API_S3Files_ListFileSystemsDescription.md)
 +  [ListMountTargetsDescription](API_S3Files_ListMountTargetsDescription.md)
++  [MountSessionEndpoint](API_S3Files_MountSessionEndpoint.md)
 +  [PosixUser](API_S3Files_PosixUser.md)
 +  [RootDirectory](API_S3Files_RootDirectory.md)
 +  [Tag](API_S3Files_Tag.md)

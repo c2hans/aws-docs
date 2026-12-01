@@ -10,7 +10,7 @@ Statistics about the source and the partitions in a migration.
 <a name="API_s3Buckets_PlanningStats_Contents"></a>
 
  ** objectsPlanned **   <a name="AmazonS3-Type-s3Buckets_PlanningStats-objectsPlanned"></a>
-The number of source objects in the migration. For a start, these are the data files in the AWS Glue table's partitions, or under the table's location if the table isn't partitioned. For a sync, these are all the data files of the table after the sync, including files that earlier migrations migrated.
+The number of source objects in the migration. For a start, these are the source objects in the AWS Glue table's partitions, or under the table's location if the table isn't partitioned. For a sync, these are all the source objects of the table after the sync, including objects that earlier migrations migrated.
 Type: Long
 Required: No
 

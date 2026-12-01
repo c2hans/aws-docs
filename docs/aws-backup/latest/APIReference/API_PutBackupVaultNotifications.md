@@ -15,6 +15,12 @@ Content-type: application/json
 
 {
    "BackupVaultEvents": [ "{{string}}" ],
+   "ReportsInS3": {
+      "BucketName": "{{string}}",
+      "ExpectedBucketOwner": "{{string}}",
+      "KeyPrefix": "{{string}}",
+      "ResourceTypes": [ "{{string}}" ]
+   },
    "SNSTopicArn": "{{string}}"
 }
 ```
@@ -38,8 +44,14 @@ The request accepts the following data in JSON format.
 An array of events that indicate the status of jobs to back up resources to the backup vault. For the list of supported events, common use cases, and code samples, see [Notification options with AWS Backup](https://docs.aws.amazon.com/aws-backup/latest/devguide/backup-notifications.html).
 The list below includes both supported events and deprecated events that are no longer in use (for reference). Deprecated events do not return statuses or notifications.
 Type: Array of strings
-Valid Values: `BACKUP_JOB_STARTED | BACKUP_JOB_COMPLETED | BACKUP_JOB_SUCCESSFUL | BACKUP_JOB_FAILED | BACKUP_JOB_EXPIRED | RESTORE_JOB_STARTED | RESTORE_JOB_COMPLETED | RESTORE_JOB_SUCCESSFUL | RESTORE_JOB_FAILED | COPY_JOB_STARTED | COPY_JOB_SUCCESSFUL | COPY_JOB_FAILED | RECOVERY_POINT_MODIFIED | BACKUP_PLAN_CREATED | BACKUP_PLAN_MODIFIED | S3_BACKUP_OBJECT_FAILED | S3_RESTORE_OBJECT_FAILED | CONTINUOUS_BACKUP_INTERRUPTED | RECOVERY_POINT_INDEX_COMPLETED | RECOVERY_POINT_INDEX_DELETED | RECOVERY_POINT_INDEXING_FAILED | EKS_RESTORE_OBJECT_FAILED | EKS_RESTORE_OBJECT_SKIPPED | EKS_BACKUP_OBJECT_FAILED | ACCESS_POINT_AVAILABLE | ACCESS_POINT_CREATION_FAILED | ACCESS_POINT_DELETED | ACCESS_POINT_DELETION_FAILED | ACCESS_POINT_EXPIRED | ACCESS_POINT_DISASSOCIATED`
+Valid Values: `BACKUP_JOB_STARTED | BACKUP_JOB_COMPLETED | BACKUP_JOB_SUCCESSFUL | BACKUP_JOB_FAILED | BACKUP_JOB_EXPIRED | RESTORE_JOB_STARTED | RESTORE_JOB_COMPLETED | RESTORE_JOB_SUCCESSFUL | RESTORE_JOB_FAILED | COPY_JOB_STARTED | COPY_JOB_SUCCESSFUL | COPY_JOB_FAILED | RECOVERY_POINT_MODIFIED | BACKUP_PLAN_CREATED | BACKUP_PLAN_MODIFIED | S3_BACKUP_OBJECT_FAILED | S3_RESTORE_OBJECT_FAILED | CONTINUOUS_BACKUP_INTERRUPTED | RECOVERY_POINT_INDEX_COMPLETED | RECOVERY_POINT_INDEX_DELETED | RECOVERY_POINT_INDEXING_FAILED | EKS_RESTORE_OBJECT_FAILED | EKS_RESTORE_OBJECT_SKIPPED | EKS_BACKUP_OBJECT_FAILED | EKS_RESTORE_MODIFICATION_SUCCESS | EKS_RESTORE_MODIFICATION_FAILED | LOG_BACKUP_PENDING | LOG_BACKUP_CAPTURING | LOG_BACKUP_NOT_CAPTURING | LOG_BACKUP_UNKNOWN | LOG_BACKUP_RANGE_BREAK | ACCESS_POINT_AVAILABLE | ACCESS_POINT_CREATION_FAILED | ACCESS_POINT_DELETED | ACCESS_POINT_DELETION_FAILED | ACCESS_POINT_EXPIRED | ACCESS_POINT_DISASSOCIATED`
 Required: Yes
+
+ ** [ReportsInS3](#API_PutBackupVaultNotifications_RequestSyntax) **   <a name="Backup-PutBackupVaultNotifications-request-ReportsInS3"></a>
+The configuration for delivering file-level error reports to an Amazon S3 bucket. A file-level error report lists the individual files that AWS Backup could not back up or restore during a job.
+This parameter is supported only for local backup vaults.
+Type: [ReportsInS3Configuration](API_ReportsInS3Configuration.md) object
+Required: No
 
  ** [SNSTopicArn](#API_PutBackupVaultNotifications_RequestSyntax) **   <a name="Backup-PutBackupVaultNotifications-request-SNSTopicArn"></a>
 The Amazon Resource Name (ARN) that specifies the topic for a backup vault’s events; for example, `arn:aws:sns:us-west-2:111122223333:MyVaultTopic`.

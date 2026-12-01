@@ -2,13 +2,14 @@
 source_url: https://docs.aws.amazon.com/connect/latest/adminguide/faq-screenrecording.html
 ---
 
-# Frequently asked questions about Connect Customer screen recording capabilities
+# Frequently asked questions about agent desktop monitoring in Connect Customer
 
-This topic provides frequently asked questions about using Connect Customer screen recording capabilities.
+This topic provides frequently asked questions about Post-Contact Screen Recording, rule-based redaction, and Live Screen Monitoring in Connect Customer.
 
 **Topics**
 + [Screen recording FAQ](#faq-screen-recording-questions)
 + [Rule-based redaction FAQ](#faq-sr-rule-based-redaction)
++ [Live Screen Monitoring FAQ](#faq-live-screen-monitoring)
 
 ## Screen recording FAQ
 <a name="faq-screen-recording-questions"></a>
@@ -220,3 +221,66 @@ During a video call or screen sharing session, agents are able to see the custom
 + **How much CPU and memory does the browser extension add?**
 
   The browser extension is lightweight — it only reports page URLs and window titles to the Connect Customer Client Application — and adds roughly 1% additional CPU and memory usage on top of the existing screen recording baseline. The most resource-intensive component remains the screen capture process in the Connect Customer Client Application. Follow the minimum system requirements in [System requirements](sr-system-req.md#sr-requirements).
+
+## Live Screen Monitoring FAQ
+<a name="faq-live-screen-monitoring"></a>
+
+### General specifications
+<a name="faq-lsm-general"></a>
++ **What is the difference between Live Screen Monitoring and Post-Contact Screen Recording?**
+
+  Live Screen Monitoring shows the agent's desktop to a supervisor in real time, during the contact. Post-Contact Screen Recording records the agent's desktop, and the supervisor sees the recording after the contact ends. The two features use the same Connect Customer Client Application.
++ **Which operating systems does Live Screen Monitoring support?**
+
+  Currently, Live Screen Monitoring is available only on Windows based on the x86-64 architecture. It is not available on Chrome OS.
++ **Does Live Screen Monitoring send sound?**
+
+  No. Live Screen Monitoring sends only the agent's desktop. It does not use the microphone or the camera of the agent workstation.
++ **Can the supervisor control the agent workstation?**
+
+  No. The supervisor can only see the agent's desktop.
++ **Which part of the agent's desktop does the supervisor see?**
+
+  The supervisor sees the full desktop, with all monitors together. There is no selection of one monitor or one window. The maximum size is 3840 x 2160 pixels for all monitors together.
++ **Which contact channels does Live Screen Monitoring support?**
+
+  Live Screen Monitoring is not limited to a contact channel. The agent must be on a contact.
++ **Are agents alerted during Live Screen Monitoring?**
+
+  No. The Connect Customer Client Application shows no window, icon, or notification on the agent workstation during Live Screen Monitoring. The use of Live Screen Monitoring might be subject to compliance with privacy and other laws. Consult the compliance team of the organization before this capability is enabled for agents.
+
+### Configuration
+<a name="faq-lsm-configuration"></a>
++ **How does an administrator turn on Live Screen Monitoring?**
+
+  The administrator assigns the **Live screen monitoring - Enable/Disable** security profile permission to the supervisors. For the steps, see [Set up Live Screen Monitoring](set-up-live-screen-monitoring.md).
++ **Does Live Screen Monitoring need Post-Contact Screen Recording or a flow block?**
+
+  No. The two features are independent. Live Screen Monitoring does not depend on the screen recording setting of the flow. Only the optional step to save monitoring sessions uses the Amazon S3 bucket for screen recordings.
++ **Does Connect Customer save Live Screen Monitoring sessions?**
+
+  Only if an administrator selects **Enable exporting live screen monitoring sessions to S3**. For the steps, see [Step 2 (Optional): Save monitoring sessions to Amazon S3](set-up-live-screen-monitoring.md#lsm-setup-step2).
++ **Does rule-based redaction apply to recordings of Live Screen Monitoring sessions?**
+
+  No. Recordings of Live Screen Monitoring sessions do not support [rule-based redaction](rule-based-redaction-screen-recording.md).
++ **Which network access does Live Screen Monitoring need?**
+
+  TCP port 443 to `*.chime.aws` is necessary. UDP port 3478 is recommended for better performance and lower latency. For the full list, see [URLs to add to your firewall allow list](sr-system-req.md#firewall-allowlist).
+
+### Monitoring sessions
+<a name="faq-lsm-sessions"></a>
++ **How many supervisors can monitor one agent at the same time?**
+
+  A maximum of 2 supervisors.
++ **How many agents can one supervisor monitor at the same time?**
+
+  One agent. When the supervisor starts to monitor a second agent, monitoring of the first agent stops.
++ **Can a supervisor monitor an agent who is not on a contact?**
+
+  No. The Live Screen Monitoring icon is available only when the agent is on a contact.
++ **What occurs when the agent's contact ends?**
+
+  A monitoring session applies to the agent, not to one contact. The session continues while the agent has a contact. When the agent has no more contacts, the session stops.
++ **What occurs when the supervisor hides the monitoring window?**
+
+  If the monitoring window is hidden for more than 5 minutes, monitoring stops. For example, the window is minimized or a different browser tab is in front. The supervisor can choose **Retry** to start monitoring again.

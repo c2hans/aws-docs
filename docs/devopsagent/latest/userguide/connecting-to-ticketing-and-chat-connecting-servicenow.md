@@ -76,6 +76,8 @@ If you only need to send new incidents to AWS DevOps Agent, set the rule to run 
 
 1. Navigate to the “Advanced” tab and add the following webhook script, inserting your webhook secret and URL where indicated, and choose Submit.
 
+The following ServiceNow Business Rule script is a reference example. It might not work for every ServiceNow configuration or incident routing scenario. You might need to change it for your use case. For example, some Business Rule triggers and filter conditions send events that do not start an investigation. AWS DevOps Agent accepts these events and returns HTTP 200, so ServiceNow shows no error.
+
 ```
 (function executeRule(current, previous /*null when async*/ ) {
 

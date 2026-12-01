@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-iam-access
 
 # Automatically creating Amazon Redshift roles for AWS IAM Identity Center
 
-This feature is an integration with AWS IAM Identity Center that allows you to automatically create roles in Redshift based on group membership.
+This feature is an integration with AWS IAM Identity Center that allows you to automatically create roles in Redshift based on group membership. Sign-ins through trusted identity propagation for IAM don't automatically create roles. To map IAM identity provider groups, create matching Redshift roles before users connect.
 
 There are several benefits to auto-creating roles. When you auto-create a role, Redshift creates the role with group membership in your IdP, so you can avoid tedious manual role creation and maintenance. You also have the option to filter which groups are mapped to Redshift roles with include and exclude patterns.
 
@@ -64,7 +64,7 @@ ALTER IDENTITY PROVIDER <{{idp_name}}>
 ```
 
 ## Examples
-<a name="autocreate-filtering"></a>
+<a name="autocreate-examples"></a>
 
 The following example shows how to turn on auto-create roles with no filtering.
 

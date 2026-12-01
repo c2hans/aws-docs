@@ -74,16 +74,19 @@ Required: Yes
    "NextToken": "string",
    "UserDefinedFunctions": [
       {
+         "ArtifactLocation": "string",
          "CatalogId": "string",
          "ClassName": "string",
          "CreateTime": number,
          "DatabaseName": "string",
          "FunctionName": "string",
          "FunctionType": "string",
+         "GovernanceMode": "string",
          "OwnerName": "string",
          "OwnerType": "string",
          "ResourceUris": [
             {
+               "LastModified": number,
                "ResourceType": "string",
                "Uri": "string"
             }

@@ -18,6 +18,16 @@ Similarly, an S3 Tables log-publishing update (a request where `logDestinationTy
    "adminUserPassword": "{{string}}",
    "defaultIamRoleArn": "{{string}}",
    "iamRoles": [ "{{string}}" ],
+   "identityConfiguration": {
+      "identityFederation": {
+         "inherited": {{boolean}},
+         "mode": "{{string}}"
+      },
+      "systemRolesFederation": {
+         "inherited": {{boolean}},
+         "roles": [ "{{string}}" ]
+      }
+   },
    "kmsKeyId": "{{string}}",
    "logDestinationType": "{{string}}",
    "logExports": [ "{{string}}" ],
@@ -62,6 +72,11 @@ Required: No
  ** [iamRoles](#API_UpdateNamespace_RequestSyntax) **   <a name="redshiftserverless-UpdateNamespace-request-iamRoles"></a>
 A list of IAM roles to associate with the namespace. This parameter must be updated together with `defaultIamRoleArn`.
 Type: Array of strings
+Required: No
+
+ ** [identityConfiguration](#API_UpdateNamespace_RequestSyntax) **   <a name="redshiftserverless-UpdateNamespace-request-identityConfiguration"></a>
+The identity configuration for the namespace.
+Type: [IdentityConfiguration](API_IdentityConfiguration.md) object
 Required: No
 
  ** [kmsKeyId](#API_UpdateNamespace_RequestSyntax) **   <a name="redshiftserverless-UpdateNamespace-request-kmsKeyId"></a>
@@ -139,6 +154,16 @@ Required: No
       "dbName": "string",
       "defaultIamRoleArn": "string",
       "iamRoles": [ "string" ],
+      "identityConfiguration": {
+         "identityFederation": {
+            "inherited": boolean,
+            "mode": "string"
+         },
+         "systemRolesFederation": {
+            "inherited": boolean,
+            "roles": [ "string" ]
+         }
+      },
       "kmsKeyId": "string",
       "lakehouseRegistrationStatus": "string",
       "logExports": [ "string" ],

@@ -17,6 +17,11 @@ Specifies the ID (Key ARN or Alias ARN) of the customer managed AWS KMS key stor
 Type: String
 Required: No
 
+ ** UseSourceMultiRegionKey **   <a name="AmazonS3-Type-EncryptionConfiguration-UseSourceMultiRegionKey"></a>
+Specifies whether Amazon S3 uses the related multi-Region KMS key in the destination AWS Region to encrypt the replica.
+Type: [UseSourceMultiRegionKey](API_UseSourceMultiRegionKey.md) data type
+Required: No
+
 ## See Also
 <a name="API_EncryptionConfiguration_SeeAlso"></a>
 

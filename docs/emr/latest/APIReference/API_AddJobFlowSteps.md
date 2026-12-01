@@ -60,6 +60,7 @@ The request accepts the following data in JSON format.
  ** [ExecutionRoleArn](#API_AddJobFlowSteps_RequestSyntax) **   <a name="EMR-AddJobFlowSteps-request-ExecutionRoleArn"></a>
 The Amazon Resource Name (ARN) of the runtime role for a step on the cluster. The runtime role can be a cross-account IAM role. The runtime role ARN is a combination of account ID, role name, and role type using the following format: `arn:partition:service:region:account:resource`.
 For example, `arn:aws:IAM::1234567890:role/ReadOnly` is a correctly formatted runtime role ARN.
+On clusters that use simplified trusted identity propagation (Amazon EMR release 8.2 and higher), Amazon EMR propagates the identity of the caller on this role, including on clusters that are enabled for IAM Identity Center. For a request without this role, on a cluster where `EnableApplicationScopedIAMRole` is `false`, Amazon EMR uses the cluster's `DefaultApplicationScopedIAMRole`. If that field isn't set, the request uses `IAMRoleForEMRIdentityCenterApplicationARN` on a cluster that uses IAM Identity Center, or the instance profile on a cluster without IAM Identity Center. When `EnableApplicationScopedIAMRole` is `true`, the request must include this role.
 Type: String
 Length Constraints: Minimum length of 20. Maximum length of 2048.
 Required: No

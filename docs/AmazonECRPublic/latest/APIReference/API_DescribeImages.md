@@ -7,7 +7,7 @@ source_url: https://docs.aws.amazon.com/AmazonECRPublic/latest/APIReference/API_
 Returns metadata that's related to the images in a repository in a public registry.
 
 **Note**
-Beginning with Docker version 1.9, the Docker client compresses image layers before pushing them to a V2 Docker registry. The output of the `docker images` command shows the uncompressed image size. Therefore, it might return a larger image size than the image sizes that are returned by [DescribeImages](API_DescribeImages.md).
+Beginning with Docker version 1.9, the Docker client compresses image layers before pushing them to a V2 Docker registry. The output of the `docker images` command shows the uncompressed image size. Therefore, it might return a larger image size than the image sizes that are returned by `DescribeImages`.
 
 ## Request Syntax
 <a name="API_DescribeImages_RequestSyntax"></a>
@@ -23,7 +23,8 @@ Beginning with Docker version 1.9, the Docker client compresses image layers bef
    "maxResults": {{number}},
    "nextToken": "{{string}}",
    "registryId": "{{string}}",
-   "repositoryName": "{{string}}"
+   "repositoryName": "{{string}}",
+   "repositoryType": "{{string}}"
 }
 ```
 
@@ -61,8 +62,16 @@ Required: No
 The repository that contains the images to describe.
 Type: String
 Length Constraints: Minimum length of 2. Maximum length of 205.
-Pattern: `(?:[a-z0-9]+(?:[._-][a-z0-9]+)*/)*[a-z0-9]+(?:[._-][a-z0-9]+)*`
+Pattern: `[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*`
 Required: Yes
+
+ ** [repositoryType](#API_DescribeImages_RequestSyntax) **   <a name="ecrpublic-DescribeImages-request-repositoryType"></a>
+The type of the repository. If you don't specify a type, Amazon ECR uses `FREE`. Valid values:
++  `FREE`: A free repository.
++  `PREMIUM`: A premium repository that holds paid content.
+Type: String
+Valid Values: `FREE | PREMIUM`
+Required: No
 
 ## Response Syntax
 <a name="API_DescribeImages_ResponseSyntax"></a>
@@ -76,9 +85,13 @@ Required: Yes
          "imageManifestMediaType": "string",
          "imagePushedAt": number,
          "imageSizeInBytes": number,
+         "imageStatus": "string",
          "imageTags": [ "string" ],
          "registryId": "string",
-         "repositoryName": "string"
+         "repositoryName": "string",
+         "repositoryType": "string",
+         "scheduledDeletionAt": number,
+         "subjectManifestDigest": "string"
       }
    ],
    "nextToken": "string"
@@ -93,7 +106,7 @@ If the action is successful, the service sends back an HTTP 200 response.
 The following data is returned in JSON format by the service.
 
  ** [imageDetails](#API_DescribeImages_ResponseSyntax) **   <a name="ecrpublic-DescribeImages-response-imageDetails"></a>
-A list of [ImageDetail](API_ImageDetail.md) objects that contain data about the image.
+A list of `ImageDetail` objects that contain data about the image.
 Type: Array of [ImageDetail](API_ImageDetail.md) objects
 
  ** [nextToken](#API_DescribeImages_ResponseSyntax) **   <a name="ecrpublic-DescribeImages-response-nextToken"></a>
@@ -106,23 +119,33 @@ Type: String
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** ImageNotFoundException **
-The image requested doesn't exist in the specified repository.
+The image requested doesn't exist in the specified repository. Check the image tag or digest. To list the images in a repository, use `DescribeImages` or `DescribeImageTags`, or for a premium repository that you're entitled to, `DescribeEntitledImages` or `DescribeEntitledImageTags`.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** InvalidParameterException **
 The specified parameter is invalid. Review the available parameters for the API request.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** RepositoryNotFoundException **
 The specified repository can't be found. Check the spelling of the specified repository and ensure that you're performing operations on the correct registry.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
  ** ServerException **
-These errors are usually caused by a server-side issue.
+These errors are usually caused by a server-side issue. Retry the request. If it continues to fail, contact AWS Support.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 500
 
  ** UnsupportedCommandException **
-The action isn't supported in this Region.
+The action isn't supported in this Region. Check that the action is available in the AWS Region that you're using, and try again in a supported Region.
+ ** message **
+The error message associated with the exception.
 HTTP Status Code: 400
 
 ## See Also

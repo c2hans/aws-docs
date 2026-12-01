@@ -42,6 +42,13 @@ AWS Identity and Access Management (IAM) is a web service for securely controlli
 - [IAM Roles Anywhere API Reference](/rolesanywhere/latest/APIReference/): Describes the API operations for IAM Roles Anywhere. Also provides sample requests, responses, and errors for the supported web services protocols.
 - [IAM Roles Anywhere in the AWS CLI Reference](/cli/latest/reference/rolesanywhere/): Describes the AWS CLI commands that you can use to administer IAM Roles Anywhere. Provides syntax, options, and usage examples for each command.
 
+## IAM Credential Broker
+
+- [IAM Credential Broker Control Plane API Reference](/credentialbroker-control/latest/APIReference/): Describes the API operations for creating and managing credential provider resources.
+- [IAM Credential Broker Data Plane API Reference](/credentialbroker/latest/APIReference/): Describes the API operations that your workloads call to retrieve credentials.
+- [IAM Credential Broker Control Plane in the AWS CLI Reference](/cli/latest/reference/credentialbroker-control/): Describes the AWS CLI commands that you can use to administer IAM Credential Broker. Provides syntax, options, and usage examples for each command.
+- [IAM Credential Broker Data Plane in the AWS CLI Reference](/cli/latest/reference/credentialbroker/): Describes the AWS CLI commands that your workloads can use to retrieve credentials from IAM Credential Broker. Provides syntax, options, and usage examples for each command.
+
 ## Best Practices
 
 Use best practice guidance from AWS experts—AWS Solutions Architects, Professional Services Consultants, and Partners—to develop your architecture.

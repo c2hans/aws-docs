@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/transform/latest/userguide/dotnet-azure-to-aws.html
 ---
 
-# Convert cloud-native code to AWS services
+# Convert cloud-native .NET code to AWS services
 
 When moving cloud-native applications from other clouds to AWS, AWS Transform can help update code to use equivalent AWS services. For example, an Azure Functions serverless function that uses Azure Cosmos DB can be converted to an AWS Lambda function using Amazon DynamoDB. This feature converts application code only and does not handle migration of cloud infrastructure.
 

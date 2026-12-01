@@ -47,7 +47,8 @@ Required: No
    "ecrRepositoryPrefix": "string",
    "registryId": "string",
    "upstreamRegistryUrl": "string",
-   "upstreamRepositoryPrefix": "string"
+   "upstreamRepositoryPrefix": "string",
+   "upstreamRoleArn": "string"
 }
 ```
 
@@ -93,6 +94,11 @@ The upstream repository prefix associated with the pull through cache rule.
 Type: String
 Length Constraints: Minimum length of 2. Maximum length of 30.
 Pattern: `^([a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*\/?|ROOT)$`
+
+ ** [upstreamRoleArn](#API_DeletePullThroughCacheRule_ResponseSyntax) **   <a name="ECR-DeletePullThroughCacheRule-response-upstreamRoleArn"></a>
+The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.
+Type: String
+Length Constraints: Maximum length of 2048.
 
 ## Errors
 <a name="API_DeletePullThroughCacheRule_Errors"></a>

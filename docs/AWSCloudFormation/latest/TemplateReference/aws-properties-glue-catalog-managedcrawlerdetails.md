@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::Glue::Catalog ManagedCrawlerDetails
 
-<a name="aws-properties-glue-catalog-managedcrawlerdetails-description"></a>The `ManagedCrawlerDetails` property type specifies Property description not available. for an [AWS::Glue::Catalog](aws-resource-glue-catalog.md).
+Details of a crawler that AWS Glue creates and manages to synchronize a federated catalog.
 
 ## Syntax
 <a name="aws-properties-glue-catalog-managedcrawlerdetails-syntax"></a>
@@ -38,19 +38,19 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-glue-catalog-managedcrawlerdetails-properties"></a>
 
 `CrawlerArn`  <a name="cfn-glue-catalog-managedcrawlerdetails-crawlerarn"></a>
-Property description not available.
+The ARN of the managed crawler.
 *Required*: No
 *Type*: String
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Error`  <a name="cfn-glue-catalog-managedcrawlerdetails-error"></a>
-Property description not available.
+The error that occurred when provisioning the managed crawler failed.
 *Required*: No
 *Type*: [ErrorDetail](aws-properties-glue-catalog-errordetail.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Status`  <a name="cfn-glue-catalog-managedcrawlerdetails-status"></a>
-Property description not available.
+The provisioning status of the managed crawler: `PROVISIONING`, `PROVISIONED`, or `FAILED`.
 *Required*: No
 *Type*: String
 *Allowed values*: `PROVISIONING | PROVISIONED | FAILED`

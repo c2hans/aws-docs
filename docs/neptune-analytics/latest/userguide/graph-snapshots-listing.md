@@ -4,6 +4,9 @@ source_url: https://docs.aws.amazon.com/neptune-analytics/latest/userguide/graph
 
 # Listing existing graph snapshots
 
+**Note**
+Snapshots aren't supported for Neptune Graph Sessions. The tasks on this page apply to provisioned graphs.
+
  The following information outlines the various methods and commands for managing graph snapshots in the Amazon Neptune database service. It covers the steps to list all existing graph snapshots, as well as how to retrieve details of a specific snapshot. The information also explains the different status states that a graph snapshot can have, such as "CREATING," "AVAILABLE," "FAILED," and "DELETING."
 
 ------
@@ -19,7 +22,7 @@ aws neptune-graph list-graph-snapshots
 
 ```bash
 aws neptune-graph get-graph-snapshot \
---snapshot-id <SNAPSHOT_ID>
+--snapshot-identifier <SNAPSHOT_ID>
 ```
 
 Status:

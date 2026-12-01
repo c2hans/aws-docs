@@ -17,6 +17,7 @@ For these setup procedures, you use the AWS Identity and Access Management (IAM)
 + [Getting started with AWS](#getting-started-aws)
 + [AL2027 on Amazon EC2](ec2.md)
 + [Using AL2027 in containers](container.md)
++ [AL2027 and the Amazon ECS container agent](ecs.md)
 + [Using Amazon Elastic File System on AL2027](efs.md)
 
 ## Getting started with AWS

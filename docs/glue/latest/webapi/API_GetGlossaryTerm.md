@@ -25,6 +25,8 @@ The request accepts the following data in JSON format.
  ** [Identifier](#API_GetGlossaryTerm_RequestSyntax) **   <a name="Glue-GetGlossaryTerm-request-Identifier"></a>
 The unique identifier of the glossary term to retrieve.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 Required: Yes
 
 ## Response Syntax
@@ -32,11 +34,13 @@ Required: Yes
 
 ```
 {
+   "CreatedAt": number,
    "GlossaryId": "string",
    "Id": "string",
    "LongDescription": "string",
    "Name": "string",
-   "ShortDescription": "string"
+   "ShortDescription": "string",
+   "UpdatedAt": number
 }
 ```
 
@@ -47,13 +51,21 @@ If the action is successful, the service sends back an HTTP 200 response.
 
 The following data is returned in JSON format by the service.
 
+ ** [CreatedAt](#API_GetGlossaryTerm_ResponseSyntax) **   <a name="Glue-GetGlossaryTerm-response-CreatedAt"></a>
+The timestamp at which the glossary term was created.
+Type: Timestamp
+
  ** [GlossaryId](#API_GetGlossaryTerm_ResponseSyntax) **   <a name="Glue-GetGlossaryTerm-response-GlossaryId"></a>
 The unique identifier of the glossary containing this term.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 
  ** [Id](#API_GetGlossaryTerm_ResponseSyntax) **   <a name="Glue-GetGlossaryTerm-response-Id"></a>
 The unique identifier of the glossary term.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 
  ** [LongDescription](#API_GetGlossaryTerm_ResponseSyntax) **   <a name="Glue-GetGlossaryTerm-response-LongDescription"></a>
 The long description of the glossary term.
@@ -69,6 +81,10 @@ Length Constraints: Minimum length of 1. Maximum length of 256.
 The short description of the glossary term.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
+
+ ** [UpdatedAt](#API_GetGlossaryTerm_ResponseSyntax) **   <a name="Glue-GetGlossaryTerm-response-UpdatedAt"></a>
+The timestamp at which the glossary term was last updated.
+Type: Timestamp
 
 ## Errors
 <a name="API_GetGlossaryTerm_Errors"></a>
@@ -94,6 +110,14 @@ An internal service error occurred.
  ** Message **
 A message describing the problem.
 HTTP Status Code: 500
+
+ ** InvalidInputException **
+The input provided was not valid.
+ ** FromFederationSource **
+Indicates whether or not the exception relates to a federated source.
+ ** Message **
+A message describing the problem.
+HTTP Status Code: 400
 
  ** ThrottlingException **
 The throttling threshhold was exceeded.

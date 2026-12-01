@@ -8,6 +8,9 @@ source_url: https://docs.aws.amazon.com/neptune-analytics/latest/userguide/monit
 
  CloudWatch also lets you set alarms so that you can be notified if a metric value breaches a threshold that you specify. You can even set up CloudWatch events to take corrective action if a breach occurs. For more information about using CloudWatch and alarms, see the [CloudWatch documentation](https://docs.aws.amazon.com/cloudwatch/).
 
+**Note**
+ Neptune Graph Sessions emit metrics only while the session is running. A stopped session emits no metrics. See [Graph types](gettingStarted-graph-types.md).
+
 ## Viewing CloudWatch data
 <a name="monitoring-cw-viewing"></a>
 

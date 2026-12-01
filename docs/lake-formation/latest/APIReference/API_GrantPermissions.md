@@ -26,6 +26,10 @@ Content-type: application/json
       "DataLakePrincipalIdentifier": "{{string}}"
    },
    "Resource": {
+      "AnyResource": {
+         "CatalogId": "{{string}}",
+         "ResourceType": "{{string}}"
+      },
       "Catalog": {
          "Id": "{{string}}"
       },
@@ -82,6 +86,13 @@ Content-type: application/json
          },
          "DatabaseName": "{{string}}",
          "Name": "{{string}}"
+      },
+      "UserDefinedFunction": {
+         "CatalogId": "{{string}}",
+         "DatabaseName": "{{string}}",
+         "Name": "{{string}}",
+         "UserDefinedFunctionWildcard": {
+         }
       }
    }
 }
@@ -112,13 +123,13 @@ Required: No
  ** [Permissions](#API_GrantPermissions_RequestSyntax) **   <a name="lakeformation-GrantPermissions-request-Permissions"></a>
 The permissions granted to the principal on the resource. AWS Lake Formation defines privileges to grant and revoke access to metadata in the Data Catalog and data organized in underlying data storage such as Amazon S3. Lake Formation requires that each principal be authorized to perform a specific task on Lake Formation resources.
 Type: Array of strings
-Valid Values: `ALL | SELECT | ALTER | DROP | DELETE | INSERT | DESCRIBE | CREATE_DATABASE | CREATE_TABLE | DATA_LOCATION_ACCESS | CREATE_LF_TAG | ASSOCIATE | GRANT_WITH_LF_TAG_EXPRESSION | CREATE_LF_TAG_EXPRESSION | CREATE_CATALOG | SUPER_USER`
+Valid Values: `ALL | SELECT | ALTER | DROP | DELETE | INSERT | DESCRIBE | CREATE_DATABASE | CREATE_TABLE | DATA_LOCATION_ACCESS | CREATE_LF_TAG | ASSOCIATE | GRANT_WITH_LF_TAG_EXPRESSION | CREATE_LF_TAG_EXPRESSION | CREATE_CATALOG | SUPER_USER | EXECUTE`
 Required: Yes
 
  ** [PermissionsWithGrantOption](#API_GrantPermissions_RequestSyntax) **   <a name="lakeformation-GrantPermissions-request-PermissionsWithGrantOption"></a>
 Indicates a list of the granted permissions that the principal may pass to other users. These permissions may only be a subset of the permissions granted in the `Privileges`.
 Type: Array of strings
-Valid Values: `ALL | SELECT | ALTER | DROP | DELETE | INSERT | DESCRIBE | CREATE_DATABASE | CREATE_TABLE | DATA_LOCATION_ACCESS | CREATE_LF_TAG | ASSOCIATE | GRANT_WITH_LF_TAG_EXPRESSION | CREATE_LF_TAG_EXPRESSION | CREATE_CATALOG | SUPER_USER`
+Valid Values: `ALL | SELECT | ALTER | DROP | DELETE | INSERT | DESCRIBE | CREATE_DATABASE | CREATE_TABLE | DATA_LOCATION_ACCESS | CREATE_LF_TAG | ASSOCIATE | GRANT_WITH_LF_TAG_EXPRESSION | CREATE_LF_TAG_EXPRESSION | CREATE_CATALOG | SUPER_USER | EXECUTE`
 Required: No
 
  ** [Principal](#API_GrantPermissions_RequestSyntax) **   <a name="lakeformation-GrantPermissions-request-Principal"></a>

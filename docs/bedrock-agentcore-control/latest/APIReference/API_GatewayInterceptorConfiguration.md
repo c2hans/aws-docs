@@ -27,6 +27,19 @@ The configuration for the input of the interceptor. This field specifies how the
 Type: [InterceptorInputConfiguration](API_InterceptorInputConfiguration.md) object
 Required: No
 
+ ** responseInterceptionMode **   <a name="bedrockagentcorecontrol-Type-GatewayInterceptorConfiguration-responseInterceptionMode"></a>
+Specifies how the interceptor processes streamed target responses. You can set this field only on an interceptor that includes the `RESPONSE` interception point. Valid values include:
++  `BUFFERED` - The gateway collects the complete target response and then invokes the interceptor once. This is the default.
++  `STREAM` - The gateway sends a streamed target response to the interceptor in batches of events and returns each processed batch to the client as soon as it's ready. Non-streamed responses still use `BUFFERED` processing. If you specify `STREAM`, you must also specify `responseStreamingConfiguration`, and the input configuration can't exclude the response body.
+Type: String
+Valid Values: `BUFFERED | STREAM`
+Required: No
+
+ ** responseStreamingConfiguration **   <a name="bedrockagentcorecontrol-Type-GatewayInterceptorConfiguration-responseStreamingConfiguration"></a>
+Specifies the batching settings for a streamed response. Specify this field only when `responseInterceptionMode` is `STREAM`. You must specify it for `STREAM`.
+Type: [ResponseStreamingConfiguration](API_ResponseStreamingConfiguration.md) object
+Required: No
+
 ## See Also
 <a name="API_GatewayInterceptorConfiguration_SeeAlso"></a>
 

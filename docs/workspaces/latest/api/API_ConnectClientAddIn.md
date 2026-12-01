@@ -27,7 +27,7 @@ Required: No
 The directory identifier for which the client add-in is configured.
 Type: String
 Length Constraints: Minimum length of 10. Maximum length of 65.
-Pattern: `^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)`
+Pattern: `^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))`
 Required: No
 
  ** URL **   <a name="WorkSpaces-Type-ConnectClientAddIn-URL"></a>

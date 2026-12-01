@@ -3,16 +3,15 @@ source_url: https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practi
 ---
 
 # Adopt a test-driven development approach
-<a name="development-best-practices"></a>
 
-We recommend that you follow a test-driven development (TDD) approach with the AWS CDK. TDD** **is a software development approach where you develop test cases to specify and validate your code. In simple terms, first you create test cases for each functionality and if the test fails, then you write the new code to pass the test and make the code simple and bug-free.
+We recommend that you follow a test-driven development (TDD) approach with the AWS CDK. TDD** **is a software development approach where you develop test cases to specify and validate your code. In simple terms, you first create test cases for each functionality. If a test fails, you then write new code to pass the test, which helps keep the code simple and reduces bugs.
 
 You can use TDD to write the test case first. This helps you validate the infrastructure with different design constraints in terms of enforcing security policy for the resources and following a unique naming convention for the project. The standard approach to testing AWS CDK applications is to use the AWS CDK [assertions](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.assertions-readme.html) module and popular test frameworks, such as [Jest](https://jestjs.io/) for TypeScript and JavaScript or [pytest](https://docs.pytest.org/en/6.2.x/) for Python. There are two categories of tests that you can write for your AWS CDK applications:
-+ Use **fine-grained assertions **to test a specific aspect of the generated CloudFormation template, such as "this resource has this property with this value." These tests can detect regressions and are also useful when you're developing new features using TDD (write a test first, then make it pass by writing a correct implementation). Fine-grained assertions are the tests you'll write the most.
-+ Use **snapshot tests **to test the synthesized CloudFormation template against a previously-stored baseline template. Snapshot tests make it possible to refactor freely, since you can be sure that the refactored code works exactly the same way as the original. If the changes were intentional, you can accept a new baseline for future tests. However, AWS CDK upgrades can also cause synthesized templates to change, so you can't rely only on snapshots to make sure your implementation is correct.
++ Use **fine-grained assertions **to test a specific aspect of the generated CloudFormation template, such as "this resource has this property with this value." These tests can detect regressions and are also useful when you're developing new features using TDD (write a test first, then make it pass by writing a correct implementation). You will write fine-grained assertions more often than other types of tests.
++ Use **snapshot tests **to test the synthesized CloudFormation template against a previously stored baseline template. Snapshot tests help you refactor with confidence, because they verify that the refactored code produces the same output as the original. If the changes were intentional, you can accept a new baseline for future tests. However, AWS CDK upgrades can also cause synthesized templates to change, so don't rely only on snapshots to validate your implementation.
 
 ## Unit test
-<a name="unit-test.18a648ae-4ad4-5a26-8c91-a9026e128c89"></a>
+<a name="unit-test.6993eb30-bc7a-5c9f-83d6-a8e9dbbf3b46"></a>
 
 This guide focuses on unit test integration for TypeScript specifically. To enable testing, make sure that your `package.json` file has the following libraries: `@types/jest`, `jest`, and `ts-jest` in `devDependencies`. To add these packages, run the `cdk init lib --language=typescript` command. After you run the preceding command, you see the following structure.
 
@@ -167,4 +166,4 @@ For more information on test cases, see [Testing constructs](https://docs.aws.am
 ## Integration test
 <a name="integration-test"></a>
 
-Integration tests for AWS CDK constructs can also be included by using an `integ-tests` module. An integration test should be defined as an AWS CDK application. There should be a one-to-one relationship between an integration test and an AWS CDK application. For more information, visit [integ-tests-alpha module](https://docs.aws.amazon.com/cdk/api/v2/docs/integ-tests-alpha-readme.html) in the *AWS CDK API Reference*.
+You can also include integration tests for AWS CDK constructs by using an `integ-tests` module. Define each integration test as an AWS CDK application, and maintain a one-to-one relationship between an integration test and an AWS CDK application. For more information, see [integ-tests-alpha module](https://docs.aws.amazon.com/cdk/api/v2/docs/integ-tests-alpha-readme.html) in the *AWS CDK API Reference*.

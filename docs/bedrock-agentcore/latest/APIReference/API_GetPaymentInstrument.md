@@ -44,7 +44,7 @@ The request accepts the following data in JSON format.
 The ID of the payment connector.
 Type: String
 Length Constraints: Minimum length of 12. Maximum length of 211.
-Pattern: `([0-9a-z][-]?){1,100}-[0-9a-z]{10}`
+Pattern: `([0-9a-z_][-]?){1,100}-[0-9a-z]{10}`
 Required: No
 
  ** [paymentInstrumentId](#API_GetPaymentInstrument_RequestSyntax) **   <a name="BedrockAgentCore-GetPaymentInstrument-request-paymentInstrumentId"></a>

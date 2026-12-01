@@ -25,7 +25,7 @@ Type: [IcebergSchema](API_s3Buckets_IcebergSchema.md) object
 Required: No
 
  ** schemaV2 **   <a name="AmazonS3-Type-s3Buckets_IcebergMetadata-schemaV2"></a>
-The schema for an Iceberg table using the V2 format. Use this property to define table schemas that include nested or complex data types such as `struct`, `list`, or `map`, in addition to primitive types. For schemas with only primitive types, you can use either `schema` or `schemaV2`.
+The schema for an Iceberg table. Use this property to define table schemas that include nested or complex data types such as `struct`, `list`, or `map`, in addition to primitive types. For schemas with only primitive types, you can use either `schema` or `schemaV2`.
 Type: [IcebergSchemaV2](API_s3Buckets_IcebergSchemaV2.md) object
 Required: No
 

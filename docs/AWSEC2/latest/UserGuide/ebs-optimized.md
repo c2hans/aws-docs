@@ -795,7 +795,7 @@ C8a, C8g, C8gd, C8i, C8id, C8i-flex, C9g, C9gd instance types support configurab
 <a name="current-memory-optimized"></a>
 
 **Note**
-R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, X8g, X8aedz, X8i instance types support configurable bandwidth weightings. With these instance types, you can optimize an instance's bandwidth for either networking performance or Amazon EBS performance. The following table shows the default Amazon EBS bandwidth performance for these instance types. For more information, see [EC2 instance bandwidth weighting configuration](configure-bandwidth-weighting.md).
+R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, U8inh-48tb, X8g, X8aedz, X8i instance types support configurable bandwidth weightings. With these instance types, you can optimize an instance's bandwidth for either networking performance or Amazon EBS performance. The following table shows the default Amazon EBS bandwidth performance for these instance types. For more information, see [EC2 instance bandwidth weighting configuration](configure-bandwidth-weighting.md).
 For maximum IOPS performance with U7i instances, we recommend that you use io2 BlockExpress volumes.
 
 <table>
@@ -1176,6 +1176,7 @@ For maximum IOPS performance with U7i instances, we recommend that you use io2 B
   <tr><td>u7in-24tb.224xlarge <sup>2</sup></td><td colspan="2">100000</td><td colspan="2">12500.0</td><td colspan="2">560000</td></tr>
   <tr><td>u7in-32tb.224xlarge <sup>2</sup></td><td colspan="2">100000</td><td colspan="2">12500.0</td><td colspan="2">560000</td></tr>
   <tr><td>u7inh-32tb.480xlarge <sup>2</sup></td><td colspan="2">160000</td><td colspan="2">20000.0</td><td colspan="2">840000</td></tr>
+  <tr><td>u8inh-48tb.516xlarge <sup>2</sup></td><td colspan="2">240000</td><td colspan="2">30000.0</td><td colspan="2">1200000</td></tr>
   <tr><td>x1.16xlarge <sup>2</sup></td><td colspan="2">7000</td><td colspan="2">875.0</td><td colspan="2">40000</td></tr>
   <tr><td>x1.32xlarge <sup>2</sup></td><td colspan="2">14000</td><td colspan="2">1750.0</td><td colspan="2">80000</td></tr>
   <tr><td>x1e.xlarge <sup>2</sup></td><td colspan="2">500</td><td colspan="2">62.5</td><td colspan="2">3700</td></tr>

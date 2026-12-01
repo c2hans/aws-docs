@@ -9,6 +9,13 @@ Represents the equivalent of a Hive user-defined function (`UDF`) definition.
 ## Contents
 <a name="API_UserDefinedFunction_Contents"></a>
 
+ ** ArtifactLocation **   <a name="Glue-Type-UserDefinedFunction-ArtifactLocation"></a>
+The Amazon S3 location that contains the function's artifacts. This location must be registered with AWS Lake Formation. AWS Glue returns this field only for functions whose `GovernanceMode` is `LAKE_FORMATION`.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1024.
+Pattern: `[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*`
+Required: No
+
  ** CatalogId **   <a name="Glue-Type-UserDefinedFunction-CatalogId"></a>
 The ID of the Data Catalog in which the function resides.
 Type: String
@@ -46,6 +53,12 @@ Required: No
 The type of the function.
 Type: String
 Valid Values: `REGULAR_FUNCTION | AGGREGATE_FUNCTION | STORED_PROCEDURE`
+Required: No
+
+ ** GovernanceMode **   <a name="Glue-Type-UserDefinedFunction-GovernanceMode"></a>
+How access to the function is governed. `IAM_ONLY` means access is controlled by IAM permissions only. `LAKE_FORMATION` means AWS Lake Formation permissions (`EXECUTE`, `DESCRIBE`, `ALTER`, and `DROP`) also control who can run, describe, update, and delete the function.
+Type: String
+Valid Values: `IAM_ONLY | LAKE_FORMATION`
 Required: No
 
  ** OwnerName **   <a name="Glue-Type-UserDefinedFunction-OwnerName"></a>

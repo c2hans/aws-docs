@@ -41,6 +41,10 @@ Required: Yes
 {
    "Step": {
       "ActionOnFailure": "string",
+      "AdditionalInfo": {
+         "ResourceManager": "string",
+         "ResourceManagerApplicationIds": [ "string" ]
+      },
       "Config": {
          "Args": [ "string" ],
          "Jar": "string",

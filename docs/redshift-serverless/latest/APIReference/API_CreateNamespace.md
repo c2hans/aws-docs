@@ -17,6 +17,16 @@ Creates a namespace in Amazon Redshift Serverless.
    "dbName": "{{string}}",
    "defaultIamRoleArn": "{{string}}",
    "iamRoles": [ "{{string}}" ],
+   "identityConfiguration": {
+      "identityFederation": {
+         "inherited": {{boolean}},
+         "mode": "{{string}}"
+      },
+      "systemRolesFederation": {
+         "inherited": {{boolean}},
+         "roles": [ "{{string}}" ]
+      }
+   },
    "kmsKeyId": "{{string}}",
    "logExports": [ "{{string}}" ],
    "manageAdminPassword": {{boolean}},
@@ -69,6 +79,11 @@ A list of IAM roles to associate with the namespace.
 Type: Array of strings
 Required: No
 
+ ** [identityConfiguration](#API_CreateNamespace_RequestSyntax) **   <a name="redshiftserverless-CreateNamespace-request-identityConfiguration"></a>
+The identity configuration for the namespace.
+Type: [IdentityConfiguration](API_IdentityConfiguration.md) object
+Required: No
+
  ** [kmsKeyId](#API_CreateNamespace_RequestSyntax) **   <a name="redshiftserverless-CreateNamespace-request-kmsKeyId"></a>
 The ID of the AWS Key Management Service key used to encrypt your data.
 Type: String
@@ -119,6 +134,16 @@ Required: No
       "dbName": "string",
       "defaultIamRoleArn": "string",
       "iamRoles": [ "string" ],
+      "identityConfiguration": {
+         "identityFederation": {
+            "inherited": boolean,
+            "mode": "string"
+         },
+         "systemRolesFederation": {
+            "inherited": boolean,
+            "roles": [ "string" ]
+         }
+      },
       "kmsKeyId": "string",
       "lakehouseRegistrationStatus": "string",
       "logExports": [ "string" ],

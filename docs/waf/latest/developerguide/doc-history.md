@@ -69,9 +69,7 @@ Service features are sometimes rolled out incrementally to the AWS Regions where
 | [Updated AWS Managed Rules for AWS WAF](aws-managed-rule-groups-changelog.md) | Released static version 2.2 of the PHP Application rule group. | March 24, 2026 |
 | [Updated AWS Managed Rules for AWS WAF](aws-managed-rule-groups-changelog.md) | Released static version 5.0 of the Bot Control rule group with expanded bot detection capabilities. | February 25, 2026 |
 | [AWS WAF console has a new AI Traffic Analysis dashboard](web-acl-dashboards.md) | The web ACL page in the AWS WAF console has a new AI Traffic Analysis dashboard.  | February 25, 2026 |
-| [Updated AWS Shield network security director network topology widget documentation](nsd-findings.md) |  Updated AWS Shield network security director network topology widget documentation to reflect how it is generated and displayed.  | February 9, 2026 |
 | [Updated AWS Managed Rules for AWS WAF](aws-managed-rule-groups-changelog.md) | Released static version of 3.2 of the POSIX operating system rule group. | January 15, 2026 |
-| [Updated AWS Shield network security director public preview](nsd-chapter.md) |  Updated AWS Shield network security director public preview to include multi-account features and integration with AWS Organizations.  | December 12, 2025 |
 | [Updated AWS Managed Rules for AWS WAF](aws-managed-rule-groups-changelog.md) | Released static version 1.25 of the Known bad inputs rule group.  | December 8, 2025 |
 | [Updated AWS Managed Rules for AWS WAF](aws-managed-rule-groups-changelog.md) | Released static version of 3.1 of the POSIX operating system rule group.  | December 8, 2025 |
 | [Updated AWS Managed Rules for AWS WAF](aws-managed-rule-groups-changelog.md) | Released static version 1.24 of the Known bad inputs rule group.  | December 4, 2025 |
@@ -86,8 +84,6 @@ Service features are sometimes rolled out incrementally to the AWS Regions where
 | [Add quota for Geo match countries per rule](limits.md) | The maximum number of Geo match countries for a rule is 50.  | August 29, 2025 |
 | [Updated AWS Managed Rules for AWS WAF](aws-managed-rule-groups-changelog.md) | Updated the core, or common, rule set (CRS).  | August 14, 2025 |
 | [Updated AWS Managed Rules for AWS WAF](aws-managed-rule-groups-changelog.md) | Updated the core, or common, rule set (CRS).  | June 18, 2025 |
-| [First preview release of network security director](nsd-chapter.md) | AWS Shield network security director is now available in preview, providing insights into your AWS security configuration.  | June 17, 2025 |
-| [Added identity-based customer managed policies for AWS Shield network security director](security-nsd-with-iam-id-based-policies.md) | You can create and manage your own identity-based policies to grant AWS Shield network security director appropriate access to your AWS resources.  | June 17, 2025 |
 | [AWS WAF adds an new console user experience](how-aws-waf-works.md) | The AWS WAF console now has a simplified onboarding workflow and an improved way to manage web ACLs, through protection packs (web ACLs). | June 17, 2025 |
 | [Updated AWS WAF metrics and dimensions](waf-metrics.md) | Two new Distributed Denial of Service (DDoS) prevention metrics are now published to the `AWS/ApplicationELB` namespace: `LowReputationRequestsDenied` and `LowReputationPacketsDropped`. | June 11, 2025 |
 | [New Anti-DDoS managed rule group for AWS WAF](aws-managed-rule-groups-anti-ddos.md) | `AWSManagedRulesAntiDDoSRuleSet` protects your resources by detecting, labeling, and challenging requests that are suspected to be participating in DDoS attacks. | June 11, 2025 |

@@ -10,7 +10,7 @@ The content on this page may not be up-to-date. Please refer to the [FreeRTOS.or
 ## Introduction
 <a name="ota-update-library-intro"></a>
 
-The [AWS IoT Over-the-air (OTA) update library](https://docs.aws.amazon.com/embedded-csdk/latest/lib-ref/libraries/aws/ota-for-aws-iot-embedded-sdk/docs/doxygen/output/html/index.html) enables you to manage the notification, download, and verification of firmware updates for FreeRTOS devices using HTTP or MQTT as the protocol. By using the OTA Agent library, you can logically separate firmware updates and the application running on your devices. The OTA Agent can share a network connection with the application. By sharing a network connection, you can potentially save a significant amount of RAM. In addition, the OTA Agent library lets you define application-specific logic for testing, committing, or rolling back a firmware update.
+The [AWS IoT Over-the-air (OTA) update library](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/index.html) on the GitHub website enables you to manage the notification, download, and verification of firmware updates for FreeRTOS devices using HTTP or MQTT as the protocol. By using the OTA Agent library, you can logically separate firmware updates and the application running on your devices. The OTA Agent can share a network connection with the application. By sharing a network connection, you can potentially save a significant amount of RAM. In addition, the OTA Agent library lets you define application-specific logic for testing, committing, or rolling back a firmware update.
 
 The Internet of Things (IoT) extends internet connectivity to embedded devices that were traditionally not connected. These devices can be programmed to communicate usable data over the internet, and can be remotely monitored and controlled. With advances in technology, these traditional embedded devices are getting internet capabilities in consumer, industrial, and enterprise spaces at a fast pace.
 
@@ -49,58 +49,58 @@ The demos for this library demonstrate complete over-the-air updates using the c
 
 Here is the complete OTA Agent interface:
 
-**`[ OTA\_Init](https://docs.aws.amazon.com/embedded-csdk/latest/lib-ref/libraries/aws/ota-for-aws-iot-embedded-sdk/docs/doxygen/output/html/ota_8c.html#ae5cc1dcc13fbcb32230f552f48b24f03)`**
+**`[ OTA\_Init](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_init_function.html)` on the GitHub website**
 Initializes the OTA engine by starting OTA Agent ("OTA Task") in the system. Only one OTA Agent may exist.
 
-**`[ OTA\_Shutdown](https://docs.aws.amazon.com/embedded-csdk/latest/lib-ref/libraries/aws/ota-for-aws-iot-embedded-sdk/docs/doxygen/output/html/ota_8c.html#ac779291eb93f4e0e6459816e60e13b09)`**
+**`[ OTA\_Shutdown](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_shutdown_function.html)` on the GitHub website**
 Signal to the OTA Agent to shut down. The OTA agent will optionally unsubscribe from all MQTT job notification topics, stop in progress OTA jobs, if any, and clear all resources.
 
-**`[ OTA\_GetState](https://docs.aws.amazon.com/embedded-csdk/latest/lib-ref/libraries/aws/ota-for-aws-iot-embedded-sdk/docs/doxygen/output/html/ota_8c.html#a6db3f9cb417cb135cb0e68f5b5f2b11f)`**
+**`[ OTA\_GetState](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_getstate_function.html)` on the GitHub website**
 Gets the current state of the OTA Agent.
 
-**`[ OTA\_ActivateNewImage](https://docs.aws.amazon.com/embedded-csdk/latest/lib-ref/libraries/aws/ota-for-aws-iot-embedded-sdk/docs/doxygen/output/html/ota_8c.html#a5169ba09148e7f5668a90e776e712f8b)`**
+**`[ OTA\_ActivateNewImage](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_activatenewimage_function.html)` on the GitHub website**
 Activates the newest microcontroller firmware image received through OTA. (The detailed job status should now be self-test.)
 
-**`[ OTA\_SetImageState](https://docs.aws.amazon.com/embedded-csdk/latest/lib-ref/libraries/aws/ota-for-aws-iot-embedded-sdk/docs/doxygen/output/html/ota_8c.html#ab68cdf65934474e1f3d2cd1046314bea)`**
+**`[ OTA\_SetImageState](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_setimagestate_function.html)` on the GitHub website**
 Sets the validation state of the currently running microcontroller firmware image (testing, accepted or rejected).
 
-**`[ OTA\_GetImageState](https://docs.aws.amazon.com/embedded-csdk/latest/lib-ref/libraries/aws/ota-for-aws-iot-embedded-sdk/docs/doxygen/output/html/ota_8c.html#a9c5b25f9a7eff3ded8cdf088c2011742)`**
+**`[ OTA\_GetImageState](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_getimagestate_function.html)` on the GitHub website**
 Gets the state of the currently running microcontroller firmware image (testing, accepted or rejected).
 
-**`[ OTA\_CheckForUpdate](https://docs.aws.amazon.com/embedded-csdk/latest/lib-ref/libraries/aws/ota-for-aws-iot-embedded-sdk/docs/doxygen/output/html/ota_8c.html#a1178e8009eb05e6f55f6506b625c9fc2)`**
+**`[ OTA\_CheckForUpdate](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_checkforupdate_function.html)` on the GitHub website**
 Requests the next available OTA update from the OTA Update service.
 
-**`[ OTA\_Suspend](https://docs.aws.amazon.com/embedded-csdk/latest/lib-ref/libraries/aws/ota-for-aws-iot-embedded-sdk/docs/doxygen/output/html/ota_8c.html#a65b61ae5dd477e8b2e6c88ea0473c62b)`**
+**`[ OTA\_Suspend](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_suspend_function.html)` on the GitHub website**
 Suspend all OTA Agent operations.
 
-**`[ OTA\_Resume](https://docs.aws.amazon.com/embedded-csdk/latest/lib-ref/libraries/aws/ota-for-aws-iot-embedded-sdk/docs/doxygen/output/html/ota_8c.html#ae9d40388ac87e4ac93288de37c98a138)`**
+**`[ OTA\_Resume](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_resume_function.html)` on the GitHub website**
 Resume OTA Agent operations.
 
-**`[ OTA\_SignalEvent](https://docs.aws.amazon.com/embedded-csdk/latest/lib-ref/libraries/aws/ota-for-aws-iot-embedded-sdk/docs/doxygen/output/html/ota_8c.html#a2564144f284db077b8947ba58a6a72bb)`**
+**`[ OTA\_SignalEvent](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_signalevent_function.html)` on the GitHub website**
 Signal an event to the OTA Agent task.
 
-**`[ OTA\_EventProcessingTask](https://docs.aws.amazon.com/embedded-csdk/latest/lib-ref/libraries/aws/ota-for-aws-iot-embedded-sdk/docs/doxygen/output/html/ota_8c.html#ab3a0cfdc8694a606a1d736b2f54fb113)`**
+**`[ OTA\_EventProcessingTask](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_eventprocessingtask_function.html)` on the GitHub website**
 OTA agent event processing loop.
 
-**`[ OTA\_GetStatistics](https://docs.aws.amazon.com/freertos/latest/lib-ref/embedded-csdk/libraries/aws/ota-for-aws-iot-embedded-sdk/docs/doxygen/output/html/ota_8c.html#a63182243ef3c18d5f36cd427b83a1a22)`**
+**`[ OTA\_GetStatistics](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_getstatistics_function.html)` on the GitHub website**
 Get the statistics of OTA message packets which includes the number of packets received, queued, processed and dropped.
 
-**`[ OTA\_Err\_strerror](https://docs.aws.amazon.com/embedded-csdk/latest/lib-ref/libraries/aws/ota-for-aws-iot-embedded-sdk/docs/doxygen/output/html/ota_8c.html#a6f72911b8fe80f27bce42c3a36dca4b3)`**
+**`[ OTA\_Err\_strerror](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_err_strerror_function.html)` on the GitHub website**
 Error code to string conversion for OTA errors.
 
-**`[ OTA\_JobParse\_strerror ](https://docs.aws.amazon.com/embedded-csdk/latest/lib-ref/libraries/aws/ota-for-aws-iot-embedded-sdk/docs/doxygen/output/html/ota_8c.html#a1d42efa1af7fa0ed92060a3b7e869648)`**
+**`[ OTA\_JobParse\_strerror ](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_jobparse_strerror_function.html)` on the GitHub website**
 Convert an OTA Job Parsing error code to a string.
 
-**`[ OTA\_PalStatus\_strerror](https://aws.github.io/ota-for-aws-iot-embedded-sdk/v3.4.0/ota_8c.html#a5a58be1ac41b7d619eeeb4861be37c89)`**
+**`[ OTA\_PalStatus\_strerror](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_palstatus_strerror_function.html)` on the GitHub website**
 Status code to string conversion for OTA PAL status.
 
-**`[ OTA\_OsStatus\_strerror](https://aws.github.io/ota-for-aws-iot-embedded-sdk/v3.4.0/ota_8c.html#a4951f4bb1bfbb7312850454ca2b282a4)`**
+**`[ OTA\_OsStatus\_strerror](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_osstatus_strerror_function.html)` on the GitHub website**
 Status code to string conversion for OTA OS status.
 
 ## API reference
 <a name="freertos-ota-api"></a>
 
-For more information, see the [AWS IoT Over-the-air Update: Functions](https://aws.github.io/ota-for-aws-iot-embedded-sdk/v3.4.0/ota_functions.html).
+For more information, see the [AWS IoT Over-the-air Update: Functions](https://aws.github.io/ota-for-aws-iot-embedded-sdk/latest/ota_functions.html) on the GitHub website.
 
 ## Example usage
 <a name="freertos-ota-example"></a>

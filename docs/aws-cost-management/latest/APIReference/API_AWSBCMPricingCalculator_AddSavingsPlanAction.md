@@ -10,7 +10,7 @@ source_url: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/
 <a name="API_AWSBCMPricingCalculator_AddSavingsPlanAction_Contents"></a>
 
  ** commitment **   <a name="awscostmanagement-Type-AWSBCMPricingCalculator_AddSavingsPlanAction-commitment"></a>
- The hourly commitment, in the same currency of the `savingsPlanOfferingId`. This is a value between 0.001 and 1 million. You cannot specify more than five digits after the decimal point.
+ The hourly commitment, in the same currency of the `savingsPlanOfferingId`. This is a value between 0.001 and 1 million. You can't specify more than five digits after the decimal point.
 Type: Double
 Valid Range: Minimum value of 0.001. Maximum value of 1000000.
 Required: No

@@ -60,7 +60,7 @@ Required: No
  ** [Permissions](#API_GetTemporaryGlueTableCredentials_RequestSyntax) **   <a name="lakeformation-GetTemporaryGlueTableCredentials-request-Permissions"></a>
 Filters the request based on the user having been granted a list of specified permissions on the requested resource(s).
 Type: Array of strings
-Valid Values: `ALL | SELECT | ALTER | DROP | DELETE | INSERT | DESCRIBE | CREATE_DATABASE | CREATE_TABLE | DATA_LOCATION_ACCESS | CREATE_LF_TAG | ASSOCIATE | GRANT_WITH_LF_TAG_EXPRESSION | CREATE_LF_TAG_EXPRESSION | CREATE_CATALOG | SUPER_USER`
+Valid Values: `ALL | SELECT | ALTER | DROP | DELETE | INSERT | DESCRIBE | CREATE_DATABASE | CREATE_TABLE | DATA_LOCATION_ACCESS | CREATE_LF_TAG | ASSOCIATE | GRANT_WITH_LF_TAG_EXPRESSION | CREATE_LF_TAG_EXPRESSION | CREATE_CATALOG | SUPER_USER | EXECUTE`
 Required: No
 
  ** [QuerySessionContext](#API_GetTemporaryGlueTableCredentials_RequestSyntax) **   <a name="lakeformation-GetTemporaryGlueTableCredentials-request-QuerySessionContext"></a>

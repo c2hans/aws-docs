@@ -26,7 +26,7 @@ Each product type has a different product entity. An *entity* can be a product o
 | Software as a service (SaaS) products | SaaSProduct@1.0 |
 | Machine learning (ML) products | MachineLearningProduct@1.0 |
 | Professional services products | ProfessionalServicesProduct@1.0 |
-| Products integrated with AWS Services (RTB Fabric module and Data as a Service products, which share the generic Product@1.0 entity and are differentiated by the delivery option) | Product@1.0 |
+| Products integrated with AWS Services (RTB Fabric module, ECR Public, Data as a Service, and SSE Connect products, which share the generic Product@1.0 entity and are differentiated by the delivery option) | Product@1.0 |
 
 **Note**
 Single-AMI with CloudFormation product types and AWS Data Exchange data products are not supported.

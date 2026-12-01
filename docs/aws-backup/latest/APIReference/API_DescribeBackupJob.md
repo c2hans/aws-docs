@@ -66,6 +66,7 @@ Content-type: application/json
    "InitiationDate": number,
    "IsEncrypted": boolean,
    "IsParent": boolean,
+   "JobStatusCode": "string",
    "MessageCategory": "string",
    "NumberOfChildJobs": number,
    "ParentJobId": "string",
@@ -182,6 +183,10 @@ Type: Boolean
 This returns the boolean value that a backup job is a parent (composite) job.
 Type: Boolean
 
+ ** [JobStatusCode](#API_DescribeBackupJob_ResponseSyntax) **   <a name="Backup-DescribeBackupJob-response-JobStatusCode"></a>
+A code that gives more detail about the progress of a running backup job. For example, for log backups of resources that you register with a backup appliance, this code shows the log capture status of the job.
+Type: String
+
  ** [MessageCategory](#API_DescribeBackupJob_ResponseSyntax) **   <a name="Backup-DescribeBackupJob-response-MessageCategory"></a>
 The job count for the specified message category.
 Example strings may include `AccessDenied`, `SUCCESS`, `AGGREGATE_ALL`, and `INVALIDPARAMETERS`. View [Monitoring](https://docs.aws.amazon.com/aws-backup/latest/devguide/monitoring.html) for a list of accepted MessageCategory strings.
@@ -241,7 +246,7 @@ The lock state of the backup vault. For logically air-gapped vaults, this indica
 Type: String
 
  ** [VaultType](#API_DescribeBackupJob_ResponseSyntax) **   <a name="Backup-DescribeBackupJob-response-VaultType"></a>
-The type of backup vault where the recovery point is stored. Valid values are `BACKUP_VAULT` for standard backup vaults and `LOGICALLY_AIR_GAPPED_BACKUP_VAULT` for logically air-gapped vaults.
+The type of backup vault where the recovery point is stored. Valid values are `BACKUP_VAULT` for standard backup vaults, `LOGICALLY_AIR_GAPPED_BACKUP_VAULT` for logically air-gapped vaults, and `LOCAL_BACKUP_VAULT` for local backup vaults on a backup appliance.
 Type: String
 
 ## Errors

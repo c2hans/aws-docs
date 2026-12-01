@@ -436,7 +436,7 @@ The policy that is attached to a resource.
 
 `NodeType`  <a name="cfn-redshift-cluster-nodetype"></a>
 The node type to be provisioned for the cluster. For information about node types, go to [ Working with Clusters](https://docs.aws.amazon.com/redshift/latest/mgmt/working-with-clusters.html#how-many-nodes) in the *Amazon Redshift Cluster Management Guide*.
-Valid Values: `dc2.large` \| `dc2.8xlarge`\| `rg.xlarge` \| `rg.4xlarge` \| `ra3.large` \| `ra3.xlplus` \| `ra3.4xlarge` \| `ra3.16xlarge`
+Valid Values: `dc2.large` \| `dc2.8xlarge` \| `rg.large` \| `rg.xlarge` \| `rg.4xlarge` \| `rg.12xlarge` \| `ra3.large` \| `ra3.xlplus` \| `ra3.4xlarge` \| `ra3.16xlarge`
 *Required*: Yes
 *Type*: String
 *Maximum*: `2147483647`

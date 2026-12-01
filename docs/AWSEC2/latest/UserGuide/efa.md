@@ -211,6 +211,7 @@ All of the following instance types support EFA. Additionally, the tables indica
 | r9g.metal-48xl | Yes | Yes | No | No |
 | r9gd.48xlarge | Yes | Yes | No | No |
 | r9gd.metal-48xl | Yes | Yes | No | No |
+| u8inh-48tb.516xlarge | No | No | No | No |
 | x8aedz.24xlarge | Yes | Yes | No | No |
 | x8aedz.metal-24xl | Yes | Yes | No | No |
 | x8i.48xlarge | Yes | Yes | No | No |

@@ -9,6 +9,24 @@ Metrics for a specified crawler.
 ## Contents
 <a name="API_CrawlerMetrics_Contents"></a>
 
+ ** AssetsCreated **   <a name="Glue-Type-CrawlerMetrics-AssetsCreated"></a>
+The number of assets created by this crawler.
+Type: Integer
+Valid Range: Minimum value of 0.
+Required: No
+
+ ** AssetsDeleted **   <a name="Glue-Type-CrawlerMetrics-AssetsDeleted"></a>
+The number of assets deleted by this crawler.
+Type: Integer
+Valid Range: Minimum value of 0.
+Required: No
+
+ ** AssetsUpdated **   <a name="Glue-Type-CrawlerMetrics-AssetsUpdated"></a>
+The number of assets updated by this crawler.
+Type: Integer
+Valid Range: Minimum value of 0.
+Required: No
+
  ** CrawlerName **   <a name="Glue-Type-CrawlerMetrics-CrawlerName"></a>
 The name of the crawler.
 Type: String

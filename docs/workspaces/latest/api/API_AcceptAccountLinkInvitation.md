@@ -71,11 +71,13 @@ The user is not authorized to access a resource.
 HTTP Status Code: 400
 
  ** ConflictException **
-The `TargetAccountId` is already linked or invited.
+The request conflicts with the current state of a resource, for example because a name is already in use or the resource is still in use. Resolve the conflict, and then retry your request.
+ ** ResourceId **
+The identifier of the existing resource that the request conflicts with. This field is present only when known.
 HTTP Status Code: 400
 
  ** InternalServerException **
-Unexpected server error occured.
+An unexpected server error occurred. Retry your request.
 HTTP Status Code: 400
 
  ** ResourceNotFoundException **
@@ -84,10 +86,12 @@ The resource could not be found.
 The resource could not be found.
  ** ResourceId **
 The ID of the resource that could not be found.
+ ** ResourceType **
+The type of the resource that wasn't found. This field is present only when known.
 HTTP Status Code: 400
 
  ** ValidationException **
-You either haven't provided a `TargetAccountId` or are using the same value for `TargetAccountId` and `SourceAccountId`.
+Your request failed validation. Check the error message for the parameter that isn't valid.
 HTTP Status Code: 400
 
 ## See Also

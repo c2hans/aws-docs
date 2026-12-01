@@ -18,7 +18,7 @@ Required: Yes
 The ID of the payment connector associated with this instrument.
 Type: String
 Length Constraints: Minimum length of 12. Maximum length of 211.
-Pattern: `([0-9a-z][-]?){1,100}-[0-9a-z]{10}`
+Pattern: `([0-9a-z_][-]?){1,100}-[0-9a-z]{10}`
 Required: Yes
 
  ** paymentInstrumentId **   <a name="BedrockAgentCore-Type-PaymentInstrumentSummary-paymentInstrumentId"></a>

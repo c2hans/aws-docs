@@ -13,7 +13,7 @@ Describes a standby WorkSpace.
 The identifier of the directory for the standby WorkSpace.
 Type: String
 Length Constraints: Minimum length of 10. Maximum length of 65.
-Pattern: `^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)`
+Pattern: `^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))`
 Required: Yes
 
  ** PrimaryWorkspaceId **   <a name="WorkSpaces-Type-StandbyWorkspace-PrimaryWorkspaceId"></a>

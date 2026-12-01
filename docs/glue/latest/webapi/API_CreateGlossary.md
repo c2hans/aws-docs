@@ -69,6 +69,8 @@ Length Constraints: Minimum length of 1. Maximum length of 2048.
  ** [Id](#API_CreateGlossary_ResponseSyntax) **   <a name="Glue-CreateGlossary-response-Id"></a>
 The unique identifier of the glossary.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 
  ** [Name](#API_CreateGlossary_ResponseSyntax) **   <a name="Glue-CreateGlossary-response-Name"></a>
 The name of the glossary.

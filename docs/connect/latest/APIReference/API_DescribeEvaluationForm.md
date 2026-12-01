@@ -93,6 +93,7 @@ Content-type: application/json
          "string" : "string"
       },
       "TargetConfiguration": {
+         "AutomatedParticipantRole": "string",
          "ContactInteractionType": "string"
       },
       "Title": "string"

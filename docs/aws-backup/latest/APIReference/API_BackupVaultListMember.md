@@ -9,6 +9,11 @@ Contains metadata about a backup vault.
 ## Contents
 <a name="API_BackupVaultListMember_Contents"></a>
 
+ ** ApplianceArn **   <a name="Backup-Type-BackupVaultListMember-ApplianceArn"></a>
+The Amazon Resource Name (ARN) of the backup appliance that the local backup vault is associated with. This value is returned only for local backup vaults.
+Type: String
+Required: No
+
  ** BackupVaultArn **   <a name="Backup-Type-BackupVaultListMember-BackupVaultArn"></a>
 An Amazon Resource Name (ARN) that uniquely identifies a backup vault; for example, `arn:aws:backup:us-east-1:123456789012:backup-vault:aBackupVault`.
 Type: String
@@ -81,7 +86,7 @@ Required: No
  ** VaultType **   <a name="Backup-Type-BackupVaultListMember-VaultType"></a>
 The type of vault in which the described recovery point is stored.
 Type: String
-Valid Values: `BACKUP_VAULT | LOGICALLY_AIR_GAPPED_BACKUP_VAULT | RESTORE_ACCESS_BACKUP_VAULT`
+Valid Values: `BACKUP_VAULT | LOGICALLY_AIR_GAPPED_BACKUP_VAULT | RESTORE_ACCESS_BACKUP_VAULT | LOCAL_BACKUP_VAULT`
 Required: No
 
 ## See Also

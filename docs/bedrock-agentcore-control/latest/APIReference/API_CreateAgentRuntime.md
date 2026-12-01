@@ -25,6 +25,11 @@ Content-type: application/json
       "operatingSystemConfiguration": { ... }
    },
    "clientToken": "{{string}}",
+   "cpuConfigurations": [
+      {
+         "architecture": "{{string}}"
+      }
+   ],
    "description": "{{string}}",
    "environmentVariables": {
       "{{string}}" : "{{string}}"
@@ -114,6 +119,12 @@ A unique, case-sensitive identifier to ensure idempotency of the request.
 Type: String
 Length Constraints: Minimum length of 33. Maximum length of 256.
 Pattern: `[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}`
+Required: No
+
+ ** [cpuConfigurations](#API_CreateAgentRuntime_RequestSyntax) **   <a name="bedrockagentcorecontrol-CreateAgentRuntime-request-cpuConfigurations"></a>
+The CPU configurations for the AgentCore Runtime. Defaults to a single ARM64 configuration when omitted. At most one entry is permitted. Immutable after creation. Supported only with Runtime platform version V2.
+Type: Array of [CpuConfiguration](API_CpuConfiguration.md) objects
+Array Members: Minimum number of 0 items. Maximum number of 1 item.
 Required: No
 
  ** [description](#API_CreateAgentRuntime_RequestSyntax) **   <a name="bedrockagentcorecontrol-CreateAgentRuntime-request-description"></a>

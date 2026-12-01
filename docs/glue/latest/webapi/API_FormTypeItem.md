@@ -13,6 +13,7 @@ A summary of a form type.
 The identifier of the form type.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
+Pattern: `^(?![\.:])([\w.]+(::))?[A-Z]\w*$`
 Required: No
 
  ** Name **   <a name="Glue-Type-FormTypeItem-Name"></a>
@@ -20,6 +21,11 @@ The name of the form type.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 128.
 Pattern: `^[A-Z]\w*$`
+Required: No
+
+ ** UpdatedAt **   <a name="Glue-Type-FormTypeItem-UpdatedAt"></a>
+The timestamp at which the form type was last updated. This value is not returned for built-in form types.
+Type: Timestamp
 Required: No
 
 ## See Also

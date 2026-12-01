@@ -19,7 +19,7 @@ Required: Yes
 The identifier of the Directory Service directory for the WorkSpace. You can use [DescribeWorkspaceDirectories](API_DescribeWorkspaceDirectories.md) to list the available directories.
 Type: String
 Length Constraints: Minimum length of 10. Maximum length of 65.
-Pattern: `^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)`
+Pattern: `^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))`
 Required: Yes
 
  ** UserName **   <a name="WorkSpaces-Type-WorkspaceRequest-UserName"></a>
@@ -29,6 +29,21 @@ The reserved keyword, `[UNDEFINED]`, is used when creating user-decoupled WorkSp
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 63.
 Required: Yes
+
+ ** AgenticPersonaConfigurationId **   <a name="WorkSpaces-Type-WorkspaceRequest-AgenticPersonaConfigurationId"></a>
+The identifier of the agentic persona configuration to apply when you create the WorkSpace. If you omit this field, the service creates the WorkSpace without a persona configuration.
+The persona configuration must be in your account, and your account must have its agentic models set up. The models in the persona configuration must be allowed for your account, and its connectors must be activated.
+The bundle must meet all of these requirements:
++ It runs Windows Server 2025.
++ It uses the DCV (formerly WSP) protocol.
++ It isn't a Bring Your Own License or Bring Your Own Protocol bundle.
++ It doesn't use the Value, Standard, or Performance compute type.
+If the persona configuration isn't found or your account can't use it, the request is listed in `FailedRequests` with the error code `AgenticWorkspaceInvalidPersona`, and the WorkSpace isn't created. An unsupported bundle is also listed in `FailedRequests`, and the WorkSpace isn't created.
+A WorkSpace that you create with a persona configuration has the `AGENTIC` category. If you delete the persona configuration before the WorkSpace is provisioned, the WorkSpace goes to the `ERROR` state with the error code `AgenticConfiguration.PersonaNotFound`.
+Type: String
+Length Constraints: Minimum length of 14. Maximum length of 64.
+Pattern: `^wsapc-[0-9a-z]{8,58}$`
+Required: No
 
  ** Ipv6Address **   <a name="WorkSpaces-Type-WorkspaceRequest-Ipv6Address"></a>
 The IPv6 address for the WorkSpace.

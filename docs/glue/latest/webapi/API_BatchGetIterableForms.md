@@ -139,36 +139,36 @@ HTTP Status Code: 400
 ### Example
 <a name="API_BatchGetIterableForms_Example_1"></a>
 
-The following example retrieves specific columns by identifier.
+The following example retrieves specific columns of a Glue table asset by name.
 
 ```
 aws glue batch-get-iterable-forms \
-    --asset-identifier quarterly-sales-2026q1 \
+    --asset-identifier arn:aws:glue:us-east-1:123456789012:table/sales/orders \
     --iterable-form-name columns \
-    --item-identifiers region amount
+    --item-identifiers order_id total_amount
 
 {
     "Items": [
         {
-            "ItemId": "quarterly-sales-2026q1#region",
-            "ItemName": "region",
+            "ItemId": "arn:aws:glue:us-east-1:123456789012:table/sales/orders#order_id",
+            "ItemName": "order_id",
             "GlossaryTerms": [],
             "Forms": {
                 "columns": {
                     "FormTypeId": "amazon.glue::Column",
-                    "Content": "{\"type\":\"string\"}"
+                    "Content": "{\"type\":\"string\",\"isPartitionKey\":false}"
                 }
             },
             "Attachments": {}
         },
         {
-            "ItemId": "quarterly-sales-2026q1#amount",
-            "ItemName": "amount",
+            "ItemId": "arn:aws:glue:us-east-1:123456789012:table/sales/orders#total_amount",
+            "ItemName": "total_amount",
             "GlossaryTerms": [],
             "Forms": {
                 "columns": {
                     "FormTypeId": "amazon.glue::Column",
-                    "Content": "{\"type\":\"double\"}"
+                    "Content": "{\"type\":\"decimal(12,2)\",\"isPartitionKey\":false}"
                 }
             },
             "Attachments": {}

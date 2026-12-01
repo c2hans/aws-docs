@@ -15,6 +15,12 @@ Type: String
 Valid Values: `AGENT | AUTOMATED | CUSTOMER`
 Required: Yes
 
+ ** AutomatedParticipantRole **   <a name="connect-Type-EvaluationFormTargetConfiguration-AutomatedParticipantRole"></a>
+The role of the automated participant that this evaluation form targets. This applies when the `ContactInteractionType` is `AUTOMATED`, and identifies which automated participant the evaluation is for, such as an Amazon Lex bot (`LEX_BOT`), an AI agent (`AI_AGENT`), or the system (`SYSTEM`).
+Type: String
+Valid Values: `LEX_BOT | AI_AGENT | SYSTEM`
+Required: No
+
 ## See Also
 <a name="API_EvaluationFormTargetConfiguration_SeeAlso"></a>
 

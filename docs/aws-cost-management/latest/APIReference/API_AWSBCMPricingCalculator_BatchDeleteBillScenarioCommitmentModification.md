@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/
 
 # BatchDeleteBillScenarioCommitmentModification
 
- Delete commitment that you have created in a Bill Scenario. You can only delete a commitment that you had added and cannot model deletion (or removal) of a existing commitment. If you want model deletion of an existing commitment, see the negate [ BillScenarioCommitmentModificationAction](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BillScenarioCommitmentModificationAction.html) of [ BatchCreateBillScenarioCommitmentModification](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchCreateBillScenarioUsageModification.html) operation.
+ Delete commitment that you have created in a Bill Scenario. You can only delete a commitment that you had added and can't model deletion (or removal) of a existing commitment. If you want model deletion of an existing commitment, see the negate [ BillScenarioCommitmentModificationAction](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BillScenarioCommitmentModificationAction.html) of [ BatchCreateBillScenarioCommitmentModification](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_AWSBCMPricingCalculator_BatchCreateBillScenarioUsageModification.html) operation.
 
 **Note**
 The `BatchDeleteBillScenarioCommitmentModification` operation doesn't have its own IAM permission. To authorize this operation for AWS principals, include the permission `bcm-pricing-calculator:DeleteBillScenarioCommitmentModification` in your policies.
@@ -64,7 +64,7 @@ If the action is successful, the service sends back an HTTP 200 response.
 The following data is returned in JSON format by the service.
 
  ** [errors](#API_AWSBCMPricingCalculator_BatchDeleteBillScenarioCommitmentModification_ResponseSyntax) **   <a name="awscostmanagement-AWSBCMPricingCalculator_BatchDeleteBillScenarioCommitmentModification-response-errors"></a>
- Returns the list of errors reason and the commitment item keys that cannot be deleted from the Bill Scenario.
+ Returns the list of errors reason and the commitment item keys that can't be deleted from the Bill Scenario.
 Type: Array of [BatchDeleteBillScenarioCommitmentModificationError](API_AWSBCMPricingCalculator_BatchDeleteBillScenarioCommitmentModificationError.md) objects
 
 ## Errors
@@ -73,15 +73,15 @@ Type: Array of [BatchDeleteBillScenarioCommitmentModificationError](API_AWSBCMPr
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** AccessDeniedException **
- You do not have sufficient access to perform this action.
+ The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again.
 HTTP Status Code: 400
 
  ** ConflictException **
- The request could not be processed because of conflict in the current state of the resource.
+ The request couldn't be processed because the resource is in a conflicting state. Verify the resource's current state and retry the request.
  ** resourceId **
- The identifier of the resource that was not found.
+ The identifier of the resource that is in a conflicting state.
  ** resourceType **
- The type of the resource that was not found.
+ The type of the resource that is in a conflicting state.
 HTTP Status Code: 400
 
  ** DataUnavailableException **
@@ -95,11 +95,11 @@ HTTP Status Code: 400
 HTTP Status Code: 500
 
  ** ResourceNotFoundException **
- The specified resource was not found.
+ The specified resource wasn't found.
  ** resourceId **
- The identifier of the resource that was not found.
+ The identifier of the resource that wasn't found.
  ** resourceType **
- The type of the resource that was not found.
+ The type of the resource that wasn't found.
 HTTP Status Code: 400
 
  ** ThrottlingException **

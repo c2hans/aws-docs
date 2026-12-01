@@ -35,6 +35,18 @@ Length Constraints: Minimum length of 1. Maximum length of 255.
 Pattern: `[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*`
 Required: No
 
+ ** Status **   <a name="lakeformation-Type-RLSPolicy-Status"></a>
+Whether the row-level security policy can be evaluated. `VALID` means that every lookup table and user-defined function the filter expression references exists. `INVALID` means that a lookup table or user-defined function the filter expression references was deleted.
+Type: String
+Valid Values: `VALID | INVALID`
+Required: No
+
+ ** StatusReason **   <a name="lakeformation-Type-RLSPolicy-StatusReason"></a>
+The reason the row-level security policy is `INVALID`. `REFERENCED_LOOKUP_TABLE_DELETED` means that a lookup table the filter expression references was deleted. `REFERENCED_UDF_DELETED` means that a user-defined function the filter expression references was deleted. Not returned when the status is `VALID`.
+Type: String
+Valid Values: `REFERENCED_UDF_DELETED | REFERENCED_LOOKUP_TABLE_DELETED`
+Required: No
+
 ## See Also
 <a name="API_RLSPolicy_SeeAlso"></a>
 

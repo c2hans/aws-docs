@@ -49,6 +49,11 @@ A list of IAM roles to associate with the namespace.
 Type: Array of strings
 Required: No
 
+ ** identityConfiguration **   <a name="redshiftserverless-Type-Namespace-identityConfiguration"></a>
+The identity configuration of the namespace.
+Type: [IdentityConfiguration](API_IdentityConfiguration.md) object
+Required: No
+
  ** kmsKeyId **   <a name="redshiftserverless-Type-Namespace-kmsKeyId"></a>
 The ID of the AWS Key Management Service key used to encrypt your data.
 Type: String

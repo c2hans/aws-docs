@@ -10,8 +10,10 @@ Elastic resize operations have the following restrictions:
 + You can only resize clusters of the following types:
   + dc2.large
   + dc2.8xlarge
+  + rg.large
   + rg.xlarge
   + rg.4xlarge
+  + rg.12xlarge
   + ra3.large
   + ra3.xlplus
   + ra3.4xlarge

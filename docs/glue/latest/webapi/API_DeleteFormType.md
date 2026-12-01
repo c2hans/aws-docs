@@ -26,6 +26,7 @@ The request accepts the following data in JSON format.
 The identifier of the form type to delete.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
+Pattern: `^(?![\.:])([\w.]+(::))?[A-Z]\w*$`
 Required: Yes
 
 ## Response Elements

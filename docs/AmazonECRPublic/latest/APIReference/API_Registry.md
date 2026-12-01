@@ -36,6 +36,17 @@ Indicates whether the account is a verified AWS Marketplace vendor. If an accoun
 Type: Boolean
 Required: Yes
 
+ ** premiumRegistryUri **   <a name="ecrpublic-Type-Registry-premiumRegistryUri"></a>
+The URI of the endpoint for the premium repositories in the registry.
+Type: String
+Required: No
+
+ ** premiumStatus **   <a name="ecrpublic-Type-Registry-premiumStatus"></a>
+Indicates whether the registry is enabled for premium repositories.
+Type: String
+Valid Values: `ENABLED | DISABLED`
+Required: No
+
 ## See Also
 <a name="API_Registry_SeeAlso"></a>
 

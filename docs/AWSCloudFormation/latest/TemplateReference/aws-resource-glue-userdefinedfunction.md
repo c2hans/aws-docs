@@ -55,7 +55,7 @@ Properties:
 <a name="aws-resource-glue-userdefinedfunction-properties"></a>
 
 `ArtifactLocation`  <a name="cfn-glue-userdefinedfunction-artifactlocation"></a>
-The location of resources.
+The Amazon S3 location that contains the function's artifacts. This location must be registered with AWS Lake Formation. AWS Glue returns this field only for functions whose `GovernanceMode` is `LAKE_FORMATION`.
 *Required*: No
 *Type*: String
 *Pattern*: `^[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\r\n\t]*$`
@@ -98,7 +98,7 @@ The type of the function.
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `GovernanceMode`  <a name="cfn-glue-userdefinedfunction-governancemode"></a>
-Property description not available.
+How access to the function is governed. `IAM_ONLY` means access is controlled by IAM permissions only. `LAKE_FORMATION` means AWS Lake Formation permissions (`EXECUTE`, `DESCRIBE`, `ALTER`, and `DROP`) also control who can run, describe, update, and delete the function.
 *Required*: No
 *Type*: String
 *Allowed values*: `IAM_ONLY | LAKE_FORMATION`

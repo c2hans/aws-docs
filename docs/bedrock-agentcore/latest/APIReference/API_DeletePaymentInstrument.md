@@ -39,7 +39,7 @@ The request accepts the following data in JSON format.
 The payment connector ID. Must match the instrument's paymentConnectorId.
 Type: String
 Length Constraints: Minimum length of 12. Maximum length of 211.
-Pattern: `([0-9a-z][-]?){1,100}-[0-9a-z]{10}`
+Pattern: `([0-9a-z_][-]?){1,100}-[0-9a-z]{10}`
 Required: Yes
 
  ** [paymentInstrumentId](#API_DeletePaymentInstrument_RequestSyntax) **   <a name="BedrockAgentCore-DeletePaymentInstrument-request-paymentInstrumentId"></a>

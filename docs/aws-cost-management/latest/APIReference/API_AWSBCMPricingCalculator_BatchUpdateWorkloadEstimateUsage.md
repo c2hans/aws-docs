@@ -121,7 +121,7 @@ If the action is successful, the service sends back an HTTP 200 response.
 The following data is returned in JSON format by the service.
 
  ** [errors](#API_AWSBCMPricingCalculator_BatchUpdateWorkloadEstimateUsage_ResponseSyntax) **   <a name="awscostmanagement-AWSBCMPricingCalculator_BatchUpdateWorkloadEstimateUsage-response-errors"></a>
- Returns the list of error reasons and usage line item IDs that could not be updated for the Workload estimate.
+ Returns the list of error reasons and usage line item IDs that couldn't be updated for the Workload estimate.
 Type: Array of [BatchUpdateWorkloadEstimateUsageError](API_AWSBCMPricingCalculator_BatchUpdateWorkloadEstimateUsageError.md) objects
 
  ** [items](#API_AWSBCMPricingCalculator_BatchUpdateWorkloadEstimateUsage_ResponseSyntax) **   <a name="awscostmanagement-AWSBCMPricingCalculator_BatchUpdateWorkloadEstimateUsage-response-items"></a>
@@ -134,7 +134,7 @@ Type: Array of [WorkloadEstimateUsageItem](API_AWSBCMPricingCalculator_WorkloadE
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** AccessDeniedException **
- You do not have sufficient access to perform this action.
+ The request is denied because you don't have sufficient permissions to perform this operation. Verify that you have the required permissions and try again.
 HTTP Status Code: 400
 
  ** DataUnavailableException **
@@ -148,11 +148,11 @@ HTTP Status Code: 400
 HTTP Status Code: 500
 
  ** ResourceNotFoundException **
- The specified resource was not found.
+ The specified resource wasn't found.
  ** resourceId **
- The identifier of the resource that was not found.
+ The identifier of the resource that wasn't found.
  ** resourceType **
- The type of the resource that was not found.
+ The type of the resource that wasn't found.
 HTTP Status Code: 400
 
  ** ServiceQuotaExceededException **

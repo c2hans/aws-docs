@@ -242,7 +242,7 @@ Valid Values: `WARM | COLD | DELETED`
  ** [VaultType](#API_DescribeRecoveryPoint_ResponseSyntax) **   <a name="Backup-DescribeRecoveryPoint-response-VaultType"></a>
 The type of vault in which the described recovery point is stored.
 Type: String
-Valid Values: `BACKUP_VAULT | LOGICALLY_AIR_GAPPED_BACKUP_VAULT | RESTORE_ACCESS_BACKUP_VAULT`
+Valid Values: `BACKUP_VAULT | LOGICALLY_AIR_GAPPED_BACKUP_VAULT | RESTORE_ACCESS_BACKUP_VAULT | LOCAL_BACKUP_VAULT`
 
 ## Errors
 <a name="API_DescribeRecoveryPoint_Errors"></a>

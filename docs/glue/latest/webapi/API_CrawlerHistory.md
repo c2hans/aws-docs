@@ -67,7 +67,7 @@ Required: No
  ** Summary **   <a name="Glue-Type-CrawlerHistory-Summary"></a>
 A run summary for the specific crawl in JSON. Contains the catalog tables and partitions that were added, updated, or deleted.
 Type: String
-Length Constraints: Minimum length of 1. Maximum length of 255.
+Length Constraints: Minimum length of 1. Maximum length of 1024.
 Pattern: `[\u0020-\uD7FF\uE000-\uFFFD\uD800\uDC00-\uDBFF\uDFFF\t]*`
 Required: No
 

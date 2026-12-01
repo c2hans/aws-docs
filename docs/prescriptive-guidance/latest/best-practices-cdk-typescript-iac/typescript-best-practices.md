@@ -3,9 +3,8 @@ source_url: https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practi
 ---
 
 # Follow TypeScript best practices
-<a name="typescript-best-practices"></a>
 
-TypeScript is a language that extends the capabilities of JavaScript. It's a strongly typed and object-oriented language. You can use TypeScript to specify the types of data being passed within your code and has the ability to report errors when the types don't match. This section provides an overview of TypeScript best practices.
+TypeScript is a language that extends the capabilities of JavaScript. It's a strongly typed and object-oriented language. You can use TypeScript to specify the types of data passed within your code. TypeScript reports errors when the types don't match. This section provides an overview of TypeScript best practices.
 
 ## Describe your data
 <a name="describe-your-data.b9caab51-9f1d-5552-970c-7778b47b6a87"></a>
@@ -24,9 +23,9 @@ function verifyResult(result: Result) {
 ```
 
 ## Use enums
-<a name="use-enums.84994a28-5629-562e-b872-7840de2b2590"></a>
+<a name="use-enums.475dee01-412b-57d4-925b-fbffe3ab66a4"></a>
 
-You can use enums to define a set of named constants and define standards that can be reused in your code base. We recommend that you export your enums one time at the global level, and then let other classes import and use the enums. Assume that you want to create a set of possible actions to capture the events in your code base. TypeScript provides both numeric and string-based enums. The following example uses an enum.
+You can use enums to define a set of named constants and standards that you can reuse in your code base. We recommend that you export your enums once at the global level, and then import and use them in other classes. Assume that you want to create a set of possible actions to capture the events in your code base. TypeScript provides both numeric and string-based enums. The following example uses an enum.
 
 ```
 enum EventType {
@@ -49,9 +48,9 @@ const eventExample = new InfraEvent(eventSource)
 ```
 
 ## Use interfaces
-<a name="use-interfaces.53fbe466-9ffe-5a3a-a3b1-236d24cbcd38"></a>
+<a name="use-interfaces.eb810c8e-4e82-5b2a-9e0e-ec6428c28558"></a>
 
-An interface is a contract for the class. If you create a contract, then your users must comply with the contract. In the following example, an interface is used to standardize the `props` and ensure that callers provide the expected parameter when using this class.
+An interface is a contract for the class. If you create a contract, then your users must comply with the contract. In the following example, the interface standardizes the `props` and ensures that callers provide the expected parameter when using this class.
 
 ```
 import { Stack, App } from "aws-cdk-lib";
@@ -89,7 +88,7 @@ interface Position {
 ```
 
 ## Extend interfaces
-<a name="extend-interfaces.8f311a71-bbfd-5aba-ab58-7699ceafeb6f"></a>
+<a name="extend-interfaces.5bf028f7-c84a-55ca-b910-d6420f04e434"></a>
 
 Extending interfaces reduces duplication, because you don't have to copy the properties between interfaces. Also, the reader of your code can easily understand the relationships in your application.
 
@@ -106,9 +105,9 @@ Extending interfaces reduces duplication, because you don't have to copy the pro
 ```
 
 ## Avoid empty interfaces
-<a name="avoid-empty-interfaces.232c7129-8105-5850-82f0-1f4bc8ae37c7"></a>
+<a name="avoid-empty-interfaces.edb1dfde-ebb6-51b0-bd76-cf43e6c22e2a"></a>
 
-We recommend that you avoid empty interfaces due to the potential risks they create. In the following example, there's an empty interface called `BucketProps`. The `myS3Bucket1` and `myS3Bucket2` objects are both valid, but they follow different standards because the interface doesn't enforce any contracts. This following code will compile and print the properties but this introduces inconsistency in your application.
+We recommend that you avoid empty interfaces because they don't enforce a contract. In the following example, there's an empty interface called `BucketProps`. The `myS3Bucket1` and `myS3Bucket2` objects are both valid, but they follow different standards because the interface doesn't enforce any contracts. The following code compiles and prints the properties, but it introduces inconsistency in your application.
 
 ```
 interface BucketProps {}
@@ -131,9 +130,9 @@ const myS3Bucket2 = new S3Bucket({
 ```
 
 ## Use factories
-<a name="use-factories.02641b2b-e130-54a7-ad28-b91842dde5e7"></a>
+<a name="use-factories.9f8be1b1-b8fb-577d-a8ed-b4c0bdf05b38"></a>
 
-In an Abstract Factory pattern, an interface is responsible for creating a factory of related objects without explicitly specifying their classes. For example, you can create a Lambda factory for creating Lambda functions. Instead of creating a new Lambda function within your construct, you're delegating the creation process to the factory. For more information on this design pattern, see [Abstract Factory in TypeScript](https://refactoring.guru/design-patterns/abstract-factory/typescript/example) in the Refactoring.Guru documentation.
+In an Abstract Factory pattern, an interface is responsible for creating a factory of related objects without explicitly specifying their classes. For example, you can create a factory for creating [Lambda](https://docs.aws.amazon.com/lambda/latest/dg/) functions. Instead of creating a new Lambda function within your construct, you're delegating the creation process to the factory. For more information on this design pattern, see [Abstract Factory in TypeScript](https://refactoring.guru/design-patterns/abstract-factory/typescript/example) in the Refactoring.Guru documentation.
 
 ## Use destructuring on properties
 <a name="use-destructuring-on-properties.79a91039-e6ed-536e-ab83-f443e1d16539"></a>
@@ -161,7 +160,7 @@ Enforcing a naming convention keeps the code base consistent and reduces overhea
 + Use PascalCase for class names and interface names.
 + Use camelCase for interface members.
 + Use PascalCase for type names and enum names.
-+ Name files with camelCase (for example, `ebsVolumes.tsx` or `storage.ts`)
++ Name files with camelCase (for example, `ebsVolumes.tsx` or `storage.ts`).
 
 The following shows examples of these recommended naming conventions:
 
@@ -184,12 +183,12 @@ enum HttpStatusCode { }
 ```
 
 ## Don't use the var keyword
-<a name="don-t-use-the-var-keyword.2aac350c-4f5f-54c0-a71e-ba1df6dc2806"></a>
+<a name="don-t-use-the-var-keyword.0f4c0538-49b0-5245-b22d-15057a4890f9"></a>
 
-The `let` statement is used to declare a local variable in TypeScript. It's similar to the `var` keyword, but it has some restrictions in scoping compared to the `var` keyword. A variable declared in a block with `let` is only available for use within that block. The `var` keyword cannot be block-scoped, which means it can be accessed outside a particular block (represented by `{}`) but not outside of the function it's defined in. You can redeclare and update `var` variables. It's a best practice to avoid using the `var` keyword.
+You use the `let` statement to declare a local variable in TypeScript. It's similar to the `var` keyword, but it has stricter scoping. A variable declared in a block with `let` is available only within that block. The `var` keyword isn't block-scoped, which means you can access the variable outside a particular block (represented by `{}`) but not outside of the function that defines it. You can redeclare and update `var` variables. We recommend that you avoid using the `var` keyword.
 
 ## Consider using ESLint and Prettier
-<a name="consider-using-eslint-and-prettier.de3fa77b-3d52-56b7-89bb-478bc5404ef7"></a>
+<a name="consider-using-eslint-and-prettier.347d046d-4750-57a3-8e7e-cf2300729324"></a>
 
 ESLint statically analyzes your code to quickly find issues. You can use ESLint to create a series of assertions (called *lint rules*) that define how your code should look or behave. ESLint also has auto-fixer suggestions to help you improve your code. Finally, you can use ESLint to load in lint rules from shared plugins.
 
@@ -209,11 +208,11 @@ The following example shows you how to enable ESLint and the Prettier formatter 
 ```
 
 ## Use access modifiers
-<a name="use-access-modifiers.56aee8f9-9748-527c-9899-4f4287dbdadf"></a>
+<a name="use-access-modifiers.53e3a960-11da-5891-965e-a185cb3a083e"></a>
 
-The private modifier in TypeScript limits visibility to the same class only. When you add the private modifier to a property or method, you can access that property or method within the same class.
+The private modifier in TypeScript limits visibility to the same class only. When you add the private modifier to a property or method, you can access that property or method only within the same class.
 
-The public modifier allows class properties and methods to be accessible from all locations. If you don't specify any access modifiers for properties and methods, they will take the public modifier by default.
+The public modifier makes class properties and methods accessible from all locations. If you don't specify an access modifier for a property or method, it uses the public modifier by default.
 
 The protected modifier allows properties and methods of a class to be accessible within the same class and within subclasses. Use the protected modifier when you expect to create subclasses in your AWS CDK application.
 

@@ -66,7 +66,8 @@ Required: No
          "updatedAt": number,
          "upstreamRegistry": "string",
          "upstreamRegistryUrl": "string",
-         "upstreamRepositoryPrefix": "string"
+         "upstreamRepositoryPrefix": "string",
+         "upstreamRoleArn": "string"
       }
    ]
 }

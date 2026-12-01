@@ -41,6 +41,7 @@ The ARN must be in one of the following formats:
 + For an AWS App Runner service: `arn:partition:apprunner:region:account-id:service/apprunner-service-name/apprunner-service-id `
 + For an AWS Verified Access instance: `arn:partition:ec2:region:account-id:verified-access-instance/instance-id `
 + For an AWS Amplify application: `arn:partition:amplify:region:account-id:apps/app-id `
++ For an AWS Amplify Gen 3 application: `arn:partition:amplifygen3:region:account-id:app/app-name `
 + For an Amazon Bedrock AgentCore Gateway: `arn:partition:bedrock-agentcore:region:account-id:gateway/gateway-id `
 Type: String
 Length Constraints: Minimum length of 20. Maximum length of 2048.

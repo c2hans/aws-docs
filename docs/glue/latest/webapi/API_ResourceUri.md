@@ -9,6 +9,11 @@ The URIs for function resources.
 ## Contents
 <a name="API_ResourceUri_Contents"></a>
 
+ ** LastModified **   <a name="Glue-Type-ResourceUri-LastModified"></a>
+The time at which the resource was last modified in Amazon S3. AWS Glue records this value when you create or update a function whose `GovernanceMode` is `LAKE_FORMATION`. Analytics engines use it to verify that the resource hasn't changed. This is an output-only field.
+Type: Timestamp
+Required: No
+
  ** ResourceType **   <a name="Glue-Type-ResourceUri-ResourceType"></a>
 The type of the resource.
 Type: String

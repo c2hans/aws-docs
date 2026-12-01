@@ -25,6 +25,8 @@ The request accepts the following data in JSON format.
  ** [Identifier](#API_GetGlossary_RequestSyntax) **   <a name="Glue-GetGlossary-request-Identifier"></a>
 The unique identifier of the glossary to retrieve.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 Required: Yes
 
 ## Response Syntax
@@ -32,9 +34,11 @@ Required: Yes
 
 ```
 {
+   "CreatedAt": number,
    "Description": "string",
    "Id": "string",
-   "Name": "string"
+   "Name": "string",
+   "UpdatedAt": number
 }
 ```
 
@@ -45,6 +49,10 @@ If the action is successful, the service sends back an HTTP 200 response.
 
 The following data is returned in JSON format by the service.
 
+ ** [CreatedAt](#API_GetGlossary_ResponseSyntax) **   <a name="Glue-GetGlossary-response-CreatedAt"></a>
+The timestamp at which the glossary was created.
+Type: Timestamp
+
  ** [Description](#API_GetGlossary_ResponseSyntax) **   <a name="Glue-GetGlossary-response-Description"></a>
 The description of the glossary.
 Type: String
@@ -53,11 +61,17 @@ Length Constraints: Minimum length of 1. Maximum length of 2048.
  ** [Id](#API_GetGlossary_ResponseSyntax) **   <a name="Glue-GetGlossary-response-Id"></a>
 The unique identifier of the glossary.
 Type: String
+Length Constraints: Minimum length of 1. Maximum length of 36.
+Pattern: `^[a-z0-9]+$`
 
  ** [Name](#API_GetGlossary_ResponseSyntax) **   <a name="Glue-GetGlossary-response-Name"></a>
 The name of the glossary.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
+
+ ** [UpdatedAt](#API_GetGlossary_ResponseSyntax) **   <a name="Glue-GetGlossary-response-UpdatedAt"></a>
+The timestamp at which the glossary was last updated.
+Type: Timestamp
 
 ## Errors
 <a name="API_GetGlossary_Errors"></a>
@@ -83,6 +97,14 @@ An internal service error occurred.
  ** Message **
 A message describing the problem.
 HTTP Status Code: 500
+
+ ** InvalidInputException **
+The input provided was not valid.
+ ** FromFederationSource **
+Indicates whether or not the exception relates to a federated source.
+ ** Message **
+A message describing the problem.
+HTTP Status Code: 400
 
  ** ThrottlingException **
 The throttling threshhold was exceeded.

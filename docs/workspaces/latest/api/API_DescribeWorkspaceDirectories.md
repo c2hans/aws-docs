@@ -34,7 +34,7 @@ The identifiers of the directories. If the value is null, all directories are re
 Type: Array of strings
 Array Members: Minimum number of 1 item. Maximum number of 25 items.
 Length Constraints: Minimum length of 10. Maximum length of 65.
-Pattern: `^(d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$)`
+Pattern: `^((d-[0-9a-f]{8,63}$)|(wsd-[0-9a-z]{8,63}$))`
 Required: No
 
  ** [Filters](#API_DescribeWorkspaceDirectories_RequestSyntax) **   <a name="WorkSpaces-DescribeWorkspaceDirectories-request-Filters"></a>

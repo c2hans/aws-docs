@@ -93,12 +93,4 @@ Step 24The live bridge reads the head PLC over OPC UA and virtual robot controll
 
 Step 25The Isaac bridge links NVIDIA Isaac Sim on graphics processing unit (GPU) hosts to Zenoh, outbound over secure WebSocket. Workspaces install the release named in Parameter Store in AWS Systems Manager. Amazon Simple Storage Service (Amazon S3) holds releases, user data, and backups, encrypted at rest. AWS Lambda controls cells.
 
-## Deploy with confidence
-
-Everything you need to launch this Guidance in your account is right here.
-
-- **Let's make it happen**: Ready to deploy? Review the sample code on GitHub for detailed deployment instructions to deploy as-is or customize to fit your needs.
-
-[Go to sample code](https://github.com/aws-solutions-library-samples/guidance-for-physical-ai-production-designer-on-aws)
-
 [Read usage guidelines](/solutions/guidance-disclaimers/)

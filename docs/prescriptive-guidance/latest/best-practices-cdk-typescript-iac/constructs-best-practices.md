@@ -3,27 +3,26 @@ source_url: https://docs.aws.amazon.com/prescriptive-guidance/latest/best-practi
 ---
 
 # Create or extend constructs
-<a name="constructs-best-practices"></a>
 
 ## What a construct is
-<a name="what-a-construct-is.96f2869f-3d86-5c01-a71c-dc5f17a6def7"></a>
+<a name="what-a-construct-is.28ef638d-0cb4-52e1-9d87-0f13d37068f8"></a>
 
-A construct is the basic building block of an AWS CDK application. A construct can represent a single AWS resource, such as an Amazon Simple Storage Service (Amazon S3) bucket, or it can be a higher-level abstraction consisting of multiple AWS related resources. The components of a construct can include a worker queue with its associated compute capacity, or a scheduled job with monitoring resources and a dashboard. The AWS CDK includes a collection of constructs called the AWS Construct Library. The library contains constructs for every AWS service. You can use the [Construct Hub](https://constructs.dev/search?q=&cdk=aws-cdk&cdkver=2&sort=downloadsDesc&offset=0) to discover additional constructs from AWS, third parties, and the open-source AWS CDK community.
+A construct is the basic building block of an AWS Cloud Development Kit (AWS CDK) application. For more information, see [What is the AWS CDK?](https://docs.aws.amazon.com/cdk/v2/guide/) A construct can represent a single AWS resource, such as an Amazon Simple Storage Service (Amazon S3) bucket, or it can be a higher-level abstraction consisting of multiple related AWS resources. The components of a construct can include a worker queue with its associated compute capacity, or a scheduled job with monitoring resources and a dashboard. The AWS CDK includes a collection of constructs called the AWS Construct Library. The library contains constructs for many AWS services. You can use the [Construct Hub](https://constructs.dev/search?q=&cdk=aws-cdk&cdkver=2&sort=downloadsDesc&offset=0) to discover additional constructs from AWS, third parties, and the open-source AWS CDK community.
 
 ## What the different types of constructs are
-<a name="what-the-different-types-of-constructs-are.70b8f853-60c3-506d-a5ae-06f8a7e0ce7c"></a>
+<a name="what-the-different-types-of-constructs-are.7f543200-f732-5f9f-a54f-472adc77a48d"></a>
 
 There are three different types of constructs for the AWS CDK:
-+ **L1 constructs** – Layer 1, or L1, constructs are exactly the resources defined by AWS CloudFormation—no more, no less. You must provide the resources required for configuration yourself. These L1 constructs are very basic and must be manually configured. L1 constructs have a `Cfn`** **prefix and correspond directly to CloudFormation specifications. New AWS services are supported in the AWS CDK as soon as CloudFormation has support for these services. [CfnBucket](https://docs.aws.amazon.com/cdk/api/latest/docs/@aws-cdk_aws-s3.CfnBucket.html) is a good example of an L1 construct. This class represents an S3 bucket where you must explicitly configure all the properties. We recommend that you only use an L1 construct if you can't find the L2 or L3 construct for it.
-+ **L2 constructs** – Layer 2, or L2, constructs have common boilerplate code and glue logic. These constructs come with convenient defaults and reduce the amount of knowledge you need to know about them. L2 constructs use intent-based APIs to construct your resources and typically encapsulate their corresponding L1 modules. A good example of an L2 construct is [Bucket](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_s3.Bucket.html). This class creates an S3 bucket with default properties and methods such as [bucket.addLifeCycleRule()](https://docs.aws.amazon.com/cdk/api/latest/docs/@aws-cdk_aws-s3.Bucket.html#add-wbr-lifecycle-wbr-rulerule), which adds a lifecycle rule to the bucket.
++ **L1 constructs** – Layer 1, or L1, constructs are exactly the resources defined by AWS CloudFormation—no more, no less. You must explicitly configure all the required properties yourself. L1 constructs have a `Cfn`** **prefix and correspond directly to CloudFormation specifications. New AWS services are supported in the AWS CDK as soon as CloudFormation has support for these services. [CfnBucket](https://docs.aws.amazon.com/cdk/api/latest/docs/@aws-cdk_aws-s3.CfnBucket.html) is an example of an L1 construct. This class represents an Amazon S3 bucket where you must explicitly configure all the properties. We recommend that you use an L1 construct only if you can't find the L2 or L3 construct for it.
++ **L2 constructs** – Layer 2, or L2, constructs have common boilerplate code and glue logic. These constructs come with convenient defaults and reduce the amount of knowledge that you need to configure them. L2 constructs use intent-based APIs to construct your resources and typically encapsulate their corresponding L1 modules. An example of an L2 construct is [Bucket](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_s3.Bucket.html). This class creates an Amazon S3 bucket with default properties and methods such as [bucket.addLifeCycleRule()](https://docs.aws.amazon.com/cdk/api/latest/docs/@aws-cdk_aws-s3.Bucket.html#add-wbr-lifecycle-wbr-rulerule), which adds a lifecycle rule to the bucket.
 + **L3 constructs** – A layer 3, or L3, construct is called a *pattern*. L3 constructs are designed to help you complete common tasks in AWS, often involving multiple kinds of resources. These are even more specific and opinionated than L2 constructs and serve a specific use case. For example, the [aws-ecs-patterns.ApplicationLoadBalancedFargateService ](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_ecs_patterns.ApplicationLoadBalancedFargateService.html)construct represents an architecture that includes an AWS Fargate container cluster that uses an Application Load Balancer. Another example is the [aws-apigateway.LambdaRestApi](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_apigateway.LambdaRestApi.html) construct. This construct represents an Amazon API Gateway API that's backed by a Lambda function.
 
-As construct levels get higher, more assumptions are made as to how these constructs are going to be used. This allows you to provide interfaces with more effective defaults for highly specific use cases.
+As construct levels get higher, the constructs make more assumptions about how you will use them. These assumptions provide interfaces with more effective defaults for highly specific use cases.
 
 ## How to create your own construct
-<a name="how-to-create-your-own-construct.ca4f6cd7-0d46-5622-a408-e99e55b1d570"></a>
+<a name="how-to-create-your-own-construct.14583788-5ead-5b4c-a9b0-197783759333"></a>
 
-To define your own construct, you must follow a specific approach. This is because all constructs extend the `Construct` class. The `Construct` class is the building block of the construct tree. Constructs are implemented in classes that extend the `Construct` base class. All constructs take three parameters when they are initialized:
+To define your own construct, create a class that extends the `Construct` base class. The `Construct` class is the building block of the construct tree. All constructs take three parameters when you initialize them:
 + **Scope** – A construct's parent or owner, either a stack or another construct, which determines its place in the construct tree. You usually must pass `this` (or `self` in Python), which represents the current object, for the scope.
 + **id** – An identifier that must be unique within this scope. The identifier serves as a namespace for everything that's defined within the current construct and is used to allocate unique identities, such as resource names and CloudFormation logical IDs.
 + **Props** – A set of properties that define the construct's initial configuration.
@@ -47,13 +46,13 @@ export class MyConstruct extends Construct {
 ```
 
 ## Create or extend an L2 construct
-<a name="create-or-extend-an-l2-construct.5a333c2f-1b31-5fe4-a5a3-69bda6a5fb80"></a>
+<a name="create-or-extend-an-l2-construct.226a7454-787c-5fbd-b4c9-0968d3dec76c"></a>
 
-An L2 construct represents a "cloud component" and encapsulates everything that CloudFormation must have to create the component. An L2 construct can contain one or more AWS resources, and you're free to customize the construct yourself. The advantage of creating or extending an L2 construct is that you can reuse the components in CloudFormation stacks without redefining the code. You can simply import the construct as a class.
+An L2 construct represents a "cloud component" and encapsulates everything that CloudFormation requires to create the component. An L2 construct can contain one or more AWS resources, and you can customize the construct. The advantage of creating or extending an L2 construct is that you can reuse the components in CloudFormation stacks without redefining the code. You can import the construct as a class.
 
-When there's an "is a" relationship to an existing construct you can extend an existing construct to add additional default features. It's a best practice to reuse the properties of the existing L2 construct. You can overwrite properties by modifying the properties directly in the constructor.
+When there's an "is a" relationship to an existing construct, you can extend that construct to add default features. We recommend that you reuse the properties of the existing L2 construct. You can override properties by modifying them directly in the constructor.
 
-The following example shows how to align with best practices and extend an existing L2 construct called `s3.Bucket`. The extension establishes default properties, such as `versioned`, `publicReadAccess`, `blockPublicAccess`, to make sure that all the objects (in this example, S3 buckets) created from this new construct will always have these default values set.
+The following example shows how to extend an existing L2 construct called `s3.Bucket`. The extension establishes default properties, such as `versioned`, `publicReadAccess`, and `blockPublicAccess`, so that all the objects (in this example, Amazon S3 buckets) created from this new construct have these default values set.
 
 ```
 import * as s3 from 'aws-cdk-lib/aws-s3';
@@ -72,9 +71,9 @@ export class MySecureBucket extends s3.Bucket {
 ```
 
 ## Create an L3 construct
-<a name="create-an-l3-construct.f654c10a-2258-5370-a81b-1b72b3c147fc"></a>
+<a name="create-an-l3-construct.14c65c12-4ed9-5567-a1de-ad2c6e5f570b"></a>
 
-Composition is the better choice when there's a "has a" relationship with an existing construct composition. Composition means that you build your own construct on top of other existing constructs. You can create your own pattern to encapsulate all the resources and their default values inside a single higher-level L3 construct that can be shared. The benefit of creating your own L3 constructs (patterns) is that you can reuse the components in stacks without redefining the code. You can simply import the construct as a class. These patterns are designed to help consumers provision multiple resources based on common patterns with a limited amount of knowledge in a concise manner.
+Use composition when there's a "has a" relationship with an existing construct. Composition means that you build your own construct on top of other existing constructs. You can create your own pattern to encapsulate all the resources and their default values inside a single higher-level L3 construct that you can share. The benefit of creating your own L3 constructs (patterns) is that you can reuse the components in stacks without redefining the code. You can import the construct as a class. These patterns help consumers provision multiple resources based on common patterns with limited knowledge of the underlying resources.
 
 The following code example creates an AWS CDK construct called `ExampleConstruct`. You can use this construct as a template to define your cloud components.
 
@@ -110,12 +109,12 @@ new ExampleConstruct(this, 'newConstruct', {
 });
 ```
 
-For more information, see [AWS CDK Workshop](https://cdkworkshop.com/) in the AWS CDK Workshop documentation.
+For more information, see the [AWS CDK Workshop](https://cdkworkshop.com/).
 
 ## Escape hatch
-<a name="escape-hatch.35ec269e-416a-5c3c-b27c-197c17ebe3db"></a>
+<a name="escape-hatch.8fd61df5-0b15-5aa4-8559-722805852543"></a>
 
-You can use an escape hatch in the AWS CDK to go up an abstraction level so that you can access the lower level of constructs. Escape hatches are used to extend the construct for features which are not exposed with the current version of AWS but available in CloudFormation.
+You can use an escape hatch in the AWS CDK to move down an abstraction level so that you can access the lower-level constructs. Use escape hatches to extend a construct with features that the current version of the construct doesn't expose but that are available in CloudFormation.
 
 We recommend that you use an escape hatch in the following scenarios:
 + An AWS service feature is available through CloudFormation, but there are no `Construct` constructs for it.
@@ -139,13 +138,13 @@ The preceding code example shows the following workflow:
 1. You can now set the `launchConfig.metadataOptions` property on the L1 `CfnLaunchConfiguration`.
 
 ## Custom resources
-<a name="custom-resources.f0c92d6b-e506-53e7-9f2c-22e1b2255287"></a>
+<a name="custom-resources.45ac9a3e-aa15-57a3-9dbc-d8d65c188321"></a>
 
 You can use custom resources to write custom provisioning logic in templates that CloudFormation runs whenever you create, update (if you changed the custom resource), or delete stacks. For example, you can use a custom resource if you want to include resources that aren't available in the AWS CDK. That way you can still manage all your related resources in a single stack.
 
-Building a custom resource involves writing a Lambda function that responds to a resource's CREATE, UPDATE, and DELETE lifecycle events. If your custom resource must make only a single API call, consider using the [AwsCustomResource](https://github.com/awslabs/aws-cdk/tree/master/packages/%40aws-cdk/custom-resources) construct. This makes it possible to perform arbitrary SDK calls during a CloudFormation deployment. Otherwise, we suggest that you write your own Lambda function to perform the work that you must get done.
+Building a custom resource involves writing a Lambda function that responds to a resource's CREATE, UPDATE, and DELETE lifecycle events. If your custom resource must make only a single API call, consider using the [AwsCustomResource](https://github.com/awslabs/aws-cdk/tree/master/packages/%40aws-cdk/custom-resources) construct. This construct makes it possible to perform SDK calls during a CloudFormation deployment. Otherwise, we recommend that you write your own Lambda function to perform the required work.
 
-For more information on custom resources, see [Custom resources](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/template-custom-resources.html) in the CloudFormation documentation. For an example of how to use a custom resource, see the [Custom Resource](https://github.com/aws-samples/aws-cdk-examples/tree/master/typescript/custom-resource/) repository on GitHub.
+For more information on custom resources, see [Custom resources](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.custom_resources-readme.html) in the AWS CDK documentation.
 
 The following example shows how to create a custom resource class to initiate a Lambda function and send CloudFormation a success or fail signal.
 
