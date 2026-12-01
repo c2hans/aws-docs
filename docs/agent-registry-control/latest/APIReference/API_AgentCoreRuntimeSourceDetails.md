@@ -25,6 +25,12 @@ The workload identity details for the AgentCore Runtime resource. Present when t
 Type: [WorkloadIdentityDetails](API_WorkloadIdentityDetails.md) object
 Required: No
 
+ ** workloadIdentityTemplateArn **   <a name="agentregistrycontrol-Type-AgentCoreRuntimeSourceDetails-workloadIdentityTemplateArn"></a>
+The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Runtime resource. Present when the runtime has a workload identity template configured. Otherwise, this field is absent.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1011.
+Required: No
+
 ## See Also
 <a name="API_AgentCoreRuntimeSourceDetails_SeeAlso"></a>
 

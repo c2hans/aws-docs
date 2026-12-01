@@ -56,6 +56,11 @@ Indicates whether Amazon EBS Multi-Attach is enabled.
 Type: Boolean
 Required: No
 
+ ** multiAvailabilityZoneConfiguration **
+The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.
+Type: [MultiAvailabilityZoneVolumeConfiguration](API_MultiAvailabilityZoneVolumeConfiguration.md) object
+Required: No
+
  ** operator **
 The service provider that manages the volume.
 Type: [OperatorResponse](API_OperatorResponse.md) object
@@ -109,6 +114,15 @@ The throughput that the volume supports, in MiB/s.
 Type: Integer
 Required: No
 
+ ** trimOnAttach **
+Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use `TrimState` in the attachments of the volume. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see [Amazon EBS TRIM](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html) in the *Amazon EBS User Guide*.
+Valid values:
++  `enabled`: The volume reports TRIM support to the operating system.
++  `disabled`: The volume does not report TRIM support to the operating system.
+Type: String
+Valid Values: `enabled | disabled`
+Required: No
+
  ** volumeArn **
 The Amazon Resource Name (ARN) of the volume.
 Type: String
@@ -127,7 +141,7 @@ Required: No
  ** volumeType **
 The volume type.
 Type: String
-Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3`
+Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3 | gp3a | io2a`
 Required: No
 
 ## See Also

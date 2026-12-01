@@ -29,6 +29,11 @@ The number of I/O operations per second (IOPS) for the volume.
 Type: Integer
 Required: No
 
+ ** multiAvailabilityZoneConfiguration **
+The Multi-Availability Zone configuration of the volume when it was sent to the Recycle Bin. Returned only for Multi-Availability Zone volumes.
+Type: [MultiAvailabilityZoneVolumeConfiguration](API_MultiAvailabilityZoneVolumeConfiguration.md) object
+Required: No
+
  ** operator **
 The service provider that manages the volume.
 Type: [OperatorResponse](API_OperatorResponse.md) object
@@ -83,7 +88,7 @@ Required: No
  ** volumeType **
 The volume type.
 Type: String
-Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3`
+Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3 | gp3a | io2a`
 Required: No
 
 ## See Also

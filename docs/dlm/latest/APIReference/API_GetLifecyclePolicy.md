@@ -44,6 +44,7 @@ Content-type: application/json
       "Description": "string",
       "ExecutionRoleArn": "string",
       "PolicyArn": "string",
+      "PolicyClass": "string",
       "PolicyDetails": {
          "Actions": [
             {
@@ -65,6 +66,17 @@ Content-type: application/json
          ],
          "CopyTags": boolean,
          "CreateInterval": number,
+         "CrossRegionCopyConfiguration": {
+            "CopyInterval": {
+               "Interval": number,
+               "IntervalUnit": "string"
+            },
+            "Destinations": [
+               {
+                  "TargetRegion": "string"
+               }
+            ]
+         },
          "CrossRegionCopyTargets": [
             {
                "TargetRegion": "string"

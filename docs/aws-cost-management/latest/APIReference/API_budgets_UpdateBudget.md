@@ -30,6 +30,12 @@ Similarly, only one set of filter and metric selections can be present in the sy
          "Amount": "{{string}}",
          "Unit": "{{string}}"
       },
+      "BudgetLimitDimensions": [
+         {
+            "Key": "{{string}}",
+            "Type": "{{string}}"
+         }
+      ],
       "BudgetName": "{{string}}",
       "BudgetType": "{{string}}",
       "CalculatedSpend": {
@@ -72,6 +78,11 @@ Similarly, only one set of filter and metric selections can be present in the sy
             "MatchOptions": [ "{{string}}" ],
             "Values": [ "{{string}}" ]
          },
+         "IdentityCenterAttributes": {
+            "Key": "{{string}}",
+            "MatchOptions": [ "{{string}}" ],
+            "Values": [ "{{string}}" ]
+         },
          "Not": "Expression",
          "Or": [
             "Expression"
@@ -96,6 +107,16 @@ Similarly, only one set of filter and metric selections can be present in the sy
       "Metrics": [ "{{string}}" ],
       "PlannedBudgetLimits": {
          "{{string}}" : {
+            "Amount": "{{string}}",
+            "Unit": "{{string}}"
+         }
+      },
+      "SpendAttributions": [ "{{string}}" ],
+      "SpendSummary": {
+         "LastUpdatedTime": {{number}},
+         "LimitsReached": {{number}},
+         "PrincipalsWithSpend": {{number}},
+         "TotalSpend": {
             "Amount": "{{string}}",
             "Unit": "{{string}}"
          }

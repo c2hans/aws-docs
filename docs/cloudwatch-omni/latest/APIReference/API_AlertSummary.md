@@ -56,6 +56,13 @@ Length Constraints: Minimum length of 1. Maximum length of 64.
 Pattern: `[a-zA-Z0-9_-]+`
 Required: No
 
+ ** sloId **   <a name="cloudwatchomni-Type-AlertSummary-sloId"></a>
+The SLO the alert is built on. Present only for alerts with an sloRule; absent for telemetry alerts.
+Type: String
+Length Constraints: Fixed length of 32.
+Pattern: `[0-9a-f]{32}`
+Required: No
+
  ** spaceId **   <a name="cloudwatchomni-Type-AlertSummary-spaceId"></a>
 The ID of the space the alert belongs to.
 Type: String

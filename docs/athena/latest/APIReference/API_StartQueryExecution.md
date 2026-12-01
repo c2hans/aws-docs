@@ -31,6 +31,7 @@ Runs the SQL query statements contained in the `Query`. Requires you to have acc
          "{{string}}" : "{{string}}"
       }
    },
+   "EngineVersion": "{{string}}",
    "ExecutionParameters": [ "{{string}}" ],
    "QueryExecutionContext": {
       "Catalog": "{{string}}",
@@ -77,6 +78,12 @@ The engine configuration for the workgroup, which includes the minimum/maximum n
 To specify minimum and maximum DPU values for Capacity Reservations queries, the workgroup containing `EngineConfiguration` should have the following values: The name of the `Classifications` should be `athena-query-engine-properties`, with the only allowed properties as `max-dpu-count` and `min-dpu-count`.
  **Note:** When using StartQueryExecution, only the Classifications field applies. Do not specify the other fields (AdditionalConfigs, CoordinatorDpuSize, DefaultExecutorDpuSize, MaxConcurrentDpus, and SparkProperties), as these are used only with StartSession to configure Apache Spark-based sessions.
 Type: [EngineConfiguration](API_EngineConfiguration.md) object
+Required: No
+
+ ** [EngineVersion](#API_StartQueryExecution_RequestSyntax) **   <a name="athena-StartQueryExecution-request-EngineVersion"></a>
+The engine version to run this query on, overriding the engine version of the workgroup for this query only. Possible values are determined by the output of `ListEngineVersions`. `AUTO` is not supported. If not specified, the query runs on the engine version of the workgroup.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 128.
 Required: No
 
  ** [ExecutionParameters](#API_StartQueryExecution_RequestSyntax) **   <a name="athena-StartQueryExecution-request-ExecutionParameters"></a>

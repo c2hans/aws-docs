@@ -65,6 +65,12 @@ Required: No
          "Amount": "string",
          "Unit": "string"
       },
+      "BudgetLimitDimensions": [
+         {
+            "Key": "string",
+            "Type": "string"
+         }
+      ],
       "BudgetName": "string",
       "BudgetType": "string",
       "CalculatedSpend": {
@@ -107,6 +113,11 @@ Required: No
             "MatchOptions": [ "string" ],
             "Values": [ "string" ]
          },
+         "IdentityCenterAttributes": {
+            "Key": "string",
+            "MatchOptions": [ "string" ],
+            "Values": [ "string" ]
+         },
          "Not": "Expression",
          "Or": [
             "Expression"
@@ -131,6 +142,16 @@ Required: No
       "Metrics": [ "string" ],
       "PlannedBudgetLimits": {
          "string" : {
+            "Amount": "string",
+            "Unit": "string"
+         }
+      },
+      "SpendAttributions": [ "string" ],
+      "SpendSummary": {
+         "LastUpdatedTime": number,
+         "LimitsReached": number,
+         "PrincipalsWithSpend": number,
+         "TotalSpend": {
             "Amount": "string",
             "Unit": "string"
          }

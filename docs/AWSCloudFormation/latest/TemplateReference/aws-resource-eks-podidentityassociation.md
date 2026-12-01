@@ -117,7 +117,7 @@ The Amazon Resource Name (ARN) of the target IAM role to associate with the serv
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `WorkloadIdentityConfig`  <a name="cfn-eks-podidentityassociation-workloadidentityconfig"></a>
-Property description not available.
+The workload identity configuration of the association. This object is absent if workload identity was never configured for the association. It shows the stored configuration. After a change, workloads that are already running might use the previous configuration until their current session expires.
 *Required*: No
 *Type*: [WorkloadIdentityConfig](aws-properties-eks-podidentityassociation-workloadidentityconfig.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

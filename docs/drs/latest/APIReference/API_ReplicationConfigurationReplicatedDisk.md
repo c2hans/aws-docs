@@ -29,13 +29,13 @@ Required: No
  ** optimizedStagingDiskType **   <a name="drs-Type-ReplicationConfigurationReplicatedDisk-optimizedStagingDiskType"></a>
 The Staging Disk EBS volume type to be used during replication when `stagingDiskType` is set to Auto. This is a read-only field.
 Type: String
-Valid Values: `AUTO | GP2 | GP3 | IO1 | SC1 | ST1 | STANDARD`
+Valid Values: `AUTO | GP2 | GP3 | IO1 | IO2 | SC1 | ST1 | STANDARD`
 Required: No
 
  ** stagingDiskType **   <a name="drs-Type-ReplicationConfigurationReplicatedDisk-stagingDiskType"></a>
 The Staging Disk EBS volume type to be used during replication.
 Type: String
-Valid Values: `AUTO | GP2 | GP3 | IO1 | SC1 | ST1 | STANDARD`
+Valid Values: `AUTO | GP2 | GP3 | IO1 | IO2 | SC1 | ST1 | STANDARD`
 Required: No
 
  ** throughput **   <a name="drs-Type-ReplicationConfigurationReplicatedDisk-throughput"></a>

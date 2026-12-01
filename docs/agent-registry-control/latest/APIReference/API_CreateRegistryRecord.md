@@ -202,7 +202,7 @@ Required: No
  ** [descriptors](#API_CreateRegistryRecord_RequestSyntax) **   <a name="agentregistrycontrol-CreateRegistryRecord-request-descriptors"></a>
 The typed descriptor content for the registry record
 Type: [Descriptors](API_Descriptors.md) object
-Required: Yes
+Required: No
 
  ** [displayName](#API_CreateRegistryRecord_RequestSyntax) **   <a name="agentregistrycontrol-CreateRegistryRecord-request-displayName"></a>
 The human-readable display name of the registry record

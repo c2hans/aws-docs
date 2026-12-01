@@ -55,6 +55,13 @@ Type: String
 Valid Values: `MCP`
 Required: No
 
+ ** workloadIdentityTemplateArn **   <a name="bedrockagentcorecontrol-Type-GatewaySummary-workloadIdentityTemplateArn"></a>
+The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1011.
+Pattern: `arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+`
+Required: No
+
 ## See Also
 <a name="API_GatewaySummary_SeeAlso"></a>
 

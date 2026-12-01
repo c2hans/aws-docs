@@ -58,7 +58,7 @@ Value Length Constraints: Maximum length of 256.
 ## Errors
 <a name="API_ListTagsForResource_Errors"></a>
 
-For information about the errors that are common to all actions, see [Common Errors](CommonErrors.md).
+For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** BadRequestException **
 This exception is thrown if the request contains a semantic error. The precise meaning will depend on the API, and will be documented in the error message.

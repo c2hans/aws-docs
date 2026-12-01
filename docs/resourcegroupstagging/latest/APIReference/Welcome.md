@@ -139,4 +139,4 @@ IAM users and roles can only be used in `TagResources` and `UntagResources` oper
   +  `server-certificate`
   +  `user`
 
-This document was last published on November 27, 2026.
+This document was last published on December 1, 2026.

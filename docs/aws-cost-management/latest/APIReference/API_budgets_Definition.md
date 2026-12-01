@@ -9,6 +9,11 @@ Specifies all of the type-specific parameters.
 ## Contents
 <a name="API_budgets_Definition_Contents"></a>
 
+ ** BlockServiceActionDefinition **   <a name="awscostmanagement-Type-budgets_Definition-BlockServiceActionDefinition"></a>
+The block service action definition details.
+Type: [BlockServiceActionDefinition](API_budgets_BlockServiceActionDefinition.md) object
+Required: No
+
  ** IamActionDefinition **   <a name="awscostmanagement-Type-budgets_Definition-IamActionDefinition"></a>
 The AWS Identity and Access Management (IAM) action definition details.
 Type: [IamActionDefinition](API_budgets_IamActionDefinition.md) object

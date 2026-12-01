@@ -36,6 +36,12 @@ The lifecycle information of this Source Server.
 Type: [LifeCycle](API_LifeCycle.md) object
 Required: No
 
+ ** multiAzEnabledType **   <a name="drs-Type-SourceServer-multiAzEnabledType"></a>
+Specifies whether Multi-AZ is enabled for the source server.
+Type: String
+Valid Values: `MULTI_AZ_ENABLED_VOLUME`
+Required: No
+
  ** recoveryInstanceId **   <a name="drs-Type-SourceServer-recoveryInstanceId"></a>
 The ID of the Recovery Instance associated with this Source Server.
 Type: String

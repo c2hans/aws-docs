@@ -20,7 +20,7 @@ Required: No
  AWS Availability Zone for an EC2-originated Source Server.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 255.
-Pattern: `(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9][a-z]`
+Pattern: `(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9](-[a-z]{3}-[0-9]+)?[a-z]`
 Required: No
 
  ** originRegion **   <a name="drs-Type-SourceCloudProperties-originRegion"></a>

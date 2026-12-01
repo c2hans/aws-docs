@@ -21,6 +21,8 @@ The following actions are supported by AWS Budgets:
 +  [DescribeBudgetNotificationsForAccount](API_budgets_DescribeBudgetNotificationsForAccount.md)
 +  [DescribeBudgetPerformanceHistory](API_budgets_DescribeBudgetPerformanceHistory.md)
 +  [DescribeBudgets](API_budgets_DescribeBudgets.md)
++  [DescribeBudgetSpend](API_budgets_DescribeBudgetSpend.md)
++  [DescribeBudgetSpendForPrincipal](API_budgets_DescribeBudgetSpendForPrincipal.md)
 +  [DescribeNotificationsForBudget](API_budgets_DescribeNotificationsForBudget.md)
 +  [DescribeSubscribersForNotification](API_budgets_DescribeSubscribersForNotification.md)
 +  [ExecuteBudgetAction](API_budgets_ExecuteBudgetAction.md)

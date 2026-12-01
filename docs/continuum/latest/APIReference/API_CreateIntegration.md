@@ -19,8 +19,12 @@ Content-type: application/json
 
 {
    "clientToken": "{{string}}",
+   "kmsKeyId": "{{string}}",
    "name": "{{string}}",
-   "providerConfiguration": { ... }
+   "providerConfiguration": { ... },
+   "tags": {
+      "{{string}}" : "{{string}}"
+   }
 }
 ```
 
@@ -41,6 +45,12 @@ Length Constraints: Minimum length of 1. Maximum length of 64.
 Pattern: `[!-~]+`
 Required: No
 
+ ** [kmsKeyId](#API_CreateIntegration_RequestSyntax) **   <a name="continuum-CreateIntegration-request-kmsKeyId"></a>
+Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 2048.
+Required: No
+
  ** [name](#API_CreateIntegration_RequestSyntax) **   <a name="continuum-CreateIntegration-request-name"></a>
 The name of the resource.
 Type: String
@@ -53,6 +63,14 @@ Type: [ProviderConfiguration](API_ProviderConfiguration.md) object
  **Note: **This object is a Union. Only one member of this object can be specified or returned.
 Required: Yes
 
+ ** [tags](#API_CreateIntegration_RequestSyntax) **   <a name="continuum-CreateIntegration-request-tags"></a>
+The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 `aws:cloudformation:` tags when a CloudFormation stack creates it.
+Type: String to string map
+Map Entries: Minimum number of 0 items. Maximum number of 53 items.
+Key Length Constraints: Minimum length of 1. Maximum length of 128.
+Value Length Constraints: Minimum length of 0. Maximum length of 256.
+Required: No
+
 ## Response Syntax
 <a name="API_CreateIntegration_ResponseSyntax"></a>
 
@@ -63,7 +81,11 @@ Content-type: application/json
 {
    "createdAt": "string",
    "integrationArn": "string",
-   "integrationId": "string"
+   "integrationId": "string",
+   "kmsKeyId": "string",
+   "tags": {
+      "string" : "string"
+   }
 }
 ```
 
@@ -79,16 +101,28 @@ The timestamp when the resource was created.
 Type: Timestamp
 
  ** [integrationArn](#API_CreateIntegration_ResponseSyntax) **   <a name="continuum-CreateIntegration-response-integrationArn"></a>
-The Amazon Resource Name (ARN) of the integration.
+ARN of a Continuum integration, of the form arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1011.
-Pattern: `arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9]+`
+Pattern: `arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9-]+`
 
  ** [integrationId](#API_CreateIntegration_ResponseSyntax) **   <a name="continuum-CreateIntegration-response-integrationId"></a>
-The identifier of the integration.
+Unique identifier of a Continuum integration.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 64.
-Pattern: `[a-z0-9]+`
+Pattern: `[a-z0-9-]+`
+
+ ** [kmsKeyId](#API_CreateIntegration_ResponseSyntax) **   <a name="continuum-CreateIntegration-response-kmsKeyId"></a>
+Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 2048.
+
+ ** [tags](#API_CreateIntegration_ResponseSyntax) **   <a name="continuum-CreateIntegration-response-tags"></a>
+The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 `aws:cloudformation:` tags when a CloudFormation stack creates it.
+Type: String to string map
+Map Entries: Minimum number of 0 items. Maximum number of 53 items.
+Key Length Constraints: Minimum length of 1. Maximum length of 128.
+Value Length Constraints: Minimum length of 0. Maximum length of 256.
 
 ## Errors
 <a name="API_CreateIntegration_Errors"></a>
@@ -96,27 +130,45 @@ Pattern: `[a-z0-9]+`
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** AccessDeniedException **
-The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
+You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.
+ ** message **
+Error description.
 HTTP Status Code: 403
 
  ** ConflictException **
-The request could not be completed due to a conflict with the current state of the resource.
+The request conflicts with the current state of the resource. Check the state of the resource and try again.
+ ** message **
+Error description.
 HTTP Status Code: 409
 
  ** InternalServerException **
-The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
+An unexpected error occurred on the server. Try the request again.
+ ** message **
+Error description.
 HTTP Status Code: 500
 
  ** ServiceQuotaExceededException **
-The request would exceed a service quota. Review your quota and request an increase if needed.
+The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.
+ ** message **
+Error description.
+ ** quotaCode **
+Code identifying the quota that would be exceeded.
+ ** serviceCode **
+Code identifying the service that owns the quota.
 HTTP Status Code: 402
 
  ** ThrottlingException **
 The request was denied due to request throttling.
+ ** message **
+Description of the throttling error.
 HTTP Status Code: 429
 
  ** ValidationException **
-The request failed to satisfy the constraints specified by AWS Continuum. Correct the fields identified in the error and retry the request.
+The request isn't valid. Check the request parameters and try again.
+ ** fieldList **
+The fields that failed validation, if the failure is about specific fields.
+ ** message **
+Error description.
 HTTP Status Code: 400
 
 ## See Also

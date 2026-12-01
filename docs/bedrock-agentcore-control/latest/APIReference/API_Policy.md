@@ -30,7 +30,7 @@ Required: Yes
  ** policyArn **   <a name="bedrockagentcorecontrol-Type-Policy-policyArn"></a>
 The Amazon Resource Name (ARN) of the policy. This globally unique identifier can be used for cross-service references and IAM policy statements.
 Type: String
-Length Constraints: Minimum length of 96. Maximum length of 203.
+Length Constraints: Minimum length of 95. Maximum length of 202.
 Pattern: `arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}`
 Required: Yes
 

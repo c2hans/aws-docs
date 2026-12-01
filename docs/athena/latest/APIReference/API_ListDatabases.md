@@ -11,6 +11,7 @@ Lists the databases in the specified data catalog.
 
 ```
 {
+   "AttributesToGet": [ "{{string}}" ],
    "CatalogName": "{{string}}",
    "MaxResults": {{number}},
    "NextToken": "{{string}}",
@@ -24,6 +25,15 @@ Lists the databases in the specified data catalog.
 For information about the parameters that are common to all actions, see [Common Parameters](CommonParameters.md).
 
 The request accepts the following data in JSON format.
+
+ ** [AttributesToGet](#API_ListDatabases_RequestSyntax) **   <a name="athena-ListDatabases-request-AttributesToGet"></a>
+Specifies the database properties returned by the `ListDatabases` call. The only valid value is `NAME`, which returns only the name of each database and omits the remaining properties. If you omit this parameter or specify an empty list, all database properties are returned.
+Requesting only names can reduce response time for catalogs that contain many databases, especially resource links to databases shared from other accounts.
+This parameter applies only to the AWS Glue Data Catalog. For other data catalog types, it is ignored.
+Type: Array of strings
+Array Members: Minimum number of 0 items. Maximum number of 1 item.
+Valid Values: `NAME`
+Required: No
 
  ** [CatalogName](#API_ListDatabases_RequestSyntax) **   <a name="athena-ListDatabases-request-CatalogName"></a>
 The name of the data catalog that contains the databases to return.

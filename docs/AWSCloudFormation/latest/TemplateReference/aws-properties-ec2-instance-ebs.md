@@ -113,7 +113,7 @@ The volume type. For more information, see [Amazon EBS volume types](https://doc
 After the instance is running, modifying this parameter results in instance [ replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement).
 *Required*: No
 *Type*: String
-*Allowed values*: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3`
+*Allowed values*: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3 | gp3a | io2a`
 *Update requires*: [Some interruptions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-some-interrupt)
 
 ## Examples

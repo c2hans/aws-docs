@@ -27,6 +27,11 @@ The OAuth credential provider. This provider uses OAuth authentication to access
 Type: [OAuthCredentialProvider](API_OAuthCredentialProvider.md) object
 Required: No
 
+ ** svidCredentialProvider **   <a name="bedrockagentcorecontrol-Type-CredentialProvider-svidCredentialProvider"></a>
+The JSON Web Token SVID (JWT-SVID) credential provider. This provider uses a JWT-SVID to authenticate with the target endpoint.
+Type: [SvidCredentialProvider](API_SvidCredentialProvider.md) object
+Required: No
+
 ## See Also
 <a name="API_CredentialProvider_SeeAlso"></a>
 

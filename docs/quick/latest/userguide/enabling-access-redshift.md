@@ -12,7 +12,7 @@ source_url: https://docs.aws.amazon.com/quick/latest/userguide/enabling-access-r
 | --- |
 |    Intended audience:  System administrators  |
 
-You can provide access to Amazon Redshift data using three authentication methods: trusted identity propagation, run-as IAM role, or Amazon Redshift database credentials.
+You can provide access to Amazon Redshift data using three authentication methods: trusted identity propagation, run-as IAM role, or Amazon Redshift database credentials. You can also connect to Amazon Redshift Serverless with express configuration, a service-managed Serverless endpoint that uses the IAM role for your Quick account. For more information, see [Connecting to Amazon Redshift Serverless with express configuration](#redshift-serverless-express).
 
 With trusted identity propagation, a user's identity is passed to Amazon Redshift with single sign-on that is managed by IAM Identity Center. A user that accesses a dashboard in AWS Quick Sight has their identity propagated to Amazon Redshift. In Amazon Redshift, fine grained data permissions are applied on the data before the data is presented in a AWS Quick asset to the user. AWS Quick authors can also connect to Amazon Redshift data sources without a password input or IAM role. If Amazon Redshift Spectrum is used, all permission management is centralized in Amazon Redshift. Trusted identity propagation is supported when AWS Quick and Amazon Redshift use the same organization instance of IAM Identity Center. Trusted identity propagation is not currently supported for the following features.
 + SPICE datasets
@@ -29,6 +29,7 @@ Enabling connection from AWS Quick servers to your cluster is just one of severa
 
 **Topics**
 + [Enabling trusted identity propagation with Amazon Redshift](#redshift-trusted-identity-propagation)
++ [Connecting to Amazon Redshift Serverless with express configuration](#redshift-serverless-express)
 + [Manually enabling access to an Amazon Redshift cluster in a VPC](#redshift-vpc-access)
 + [Enabling access to Amazon Redshift Spectrum](#redshift-spectrum-access)
 
@@ -90,6 +91,123 @@ Use the procedure below to connect to Amazon Redshift trusted identity propagati
 The authentication type of an existing data source can't be changed to trusted identity propagation
 
 1. Choose IAM Identity Center as the identity option for the data source, and then choose **Create data source**.
+
+## Connecting to Amazon Redshift Serverless with express configuration
+<a name="redshift-serverless-express"></a>
+
+Amazon Redshift Serverless with express configuration makes Amazon Redshift available to run SQL on your data within seconds, with no compute or networking setup. It uses a service-managed regional endpoint and the same query engine and SQL dialect as Amazon Redshift provisioned clusters and Amazon Redshift Serverless workgroups.
+
+To connect Quick, you create an Amazon Redshift data source, and then you use that data source to create datasets for analyses and dashboards.
+
+**Important**
+Amazon Redshift Serverless with express configuration has its own service-managed regional endpoint, named `express-default`, separate from your provisioned clusters and Amazon Redshift Serverless workgroups.
+
+The endpoint queries data that is registered in the AWS Glue Data Catalog in place. This data includes Amazon S3 and Amazon S3 Tables data, and Amazon Redshift Managed Storage catalog objects that are registered through [Amazon Redshift federated permissions](https://docs.aws.amazon.com/redshift/latest/dg/federated-permissions.html).
+
+**Topics**
++ [Before you connect](#redshift-serverless-express-before)
++ [Enabling access as a Quick administrator](#redshift-serverless-express-enable)
++ [Creating the data source as an author](#redshift-serverless-express-connect)
++ [Accessing external catalogs and creating a dataset](#redshift-serverless-express-external-data)
++ [Troubleshooting external-catalog access](#redshift-serverless-express-troubleshoot)
+
+### Before you connect
+<a name="redshift-serverless-express-before"></a>
+
+Before an author creates the data source, complete the following prerequisites:
++ An Amazon Redshift administrator activates Amazon Redshift Serverless with express configuration once in each AWS Region that you query. To activate, open the express configuration in the Amazon Redshift console, or call the `GetExpressConfiguration` API operation. The administrator needs the `redshift-serverless:GetExpressConfiguration` permission, and might also need `iam:CreateServiceLinkedRole`. For more information, see [Activating Amazon Redshift Serverless with express configuration](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-express-activating.html). For a cross-Region connection, the target AWS Region must also be activated.
++ A Quick administrator must authorize access to the express configuration. For more information, see the administrator options in the following section.
++ Confirm that the IAM role for your Quick account has the permissions required for the Amazon Redshift connection and for the data that you intend to query.
++ Register the data that you want to query in the AWS Glue Data Catalog, and configure the appropriate IAM access. For external catalogs, also configure the required AWS Lake Formation grants.
++ Choose an AWS Region where Amazon Redshift Serverless with express configuration is available.
+
+**Note**
+This integration uses the account-level IAM role for your Quick account. It does not support a per-data-source run-as role override, and it is not the Amazon Redshift default IAM role. If you manage your own account-level IAM role, you attach the connection and data-access permissions to it (see Option 2). For more information about the IAM role for your Quick account, see [Accessing AWS resources](accessing-data-sources.md).
+
+### Enabling access as a Quick administrator
+<a name="redshift-serverless-express-enable"></a>
+
+As a Quick administrator, use one of the following two options to enable access to the express configuration.
+
+**Option 1, Resource Permissions page**
+
+Sign in as a Quick administrator, open the **Resource Permissions** page, and select **Redshift Serverless**. After access is enabled, an author can create the data source.
+
+**Option 2, IAM role policy**
+
+If you manage your own IAM role for your Quick account, attach the following policy to it.
+
+```json
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Action": [
+        "redshift-serverless:GetCredentials",
+        "redshift-serverless:DbConnect"
+      ],
+      "Effect": "Allow",
+      "Resource": "arn:aws:redshift-serverless:*:{{123456789012}}:workgroup/express/*"
+    }
+  ]
+}
+```
+
+Replace {{123456789012}} with your AWS account ID. This policy grants only the connection permissions. Data permissions are separate. For more information, see [Accessing external catalogs and creating a dataset](#redshift-serverless-express-external-data).
+
+### Creating the data source as an author
+<a name="redshift-serverless-express-connect"></a>
+
+After a Quick administrator enables access to the express configuration, use the following procedure to create the data source over a public network.
+
+**To create the data source**
+
+1. In the **New Amazon Redshift data source** dialog box, enter a **Data source name**.
+
+1. For a public-network connection, set **Connection type** to **Public network**.
+
+1. Select **Connect to Serverless with Express configuration**.
+
+1. For **Database server**, enter the regional endpoint for the target AWS Region. The target AWS Region can differ from your Quick AWS Region. Use the following endpoint format.
+
+   `express-default.express.{{region}}.redshift-serverless.amazonaws.com`
+
+   Replace {{region}} with the AWS Region of the regional endpoint. For a cross-Region connection, set **Database server** to the endpoint of the target AWS Region.
+
+1. For **Database name**, enter `dev`. With `dev`, all registered data is reachable through three-part names, such as `"awsdatacatalog"."{{database}}"."{{table}}"`.
+
+1. Validate the connection. After validation succeeds, choose **Create data source**.
+
+**Note**
+Connection validation uses the configured credentials to establish a database connection.
+
+If you use a private connectivity path from Quick, follow the applicable Quick VPC and DNS configuration instructions. For more information, see [Connecting to a Amazon VPC with AWS Quick](https://docs.aws.amazon.com/quicksight/latest/user/working-with-aws-vpc.html). For information about using AWS PrivateLink with the regional endpoint, see [Connecting to Amazon Redshift Serverless with express configuration through AWS PrivateLink](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-express-privatelink.html). The service-managed networking of Amazon Redshift does not remove any Quick-side requirements for the connectivity path that you select.
+
+### Accessing external catalogs and creating a dataset
+<a name="redshift-serverless-express-external-data"></a>
+
+A connection to the default `dev` database and authorization to external data are separate steps. A successful connection to `dev` does not by itself grant access to external catalogs or tables. For external-catalog access, configure the permissions on the IAM role for your Quick account for the applicable catalog and data type.
+
+The following table lists the permissions that the IAM role for your Quick account needs for each data type.
+
+| Data | Permissions the role needs |
+| --- | --- |
+| Amazon S3 data in an AWS Glue Data Catalog database | glue:GetDatabases, glue:GetTables, glue:GetTable, plus s3:GetObject and s3:ListBucket. If the Amazon S3 location is registered with AWS Lake Formation, lakeformation:GetDataAccess replaces the Amazon S3 permissions. |
+| Amazon S3 Tables | glue:GetDatabases, glue:GetTables, glue:GetTable, plus lakeformation:GetDataAccess. |
+| Amazon Redshift Managed Storage registered through Amazon Redshift federated permissions | glue:GetDatabases, glue:GetTables, glue:GetTable, plus grants on the producer cluster or Amazon Redshift Serverless workgroup to the mapped database user. No Amazon S3 or AWS Lake Formation permissions are required. |
+
+If a catalog uses AWS Lake Formation permissions instead of IAM access control, the role also needs AWS Lake Formation `DESCRIBE` and `SELECT` on the databases and tables.
+
+For Amazon Redshift Managed Storage, the IAM role maps to the database user `IAMR:{{role-name}}`, where {{role-name}} is the name of the IAM role for your Quick account. The producer administrator grants to that user. For example, `GRANT SELECT ON public.orders TO "IAMR:{{role-name}}";`
+
+After the connection is available, create a Quick dataset that uses the data source and the authorized data. You can use the dataset in your analyses, dashboards, and supported Quick dataset Q&A experiences. For Quick chat, expose the data through a dataset.
+
+When you create the dataset, choose Direct Query or SPICE mode based on your use case.
+
+### Troubleshooting external-catalog access
+<a name="redshift-serverless-express-troubleshoot"></a>
+
+If the connection to `dev` succeeds but you cannot access an external catalog or table, review the requirements in [Accessing external catalogs and creating a dataset](#redshift-serverless-express-external-data). Verify the catalog registration, the permissions on the IAM role for your Quick account, and any AWS Lake Formation grants.
 
 ## Manually enabling access to an Amazon Redshift cluster in a VPC
 <a name="redshift-vpc-access"></a>

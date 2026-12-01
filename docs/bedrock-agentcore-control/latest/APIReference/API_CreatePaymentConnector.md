@@ -80,7 +80,7 @@ Required: No
  ** [type](#API_CreatePaymentConnector_RequestSyntax) **   <a name="bedrockagentcorecontrol-CreatePaymentConnector-request-type"></a>
 The type of payment connector, which determines the payment provider integration.
 Type: String
-Valid Values: `CoinbaseCDP | StripePrivy | AwsBilling`
+Valid Values: `CoinbaseCDP | StripePrivy | Stripe | PayPal | AmazonPay | AwsBilling`
 Required: Yes
 
 ## Response Syntax
@@ -152,7 +152,7 @@ Valid Values: `CREATING | UPDATING | DELETING | READY | CREATE_FAILED | UPDATE_F
  ** [type](#API_CreatePaymentConnector_ResponseSyntax) **   <a name="bedrockagentcorecontrol-CreatePaymentConnector-response-type"></a>
 The type of the created payment connector.
 Type: String
-Valid Values: `CoinbaseCDP | StripePrivy | AwsBilling`
+Valid Values: `CoinbaseCDP | StripePrivy | Stripe | PayPal | AmazonPay | AwsBilling`
 
 ## Errors
 <a name="API_CreatePaymentConnector_Errors"></a>

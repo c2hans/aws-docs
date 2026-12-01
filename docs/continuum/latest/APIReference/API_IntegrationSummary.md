@@ -18,20 +18,20 @@ Required: Yes
 The Amazon Resource Name (ARN) of the integration.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1011.
-Pattern: `arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9]+`
+Pattern: `arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9-]+`
 Required: Yes
 
  ** integrationId **   <a name="continuum-Type-IntegrationSummary-integrationId"></a>
 The identifier of the integration.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 64.
-Pattern: `[a-z0-9]+`
+Pattern: `[a-z0-9-]+`
 Required: Yes
 
  ** integrationType **   <a name="continuum-Type-IntegrationSummary-integrationType"></a>
 The integration Type.
 Type: String
-Valid Values: `GITHUB | S3`
+Valid Values: `GITHUB | GITLAB | S3`
 Required: Yes
 
  ** name **   <a name="continuum-Type-IntegrationSummary-name"></a>
@@ -50,6 +50,12 @@ Required: Yes
 The timestamp when the resource was last updated.
 Type: Timestamp
 Required: Yes
+
+ ** kmsKeyId **   <a name="continuum-Type-IntegrationSummary-kmsKeyId"></a>
+Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 2048.
+Required: No
 
 ## See Also
 <a name="API_IntegrationSummary_SeeAlso"></a>

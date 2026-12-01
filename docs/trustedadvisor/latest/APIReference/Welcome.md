@@ -6,4 +6,4 @@ source_url: https://docs.aws.amazon.com/trustedadvisor/latest/APIReference/Welco
 
 TrustedAdvisor Public API
 
-This document was last published on November 27, 2026.
+This document was last published on December 1, 2026.

@@ -571,6 +571,7 @@ The following actions are supported:
 +  [ExportImage](API_ExportImage.md)
 +  [ExportTransitGatewayRoutes](API_ExportTransitGatewayRoutes.md)
 +  [ExportVerifiedAccessInstanceClientConfiguration](API_ExportVerifiedAccessInstanceClientConfiguration.md)
++  [FailoverVolumes](API_FailoverVolumes.md)
 +  [GetActiveVpnTunnelStatus](API_GetActiveVpnTunnelStatus.md)
 +  [GetAllowedImagesSettings](API_GetAllowedImagesSettings.md)
 +  [GetAssociatedEnclaveCertificateIamRoles](API_GetAssociatedEnclaveCertificateIamRoles.md)

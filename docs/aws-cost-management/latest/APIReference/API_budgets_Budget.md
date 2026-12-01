@@ -30,7 +30,7 @@ Required: Yes
  ** TimeUnit **   <a name="awscostmanagement-Type-budgets_Budget-TimeUnit"></a>
 The length of time until a budget resets the actual and forecasted spend.
 Type: String
-Valid Values: `DAILY | MONTHLY | QUARTERLY | ANNUALLY | CUSTOM`
+Valid Values: `DAILY | WEEKLY | MONTHLY | QUARTERLY | ANNUALLY | CUSTOM`
 Required: Yes
 
  ** AutoAdjustData **   <a name="awscostmanagement-Type-budgets_Budget-AutoAdjustData"></a>
@@ -49,6 +49,13 @@ Required: No
 The total amount of cost, usage, RI utilization, RI coverage, Savings Plans utilization, or Savings Plans coverage that you want to track with your budget.
  `BudgetLimit` is required for cost or usage budgets, but optional for RI or Savings Plans utilization or coverage budgets. RI and Savings Plans utilization or coverage budgets default to `100`. This is the only valid value for RI or Savings Plans utilization or coverage budgets. You can't use `BudgetLimit` with `PlannedBudgetLimits` for `CreateBudget` and `UpdateBudget` actions.
 Type: [Spend](API_budgets_Spend.md) object
+Required: No
+
+ ** BudgetLimitDimensions **   <a name="awscostmanagement-Type-budgets_Budget-BudgetLimitDimensions"></a>
+The dimension that the budget limit applies to. When you set a dimension, the `BudgetLimit` applies to each value of that dimension separately instead of to the budget as a whole. For example, with the `IDENTITY_CENTER_USER` key, each IAM Identity Center user gets their own limit of `BudgetLimit`.
+If you don't set `BudgetLimitDimensions`, the limit applies to the total spend of the budget. You can specify at most one dimension. The dimension key must be the same value as the budget's `SpendAttributions`.
+Type: Array of [BudgetLimitDimension](API_budgets_BudgetLimitDimension.md) objects
+Array Members: Minimum number of 0 items. Maximum number of 1 item.
 Required: No
 
  ** CalculatedSpend **   <a name="awscostmanagement-Type-budgets_Budget-CalculatedSpend"></a>
@@ -98,7 +105,7 @@ Required: No
 The definition for how the budget data is aggregated.
 Type: Array of strings
 Array Members: Maximum number of 1 item.
-Valid Values: `BlendedCost | UnblendedCost | AmortizedCost | NetUnblendedCost | NetAmortizedCost | UsageQuantity | NormalizedUsageAmount | Hours`
+Valid Values: `BlendedCost | UnblendedCost | AmortizedCost | NetUnblendedCost | NetAmortizedCost | UsageQuantity | NormalizedUsageAmount | Hours | PublicOnDemandCost | EstimatedContractedCost`
 Required: No
 
  ** PlannedBudgetLimits **   <a name="awscostmanagement-Type-budgets_Budget-PlannedBudgetLimits"></a>
@@ -113,6 +120,18 @@ After all of the `BudgetLimit` values in `PlannedBudgetLimits` are used, the bud
 Type: String to [Spend](API_budgets_Spend.md) object map
 Key Length Constraints: Minimum length of 0. Maximum length of 2147483647.
 Key Pattern: `.*`
+Required: No
+
+ ** SpendAttributions **   <a name="awscostmanagement-Type-budgets_Budget-SpendAttributions"></a>
+The kind of principal whose spend counts toward the budget. You can specify exactly one value.
+Type: Array of strings
+Array Members: Fixed number of 1 item.
+Valid Values: `IDENTITY_CENTER_USER | IAM_PRINCIPAL`
+Required: No
+
+ ** SpendSummary **   <a name="awscostmanagement-Type-budgets_Budget-SpendSummary"></a>
+A read-only summary of the budget's spend for the current period. `DescribeBudget` and `DescribeBudgets` return this field for budgets that use the `PublicOnDemandCost` or `EstimatedContractedCost` metric. You can't set it in `CreateBudget` or `UpdateBudget`.
+Type: [SpendSummary](API_budgets_SpendSummary.md) object
 Required: No
 
  ** TimePeriod **   <a name="awscostmanagement-Type-budgets_Budget-TimePeriod"></a>

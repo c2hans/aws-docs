@@ -40,7 +40,7 @@ Required: No
  ** IntervalUnit **   <a name="dlm-Type-FastRestoreRule-IntervalUnit"></a>
 The unit of time for enabling fast snapshot restore.
 Type: String
-Valid Values: `HOURS | DAYS | WEEKS | MONTHS | YEARS`
+Valid Values: `DAYS | WEEKS | MONTHS | YEARS`
 Required: No
 
 ## See Also

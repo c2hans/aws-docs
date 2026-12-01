@@ -15,6 +15,7 @@ Creates a subscriber. You must create the associated budget and notification bef
    "BudgetName": "{{string}}",
    "Notification": {
       "ComparisonOperator": "{{string}}",
+      "InAlarmCount": {{number}},
       "NotificationState": "{{string}}",
       "NotificationType": "{{string}}",
       "Threshold": {{number}},

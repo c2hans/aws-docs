@@ -25,6 +25,17 @@ The output.
 Type: [ValidationProofOutput](API_ValidationProofOutput.md) object
 Required: No
 
+ ** resultMaterials **   <a name="continuum-Type-ValidationExecutedProof-resultMaterials"></a>
+Runtime before/after states of paths declared before the gate. Empty means none declared. Absent: result materials were not recorded.
+Type: Array of [ValidationProofResultMaterial](API_ValidationProofResultMaterial.md) objects
+Array Members: Minimum number of 0 items. Maximum number of 32 items.
+Required: No
+
+ ** setting **   <a name="continuum-Type-ValidationExecutedProof-setting"></a>
+Agent-declared real boundary, conditions and substitutions. Absent: not recorded.
+Type: [ValidationProofSetting](API_ValidationProofSetting.md) object
+Required: No
+
 ## See Also
 <a name="API_ValidationExecutedProof_SeeAlso"></a>
 

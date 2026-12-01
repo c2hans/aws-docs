@@ -28,7 +28,7 @@ The request uses the following URI parameters.
  ** [integrationId](#API_UpdateIntegration_RequestSyntax) **   <a name="continuum-UpdateIntegration-request-uri-integrationId"></a>
 The identifier of the integration.
 Length Constraints: Minimum length of 1. Maximum length of 64.
-Pattern: `[a-z0-9]+`
+Pattern: `[a-z0-9-]+`
 Required: Yes
 
 ## Request Body
@@ -72,21 +72,21 @@ The timestamp when the resource was created.
 Type: Timestamp
 
  ** [integrationArn](#API_UpdateIntegration_ResponseSyntax) **   <a name="continuum-UpdateIntegration-response-integrationArn"></a>
-The Amazon Resource Name (ARN) of the integration.
+ARN of a Continuum integration, of the form arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1011.
-Pattern: `arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9]+`
+Pattern: `arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9-]+`
 
  ** [integrationId](#API_UpdateIntegration_ResponseSyntax) **   <a name="continuum-UpdateIntegration-response-integrationId"></a>
-The identifier of the integration.
+Unique identifier of a Continuum integration.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 64.
-Pattern: `[a-z0-9]+`
+Pattern: `[a-z0-9-]+`
 
  ** [integrationType](#API_UpdateIntegration_ResponseSyntax) **   <a name="continuum-UpdateIntegration-response-integrationType"></a>
 The integration Type.
 Type: String
-Valid Values: `GITHUB | S3`
+Valid Values: `GITHUB | GITLAB | S3`
 
  ** [name](#API_UpdateIntegration_ResponseSyntax) **   <a name="continuum-UpdateIntegration-response-name"></a>
 The name of the resource.
@@ -108,27 +108,41 @@ Type: Timestamp
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** AccessDeniedException **
-The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
+You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.
+ ** message **
+Error description.
 HTTP Status Code: 403
 
  ** ConflictException **
-The request could not be completed due to a conflict with the current state of the resource.
+The request conflicts with the current state of the resource. Check the state of the resource and try again.
+ ** message **
+Error description.
 HTTP Status Code: 409
 
  ** InternalServerException **
-The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
+An unexpected error occurred on the server. Try the request again.
+ ** message **
+Error description.
 HTTP Status Code: 500
 
  ** ResourceNotFoundException **
-The specified resource was not found. Verify that the resource identifier is correct and that the resource exists.
+The resource you requested doesn't exist. Check the identifier and try again.
+ ** message **
+Error description.
 HTTP Status Code: 404
 
  ** ThrottlingException **
 The request was denied due to request throttling.
+ ** message **
+Description of the throttling error.
 HTTP Status Code: 429
 
  ** ValidationException **
-The request failed to satisfy the constraints specified by AWS Continuum. Correct the fields identified in the error and retry the request.
+The request isn't valid. Check the request parameters and try again.
+ ** fieldList **
+The fields that failed validation, if the failure is about specific fields.
+ ** message **
+Error description.
 HTTP Status Code: 400
 
 ## See Also

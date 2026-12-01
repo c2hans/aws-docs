@@ -45,6 +45,10 @@ Type: Array of [CapacityBlock](API_CapacityBlock.md) objects
 The Capacity Reservation.
 Type: [CapacityReservation](API_CapacityReservation.md) object
 
+ **capacityReservationSet**
+The Capacity Reservations created as a result of the Capacity Block purchase. When a Capacity Block offering contains multiple segments, a separate Capacity Reservation is created for each segment.
+Type: Array of [CapacityReservation](API_CapacityReservation.md) objects
+
  **requestId**
 The ID of the request.
 Type: String

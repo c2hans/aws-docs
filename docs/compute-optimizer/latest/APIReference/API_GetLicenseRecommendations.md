@@ -152,7 +152,7 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** AccessDeniedException **
 You do not have sufficient access to perform this action.
-HTTP Status Code: 400
+HTTP Status Code: 403
 
  ** InternalServerException **
 An internal error has occurred. Try your call again.
@@ -164,23 +164,23 @@ HTTP Status Code: 400
 
  ** MissingAuthenticationToken **
 The request must contain either a valid (registered) AWS access key ID or X.509 certificate.
-HTTP Status Code: 400
+HTTP Status Code: 403
 
  ** OptInRequiredException **
 The account is not opted in to AWS Compute Optimizer.
-HTTP Status Code: 400
+HTTP Status Code: 403
 
  ** ResourceNotFoundException **
 A resource that is required for the action doesn't exist.
-HTTP Status Code: 400
+HTTP Status Code: 404
 
  ** ServiceUnavailableException **
 The request has failed due to a temporary failure of the server.
-HTTP Status Code: 500
+HTTP Status Code: 503
 
  ** ThrottlingException **
 The request was denied due to request throttling.
-HTTP Status Code: 400
+HTTP Status Code: 429
 
 ## See Also
 <a name="API_GetLicenseRecommendations_SeeAlso"></a>

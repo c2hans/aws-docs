@@ -68,7 +68,7 @@ Type: String
 ## Errors
 <a name="API_ListAccessPolicies_Errors"></a>
 
-For information about the errors that are common to all actions, see [Common Errors](CommonErrors.md).
+For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** ServerException **
 These errors are usually caused by a server-side issue.

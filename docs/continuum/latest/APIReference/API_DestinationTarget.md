@@ -17,6 +17,11 @@ The github.
 Type: [GitHubTarget](API_GitHubTarget.md) object
 Required: No
 
+ ** gitlab **   <a name="continuum-Type-DestinationTarget-gitlab"></a>
+The GitLab project the patch is delivered to, including the merge request once it is opened.
+Type: [GitLabTarget](API_GitLabTarget.md) object
+Required: No
+
  ** s3 **   <a name="continuum-Type-DestinationTarget-s3"></a>
 The s3.
 Type: [S3Target](API_S3Target.md) object

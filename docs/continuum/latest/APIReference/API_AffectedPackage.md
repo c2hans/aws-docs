@@ -10,13 +10,13 @@ A software package implicated by a finding.
 <a name="API_AffectedPackage_Contents"></a>
 
  ** name **   <a name="continuum-Type-AffectedPackage-name"></a>
-The name of the resource.
+A package name, from 1 to 512 characters.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 512.
 Required: Yes
 
  ** fixedInVersion **   <a name="continuum-Type-AffectedPackage-fixedInVersion"></a>
-The fixed In Version.
+An exact package version, from 1 to 256 characters.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
 Required: No
@@ -28,7 +28,7 @@ Length Constraints: Minimum length of 1. Maximum length of 128.
 Required: No
 
  ** version **   <a name="continuum-Type-AffectedPackage-version"></a>
-The version.
+An exact package version, from 1 to 256 characters.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
 Required: No

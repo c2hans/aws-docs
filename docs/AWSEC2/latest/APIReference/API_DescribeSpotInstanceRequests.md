@@ -34,7 +34,7 @@ The filters.
 +  `launch.block-device-mapping.device-name` - The device name for the volume in the block device mapping (for example, `/dev/sdh` or `xvdh`).
 +  `launch.block-device-mapping.snapshot-id` - The ID of the snapshot for the EBS volume.
 +  `launch.block-device-mapping.volume-size` - The size of the EBS volume, in GiB.
-+  `launch.block-device-mapping.volume-type` - The type of EBS volume: `gp2` or `gp3` for General Purpose SSD, `io1` or `io2` for Provisioned IOPS SSD, `st1` for Throughput Optimized HDD, `sc1` for Cold HDD, or `standard` for Magnetic.
++  `launch.block-device-mapping.volume-type` - The type of EBS volume: `gp2` or `gp3` for General Purpose SSD, `gp3a` for General Purpose Adaptive SSD, `io1` or `io2` for Provisioned IOPS SSD, `io2a` for Provisioned IOPS Adaptive SSD, `st1` for Throughput Optimized HDD, `sc1` for Cold HDD, or `standard` for Magnetic.
 +  `launch.group-id` - The ID of the security group for the instance.
 +  `launch.group-name` - The name of the security group for the instance.
 +  `launch.image-id` - The ID of the AMI.

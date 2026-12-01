@@ -72,7 +72,7 @@ Properties:
 <a name="aws-resource-amplify-branch-properties"></a>
 
 `AppId`  <a name="cfn-amplify-branch-appid"></a>
-The unique ID for an Amplify app.
+The unique ID for an Amplify Hosting app.
 *Required*: Yes
 *Type*: String
 *Pattern*: `d[a-z0-9]+`
@@ -81,14 +81,14 @@ The unique ID for an Amplify app.
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `Backend`  <a name="cfn-amplify-branch-backend"></a>
-The backend for a `Branch` of an Amplify app. Use for a backend created from an CloudFormation stack.
+The backend for a `Branch` of an Amplify Hosting app. Use for a backend created from an CloudFormation stack.
 This field is available to Amplify Gen 2 apps only. When you deploy an application with Amplify Gen 2, you provision the app's backend infrastructure using Typescript code.
 *Required*: No
 *Type*: [Backend](aws-properties-amplify-branch-backend.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `BasicAuthConfig`  <a name="cfn-amplify-branch-basicauthconfig"></a>
-The basic authorization credentials for a branch of an Amplify app. You must base64-encode the authorization credentials and provide them in the format `user:password`.
+The basic authorization credentials for a branch of an Amplify Hosting app. You must base64-encode the authorization credentials and provide them in the format `user:password`.
 *Required*: No
 *Type*: [BasicAuthConfig](aws-properties-amplify-branch-basicauthconfig.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
@@ -112,7 +112,7 @@ The build specification (build spec) for the branch.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `ComputeRoleArn`  <a name="cfn-amplify-branch-computerolearn"></a>
-The Amazon Resource Name (ARN) of the IAM role to assign to a branch of an SSR app. The SSR Compute role allows the Amplify Hosting compute service to securely access specific AWS resources based on the role's permissions. For more information about the SSR Compute role, see [Adding an SSR Compute role](https://docs.aws.amazon.com/amplify/latest/userguide/amplify-SSR-compute-role.html) in the * Amplify User Guide*.
+The Amazon Resource Name (ARN) of the IAM role to assign to a branch of an SSR app. The SSR Compute role allows the Amplify Hosting compute service to securely access specific AWS resources based on the role's permissions. For more information about the SSR Compute role, see [Adding an SSR Compute role](https://docs.aws.amazon.com/amplify/hosting/userguide/amplify-SSR-compute-role.html) in the * Amplify Hosting User Guide*.
 *Required*: No
 *Type*: String
 *Pattern*: `(?s).*`
@@ -151,7 +151,7 @@ For more information, see [Web Previews](https://docs.aws.amazon.com/amplify/lat
 
 `EnableSkewProtection`  <a name="cfn-amplify-branch-enableskewprotection"></a>
 Specifies whether the skew protection feature is enabled for the branch.
-Deployment skew protection is available to Amplify applications to eliminate version skew issues between client and servers in web applications. When you apply skew protection to a branch, you can ensure that your clients always interact with the correct version of server-side assets, regardless of when a deployment occurs. For more information about skew protection, see [Skew protection for Amplify deployments](https://docs.aws.amazon.com/amplify/latest/userguide/skew-protection.html) in the * Amplify User Guide*.
+Deployment skew protection is available to Amplify Hosting applications to eliminate version skew issues between client and servers in web applications. When you apply skew protection to a branch, you can ensure that your clients always interact with the correct version of server-side assets, regardless of when a deployment occurs. For more information about skew protection, see [Skew protection for Amplify deployments](https://docs.aws.amazon.com/amplify/hosting/userguide/skew-protection.html) in the * Amplify Hosting User Guide*.
 *Required*: No
 *Type*: Boolean
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

@@ -59,13 +59,13 @@ Required: No
 The definition for how the budget data is aggregated.
 Type: Array of strings
 Array Members: Maximum number of 1 item.
-Valid Values: `BlendedCost | UnblendedCost | AmortizedCost | NetUnblendedCost | NetAmortizedCost | UsageQuantity | NormalizedUsageAmount | Hours`
+Valid Values: `BlendedCost | UnblendedCost | AmortizedCost | NetUnblendedCost | NetAmortizedCost | UsageQuantity | NormalizedUsageAmount | Hours | PublicOnDemandCost | EstimatedContractedCost`
 Required: No
 
  ** TimeUnit **   <a name="awscostmanagement-Type-budgets_BudgetPerformanceHistory-TimeUnit"></a>
  The time unit of the budget, such as MONTHLY or QUARTERLY.
 Type: String
-Valid Values: `DAILY | MONTHLY | QUARTERLY | ANNUALLY | CUSTOM`
+Valid Values: `DAILY | WEEKLY | MONTHLY | QUARTERLY | ANNUALLY | CUSTOM`
 Required: No
 
 ## See Also

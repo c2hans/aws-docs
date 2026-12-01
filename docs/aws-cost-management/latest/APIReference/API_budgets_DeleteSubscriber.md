@@ -18,6 +18,7 @@ Deleting the last subscriber to a notification also deletes the notification.
    "BudgetName": "{{string}}",
    "Notification": {
       "ComparisonOperator": "{{string}}",
+      "InAlarmCount": {{number}},
       "NotificationState": "{{string}}",
       "NotificationType": "{{string}}",
       "Threshold": {{number}},

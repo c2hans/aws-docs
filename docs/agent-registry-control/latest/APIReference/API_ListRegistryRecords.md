@@ -85,6 +85,13 @@ Content-type: application/json
                "sourceType": "string"
             }
          ],
+         "publisherAssociation": {
+            "publicIdentifier": "string",
+            "publisherArn": "string",
+            "status": "string",
+            "statusReason": "string"
+         },
+         "quarantineStatus": "string",
          "recordArn": "string",
          "recordId": "string",
          "recordType": "string",

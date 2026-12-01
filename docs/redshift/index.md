@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/redshift/index.html
 title: 'Amazon Redshift Documentation'
 canonical_url: https://docs.aws.amazon.com/redshift/
 source: aws-documentation
-generated_on: 2026-11-27
+generated_on: 2026-12-01
 ---
 
 # Amazon Redshift Documentation

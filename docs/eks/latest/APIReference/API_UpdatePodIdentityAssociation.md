@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/eks/latest/APIReference/API_UpdatePodIde
 
 # UpdatePodIdentityAssociation
 
-Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role, or `disableSessionTags`. You must change at least one of these in an update. An association can't be moved between clusters, namespaces, or service accounts. If you need to edit the namespace or service account, you need to delete the association and then create a new association with your desired settings.
+Updates a EKS Pod Identity association. In an update, you can change the IAM role, the target IAM role, `disableSessionTags`, or `workloadIdentityConfig`. You must change at least one of these in an update. An association can't be moved between clusters, namespaces, or service accounts. If you need to edit the namespace or service account, you need to delete the association and then create a new association with your desired settings.
 
 Similar to AWS IAM behavior, EKS Pod Identity associations are eventually consistent, and may take several seconds to be effective after the initial API call returns successfully. You must design your applications to account for these potential delays. We recommend that you don’t include association create/updates in the critical, high-availability code paths of your application. Instead, make changes in a separate initialization or setup routine that you run less frequently.
 
@@ -22,7 +22,12 @@ Content-type: application/json
    "disableSessionTags": {{boolean}},
    "policy": "{{string}}",
    "roleArn": "{{string}}",
-   "targetRoleArn": "{{string}}"
+   "targetRoleArn": "{{string}}",
+   "workloadIdentityConfig": {
+      "enabled": {{boolean}},
+      "providerArn": "{{string}}",
+      "templateArn": "{{string}}"
+   }
 }
 ```
 
@@ -75,6 +80,16 @@ When you run applications on Amazon EKS, your application might need to access A
 Type: String
 Required: No
 
+ ** [workloadIdentityConfig](#API_UpdatePodIdentityAssociation_RequestSyntax) **   <a name="AmazonEKS-UpdatePodIdentityAssociation-request-workloadIdentityConfig"></a>
+The workload identity configuration to change on the association. Omit a member to keep its current value. To change the template or provider, provide both ARNs, even if only one changes. Changing the ARNs doesn't change `enabled`.
++  **Enable:** Set `enabled` to `true`. Provide `templateArn` and `providerArn` unless the association already has them. The trust policy of the IAM role must allow `sts:SetContext`. Workload identity applies only to Pods that are created after it's enabled. Recreate existing Pods to have them receive the identity.
++  **Disable:** Set `enabled` to `false`. The association keeps its ARNs, so you can enable workload identity again without providing them.
++  **Clear the ARNs:** Set `templateArn` and `providerArn` to an empty string. You can do this only while workload identity is disabled, or in the same request that disables it.
+You can't use `targetRoleArn` while workload identity is enabled. To switch to workload identity, set `enabled` to `true` and clear `targetRoleArn` in the same request. To switch back, set `enabled` to `false` and set `targetRoleArn` in the same request.
+Changes to workload identity can take several hours to take effect. Workloads that are already running might continue to receive new workload identities until their current session expires, and identities that were already issued remain valid until they expire.
+Type: [WorkloadIdentityConfigRequest](API_WorkloadIdentityConfigRequest.md) object
+Required: No
+
 ## Response Syntax
 <a name="API_UpdatePodIdentityAssociation_ResponseSyntax"></a>
 
@@ -99,7 +114,12 @@ Content-type: application/json
       "tags": {
          "string" : "string"
       },
-      "targetRoleArn": "string"
+      "targetRoleArn": "string",
+      "workloadIdentityConfig": {
+         "enabled": boolean,
+         "providerArn": "string",
+         "templateArn": "string"
+      }
    }
 }
 ```
@@ -118,7 +138,7 @@ Type: [PodIdentityAssociation](API_PodIdentityAssociation.md) object
 ## Errors
 <a name="API_UpdatePodIdentityAssociation_Errors"></a>
 
-For information about the errors that are common to all actions, see [Common Errors](CommonErrors.md).
+For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** InvalidParameterException **
 The specified parameter is invalid. Review the available parameters for the API request.

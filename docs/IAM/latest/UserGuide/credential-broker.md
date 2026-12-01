@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/IAM/latest/UserGuide/credential-broker.html
 ---
 
-# AWS IAM Credential Broker
+# AWS IAM Credential Broker (Preview)
 
 AWS IAM Credential Broker obtains, refreshes, and vaults the credentials that an agent or workload on AWS needs to call systems outside AWS. These credentials include OAuth access tokens for SaaS applications, external identity providers, and internal APIs outside AWS, data-platform tokens, and static API keys. Your agent presents its own AWS IAM credentials, and Credential Broker returns a third-party credential that it obtained on behalf of the agent or the user from an OAuth provider. The agent receives a short-lived access token and doesn't handle the authorization server's client secret. From an API key provider, it receives the API key, which Credential Broker stores and governs centrally rather than leaving it in your agent's configuration.
 

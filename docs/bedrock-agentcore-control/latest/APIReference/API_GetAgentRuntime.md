@@ -97,6 +97,7 @@ Content-type: application/json
       "port": number,
       "serverProtocol": "string"
    },
+   "quarantineStatus": "string",
    "requestHeaderConfiguration": { ... },
    "resourceConfigurations": [
       {
@@ -107,7 +108,8 @@ Content-type: application/json
    "status": "string",
    "workloadIdentityDetails": {
       "workloadIdentityArn": "string"
-   }
+   },
+   "workloadIdentityTemplateArn": "string"
 }
 ```
 
@@ -218,6 +220,11 @@ Pattern: `[^\s]+`
 The protocol configuration for the AgentCore Runtime, including the protocol, port, and path on which the agent server is available.
 Type: [ProtocolConfiguration](API_ProtocolConfiguration.md) object
 
+ ** [quarantineStatus](#API_GetAgentRuntime_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetAgentRuntime-response-quarantineStatus"></a>
+The quarantine status of the AgentCore Runtime. This field is present only when the runtime is quarantined or its quarantine is being applied or lifted. A quarantined AgentCore Runtime can't be invoked.
+Type: String
+Valid Values: `QUARANTINING | QUARANTINED | UNQUARANTINING`
+
  ** [requestHeaderConfiguration](#API_GetAgentRuntime_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetAgentRuntime-response-requestHeaderConfiguration"></a>
 Configuration for HTTP request headers that will be passed through to the runtime.
 Type: [RequestHeaderConfiguration](API_RequestHeaderConfiguration.md) object
@@ -242,6 +249,12 @@ Valid Values: `CREATING | CREATE_FAILED | UPDATING | UPDATE_FAILED | READY | DEL
  ** [workloadIdentityDetails](#API_GetAgentRuntime_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetAgentRuntime-response-workloadIdentityDetails"></a>
 The workload identity details for the AgentCore Runtime.
 Type: [WorkloadIdentityDetails](API_WorkloadIdentityDetails.md) object
+
+ ** [workloadIdentityTemplateArn](#API_GetAgentRuntime_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetAgentRuntime-response-workloadIdentityTemplateArn"></a>
+The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses, if any. A runtime that uses a template doesn't have an AgentCore Identity workload identity, so `workloadIdentityDetails` isn't returned for it.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1011.
+Pattern: `arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+`
 
 ## Errors
 <a name="API_GetAgentRuntime_Errors"></a>

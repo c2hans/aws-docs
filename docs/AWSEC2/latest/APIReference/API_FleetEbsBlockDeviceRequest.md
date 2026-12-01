@@ -28,13 +28,15 @@ Type: Boolean
 Required: No
 
  ** Iops **
-The number of I/O operations per second (IOPS). For `gp3`, `io1`, and `io2` volumes, this represents the number of IOPS that are provisioned for the volume. For `gp2` volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.
+The number of I/O operations per second (IOPS). For `gp3`, `gp3a`, `io1`, `io2`, and `io2a` volumes, this represents the number of IOPS that are provisioned for the volume. For `gp2` volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.
 The following are the supported values for each volume type:
 +  `gp3`: 3,000 - 80,000 IOPS
++  `gp3a`: 1,000 - 80,000 IOPS
 +  `io1`: 100 - 64,000 IOPS
 +  `io2`: 100 - 256,000 IOPS
-For `io2` volumes, you can achieve up to 256,000 IOPS on [instances built on the Nitro System](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances). On other instances, you can achieve performance up to 32,000 IOPS.
-This parameter is required for `io1` and `io2` volumes. The default for `gp3` volumes is 3,000 IOPS.
++  `io2a`: 100 - 256,000 IOPS
+For `io2` and `io2a` volumes, you can achieve up to 256,000 IOPS on [instances built on the Nitro System](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/instance-types.html#ec2-nitro-instances). On other instances, you can achieve performance up to 32,000 IOPS.
+This parameter is required for `io1`, `io2`, and `io2a` volumes. The default for `gp3` and `gp3a` volumes is 3,000 IOPS.
 Type: Integer
 Required: No
 
@@ -44,6 +46,11 @@ This parameter is only supported on `BlockDeviceMapping` objects called by [Crea
 Type: String
 Required: No
 
+ ** MultiAvailabilityZoneConfiguration **
+The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the configuration type and the standby Availability Zone.
+Type: [MultiAvailabilityZoneVolumeConfigurationRequest](API_MultiAvailabilityZoneVolumeConfigurationRequest.md) object
+Required: No
+
  ** SnapshotId **
 The ID of the snapshot.
 Type: String
@@ -51,7 +58,7 @@ Required: No
 
  ** Throughput **
 The throughput that the volume supports, in MiB/s.
-This parameter is valid only for `gp3` volumes.
+This parameter is valid only for `gp3` and `gp3a` volumes.
 Valid Range: Minimum value of 125. Maximum value of 2,000.
 Type: Integer
 Required: No
@@ -61,8 +68,10 @@ The size of the volume, in GiBs. You must specify either a snapshot ID or a volu
 The following are the supported sizes for each volume type:
 +  `gp2`: 1 - 16,384 GiB
 +  `gp3`: 1 - 65,536 GiB
++  `gp3a`: 1 - 65,536 GiB
 +  `io1`: 4 - 16,384 GiB
 +  `io2`: 4 - 65,536 GiB
++  `io2a`: 4 - 65,536 GiB
 +  `st1` and `sc1`: 125 - 16,384 GiB
 +  `standard`: 1 - 1024 GiB
 Type: Integer
@@ -71,7 +80,7 @@ Required: No
  ** VolumeType **
 The volume type. For more information, see [Amazon EBS volume types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html) in the *Amazon EBS User Guide*.
 Type: String
-Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3`
+Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3 | gp3a | io2a`
 Required: No
 
 ## See Also

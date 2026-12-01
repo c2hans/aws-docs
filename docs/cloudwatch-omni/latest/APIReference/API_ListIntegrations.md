@@ -12,7 +12,7 @@ Lists the integrations in the account, optionally filtered by type, status, or n
  ** integrationType **
 Returns only integrations of this provider type.
 Type: String
-Valid Values: `AWS_CONFIG_SLREC | SLACK | EXTERNAL_AGENT | AWS_INTEGRATION`
+Valid Values: `AWS_CONFIG_SLREC | AWS_CONFIG_AZURE_SLREC | GITHUB | SLACK | EXTERNAL_AGENT | AWS_INTEGRATION | PAGERDUTY | GITHUB_ENTERPRISE`
 Required: No
 
  ** maxResults **
@@ -57,6 +57,8 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** AccessDeniedException **
 The caller is not authorized to perform this action.
+ ** errorCode **
+The error code associated with the access denial. Not always present.
 HTTP Status Code: 403
 
  ** InternalServerException **

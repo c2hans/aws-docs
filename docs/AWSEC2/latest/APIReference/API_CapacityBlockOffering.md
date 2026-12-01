@@ -29,6 +29,12 @@ The ID of the Capacity Block offering.
 Type: String
 Required: No
 
+ ** CapacityBlockOfferingSegmentSet.N **
+The individual segments that compose the Capacity Block offering. Each segment describes a distinct block of capacity with its own Availability Zone, instance type, schedule, and pricing.
+Type: Array of [CapacityBlockOfferingSegment](API_CapacityBlockOfferingSegment.md) objects
+Array Members: Minimum number of 0 items. Maximum number of 10 items.
+Required: No
+
  ** currencyCode **
 The currency of the payment for the Capacity Block.
 Type: String

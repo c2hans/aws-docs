@@ -61,7 +61,7 @@ Required: No
  AWS availability zone associated with the recovery instance.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 255.
-Pattern: `(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9][a-z]`
+Pattern: `(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9](-[a-z]{3}-[0-9]+)?[a-z]`
 Required: No
 
  ** originEnvironment **   <a name="drs-Type-RecoveryInstance-originEnvironment"></a>

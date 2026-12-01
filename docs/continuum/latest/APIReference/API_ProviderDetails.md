@@ -17,6 +17,11 @@ Details for a GitHub.com integration.
 Type: [GitHubDetails](API_GitHubDetails.md) object
 Required: No
 
+ ** gitlab **   <a name="continuum-Type-ProviderDetails-gitlab"></a>
+Details for a GitLab integration.
+Type: [GitLabDetails](API_GitLabDetails.md) object
+Required: No
+
  ** s3 **   <a name="continuum-Type-ProviderDetails-s3"></a>
 Public details for a customer-managed S3 integration. The sensitive external ID is intentionally omitted.
 Type: [S3Details](API_S3Details.md) object

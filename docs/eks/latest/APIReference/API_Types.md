@@ -161,6 +161,8 @@ The following data types are supported by Amazon Elastic Kubernetes Service:
 +  [VpcConfigRequest](API_VpcConfigRequest.md)
 +  [VpcConfigResponse](API_VpcConfigResponse.md)
 +  [WarmPoolConfig](API_WarmPoolConfig.md)
++  [WorkloadIdentityConfigRequest](API_WorkloadIdentityConfigRequest.md)
++  [WorkloadIdentityConfigResponse](API_WorkloadIdentityConfigResponse.md)
 +  [ZonalShiftConfigRequest](API_ZonalShiftConfigRequest.md)
 +  [ZonalShiftConfigResponse](API_ZonalShiftConfigResponse.md)
 

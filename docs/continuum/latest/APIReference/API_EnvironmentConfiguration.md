@@ -9,6 +9,17 @@ Environment-level operating policy.
 ## Contents
 <a name="API_EnvironmentConfiguration_Contents"></a>
 
+ ** focusMode **   <a name="continuum-Type-EnvironmentConfiguration-focusMode"></a>
+Which findings Continuum pursues, by the severity reported when the finding is created. Defaults to COMPREHENSIVE.
+Type: String
+Valid Values: `COMPREHENSIVE | FOCUSED`
+Required: No
+
+ ** issueBudget **   <a name="continuum-Type-EnvironmentConfiguration-issueBudget"></a>
+Caps the new issues each scan may start. Absent, or maxIssuesPerScan 0, means no cap. A change takes effect at the next scan.
+Type: [IssueBudget](API_IssueBudget.md) object
+Required: No
+
  ** network **   <a name="continuum-Type-EnvironmentConfiguration-network"></a>
 Network policy for agent execution.
 Type: [EnvironmentNetworkConfiguration](API_EnvironmentNetworkConfiguration.md) object

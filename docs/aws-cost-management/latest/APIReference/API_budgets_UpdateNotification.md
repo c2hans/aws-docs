@@ -15,6 +15,7 @@ Updates a notification.
    "BudgetName": "{{string}}",
    "NewNotification": {
       "ComparisonOperator": "{{string}}",
+      "InAlarmCount": {{number}},
       "NotificationState": "{{string}}",
       "NotificationType": "{{string}}",
       "Threshold": {{number}},
@@ -22,6 +23,7 @@ Updates a notification.
    },
    "OldNotification": {
       "ComparisonOperator": "{{string}}",
+      "InAlarmCount": {{number}},
       "NotificationState": "{{string}}",
       "NotificationType": "{{string}}",
       "Threshold": {{number}},

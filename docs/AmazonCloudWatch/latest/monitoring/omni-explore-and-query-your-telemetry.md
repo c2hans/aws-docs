@@ -50,7 +50,7 @@ WHERE traceId = '<trace-id>'
 LIMIT 100
 ```
 
-For how application and agent traces relate, see [Monitor a service](omni-monitor-a-service.md).
+For how application and agent traces relate, see [Service health](omni-monitor-a-service.md).
 
 For the language itself (supported syntax, case sensitivity, bounding time across a join, and unsupported syntax), see [SQL query reference](omni-sql-query-reference.md).
 

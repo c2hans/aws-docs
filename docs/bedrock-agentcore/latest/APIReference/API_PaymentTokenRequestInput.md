@@ -17,9 +17,19 @@ The Coinbase CDP token request.
 Type: [CoinbaseCdpTokenRequestInput](API_CoinbaseCdpTokenRequestInput.md) object
 Required: No
 
+ ** payPalTokenRequest **   <a name="BedrockAgentCore-Type-PaymentTokenRequestInput-payPalTokenRequest"></a>
+The PayPal token request. Returns a short-lived PayPal OAuth 2.0 access token.
+Type: [PayPalTokenRequestInput](API_PayPalTokenRequestInput.md) object
+Required: No
+
  ** stripePrivyTokenRequest **   <a name="BedrockAgentCore-Type-PaymentTokenRequestInput-stripePrivyTokenRequest"></a>
 The Stripe Privy token request.
 Type: [StripePrivyTokenRequestInput](API_StripePrivyTokenRequestInput.md) object
+Required: No
+
+ ** stripeTokenRequest **   <a name="BedrockAgentCore-Type-PaymentTokenRequestInput-stripeTokenRequest"></a>
+The Stripe token request. Returns the Stripe restricted key that the payment credential provider stores.
+Type: [StripeTokenRequestInput](API_StripeTokenRequestInput.md) object
 Required: No
 
 ## See Also

@@ -19,4 +19,5 @@ The following data types are supported:
 +  [ScopedSession](API_ScopedSession.md)
 +  [Tag](API_Tag.md)
 +  [TransactionContext](API_TransactionContext.md)
++  [TrustBundleEntry](API_TrustBundleEntry.md)
 +  [TrustedIdentityPropagationContext](API_TrustedIdentityPropagationContext.md)

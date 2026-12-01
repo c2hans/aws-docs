@@ -26,8 +26,17 @@ The following utilization metrics are available:
 +  `VolumeWriteBytesPerSecond` - The bytes written to the volume in a specified period of time.
 
   Unit: Bytes
++  `VolumeIOPSExceeded` - Indicates whether the volume's provisioned IOPS performance was exceeded in a specified period of time. A value of `1` means the provisioned IOPS were exceeded; a value of `0` means they were not.
+
+  Unit: None
++  `VolumeThroughputExceeded` - Indicates whether the volume's provisioned throughput performance was exceeded in a specified period of time. A value of `1` means the provisioned throughput was exceeded; a value of `0` means it was not.
+
+  Unit: None
++  `VolumeConsumedBytes` - The peak bytes consumed on the volume in a specified period of time.
+
+  Unit: Bytes
 Type: String
-Valid Values: `VolumeReadOpsPerSecond | VolumeWriteOpsPerSecond | VolumeReadBytesPerSecond | VolumeWriteBytesPerSecond | VolumeIOPSExceeded | VolumeThroughputExceeded`
+Valid Values: `VolumeReadOpsPerSecond | VolumeWriteOpsPerSecond | VolumeReadBytesPerSecond | VolumeWriteBytesPerSecond | VolumeIOPSExceeded | VolumeThroughputExceeded | VolumeConsumedBytes`
 Required: No
 
  ** statistic **   <a name="computeoptimizer-Type-EBSUtilizationMetric-statistic"></a>

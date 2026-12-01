@@ -33,7 +33,7 @@ Required: No
  ** finding **   <a name="computeoptimizer-Type-VolumeRecommendation-finding"></a>
 The finding classification of the volume.
 Findings for volumes include:
-+  ** `NotOptimized` **—A volume is considered not optimized when AWS Compute Optimizer identifies a recommendation that can provide better performance for your workload.
++  `NotOptimized` - A volume is considered not optimized when AWS Compute Optimizer identifies a recommendation that can provide better performance or cost for your workload. If the top recommendation for a volume is `gp3a` or `io2a`, the finding is `NotOptimized`.
 +  ** `Optimized` **—An volume is considered optimized when Compute Optimizer determines that the volume is correctly provisioned to run your workload based on the chosen volume type. For optimized resources, Compute Optimizer might recommend a new generation volume type.
 Type: String
 Valid Values: `Optimized | NotOptimized`

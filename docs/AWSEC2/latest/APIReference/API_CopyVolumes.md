@@ -78,7 +78,7 @@ Required: No
  **VolumeType**
 The volume type for the volume copy. If not specified, the volume type defaults to `gp2`.
 Type: String
-Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3`
+Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3 | gp3a | io2a`
 Required: No
 
 ## Response Elements

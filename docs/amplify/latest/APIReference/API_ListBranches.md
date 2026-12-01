@@ -4,13 +4,13 @@ source_url: https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListBran
 
 # ListBranches
 
-Lists the branches of an Amplify app.
+Returns a list of the branches for an environment.
 
 ## Request Syntax
 <a name="API_ListBranches_RequestSyntax"></a>
 
 ```
-GET /apps/{{appId}}/branches?maxResults={{maxResults}}&nextToken={{nextToken}} HTTP/1.1
+GET /apps/{{AppName}}/environments/{{EnvironmentName}}/branches?maxResults={{MaxResults}}&nextToken={{NextToken}} HTTP/1.1
 ```
 
 ## URI Request Parameters
@@ -18,20 +18,23 @@ GET /apps/{{appId}}/branches?maxResults={{maxResults}}&nextToken={{nextToken}} H
 
 The request uses the following URI parameters.
 
- ** [appId](#API_ListBranches_RequestSyntax) **   <a name="amplify-ListBranches-request-uri-appId"></a>
-The unique ID for an Amplify app.
-Length Constraints: Minimum length of 1. Maximum length of 20.
-Pattern: `d[a-z0-9]+`
+ ** [AppName](#API_ListBranches_RequestSyntax) **   <a name="amplifygen3-ListBranches-request-uri-AppName"></a>
+The name of the app.
+Length Constraints: Minimum length of 1. Maximum length of 40.
 Required: Yes
 
- ** [maxResults](#API_ListBranches_RequestSyntax) **   <a name="amplify-ListBranches-request-uri-maxResults"></a>
-The maximum number of records to list in a single response.
-Valid Range: Minimum value of 0. Maximum value of 50.
+ ** [EnvironmentName](#API_ListBranches_RequestSyntax) **   <a name="amplifygen3-ListBranches-request-uri-EnvironmentName"></a>
+The name of the environment.
+Length Constraints: Minimum length of 1. Maximum length of 40.
+Required: Yes
 
- ** [nextToken](#API_ListBranches_RequestSyntax) **   <a name="amplify-ListBranches-request-uri-nextToken"></a>
-A pagination token. Set to null to start listing branches from the start. If a non-null pagination token is returned in a result, pass its value in here to list more branches.
-Length Constraints: Minimum length of 0. Maximum length of 2000.
-Pattern: `(?s).*`
+ ** [MaxResults](#API_ListBranches_RequestSyntax) **   <a name="amplifygen3-ListBranches-request-uri-MaxResults"></a>
+The maximum number of results to return in a single response.
+Valid Range: Minimum value of 1. Maximum value of 50.
+
+ ** [NextToken](#API_ListBranches_RequestSyntax) **   <a name="amplifygen3-ListBranches-request-uri-NextToken"></a>
+The pagination token returned in a previous response, used to retrieve the next page of results.
+Length Constraints: Minimum length of 1. Maximum length of 2000.
 
 ## Request Body
 <a name="API_ListBranches_RequestBody"></a>
@@ -46,47 +49,20 @@ HTTP/1.1 200
 Content-type: application/json
 
 {
-   "branches": [
+   "Branches": [
       {
-         "activeJobId": "string",
-         "associatedResources": [ "string" ],
-         "backend": {
-            "stackArn": "string"
-         },
-         "backendEnvironmentArn": "string",
-         "basicAuthCredentials": "string",
-         "branchArn": "string",
-         "branchName": "string",
-         "buildSpec": "string",
-         "computeRoleArn": "string",
-         "createTime": number,
-         "customDomains": [ "string" ],
-         "description": "string",
-         "destinationBranch": "string",
-         "displayName": "string",
-         "enableAutoBuild": boolean,
-         "enableBasicAuth": boolean,
-         "enableNotification": boolean,
-         "enablePerformanceMode": boolean,
-         "enablePullRequestPreview": boolean,
-         "enableSkewProtection": boolean,
-         "environmentVariables": {
-            "string" : "string"
-         },
-         "framework": "string",
-         "pullRequestEnvironmentName": "string",
-         "sourceBranch": "string",
-         "stage": "string",
-         "tags": {
-            "string" : "string"
-         },
-         "thumbnailUrl": "string",
-         "totalNumberOfJobs": "string",
-         "ttl": "string",
-         "updateTime": number
+         "BranchArn": "string",
+         "BranchName": "string",
+         "CreatedAt": number,
+         "GitBranchName": "string",
+         "SourceBranch": {
+            "BranchArn": "string",
+            "BranchName": "string",
+            "RestoreToTime": number
+         }
       }
    ],
-   "nextToken": "string"
+   "NextToken": "string"
 }
 ```
 
@@ -97,45 +73,70 @@ If the action is successful, the service sends back an HTTP 200 response.
 
 The following data is returned in JSON format by the service.
 
- ** [branches](#API_ListBranches_ResponseSyntax) **   <a name="amplify-ListBranches-response-branches"></a>
-A list of branches for an Amplify app.
-Type: Array of [Branch](API_Branch.md) objects
-Array Members: Minimum number of 0 items. Maximum number of 255 items.
+ ** [Branches](#API_ListBranches_ResponseSyntax) **   <a name="amplifygen3-ListBranches-response-Branches"></a>
+The branches for the environment.
+Type: Array of [BranchSummary](API_BranchSummary.md) objects
+Array Members: Minimum number of 0 items. Maximum number of 1000 items.
 
- ** [nextToken](#API_ListBranches_ResponseSyntax) **   <a name="amplify-ListBranches-response-nextToken"></a>
-A pagination token. If a non-null pagination token is returned in a result, pass its value in another request to retrieve more entries.
+ ** [NextToken](#API_ListBranches_ResponseSyntax) **   <a name="amplifygen3-ListBranches-response-NextToken"></a>
+The pagination token to use to retrieve the next page of results. This value is null when there are no more results to return.
 Type: String
-Length Constraints: Minimum length of 0. Maximum length of 2000.
-Pattern: `(?s).*`
+Length Constraints: Minimum length of 1. Maximum length of 2000.
 
 ## Errors
 <a name="API_ListBranches_Errors"></a>
 
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
- ** BadRequestException **
-A request contains unexpected data.
-HTTP Status Code: 400
+ ** AccessDeniedException **
+You do not have sufficient permissions to perform this action.
+ ** message **
+A message that describes the error.
+HTTP Status Code: 403
 
- ** InternalFailureException **
-The service failed to perform an operation due to an internal issue.
+ ** InternalServerException **
+An internal error occurred. Retry the request.
+ ** message **
+A message that describes the error.
+ ** retryAfterSeconds **
+The number of seconds to wait before you retry the request.
 HTTP Status Code: 500
 
- ** UnauthorizedException **
-An operation failed due to a lack of access.
-HTTP Status Code: 401
+ ** ResourceNotFoundException **
+The requested resource was not found.
+ ** message **
+A message that describes the error.
+HTTP Status Code: 404
+
+ ** ThrottlingException **
+The request was denied because the request rate exceeds the allowed limit.
+ ** message **
+A message that describes the error.
+ ** quotaCode **
+The code of the service quota that caused the throttling.
+ ** retryAfterSeconds **
+The number of seconds to wait before you retry the request.
+ ** serviceCode **
+The code of the service that the quota belongs to.
+HTTP Status Code: 429
+
+ ** ValidationException **
+The request contains invalid parameters or is otherwise malformed.
+ ** message **
+A message that describes the error.
+HTTP Status Code: 400
 
 ## See Also
 <a name="API_ListBranches_SeeAlso"></a>
 
 For more information about using this API in one of the language-specific AWS SDKs, see the following:
-+  [AWS Command Line Interface V2](https://docs.aws.amazon.com/goto/cli2/amplify-2017-07-25/ListBranches)
-+  [AWS SDK for .NET V4](https://docs.aws.amazon.com/goto/DotNetSDKV4/amplify-2017-07-25/ListBranches)
-+  [AWS SDK for C\+\+](https://docs.aws.amazon.com/goto/SdkForCpp/amplify-2017-07-25/ListBranches)
-+  [AWS SDK for Go v2](https://docs.aws.amazon.com/goto/SdkForGoV2/amplify-2017-07-25/ListBranches)
-+  [AWS SDK for Java V2](https://docs.aws.amazon.com/goto/SdkForJavaV2/amplify-2017-07-25/ListBranches)
-+  [AWS SDK for JavaScript V3](https://docs.aws.amazon.com/goto/SdkForJavaScriptV3/amplify-2017-07-25/ListBranches)
-+  [AWS SDK for Kotlin](https://docs.aws.amazon.com/goto/SdkForKotlin/amplify-2017-07-25/ListBranches)
-+  [AWS SDK for PHP V3](https://docs.aws.amazon.com/goto/SdkForPHPV3/amplify-2017-07-25/ListBranches)
-+  [AWS SDK for Python (Boto3)](https://docs.aws.amazon.com/goto/boto3/amplify-2017-07-25/ListBranches)
-+  [AWS SDK for Ruby V3](https://docs.aws.amazon.com/goto/SdkForRubyV3/amplify-2017-07-25/ListBranches)
++  [AWS Command Line Interface V2](https://docs.aws.amazon.com/goto/cli2/amplifygen3-2025-09-18/ListBranches)
++  [AWS SDK for .NET V4](https://docs.aws.amazon.com/goto/DotNetSDKV4/amplifygen3-2025-09-18/ListBranches)
++  [AWS SDK for C\+\+](https://docs.aws.amazon.com/goto/SdkForCpp/amplifygen3-2025-09-18/ListBranches)
++  [AWS SDK for Go v2](https://docs.aws.amazon.com/goto/SdkForGoV2/amplifygen3-2025-09-18/ListBranches)
++  [AWS SDK for Java V2](https://docs.aws.amazon.com/goto/SdkForJavaV2/amplifygen3-2025-09-18/ListBranches)
++  [AWS SDK for JavaScript V3](https://docs.aws.amazon.com/goto/SdkForJavaScriptV3/amplifygen3-2025-09-18/ListBranches)
++  [AWS SDK for Kotlin](https://docs.aws.amazon.com/goto/SdkForKotlin/amplifygen3-2025-09-18/ListBranches)
++  [AWS SDK for PHP V3](https://docs.aws.amazon.com/goto/SdkForPHPV3/amplifygen3-2025-09-18/ListBranches)
++  [AWS SDK for Python (Boto3)](https://docs.aws.amazon.com/goto/boto3/amplifygen3-2025-09-18/ListBranches)
++  [AWS SDK for Ruby V3](https://docs.aws.amazon.com/goto/SdkForRubyV3/amplifygen3-2025-09-18/ListBranches)

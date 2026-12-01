@@ -4,24 +4,24 @@ source_url: https://docs.aws.amazon.com/dlm/latest/APIReference/API_Exclusions.h
 
 # Exclusions
 
- **[Default policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
+ **[Default and MultiAvailabilityZone policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
 
 ## Contents
 <a name="API_Exclusions_Contents"></a>
 
  ** ExcludeBootVolumes **   <a name="dlm-Type-Exclusions-ExcludeBootVolumes"></a>
- **[Default policies for EBS snapshots only]** Indicates whether to exclude volumes that are attached to instances as the boot volume. If you exclude boot volumes, only volumes attached as data (non-boot) volumes will be backed up by the policy. To exclude boot volumes, specify `true`.
+ **[Default and MultiAvailabilityZone policies for EBS snapshots only]** Indicates whether to exclude volumes that are attached to instances as the boot volume. If you exclude boot volumes, only volumes attached as data (non-boot) volumes will be backed up by the policy. To exclude boot volumes, specify `true`.
 Type: Boolean
 Required: No
 
  ** ExcludeTags **   <a name="dlm-Type-Exclusions-ExcludeTags"></a>
- **[Default policies for EBS-backed AMIs only]** Specifies whether to exclude volumes that have specific tags.
+ **[Default and MultiAvailabilityZone policies only]** Specifies the tags of the volumes or instances to exclude. Resources that have any of the specified tags are not targeted by the policy.
 Type: Array of [Tag](API_Tag.md) objects
 Array Members: Minimum number of 0 items. Maximum number of 50 items.
 Required: No
 
  ** ExcludeVolumeTypes **   <a name="dlm-Type-Exclusions-ExcludeVolumeTypes"></a>
- **[Default policies for EBS snapshots only]** Specifies the volume types to exclude. Volumes of the specified types will not be targeted by the policy.
+ **[Default and MultiAvailabilityZone policies for EBS snapshots only]** Specifies the volume types to exclude. Volumes of the specified types will not be targeted by the policy.
 Type: Array of strings
 Array Members: Minimum number of 0 items. Maximum number of 6 items.
 Required: No

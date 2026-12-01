@@ -35,6 +35,12 @@ Type: Double
 Valid Range: Minimum value of 0. Maximum value of 15000000000000.
 Required: Yes
 
+ ** InAlarmCount **   <a name="awscostmanagement-Type-budgets_Notification-InAlarmCount"></a>
+The number of budget limits that are at or above the notification threshold in the current period. AWS Budgets returns this field only for a budget that has `BudgetLimitDimensions` set and uses the `PublicOnDemandCost` or `EstimatedContractedCost` metric. AWS Budgets ignores this field in a request.
+Type: Integer
+Valid Range: Minimum value of 0.
+Required: No
+
  ** NotificationState **   <a name="awscostmanagement-Type-budgets_Notification-NotificationState"></a>
 Specifies whether this notification is in alarm. If a budget notification is in the `ALARM` state, you passed the set threshold for the budget.
 Type: String

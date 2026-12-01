@@ -4,14 +4,20 @@ source_url: https://docs.aws.amazon.com/agent-registry-control/latest/APIReferen
 
 # AssociatePublisher
 
-Associates a registry record with a publisher and assigns the record a public identifier under the publisher's domain. The registry record must be `APPROVED`, and the publisher must be `ACTIVE`. A registry record can have only one publisher association. The new association starts in `PENDING_APPROVAL` until a curator approves or rejects it by calling `UpdatePublisherAssociationApprovalStatus`.
+Associates a registry record in AWS Agent Registry with a publisher and assigns the record a public identifier under the publisher's verified domain. The registry record must be `APPROVED`, and the publisher must be `ACTIVE`. A registry record supports only one publisher association. The new association starts in `PENDING_APPROVAL`. A curator approves or rejects it by calling `UpdatePublisherAssociationApprovalStatus`.
 
 The request fails with `ConflictException` in these cases:
-+ The publisher isn't `ACTIVE`.
-+ The registry record already has an association, unless the request repeats the original `clientToken`.
-+ Another registry record already uses the same public identifier.
++ The publisher isn't `ACTIVE`. Call `GetPublisher` to check its status.
++ The registry record already has an association. To change it, call `DisassociatePublisher` first.
++ Another registry record already uses the same public identifier. Specify a different `subdomain` or different `categories`.
 
-To retry safely, repeat the request with the same `clientToken`. A retry returns the original association. If the publisher has reached its association quota, the request fails with `ServiceQuotaExceededException`. Remove an unused association or request a quota increase. If your account doesn't own the registry record, the request fails with `AccessDeniedException`. If a service that the request depends on is temporarily unavailable, the request fails with `DependencyException`. Retry the request.
+To retry safely, repeat the request with the same `clientToken`. A retry returns the original association instead of failing.
+
+If the publisher has reached its association quota, the request fails with `ServiceQuotaExceededException`. You can remove an unused association or request a quota increase.
+
+If your account doesn't own the registry record, the request fails with `AccessDeniedException`. Call the operation from the account that owns the registry record.
+
+If a service that the request depends on is temporarily unavailable, the request fails with `DependencyException`. Retry the request.
 
 ## Request Syntax
 <a name="API_AssociatePublisher_RequestSyntax"></a>
@@ -48,7 +54,7 @@ Pattern: `[a-z0-9._-]+`
 Required: No
 
  ** [clientToken](#API_AssociatePublisher_RequestSyntax) **   <a name="agentregistrycontrol-AssociatePublisher-request-clientToken"></a>
-A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token, the operation returns the original association instead of creating another one.
+A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the original association instead of creating a new one.
 Type: String
 Length Constraints: Minimum length of 33. Maximum length of 256.
 Pattern: `[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}`
@@ -99,12 +105,12 @@ If the action is successful, the service sends back an HTTP 201 response.
 The following data is returned in JSON format by the service.
 
  ** [publicIdentifier](#API_AssociatePublisher_ResponseSyntax) **   <a name="agentregistrycontrol-AssociatePublisher-response-publicIdentifier"></a>
-The public identifier assigned to the registry record. It has the form `urn:air:authority[:category...]:name[;kind]`:
-+  `authority` - The publisher's domain, prefixed by the subdomain if you specified one.
-+  `category` - The categories that you specified, if any.
+The public identifier assigned to the registry record. It has the form `urn:air:authority:[category/...]name[:kind]`:
++  `authority` - The publisher's domain, prefixed by the subdomain if you specified one, in lowercase.
++  `category` - The categories that you specified, in order, each followed by `/`. Absent if you specified none.
 +  `name` - The registry record's name.
-+  `kind` - A suffix derived from the record type: `mcp`, `agent`, `skill`, or `webbot`. Gateway records have no suffix.
-For example, `urn:air:agents.example.com:finance:weather;mcp`.
++  `kind` - A suffix derived from the record type: `mcp` for `MCP`, `agent` for `AGENT` and `CUSTOM`, `skill` for `SKILL`, and `webbot` for `WEB_BOT`. Gateway records have no suffix.
+For example, `urn:air:example.com:finance-agent`, `urn:air:agents.example.com:financial/money/finance-agent`, and `urn:air:example.com:weather:mcp`.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 512.
 Pattern: `[uU][rR][nN]:[aA][iI][rR]:([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}:([a-zA-Z0-9._~!$&'()*+,;=:@/-]|%[0-9a-fA-F]{2})+(\?\+([a-zA-Z0-9._~!$&'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(\?=([a-zA-Z0-9._~!$&'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(#([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?`

@@ -9,6 +9,11 @@ Identity Center specific configuration.
 ## Contents
 <a name="API_IdentityCenterConfiguration_Contents"></a>
 
+ ** crossRegionConfiguration **   <a name="cloudwatchomni-Type-IdentityCenterConfiguration-crossRegionConfiguration"></a>
+Cross-Region Identity Center access for Spaces in this domain.
+Type: [IdentityCenterCrossRegionConfiguration](API_IdentityCenterCrossRegionConfiguration.md) object
+Required: No
+
  ** identityCenterInstanceArn **   <a name="cloudwatchomni-Type-IdentityCenterConfiguration-identityCenterInstanceArn"></a>
 Identity Center instance ARN
 Type: String

@@ -27,7 +27,7 @@ Three concepts determine where your telemetry lives and who can reach it.
 
 The following sections describe what you can do in CloudWatch Omni:
 + Trace, evaluate, and debug AI agents. See [Monitor AI agents](omni-monitor-ai-agents.md).
-+ View your services, their dependencies, and their health, discovered automatically from your telemetry. See [Monitor applications with the application map](omni-monitor-applications-with-the-application-map.md).
++ View your services, their dependencies, and their health, discovered automatically from your telemetry. See [Monitor applications](omni-monitor-applications-with-the-application-map.md).
 + Ask questions about your telemetry in plain language. See [Ask the Omni agent](omni-ask-the-omni-agent.md).
 + Query across logs, metrics, traces, and profiles. See [Explore and query your telemetry](omni-explore-and-query-your-telemetry.md).
 + Use profile data to find the code that uses the most CPU and memory. See [Analyze profiles in CloudWatch Omni](omni-profiles.md).

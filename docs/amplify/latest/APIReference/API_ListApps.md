@@ -4,13 +4,13 @@ source_url: https://docs.aws.amazon.com/amplify/latest/APIReference/API_ListApps
 
 # ListApps
 
-Returns a list of the existing Amplify apps.
+Returns a list of the existing Amplify Gen 3 apps.
 
 ## Request Syntax
 <a name="API_ListApps_RequestSyntax"></a>
 
 ```
-GET /apps?maxResults={{maxResults}}&nextToken={{nextToken}} HTTP/1.1
+GET /apps?maxResults={{MaxResults}}&nextToken={{NextToken}} HTTP/1.1
 ```
 
 ## URI Request Parameters
@@ -18,14 +18,13 @@ GET /apps?maxResults={{maxResults}}&nextToken={{nextToken}} HTTP/1.1
 
 The request uses the following URI parameters.
 
- ** [maxResults](#API_ListApps_RequestSyntax) **   <a name="amplify-ListApps-request-uri-maxResults"></a>
-The maximum number of records to list in a single response.
-Valid Range: Minimum value of 0. Maximum value of 100.
+ ** [MaxResults](#API_ListApps_RequestSyntax) **   <a name="amplifygen3-ListApps-request-uri-MaxResults"></a>
+The maximum number of results to return in a single response.
+Valid Range: Minimum value of 1. Maximum value of 50.
 
- ** [nextToken](#API_ListApps_RequestSyntax) **   <a name="amplify-ListApps-request-uri-nextToken"></a>
-A pagination token. If non-null, the pagination token is returned in a result. Pass its value in another request to retrieve more entries.
-Length Constraints: Minimum length of 0. Maximum length of 2000.
-Pattern: `(?s).*`
+ ** [NextToken](#API_ListApps_RequestSyntax) **   <a name="amplifygen3-ListApps-request-uri-NextToken"></a>
+The pagination token returned in a previous response, used to retrieve the next page of results.
+Length Constraints: Minimum length of 1. Maximum length of 2000.
 
 ## Request Body
 <a name="API_ListApps_RequestBody"></a>
@@ -40,77 +39,16 @@ HTTP/1.1 200
 Content-type: application/json
 
 {
-   "apps": [
+   "Apps": [
       {
-         "appArn": "string",
-         "appId": "string",
-         "autoBranchCreationConfig": {
-            "basicAuthCredentials": "string",
-            "buildSpec": "string",
-            "enableAutoBuild": boolean,
-            "enableBasicAuth": boolean,
-            "enablePerformanceMode": boolean,
-            "enablePullRequestPreview": boolean,
-            "environmentVariables": {
-               "string" : "string"
-            },
-            "framework": "string",
-            "pullRequestEnvironmentName": "string",
-            "stage": "string"
-         },
-         "autoBranchCreationPatterns": [ "string" ],
-         "basicAuthCredentials": "string",
-         "buildSpec": "string",
-         "cacheConfig": {
-            "type": "string"
-         },
-         "computeRoleArn": "string",
-         "createTime": number,
-         "customHeaders": "string",
-         "customRules": [
-            {
-               "condition": "string",
-               "source": "string",
-               "status": "string",
-               "target": "string"
-            }
-         ],
-         "defaultDomain": "string",
-         "description": "string",
-         "enableAutoBranchCreation": boolean,
-         "enableBasicAuth": boolean,
-         "enableBranchAutoBuild": boolean,
-         "enableBranchAutoDeletion": boolean,
-         "environmentVariables": {
-            "string" : "string"
-         },
-         "iamServiceRoleArn": "string",
-         "jobConfig": {
-            "buildComputeType": "string"
-         },
-         "name": "string",
-         "platform": "string",
-         "productionBranch": {
-            "branchName": "string",
-            "lastDeployTime": number,
-            "status": "string",
-            "thumbnailUrl": "string"
-         },
-         "repository": "string",
-         "repositoryCloneMethod": "string",
-         "tags": {
-            "string" : "string"
-         },
-         "updateTime": number,
-         "wafConfiguration": {
-            "statusReason": "string",
-            "wafStatus": "string",
-            "webAclArn": "string"
-         },
-         "webhookCreateTime": number
+         "AppArn": "string",
+         "AppName": "string",
+         "CreatedAt": number,
+         "SourceConfig": { ... },
+         "UpdatedAt": number
       }
    ],
-   "nextToken": "string"
+   "NextToken": "string"
 }
 ```
 
@@ -121,44 +59,63 @@ If the action is successful, the service sends back an HTTP 200 response.
 
 The following data is returned in JSON format by the service.
 
- ** [apps](#API_ListApps_ResponseSyntax) **   <a name="amplify-ListApps-response-apps"></a>
-A list of Amplify apps.
-Type: Array of [App](API_App.md) objects
+ ** [Apps](#API_ListApps_ResponseSyntax) **   <a name="amplifygen3-ListApps-response-Apps"></a>
+The Amplify Gen 3 apps.
+Type: Array of [AppSummary](API_AppSummary.md) objects
 
- ** [nextToken](#API_ListApps_ResponseSyntax) **   <a name="amplify-ListApps-response-nextToken"></a>
-A pagination token. Set to null to start listing apps from start. If non-null, the pagination token is returned in a result. Pass its value in here to list more projects.
+ ** [NextToken](#API_ListApps_ResponseSyntax) **   <a name="amplifygen3-ListApps-response-NextToken"></a>
+The pagination token returned in a previous response, used to retrieve the next page of results.
 Type: String
-Length Constraints: Minimum length of 0. Maximum length of 2000.
-Pattern: `(?s).*`
+Length Constraints: Minimum length of 1. Maximum length of 2000.
 
 ## Errors
 <a name="API_ListApps_Errors"></a>
 
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
- ** BadRequestException **
-A request contains unexpected data.
-HTTP Status Code: 400
+ ** AccessDeniedException **
+You do not have sufficient permissions to perform this action.
+ ** message **
+A message that describes the error.
+HTTP Status Code: 403
 
- ** InternalFailureException **
-The service failed to perform an operation due to an internal issue.
+ ** InternalServerException **
+An internal error occurred. Retry the request.
+ ** message **
+A message that describes the error.
+ ** retryAfterSeconds **
+The number of seconds to wait before you retry the request.
 HTTP Status Code: 500
 
- ** UnauthorizedException **
-An operation failed due to a lack of access.
-HTTP Status Code: 401
+ ** ThrottlingException **
+The request was denied because the request rate exceeds the allowed limit.
+ ** message **
+A message that describes the error.
+ ** quotaCode **
+The code of the service quota that caused the throttling.
+ ** retryAfterSeconds **
+The number of seconds to wait before you retry the request.
+ ** serviceCode **
+The code of the service that the quota belongs to.
+HTTP Status Code: 429
+
+ ** ValidationException **
+The request contains invalid parameters or is otherwise malformed.
+ ** message **
+A message that describes the error.
+HTTP Status Code: 400
 
 ## See Also
 <a name="API_ListApps_SeeAlso"></a>
 
 For more information about using this API in one of the language-specific AWS SDKs, see the following:
-+  [AWS Command Line Interface V2](https://docs.aws.amazon.com/goto/cli2/amplify-2017-07-25/ListApps)
-+  [AWS SDK for .NET V4](https://docs.aws.amazon.com/goto/DotNetSDKV4/amplify-2017-07-25/ListApps)
-+  [AWS SDK for C\+\+](https://docs.aws.amazon.com/goto/SdkForCpp/amplify-2017-07-25/ListApps)
-+  [AWS SDK for Go v2](https://docs.aws.amazon.com/goto/SdkForGoV2/amplify-2017-07-25/ListApps)
-+  [AWS SDK for Java V2](https://docs.aws.amazon.com/goto/SdkForJavaV2/amplify-2017-07-25/ListApps)
-+  [AWS SDK for JavaScript V3](https://docs.aws.amazon.com/goto/SdkForJavaScriptV3/amplify-2017-07-25/ListApps)
-+  [AWS SDK for Kotlin](https://docs.aws.amazon.com/goto/SdkForKotlin/amplify-2017-07-25/ListApps)
-+  [AWS SDK for PHP V3](https://docs.aws.amazon.com/goto/SdkForPHPV3/amplify-2017-07-25/ListApps)
-+  [AWS SDK for Python (Boto3)](https://docs.aws.amazon.com/goto/boto3/amplify-2017-07-25/ListApps)
-+  [AWS SDK for Ruby V3](https://docs.aws.amazon.com/goto/SdkForRubyV3/amplify-2017-07-25/ListApps)
++  [AWS Command Line Interface V2](https://docs.aws.amazon.com/goto/cli2/amplifygen3-2025-09-18/ListApps)
++  [AWS SDK for .NET V4](https://docs.aws.amazon.com/goto/DotNetSDKV4/amplifygen3-2025-09-18/ListApps)
++  [AWS SDK for C\+\+](https://docs.aws.amazon.com/goto/SdkForCpp/amplifygen3-2025-09-18/ListApps)
++  [AWS SDK for Go v2](https://docs.aws.amazon.com/goto/SdkForGoV2/amplifygen3-2025-09-18/ListApps)
++  [AWS SDK for Java V2](https://docs.aws.amazon.com/goto/SdkForJavaV2/amplifygen3-2025-09-18/ListApps)
++  [AWS SDK for JavaScript V3](https://docs.aws.amazon.com/goto/SdkForJavaScriptV3/amplifygen3-2025-09-18/ListApps)
++  [AWS SDK for Kotlin](https://docs.aws.amazon.com/goto/SdkForKotlin/amplifygen3-2025-09-18/ListApps)
++  [AWS SDK for PHP V3](https://docs.aws.amazon.com/goto/SdkForPHPV3/amplifygen3-2025-09-18/ListApps)
++  [AWS SDK for Python (Boto3)](https://docs.aws.amazon.com/goto/boto3/amplifygen3-2025-09-18/ListApps)
++  [AWS SDK for Ruby V3](https://docs.aws.amazon.com/goto/SdkForRubyV3/amplifygen3-2025-09-18/ListApps)

@@ -37,6 +37,7 @@ The following actions are supported:
 +  [GetPreparedStatement](API_GetPreparedStatement.md)
 +  [GetQueryExecution](API_GetQueryExecution.md)
 +  [GetQueryResults](API_GetQueryResults.md)
++  [GetQueryResultStream](API_GetQueryResultStream.md)
 +  [GetQueryRuntimeStatistics](API_GetQueryRuntimeStatistics.md)
 +  [GetResourceDashboard](API_GetResourceDashboard.md)
 +  [GetSession](API_GetSession.md)

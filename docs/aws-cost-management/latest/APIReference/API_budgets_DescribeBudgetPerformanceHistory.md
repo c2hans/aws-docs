@@ -117,6 +117,11 @@ Required: No
             "MatchOptions": [ "string" ],
             "Values": [ "string" ]
          },
+         "IdentityCenterAttributes": {
+            "Key": "string",
+            "MatchOptions": [ "string" ],
+            "Values": [ "string" ]
+         },
          "Not": "Expression",
          "Or": [
             "Expression"

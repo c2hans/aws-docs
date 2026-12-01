@@ -17,7 +17,7 @@ Required: No
  ** name **   <a name="computeoptimizer-Type-IdleUtilizationMetric-name"></a>
 The name of the utilization metric.
 Type: String
-Valid Values: `CPU | Memory | NetworkOutBytesPerSecond | NetworkInBytesPerSecond | DatabaseConnections | EBSVolumeReadIOPS | EBSVolumeWriteIOPS | VolumeReadOpsPerSecond | VolumeWriteOpsPerSecond | ActiveConnectionCount | PacketsInFromSource | PacketsInFromDestination | ConsumedReadCapacityUnits | ConsumedWriteCapacityUnits | ConsumedChangeDataCaptureUnits | NewConnections | EngineCPUUtilization | CacheHits | CacheMisses | KeyspaceHits | KeyspaceMisses | IsIdle | UserConnected | Invocations | GetTypeCmds | SetTypeCmds | ElastiCacheProcessingUnits | CurrConnections`
+Valid Values: `CPU | Memory | NetworkOutBytesPerSecond | NetworkInBytesPerSecond | DatabaseConnections | EBSVolumeReadIOPS | EBSVolumeWriteIOPS | VolumeReadOpsPerSecond | VolumeWriteOpsPerSecond | ActiveConnectionCount | PacketsInFromSource | PacketsInFromDestination | ConsumedReadCapacityUnits | ConsumedWriteCapacityUnits | ConsumedChangeDataCaptureUnits | NewConnections | EngineCPUUtilization | CacheHits | CacheMisses | KeyspaceHits | KeyspaceMisses | IsIdle | UserConnected | Invocations | GetTypeCmds | SetTypeCmds | ElastiCacheProcessingUnits | CurrConnections | VolumeConsumedBytes`
 Required: No
 
  ** statistic **   <a name="computeoptimizer-Type-IdleUtilizationMetric-statistic"></a>

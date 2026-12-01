@@ -19,6 +19,16 @@ The time stamp when the attachment initiated.
 Type: Timestamp
 Required: No
 
+ ** availabilityZone **
+The name of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's `AvailabilityZone` (the active Availability Zone) and the standby Availability Zone in its `MultiAvailabilityZoneConfiguration` to determine whether the instance is in the active or the standby Availability Zone.
+Type: String
+Required: No
+
+ ** availabilityZoneId **
+The ID of the Availability Zone of the attachment. For a Multi-Availability Zone volume, compare this value with the volume's `AvailabilityZoneId` (the active Availability Zone) and the standby Availability Zone ID in its `MultiAvailabilityZoneConfiguration` to determine whether the instance is in the active or the standby Availability Zone.
+Type: String
+Required: No
+
  ** deleteOnTermination **
 Indicates whether the EBS volume is deleted on instance termination.
 Type: Boolean
@@ -51,6 +61,15 @@ Required: No
 The attachment state of the volume.
 Type: String
 Valid Values: `attaching | attached | detaching | detached | busy`
+Required: No
+
+ ** trimState **
+A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's `TrimOnAttach` setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set `TrimState` directly. To change it, modify `TrimOnAttach`, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own `TrimState`. This value isn't returned for unattached volumes.
+Valid values:
++  `enabled`: The volume reports TRIM support to the operating system.
++  `disabled`: The volume does not report TRIM support to the operating system.
+Type: String
+Valid Values: `enabled | disabled`
 Required: No
 
  ** volumeId **

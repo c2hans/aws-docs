@@ -12,6 +12,11 @@ The configuration for a payment connector. Specifies the payment provider type a
 **Important**
 This data type is a UNION, so only one of the following members can be specified when used or returned.
 
+ ** amazonPay **   <a name="bedrockagentcorecontrol-Type-CredentialsProviderConfiguration-amazonPay"></a>
+The credential provider configuration for an Amazon Pay payment connector.
+Type: [PaymentCredentialProviderConfiguration](API_PaymentCredentialProviderConfiguration.md) object
+Required: No
+
  ** awsBilling **   <a name="bedrockagentcorecontrol-Type-CredentialsProviderConfiguration-awsBilling"></a>
 The configuration for an AWS Billing payment connector. The service sets this configuration when it creates the connector and returns it in responses. Don't specify it when you create an AWS Billing payment connector.
 Type: [AwsBillingConnectorConfiguration](API_AwsBillingConnectorConfiguration.md) object
@@ -19,6 +24,16 @@ Required: No
 
  ** coinbaseCDP **   <a name="bedrockagentcorecontrol-Type-CredentialsProviderConfiguration-coinbaseCDP"></a>
 The credential provider configuration for a Coinbase CDP payment connector.
+Type: [PaymentCredentialProviderConfiguration](API_PaymentCredentialProviderConfiguration.md) object
+Required: No
+
+ ** payPal **   <a name="bedrockagentcorecontrol-Type-CredentialsProviderConfiguration-payPal"></a>
+The credential provider configuration for a PayPal payment connector.
+Type: [PaymentCredentialProviderConfiguration](API_PaymentCredentialProviderConfiguration.md) object
+Required: No
+
+ ** stripe **   <a name="bedrockagentcorecontrol-Type-CredentialsProviderConfiguration-stripe"></a>
+The credential provider configuration for a Stripe payment connector.
 Type: [PaymentCredentialProviderConfiguration](API_PaymentCredentialProviderConfiguration.md) object
 Required: No
 

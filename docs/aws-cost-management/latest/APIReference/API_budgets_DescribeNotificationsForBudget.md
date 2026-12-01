@@ -61,6 +61,7 @@ Required: No
    "Notifications": [
       {
          "ComparisonOperator": "string",
+         "InAlarmCount": number,
          "NotificationState": "string",
          "NotificationType": "string",
          "Threshold": number,

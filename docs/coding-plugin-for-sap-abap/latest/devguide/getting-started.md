@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/coding-plugin-for-sap-abap/latest/devgui
 
 This tutorial takes you from an empty Eclipse workspace to your first spec running against your SAP system. The setup takes a few minutes, not counting Kiro CLI installation and sign-in if you have not done those already.
 
-Completing this setup requires a Kiro plan. There is no charge for the plug-in; running it consumes Kiro credits from your plan. See [Pricing](pricing.md).
+Completing this setup requires a Kiro plan. There is no charge for the plug-in; running it consumes Kiro credits from your plan. See [AWS Coding Plugin for SAP ABAP pricing](pricing.md).
 
 **Topics**
 + [Prerequisites](#getting-started-prerequisites)

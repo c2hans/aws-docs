@@ -40,6 +40,7 @@ Content-type: application/json
       "kmsKeyArn": "{{string}}"
    },
    "name": "{{string}}",
+   "recordVisibilityConfiguration": "{{string}}",
    "tags": {
       "{{string}}" : "{{string}}"
    }
@@ -100,6 +101,12 @@ Type: String
 Length Constraints: Minimum length of 1. Maximum length of 64.
 Pattern: `[a-zA-Z0-9][a-zA-Z0-9_\-\.\/]*`
 Required: Yes
+
+ ** [recordVisibilityConfiguration](#API_CreateRegistry_RequestSyntax) **   <a name="agentregistrycontrol-CreateRegistry-request-recordVisibilityConfiguration"></a>
+The registry's record visibility configuration, as a stringified JSON object. It controls which records each caller can discover. To use this field, you must also have the `agent-registry:PutRecordVisibilityConfiguration` permission on `registry/*`.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 20480.
+Required: No
 
  ** [tags](#API_CreateRegistry_RequestSyntax) **   <a name="agentregistrycontrol-CreateRegistry-request-tags"></a>
 Tags to associate with the registry

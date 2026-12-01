@@ -82,7 +82,7 @@ Default: 10
 *Required*: No
 *Type*: Integer
 *Minimum*: `10`
-*Maximum*: `120`
+*Maximum*: `300`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `MaximumRetryCount`  <a name="cfn-dlm-lifecyclepolicy-script-maximumretrycount"></a>

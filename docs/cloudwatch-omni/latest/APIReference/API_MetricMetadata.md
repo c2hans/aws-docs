@@ -4,13 +4,19 @@ source_url: https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_
 
 # MetricMetadata
 
-A single metric observed on a context graph node.
+A single metric observed on a context graph node or edge.
 
 ## Contents
 <a name="API_MetricMetadata_Contents"></a>
 
+ ** aggregationTemporality **   <a name="cloudwatchomni-Type-MetricMetadata-aggregationTemporality"></a>
+Aggregation temporality for the selected metric stream represented by this metadata entry. Present when known, including cumulative for OTel Summary metrics. Absent for Gauge metrics or when the information is unavailable.
+Type: String
+Valid Values: `delta | cumulative`
+Required: No
+
  ** attributes **   <a name="cloudwatchomni-Type-MetricMetadata-attributes"></a>
-Per-metric qualifying attributes used to query this metric's telemetry. Keys are the metric store's own label names, not bare OTel attribute names: service identity arrives as "@resource.service.name" and "@resource.service.namespace", and the instrumentation scope as "@instrumentation.@name", while span-derived metrics label the service as a bare "service.name". Cloud provider, account and region are not repeated per metric — read those from the node. Values are RAW, deliberately NOT the node's normalized or merged identity, so a selector built from them matches the emitted series. A merged node can carry different values per metric, which is why these live here rather than on the node.
+Per-metric qualifying attributes used to query this metric's telemetry. Keys are the metric store's own label names, not bare OTel attribute names: service identity arrives as "@resource.service.name" and "@resource.service.namespace", and the instrumentation scope as "@instrumentation.@name". Span-derived metrics can additionally carry the service as a bare data point "service.name" label. Cloud provider, account and region are not repeated per metric — read those from the node. Values are RAW, deliberately NOT the node's merged identity, so a selector built from them matches the emitted series. A merged node can carry different values per metric, which is why these live here rather than on the node.
 Type: String to string map
 Map Entries: Minimum number of 0 items. Maximum number of 50 items.
 Required: No
@@ -20,9 +26,22 @@ OTel metric kind: "gauge", "sum", "histogram", "exponential\_histogram", or "sum
 Type: String
 Required: No
 
+ ** monotonicity **   <a name="cloudwatchomni-Type-MetricMetadata-monotonicity"></a>
+Whether the selected Sum metric stream represented by this metadata entry is a non-negative accumulation. Absent for metrics other than Sum or when the information is unavailable.
+Type: String
+Valid Values: `monotonic | non_monotonic`
+Required: No
+
  ** name **   <a name="cloudwatchomni-Type-MetricMetadata-name"></a>
 The metric name as emitted, such as "Duration".
 Type: String
+Required: No
+
+ ** operations **   <a name="cloudwatchomni-Type-MetricMetadata-operations"></a>
+Names of the operations this metric measures. Each is a key in the node's `operationDetails`, whose identifier sets select that operation on this metric. Absent when the metric measures no operation or when the association is unknown.
+Type: Array of strings
+Array Members: Minimum number of 0 items. Maximum number of 50 items.
+Length Constraints: Minimum length of 1. Maximum length of 256.
 Required: No
 
  ** preferredStat **   <a name="cloudwatchomni-Type-MetricMetadata-preferredStat"></a>

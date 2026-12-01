@@ -51,7 +51,7 @@ Required: No
  ** [fieldsToExport](#API_ExportEBSVolumeRecommendations_RequestSyntax) **   <a name="computeoptimizer-ExportEBSVolumeRecommendations-request-fieldsToExport"></a>
 The recommendations data to include in the export file. For more information about the fields that can be exported, see [Exported files](https://docs.aws.amazon.com/compute-optimizer/latest/ug/exporting-recommendations.html#exported-files) in the *Compute Optimizer User Guide*.
 Type: Array of strings
-Valid Values: `AccountId | VolumeArn | Finding | UtilizationMetricsVolumeReadOpsPerSecondMaximum | UtilizationMetricsVolumeWriteOpsPerSecondMaximum | UtilizationMetricsVolumeReadBytesPerSecondMaximum | UtilizationMetricsVolumeWriteBytesPerSecondMaximum | UtilizationMetricsVolumeIOPSExceededMaximum | UtilizationMetricsVolumeThroughputExceededMaximum | LookbackPeriodInDays | CurrentConfigurationVolumeType | CurrentConfigurationVolumeBaselineIOPS | CurrentConfigurationVolumeBaselineThroughput | CurrentConfigurationVolumeBurstIOPS | CurrentConfigurationVolumeBurstThroughput | CurrentConfigurationVolumeSize | CurrentMonthlyPrice | RecommendationOptionsConfigurationVolumeType | RecommendationOptionsConfigurationVolumeBaselineIOPS | RecommendationOptionsConfigurationVolumeBaselineThroughput | RecommendationOptionsConfigurationVolumeBurstIOPS | RecommendationOptionsConfigurationVolumeBurstThroughput | RecommendationOptionsConfigurationVolumeSize | RecommendationOptionsMonthlyPrice | RecommendationOptionsPerformanceRisk | LastRefreshTimestamp | CurrentPerformanceRisk | RecommendationOptionsSavingsOpportunityPercentage | RecommendationOptionsEstimatedMonthlySavingsCurrency | RecommendationOptionsEstimatedMonthlySavingsValue | Tags | RootVolume | CurrentConfigurationRootVolume | EffectiveRecommendationPreferencesSavingsEstimationMode | RecommendationOptionsSavingsOpportunityAfterDiscountsPercentage | RecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts | RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts | EffectiveRecommendationPreferencesLookBackPeriod`
+Valid Values: `AccountId | VolumeArn | Finding | UtilizationMetricsVolumeReadOpsPerSecondMaximum | UtilizationMetricsVolumeWriteOpsPerSecondMaximum | UtilizationMetricsVolumeReadBytesPerSecondMaximum | UtilizationMetricsVolumeWriteBytesPerSecondMaximum | UtilizationMetricsVolumeIOPSExceededMaximum | UtilizationMetricsVolumeThroughputExceededMaximum | LookbackPeriodInDays | CurrentConfigurationVolumeType | CurrentConfigurationVolumeBaselineIOPS | CurrentConfigurationVolumeBaselineThroughput | CurrentConfigurationVolumeBurstIOPS | CurrentConfigurationVolumeBurstThroughput | CurrentConfigurationVolumeSize | CurrentMonthlyPrice | RecommendationOptionsConfigurationVolumeType | RecommendationOptionsConfigurationVolumeBaselineIOPS | RecommendationOptionsConfigurationVolumeBaselineThroughput | RecommendationOptionsConfigurationVolumeBurstIOPS | RecommendationOptionsConfigurationVolumeBurstThroughput | RecommendationOptionsConfigurationVolumeSize | RecommendationOptionsMonthlyPrice | RecommendationOptionsPerformanceRisk | LastRefreshTimestamp | CurrentPerformanceRisk | RecommendationOptionsSavingsOpportunityPercentage | RecommendationOptionsEstimatedMonthlySavingsCurrency | RecommendationOptionsEstimatedMonthlySavingsValue | Tags | RootVolume | CurrentConfigurationRootVolume | EffectiveRecommendationPreferencesSavingsEstimationMode | RecommendationOptionsSavingsOpportunityAfterDiscountsPercentage | RecommendationOptionsEstimatedMonthlySavingsCurrencyAfterDiscounts | RecommendationOptionsEstimatedMonthlySavingsValueAfterDiscounts | EffectiveRecommendationPreferencesLookBackPeriod | UtilizationMetricsVolumeConsumedBytesMaximum`
 Required: No
 
  ** [fileFormat](#API_ExportEBSVolumeRecommendations_RequestSyntax) **   <a name="computeoptimizer-ExportEBSVolumeRecommendations-request-fileFormat"></a>
@@ -118,7 +118,7 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** AccessDeniedException **
 You do not have sufficient access to perform this action.
-HTTP Status Code: 400
+HTTP Status Code: 403
 
  ** InternalServerException **
 An internal error has occurred. Try your call again.
@@ -134,19 +134,19 @@ HTTP Status Code: 400
 
  ** MissingAuthenticationToken **
 The request must contain either a valid (registered) AWS access key ID or X.509 certificate.
-HTTP Status Code: 400
+HTTP Status Code: 403
 
  ** OptInRequiredException **
 The account is not opted in to AWS Compute Optimizer.
-HTTP Status Code: 400
+HTTP Status Code: 403
 
  ** ServiceUnavailableException **
 The request has failed due to a temporary failure of the server.
-HTTP Status Code: 500
+HTTP Status Code: 503
 
  ** ThrottlingException **
 The request was denied due to request throttling.
-HTTP Status Code: 400
+HTTP Status Code: 429
 
 ## See Also
 <a name="API_ExportEBSVolumeRecommendations_SeeAlso"></a>

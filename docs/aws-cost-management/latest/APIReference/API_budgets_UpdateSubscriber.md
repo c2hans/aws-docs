@@ -19,6 +19,7 @@ Updates a subscriber.
    },
    "Notification": {
       "ComparisonOperator": "{{string}}",
+      "InAlarmCount": {{number}},
       "NotificationState": "{{string}}",
       "NotificationType": "{{string}}",
       "Threshold": {{number}},

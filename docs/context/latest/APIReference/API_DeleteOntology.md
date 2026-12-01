@@ -1,0 +1,111 @@
+---
+source_url: https://docs.aws.amazon.com/context/latest/APIReference/API_DeleteOntology.html
+---
+
+# DeleteOntology
+
+Deletes an ontology that you own and all of its versions. You can't delete an AWS managed ontology. While an agent context maps the ontology, the request fails with `ConflictException`. Remove the ontology from the agent context's connection mappings with UpdateAgentContext first. If an agent context mapped the ontology in the last 5 minutes, the request also fails with `ConflictException`, and you can retry later. A `DRAFT` ontology that an induction created is deleted together with its induction. Deleting an ontology that is already deleted succeeds. AWS Context never reuses the ID of a deleted ontology.
+
+## Request Parameters
+<a name="API_DeleteOntology_RequestParameters"></a>
+
+ ** ontologyId **
+The ontology to delete, by its ID or ARN. ListOntologies and GetOntology return its ARN.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 180.
+Pattern: `(arn:(aws|aws-cn|aws-us-gov):context:[a-z0-9\-]{1,32}:(\d{12})?:ontology/)?[a-z0-9]+(-[a-z0-9]+)*`
+Required: Yes
+
+## Errors
+<a name="API_DeleteOntology_Errors"></a>
+
+For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
+
+ ** AccessDeniedException **
+You don't have sufficient access to perform this operation. Verify that you have permission to perform the operation on the resource.
+ ** message **
+A message that describes the error.
+HTTP Status Code: 403
+
+ ** ConflictException **
+The request conflicts with the current state of the resource. Check the resource's current state before you retry the request.
+ ** message **
+A message that describes the error.
+ ** resourceId **
+The ID of the resource that caused the conflict. When several resources caused it, a comma-separated list of their IDs.
+ ** resourceType **
+The type of the resource that caused the conflict.
+Valid values:
++  `agent-context` - An agent context.
++  `connection` - A connection.
++  `curation-policy` - A curation policy.
++  `evaluation` - Reserved for future use.
++  `ontology` - An ontology.
++  `ontology-induction` - An ontology induction.
++  `resource-policy` - A resource-based policy.
+HTTP Status Code: 409
+
+ ** InternalServerException **
+The request failed because of an internal error. Retry the request.
+ ** message **
+A message that describes the error.
+HTTP Status Code: 500
+
+ ** ResourceNotFoundException **
+The specified resource was not found. Check that the ID is correct and that the resource exists in your account and Region.
+ ** message **
+A message that describes the error.
+ ** resourceId **
+The ID of the resource that was not found.
+ ** resourceType **
+The type of the resource that wasn't found.
+Valid values:
++  `agent-context` - An agent context.
++  `connection` - A connection.
++  `curation-policy` - A curation policy.
++  `evaluation` - Reserved for future use.
++  `ontology` - An ontology.
++  `ontology-induction` - An ontology induction.
++  `resource-policy` - A resource-based policy.
+HTTP Status Code: 404
+
+ ** ThrottlingException **
+The request was denied because it exceeded a request rate quota. Wait, then retry the request.
+ ** message **
+A message that describes the error.
+ ** quotaCode **
+The code of the quota that throttled the request.
+ ** retryAfterSeconds **
+The number of seconds to wait before you retry the request, if AWS Context provides one.
+ ** serviceCode **
+The code of the service whose quota throttled the request.
+HTTP Status Code: 429
+
+ ** ValidationException **
+The input fails to satisfy the constraints of the operation. Correct the input before you retry the request.
+ ** fieldList **
+The fields that failed validation, each with a message that describes why.
+ ** message **
+A message that describes the error.
+ ** reason **
+The reason that the input failed validation. Valid values:
++  `unknownOperation` - The operation isn't recognized.
++  `cannotParse` - The request couldn't be parsed.
++  `fieldValidationFailed` - One or more fields failed validation. `fieldList` describes them.
++  `other` - Another reason. `message` describes it.
+HTTP Status Code: 400
+
+## See Also
+<a name="API_DeleteOntology_SeeAlso"></a>
+
+For more information about using this API in one of the language-specific AWS SDKs, see the following:
++  [AWS Command Line Interface V2](https://docs.aws.amazon.com/goto/cli2/context-2022-07-26/DeleteOntology)
++  [AWS SDK for .NET V4](https://docs.aws.amazon.com/goto/DotNetSDKV4/context-2022-07-26/DeleteOntology)
++  [AWS SDK for C\+\+](https://docs.aws.amazon.com/goto/SdkForCpp/context-2022-07-26/DeleteOntology)
++  [AWS SDK for Go v2](https://docs.aws.amazon.com/goto/SdkForGoV2/context-2022-07-26/DeleteOntology)
++  [AWS SDK for Java V2](https://docs.aws.amazon.com/goto/SdkForJavaV2/context-2022-07-26/DeleteOntology)
++  [AWS SDK for JavaScript V3](https://docs.aws.amazon.com/goto/SdkForJavaScriptV3/context-2022-07-26/DeleteOntology)
++  [AWS SDK for Kotlin](https://docs.aws.amazon.com/goto/SdkForKotlin/context-2022-07-26/DeleteOntology)
++  [AWS SDK for PHP V3](https://docs.aws.amazon.com/goto/SdkForPHPV3/context-2022-07-26/DeleteOntology)
++  [AWS SDK for Python (Boto3)](https://docs.aws.amazon.com/goto/boto3/context-2022-07-26/DeleteOntology)
++  [AWS SDK for Ruby V3](https://docs.aws.amazon.com/goto/SdkForRubyV3/context-2022-07-26/DeleteOntology)

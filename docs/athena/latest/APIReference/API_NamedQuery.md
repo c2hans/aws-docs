@@ -27,6 +27,11 @@ Type: String
 Length Constraints: Minimum length of 1. Maximum length of 262144.
 Required: Yes
 
+ ** CompatibilityResult **   <a name="athena-Type-NamedQuery-CompatibilityResult"></a>
+The result of translating the named query to DuckDB, if a translation has been performed.
+Type: [NamedQueryCompatibilityResult](API_NamedQueryCompatibilityResult.md) object
+Required: No
+
  ** Description **   <a name="athena-Type-NamedQuery-Description"></a>
 The query description.
 Type: String

@@ -89,7 +89,8 @@ Content-type: application/json
    "webAclArn": "string",
    "workloadIdentityDetails": {
       "workloadIdentityArn": "string"
-   }
+   },
+   "workloadIdentityTemplateArn": "string"
 }
 ```
 
@@ -213,6 +214,12 @@ Pattern: `arn:[a-z0-9\-]+:wafv2:[a-z0-9\-]+:[0-9]{12}:regional/webacl/.+`
  ** [workloadIdentityDetails](#API_GetGateway_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetGateway-response-workloadIdentityDetails"></a>
 The workload identity details for the gateway.
 Type: [WorkloadIdentityDetails](API_WorkloadIdentityDetails.md) object
+
+ ** [workloadIdentityTemplateArn](#API_GetGateway_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetGateway-response-workloadIdentityTemplateArn"></a>
+The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1011.
+Pattern: `arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+`
 
 ## Errors
 <a name="API_GetGateway_Errors"></a>

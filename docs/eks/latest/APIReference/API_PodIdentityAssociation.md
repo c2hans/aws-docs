@@ -92,6 +92,11 @@ The Amazon Resource Name (ARN) of the target IAM role to associate with the serv
 Type: String
 Required: No
 
+ ** workloadIdentityConfig **   <a name="AmazonEKS-Type-PodIdentityAssociation-workloadIdentityConfig"></a>
+The workload identity configuration of the association. This object is absent if workload identity was never configured for the association. It shows the stored configuration. After a change, workloads that are already running might use the previous configuration until their current session expires.
+Type: [WorkloadIdentityConfigResponse](API_WorkloadIdentityConfigResponse.md) object
+Required: No
+
 ## See Also
 <a name="API_PodIdentityAssociation_SeeAlso"></a>
 

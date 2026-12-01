@@ -17,6 +17,7 @@ Lists the subscribers that are associated with a notification.
    "NextToken": "{{string}}",
    "Notification": {
       "ComparisonOperator": "{{string}}",
+      "InAlarmCount": {{number}},
       "NotificationState": "{{string}}",
       "NotificationType": "{{string}}",
       "Threshold": {{number}},

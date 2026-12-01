@@ -20,6 +20,9 @@ source_url: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/
    "ApprovalModel": "{{string}}",
    "BudgetName": "{{string}}",
    "Definition": {
+      "BlockServiceActionDefinition": {
+         "Service": "{{string}}"
+      },
       "IamActionDefinition": {
          "Groups": [ "{{string}}" ],
          "PolicyArn": "{{string}}",
@@ -75,7 +78,7 @@ Required: Yes
  ** [ActionType](#API_budgets_CreateBudgetAction_RequestSyntax) **   <a name="awscostmanagement-budgets_CreateBudgetAction-request-ActionType"></a>
  The type of action. This defines the type of tasks that can be carried out by this action. This field also determines the format for definition.
 Type: String
-Valid Values: `APPLY_IAM_POLICY | APPLY_SCP_POLICY | RUN_SSM_DOCUMENTS`
+Valid Values: `APPLY_IAM_POLICY | APPLY_SCP_POLICY | RUN_SSM_DOCUMENTS | BLOCK_SERVICE`
 Required: Yes
 
  ** [ApprovalModel](#API_budgets_CreateBudgetAction_RequestSyntax) **   <a name="awscostmanagement-budgets_CreateBudgetAction-request-ApprovalModel"></a>

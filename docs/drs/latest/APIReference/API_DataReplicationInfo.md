@@ -48,7 +48,7 @@ Required: No
  AWS Availability zone into which data is being replicated.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 255.
-Pattern: `(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9][a-z]`
+Pattern: `(us(-gov)?|ap|ca|cn|eu|eusc|sa|af|me|mx|il)-([a-z]{2}-)?(central|north|(north(?:east|west))|south|south(?:east|west)|east|west)-[0-9](-[a-z]{3}-[0-9]+)?[a-z]`
 Required: No
 
  ** stagingOutpostArn **   <a name="drs-Type-DataReplicationInfo-stagingOutpostArn"></a>

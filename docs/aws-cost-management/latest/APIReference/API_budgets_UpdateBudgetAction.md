@@ -20,6 +20,9 @@ source_url: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/
    "ApprovalModel": "{{string}}",
    "BudgetName": "{{string}}",
    "Definition": {
+      "BlockServiceActionDefinition": {
+         "Service": "{{string}}"
+      },
       "IamActionDefinition": {
          "Groups": [ "{{string}}" ],
          "PolicyArn": "{{string}}",
@@ -128,6 +131,9 @@ Required: No
       "ApprovalModel": "string",
       "BudgetName": "string",
       "Definition": {
+         "BlockServiceActionDefinition": {
+            "Service": "string"
+         },
          "IamActionDefinition": {
             "Groups": [ "string" ],
             "PolicyArn": "string",
@@ -164,6 +170,9 @@ Required: No
       "ApprovalModel": "string",
       "BudgetName": "string",
       "Definition": {
+         "BlockServiceActionDefinition": {
+            "Service": "string"
+         },
          "IamActionDefinition": {
             "Groups": [ "string" ],
             "PolicyArn": "string",

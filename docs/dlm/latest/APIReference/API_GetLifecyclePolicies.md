@@ -12,7 +12,7 @@ To get complete information about a policy, use [GetLifecyclePolicy](https://doc
 <a name="API_GetLifecyclePolicies_RequestSyntax"></a>
 
 ```
-GET /policies?defaultPolicyType={{DefaultPolicyType}}&policyIds={{PolicyIds}}&resourceTypes={{ResourceTypes}}&state={{State}}&tagsToAdd={{TagsToAdd}}&targetTags={{TargetTags}} HTTP/1.1
+GET /policies?defaultPolicyType={{DefaultPolicyType}}&policyClass={{PolicyClass}}&policyIds={{PolicyIds}}&resourceTypes={{ResourceTypes}}&state={{State}}&tagsToAdd={{TagsToAdd}}&targetTags={{TargetTags}} HTTP/1.1
 ```
 
 ## URI Request Parameters
@@ -26,6 +26,11 @@ The request uses the following URI parameters.
 +  `INSTANCE` - To get only the default policy for EBS-backed AMIs
 +  `ALL` - To get all default policies
 Valid Values: `VOLUME | INSTANCE | ALL`
+
+ ** [PolicyClass](#API_GetLifecyclePolicies_RequestSyntax) **   <a name="dlm-GetLifecyclePolicies-request-uri-PolicyClass"></a>
+Specifies the class of policies to get. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported value is:
++  `MULTI_AVAILABILITY_ZONE_POLICY` - To get only the MultiAvailabilityZone policy.
+Valid Values: `MULTI_AVAILABILITY_ZONE_POLICY`
 
  ** [PolicyIds](#API_GetLifecyclePolicies_RequestSyntax) **   <a name="dlm-GetLifecyclePolicies-request-uri-PolicyIds"></a>
 The identifiers of the data lifecycle policies.
@@ -73,6 +78,7 @@ Content-type: application/json
       {
          "DefaultPolicy": boolean,
          "Description": "string",
+         "PolicyClass": "string",
          "PolicyId": "string",
          "PolicyType": "string",
          "State": "string",

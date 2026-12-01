@@ -91,6 +91,7 @@ Content-type: application/json
       },
       "lastSeenByServiceDateTime": "string"
    },
+   "multiAzEnabledType": "string",
    "recoveryInstanceId": "string",
    "replicationDirection": "string",
    "reversedDirectionSourceServerArn": "string",
@@ -179,6 +180,11 @@ Valid Values: `NOT_STARTED | PENDING | SUCCEEDED | FAILED`
  ** [lifeCycle](#API_DisconnectSourceServer_ResponseSyntax) **   <a name="drs-DisconnectSourceServer-response-lifeCycle"></a>
 The lifecycle information of this Source Server.
 Type: [LifeCycle](API_LifeCycle.md) object
+
+ ** [multiAzEnabledType](#API_DisconnectSourceServer_ResponseSyntax) **   <a name="drs-DisconnectSourceServer-response-multiAzEnabledType"></a>
+Specifies whether Multi-AZ is enabled for the source server.
+Type: String
+Valid Values: `MULTI_AZ_ENABLED_VOLUME`
 
  ** [recoveryInstanceId](#API_DisconnectSourceServer_ResponseSyntax) **   <a name="drs-DisconnectSourceServer-response-recoveryInstanceId"></a>
 The ID of the Recovery Instance associated with this Source Server.

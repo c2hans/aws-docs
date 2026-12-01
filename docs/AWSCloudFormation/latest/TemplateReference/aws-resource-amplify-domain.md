@@ -53,7 +53,7 @@ Properties:
 <a name="aws-resource-amplify-domain-properties"></a>
 
 `AppId`  <a name="cfn-amplify-domain-appid"></a>
-The unique ID for an Amplify app.
+The unique ID for an Amplify Hosting app.
 *Required*: Yes
 *Type*: String
 *Pattern*: `d[a-z0-9]+`
@@ -152,7 +152,7 @@ Indicates that an Amplify custom certificate is in the process of being imported
 PENDING\_DEPLOYMENT
 Indicates that the subdomain or certificate changes are being propagated.
 AWAITING\_APP\_CNAME
-Amplify is waiting for CNAME records corresponding to subdomains to be propagated. If your custom domain is on Route 53, Amplify handles this for you automatically. For more information about custom domains, see [Setting up custom domains](https://docs.aws.amazon.com/amplify/latest/userguide/custom-domains.html) in the * Amplify Hosting User Guide*.
+Amplify is waiting for CNAME records corresponding to subdomains to be propagated. If your custom domain is on Route 53, Amplify handles this for you automatically. For more information about custom domains, see [Setting up custom domains](https://docs.aws.amazon.com/amplify/hosting/userguide/custom-domains.html) in the * Amplify Hosting User Guide*.
 UPDATE\_COMPLETE
 The certificate has been associated with a domain.
 UPDATE\_FAILED

@@ -84,6 +84,8 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
 | X8g | x8g.medium \| x8g.large \| x8g.xlarge \| x8g.2xlarge \| x8g.4xlarge \| x8g.8xlarge \| x8g.12xlarge \| x8g.16xlarge \| x8g.24xlarge \| x8g.48xlarge \| x8g.metal-24xl \| x8g.metal-48xl |
 | X8aedz | x8aedz.large \| x8aedz.xlarge \| x8aedz.3xlarge \| x8aedz.6xlarge \| x8aedz.12xlarge \| x8aedz.24xlarge \| x8aedz.metal-12xl \| x8aedz.metal-24xl |
 | X8i | x8i.large \| x8i.xlarge \| x8i.2xlarge \| x8i.4xlarge \| x8i.8xlarge \| x8i.12xlarge \| x8i.16xlarge \| x8i.24xlarge \| x8i.32xlarge \| x8i.48xlarge \| x8i.64xlarge \| x8i.96xlarge \| x8i.metal-48xl \| x8i.metal-96xl |
+| X9g | x9g.medium \| x9g.large \| x9g.xlarge \| x9g.2xlarge \| x9g.4xlarge \| x9g.12xlarge \| x9g.24xlarge \| x9g.48xlarge \| x9g.metal-48xl |
+| X9gd | x9gd.medium \| x9gd.large \| x9gd.xlarge \| x9gd.2xlarge \| x9gd.4xlarge \| x9gd.12xlarge \| x9gd.24xlarge \| x9gd.48xlarge \| x9gd.metal-48xl |
 | z1d | z1d.large \| z1d.xlarge \| z1d.2xlarge \| z1d.3xlarge \| z1d.6xlarge \| z1d.12xlarge \| z1d.metal |
 
 ## Instance family summary
@@ -147,6 +149,8 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
 | X8g | [Nitro v5](ec2-nitro-instances.md) | AWS Graviton (arm64) | ✓ Yes | ✓ Yes | ✓ Yes | ✗ No | Linux |
 | X8aedz | [Nitro v6](ec2-nitro-instances.md) | AMD (x86\_64) | ✓ Yes | ✓ Yes | ✗ No | ✓ Yes | Windows \| Linux |
 | X8i | [Nitro v6](ec2-nitro-instances.md) | Intel (x86\_64) | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | Windows \| Linux |
+| X9g | [Nitro v6](ec2-nitro-instances.md) | AWS Graviton (arm64) | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | Linux |
+| X9gd | [Nitro v6](ec2-nitro-instances.md) | AWS Graviton (arm64) | ✓ Yes | ✓ Yes | ✓ Yes | ✓ Yes | Linux |
 | z1d | [Nitro v2](ec2-nitro-instances.md) | Intel (x86\_64) | ✓ Yes | ✓ Yes | ✓ Yes | ✗ No | Windows \| Linux |
 
 ## Performance specifications
@@ -650,6 +654,26 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
   <tr><td>x8i.96xlarge</td><td>6144.00</td><td>Intel Xeon Granite Rapids</td><td>384</td><td>192</td><td>2</td><td>✗ No</td><td>✗ No</td></tr>
   <tr><td>x8i.metal-48xl</td><td>3072.00</td><td>Intel Xeon Granite Rapids</td><td>192</td><td>96</td><td>2</td><td>✗ No</td><td>✗ No</td></tr>
   <tr><td>x8i.metal-96xl</td><td>6144.00</td><td>Intel Xeon Granite Rapids</td><td>384</td><td>192</td><td>2</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td colspan="8"><b>X9g</b></td></tr>
+  <tr><td>x9g.medium</td><td>16.00</td><td>AWS Graviton5</td><td>1</td><td>1</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9g.large</td><td>32.00</td><td>AWS Graviton5</td><td>2</td><td>2</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9g.xlarge</td><td>64.00</td><td>AWS Graviton5</td><td>4</td><td>4</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9g.2xlarge</td><td>128.00</td><td>AWS Graviton5</td><td>8</td><td>8</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9g.4xlarge</td><td>256.00</td><td>AWS Graviton5</td><td>16</td><td>16</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9g.12xlarge</td><td>768.00</td><td>AWS Graviton5</td><td>48</td><td>48</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9g.24xlarge</td><td>1536.00</td><td>AWS Graviton5</td><td>96</td><td>96</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9g.48xlarge</td><td>3072.00</td><td>AWS Graviton5</td><td>192</td><td>192</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9g.metal-48xl</td><td>3072.00</td><td>AWS Graviton5</td><td>192</td><td>192</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td colspan="8"><b>X9gd</b></td></tr>
+  <tr><td>x9gd.medium</td><td>16.00</td><td>AWS Graviton5</td><td>1</td><td>1</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9gd.large</td><td>32.00</td><td>AWS Graviton5</td><td>2</td><td>2</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9gd.xlarge</td><td>64.00</td><td>AWS Graviton5</td><td>4</td><td>4</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9gd.2xlarge</td><td>128.00</td><td>AWS Graviton5</td><td>8</td><td>8</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9gd.4xlarge</td><td>256.00</td><td>AWS Graviton5</td><td>16</td><td>16</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9gd.12xlarge</td><td>768.00</td><td>AWS Graviton5</td><td>48</td><td>48</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9gd.24xlarge</td><td>1536.00</td><td>AWS Graviton5</td><td>96</td><td>96</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9gd.48xlarge</td><td>3072.00</td><td>AWS Graviton5</td><td>192</td><td>192</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td>x9gd.metal-48xl</td><td>3072.00</td><td>AWS Graviton5</td><td>192</td><td>192</td><td>1</td><td>✗ No</td><td>✗ No</td></tr>
   <tr><td colspan="8"><b>z1d</b></td></tr>
   <tr><td>z1d.large</td><td>16.00</td><td>Intel Xeon Platinum 8151</td><td>2</td><td>1</td><td>2</td><td>✗ No</td><td>✗ No</td></tr>
   <tr><td>z1d.xlarge</td><td>32.00</td><td>Intel Xeon Platinum 8151</td><td>4</td><td>2</td><td>2</td><td>✗ No</td><td>✗ No</td></tr>
@@ -665,7 +689,7 @@ For pricing information, see [Amazon EC2 On-Demand Pricing](https://aws.amazon.c
 <a name="mo_network"></a>
 
 **Note**
-R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, U8inh-48tb, X8g, X8aedz, X8i instance types support configurable bandwidth weightings. With these instance types, you can optimize an instance's bandwidth for either networking performance or Amazon EBS performance. The following table shows the default networking bandwidth performance for these instance types. For the supported configurable weightings, see [ Configurable bandwidth weighting preferences](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configure-bandwidth-weighting.html).
+R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, U8inh-48tb, X8g, X8aedz, X8i, X9g, X9gd instance types support configurable bandwidth weightings. With these instance types, you can optimize an instance's bandwidth for either networking performance or Amazon EBS performance. The following table shows the default networking bandwidth performance for these instance types. For the supported configurable weightings, see [ Configurable bandwidth weighting preferences](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configure-bandwidth-weighting.html).
 
 <table>
 <thead>
@@ -1165,6 +1189,26 @@ R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, U8inh-48tb, X8g, X8aedz, X8i ins
   <tr><td>x8i.96xlarge</td><td>100 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32 / 128</td><td>1</td><td>24</td><td>64</td><td>✓ Yes</td></tr>
   <tr><td>x8i.metal-48xl</td><td>75 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32 / 128</td><td>1</td><td>24</td><td>64</td><td>✓ Yes</td></tr>
   <tr><td>x8i.metal-96xl</td><td>100 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32 / 128</td><td>1</td><td>24</td><td>64</td><td>✓ Yes</td></tr>
+  <tr><td colspan="10"><b>X9g</b></td></tr>
+  <tr><td>x9g.medium <sup>1</sup></td><td>0.55 / 15.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>1 / 1</td><td>1</td><td>2</td><td>20</td><td>✓ Yes</td></tr>
+  <tr><td>x9g.large <sup>1</sup></td><td>1.0 / 15.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>2 / 2</td><td>1</td><td>3</td><td>20</td><td>✓ Yes</td></tr>
+  <tr><td>x9g.xlarge <sup>1</sup></td><td>2.1 / 15.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>4 / 4</td><td>1</td><td>4</td><td>30</td><td>✓ Yes</td></tr>
+  <tr><td>x9g.2xlarge <sup>1</sup></td><td>4.25 / 17.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>8 / 8</td><td>1</td><td>4</td><td>30</td><td>✓ Yes</td></tr>
+  <tr><td>x9g.4xlarge <sup>1</sup></td><td>8.5 / 17.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>8 / 16</td><td>1</td><td>8</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td>x9g.12xlarge</td><td>25 Gigabit</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td><td>16 / 64</td><td>1</td><td>12</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td>x9g.24xlarge</td><td>50 Gigabit</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td><td>16 / 128</td><td>1</td><td>24</td><td>64</td><td>✓ Yes</td></tr>
+  <tr><td>x9g.48xlarge</td><td>100 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32 / 128</td><td>1</td><td>24</td><td>64</td><td>✓ Yes</td></tr>
+  <tr><td>x9g.metal-48xl</td><td>100 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32 / 128</td><td>1</td><td>24</td><td>64</td><td>✓ Yes</td></tr>
+  <tr><td colspan="10"><b>X9gd</b></td></tr>
+  <tr><td>x9gd.medium <sup>1</sup></td><td>0.55 / 15.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>1 / 1</td><td>1</td><td>2</td><td>20</td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.large <sup>1</sup></td><td>1.0 / 15.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>2 / 2</td><td>1</td><td>3</td><td>20</td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.xlarge <sup>1</sup></td><td>2.1 / 15.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>4 / 4</td><td>1</td><td>4</td><td>30</td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.2xlarge <sup>1</sup></td><td>4.25 / 17.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>8 / 8</td><td>1</td><td>4</td><td>30</td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.4xlarge <sup>1</sup></td><td>8.5 / 17.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>8 / 16</td><td>1</td><td>8</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.12xlarge</td><td>25 Gigabit</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td><td>16 / 64</td><td>1</td><td>12</td><td>50</td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.24xlarge</td><td>50 Gigabit</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td><td>16 / 128</td><td>1</td><td>24</td><td>64</td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.48xlarge</td><td>100 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32 / 128</td><td>1</td><td>24</td><td>64</td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.metal-48xl</td><td>100 Gigabit</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>32 / 128</td><td>1</td><td>24</td><td>64</td><td>✓ Yes</td></tr>
   <tr><td colspan="10"><b>z1d</b></td></tr>
   <tr><td>z1d.large <sup>1</sup> <sup>2</sup></td><td>0.75 / 10.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>8</td><td>1</td><td>3</td><td>10</td><td>✓ Yes</td></tr>
   <tr><td>z1d.xlarge <sup>1</sup> <sup>2</sup></td><td>1.25 / 10.0</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td><td>8</td><td>1</td><td>4</td><td>15</td><td>✓ Yes</td></tr>
@@ -1194,7 +1238,7 @@ An instance's EBS performance is bounded by the instance's performance limits, o
 We recommend that you choose an EBS–optimized instance type that provides more dedicated Amazon EBS throughput than your application needs; otherwise, the connection between Amazon EBS and Amazon EC2 can become a performance bottleneck.
 
 **Note**
-R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, U8inh-48tb, X8g, X8aedz, X8i virtualized instance types support configurable bandwidth weightings. With these instance types, you can optimize an instance's bandwidth for either networking performance or Amazon EBS performance. The following table shows the default networking bandwidth performance for these instance types. Bare metal instance types are not supported. For the supported configurable weightings, see [ Configurable bandwidth weighting preferences](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configure-bandwidth-weighting.html).
+R8a, R8g, R8gd, R8i, R8id, R8i-flex, R9g, R9gd, U8inh-48tb, X8g, X8aedz, X8i, X9g, X9gd virtualized instance types support configurable bandwidth weightings. With these instance types, you can optimize an instance's bandwidth for either networking performance or Amazon EBS performance. The following table shows the default networking bandwidth performance for these instance types. Bare metal instance types are not supported. For the supported configurable weightings, see [ Configurable bandwidth weighting preferences](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/configure-bandwidth-weighting.html).
 For maximum IOPS performance with U7i instances, we recommend that you use io2 BlockExpress volumes.
 
 <table>
@@ -1695,6 +1739,26 @@ For maximum IOPS performance with U7i instances, we recommend that you use io2 B
   <tr><td>x8i.96xlarge</td><td>80000.00</td><td>10000.00</td><td>480000.00</td><td>✓ Yes</td><td>✗ No</td><td>128 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
   <tr><td>x8i.metal-48xl</td><td>60000.00</td><td>7500.00</td><td>240000.00</td><td>✓ Yes</td><td>✗ No</td><td>64 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
   <tr><td>x8i.metal-96xl</td><td>80000.00</td><td>10000.00</td><td>480000.00</td><td>✓ Yes</td><td>✗ No</td><td>79 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td colspan="7"><b>X9g</b></td></tr>
+  <tr><td>x9g.medium <sup>1</sup></td><td>380.00 / 12000.00</td><td>47.50 / 1500.00</td><td>2500.00 / 48000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9g.large <sup>1</sup></td><td>760.00 / 12000.00</td><td>95.00 / 1500.00</td><td>3600.00 / 48000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9g.xlarge <sup>1</sup></td><td>1500.00 / 12000.00</td><td>187.50 / 1500.00</td><td>6000.00 / 48000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9g.2xlarge <sup>1</sup></td><td>3000.00 / 12000.00</td><td>375.00 / 1500.00</td><td>12000.00 / 48000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9g.4xlarge <sup>1</sup></td><td>6000.00 / 12000.00</td><td>750.00 / 1500.00</td><td>24000.00 / 48000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9g.12xlarge</td><td>18000.00</td><td>2250.00</td><td>72000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9g.24xlarge</td><td>36000.00</td><td>4500.00</td><td>144000.00</td><td>✓ Yes</td><td>✗ No</td><td>64 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9g.48xlarge</td><td>72000.00</td><td>9000.00</td><td>288000.00</td><td>✓ Yes</td><td>✗ No</td><td>128 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9g.metal-48xl</td><td>72000.00</td><td>9000.00</td><td>288000.00</td><td>✓ Yes</td><td>✗ No</td><td>79 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td colspan="7"><b>X9gd</b></td></tr>
+  <tr><td>x9gd.medium <sup>1</sup></td><td>380.00 / 12000.00</td><td>47.50 / 1500.00</td><td>2500.00 / 48000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9gd.large <sup>1</sup></td><td>760.00 / 12000.00</td><td>95.00 / 1500.00</td><td>3600.00 / 48000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9gd.xlarge <sup>1</sup></td><td>1500.00 / 12000.00</td><td>187.50 / 1500.00</td><td>6000.00 / 48000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9gd.2xlarge <sup>1</sup></td><td>3000.00 / 12000.00</td><td>375.00 / 1500.00</td><td>12000.00 / 48000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9gd.4xlarge <sup>1</sup></td><td>6000.00 / 12000.00</td><td>750.00 / 1500.00</td><td>24000.00 / 48000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9gd.12xlarge</td><td>18000.00</td><td>2250.00</td><td>72000.00</td><td>✓ Yes</td><td>✗ No</td><td>32 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9gd.24xlarge</td><td>36000.00</td><td>4500.00</td><td>144000.00</td><td>✓ Yes</td><td>✗ No</td><td>64 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9gd.48xlarge</td><td>72000.00</td><td>9000.00</td><td>288000.00</td><td>✓ Yes</td><td>✗ No</td><td>128 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
+  <tr><td>x9gd.metal-48xl</td><td>72000.00</td><td>9000.00</td><td>288000.00</td><td>✓ Yes</td><td>✗ No</td><td>79 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#dedicated-limit">Dedicated limit</a>)</td></tr>
   <tr><td colspan="7"><b>z1d</b></td></tr>
   <tr><td>z1d.large <sup>1</sup></td><td>800.00 / 3170.00</td><td>100.00 / 396.25</td><td>3333.00 / 13333.00</td><td>✓ Yes</td><td>✗ No</td><td>Up to 26 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#shared-limit">Shared limit</a>)</td></tr>
   <tr><td>z1d.xlarge <sup>1</sup></td><td>1580.00 / 3170.00</td><td>197.50 / 396.25</td><td>6667.00 / 13333.00</td><td>✓ Yes</td><td>✗ No</td><td>Up to 26 (<a href="https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/volume_limits.html#shared-limit">Shared limit</a>)</td></tr>
@@ -1900,6 +1964,16 @@ The following table shows the instance store volume configuration for supported 
   <tr><td>x8aedz.24xlarge</td><td>2 x 3800 GB</td><td>NVMe SSD</td><td>2,146,664 / 1,073,336</td><td> </td><td>✓ Yes</td></tr>
   <tr><td>x8aedz.metal-12xl</td><td>1 x 3800 GB</td><td>NVMe SSD</td><td>1,073,332 / 536,668</td><td> </td><td>✓ Yes</td></tr>
   <tr><td>x8aedz.metal-24xl</td><td>2 x 3800 GB</td><td>NVMe SSD</td><td>2,146,664 / 1,073,336</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td colspan="6"><b>X9gd</b></td></tr>
+  <tr><td>x9gd.medium</td><td>1 x 59 GB</td><td>NVMe SSD</td><td>21,802 / 10,901</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.large</td><td>1 x 118 GB</td><td>NVMe SSD</td><td>43,604 / 21,802</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.xlarge</td><td>1 x 237 GB</td><td>NVMe SSD</td><td>87,207 / 43,604</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.2xlarge</td><td>1 x 474 GB</td><td>NVMe SSD</td><td>174,417 / 87,209</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.4xlarge</td><td>1 x 950 GB</td><td>NVMe SSD</td><td>348,832 / 174,417</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.12xlarge</td><td>3 x 950 GB</td><td>NVMe SSD</td><td>1,046,496 / 523,251</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.24xlarge</td><td>3 x 1900 GB</td><td>NVMe SSD</td><td>2,092,995 / 1,046,502</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.48xlarge</td><td>3 x 3800 GB</td><td>NVMe SSD</td><td>4,185,993 / 2,093,004</td><td> </td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.metal-48xl</td><td>3 x 3800 GB</td><td>NVMe SSD</td><td>4,185,993 / 2,093,004</td><td> </td><td>✓ Yes</td></tr>
   <tr><td colspan="6"><b>z1d</b></td></tr>
   <tr><td>z1d.large</td><td>1 x 75 GB</td><td>NVMe SSD</td><td>30,000 / 15,000</td><td> </td><td>✓ Yes</td></tr>
   <tr><td>z1d.xlarge</td><td>1 x 150 GB</td><td>NVMe SSD</td><td>59,000 / 29,000</td><td> </td><td>✓ Yes</td></tr>
@@ -2416,6 +2490,26 @@ The following table shows the instance store volume configuration for supported 
   <tr><td>x8i.96xlarge</td><td>✓ Yes</td><td>Instance store not supported</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
   <tr><td>x8i.metal-48xl</td><td>✓ Yes</td><td>Instance store not supported</td><td>✓ Yes</td><td>✗ No</td><td>✗ No</td><td>✗ No</td></tr>
   <tr><td>x8i.metal-96xl</td><td>✓ Yes</td><td>Instance store not supported</td><td>✓ Yes</td><td>✗ No</td><td>✗ No</td><td>✗ No</td></tr>
+  <tr><td colspan="7"><b>X9g</b></td></tr>
+  <tr><td>x9g.medium</td><td>✓ Yes</td><td>Instance store not supported</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td></tr>
+  <tr><td>x9g.large</td><td>✓ Yes</td><td>Instance store not supported</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>x9g.xlarge</td><td>✓ Yes</td><td>Instance store not supported</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>x9g.2xlarge</td><td>✓ Yes</td><td>Instance store not supported</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>x9g.4xlarge</td><td>✓ Yes</td><td>Instance store not supported</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>x9g.12xlarge</td><td>✓ Yes</td><td>Instance store not supported</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>x9g.24xlarge</td><td>✓ Yes</td><td>Instance store not supported</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>x9g.48xlarge</td><td>✓ Yes</td><td>Instance store not supported</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>x9g.metal-48xl</td><td>✓ Yes</td><td>Instance store not supported</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td></tr>
+  <tr><td colspan="7"><b>X9gd</b></td></tr>
+  <tr><td>x9gd.medium</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td></tr>
+  <tr><td>x9gd.large</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.2xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.4xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.12xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.24xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.48xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>
+  <tr><td>x9gd.metal-48xl</td><td>✓ Yes</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td></tr>
   <tr><td colspan="7"><b>z1d</b></td></tr>
   <tr><td>z1d.large</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✗ No</td><td>✓ Yes</td><td>✗ No</td></tr>
   <tr><td>z1d.xlarge</td><td>✓ Yes</td><td>✓ Yes</td><td>✗ No</td><td>✗ No</td><td>✓ Yes</td><td>✓ Yes</td></tr>

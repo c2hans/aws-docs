@@ -22,6 +22,21 @@ The source details for a registry record that was auto-detected from an Amazon B
 Type: [AgentCoreRuntimeSourceDetails](API_AgentCoreRuntimeSourceDetails.md) object
 Required: No
 
+ ** devopsAgentAgentSpace **   <a name="agentregistrycontrol-Type-SourceDetails-devopsAgentAgentSpace"></a>
+The source details for a registry record that was auto-detected from an AWS DevOps Agent agent space. Populated when the source type is `AWS::DevOpsAgent::AgentSpace`.
+Type: [DevOpsAgentAgentSpaceSourceDetails](API_DevOpsAgentAgentSpaceSourceDetails.md) object
+Required: No
+
+ ** eksDeployment **   <a name="agentregistrycontrol-Type-SourceDetails-eksDeployment"></a>
+The source details for a registry record that was auto-detected from an Amazon Elastic Kubernetes Service (Amazon EKS) Deployment. Populated when the source type is `AWS::EKS::Deployment`.
+Type: [EksDeploymentSourceDetails](API_EksDeploymentSourceDetails.md) object
+Required: No
+
+ ** quickAgent **   <a name="agentregistrycontrol-Type-SourceDetails-quickAgent"></a>
+The source details for a registry record that was auto-detected from an Amazon Quick agent. Populated when the source type is `AWS::QuickSight::Agent`.
+Type: [QuickAgentSourceDetails](API_QuickAgentSourceDetails.md) object
+Required: No
+
 ## See Also
 <a name="API_SourceDetails_SeeAlso"></a>
 

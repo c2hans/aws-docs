@@ -214,7 +214,7 @@ For more information, see [Amazon EBS volume types](https://docs.aws.amazon.com/
 Default: `gp2`
 *Required*: No
 *Type*: String
-*Allowed values*: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3`
+*Allowed values*: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3 | gp3a | io2a`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 ## Return values

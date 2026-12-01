@@ -77,5 +77,5 @@ The amount of time to enable fast snapshot restore. The maximum is 100 years. Th
 The unit of time for enabling fast snapshot restore.
 *Required*: No
 *Type*: String
-*Allowed values*: `HOURS | DAYS | WEEKS | MONTHS | YEARS`
+*Allowed values*: `DAYS | WEEKS | MONTHS | YEARS`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

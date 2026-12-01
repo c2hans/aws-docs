@@ -184,6 +184,16 @@ Content-type: application/json
          "sourceType": "string"
       }
    ],
+   "publisherAssociation": {
+      "publicIdentifier": "string",
+      "publisherArn": "string",
+      "status": "string",
+      "statusReason": "string"
+   },
+   "quarantinedAt": "string",
+   "quarantinedBy": "string",
+   "quarantineReason": "string",
+   "quarantineStatus": "string",
    "recordArn": "string",
    "recordId": "string",
    "recordType": "string",
@@ -254,6 +264,30 @@ Pattern: `[a-zA-Z0-9][a-zA-Z0-9_\-\.\/]*`
 The provenance lineage entries for the registry record. Populated for records created by auto-detection; each entry identifies the upstream source that the record was detected from.
 Type: Array of [Provenance](API_Provenance.md) objects
 Array Members: Minimum number of 0 items. Maximum number of 1 item.
+
+ ** [publisherAssociation](#API_GetRegistryRecord_ResponseSyntax) **   <a name="agentregistrycontrol-GetRegistryRecord-response-publisherAssociation"></a>
+The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.
+Type: [RegistryRecordPublisherAssociation](API_RegistryRecordPublisherAssociation.md) object
+
+ ** [quarantinedAt](#API_GetRegistryRecord_ResponseSyntax) **   <a name="agentregistrycontrol-GetRegistryRecord-response-quarantinedAt"></a>
+The timestamp when the workload was quarantined.
+Type: Timestamp
+
+ ** [quarantinedBy](#API_GetRegistryRecord_ResponseSyntax) **   <a name="agentregistrycontrol-GetRegistryRecord-response-quarantinedBy"></a>
+The AWS account ID that quarantined the workload.
+Type: String
+Length Constraints: Fixed length of 12.
+Pattern: `[0-9]{12}`
+
+ ** [quarantineReason](#API_GetRegistryRecord_ResponseSyntax) **   <a name="agentregistrycontrol-GetRegistryRecord-response-quarantineReason"></a>
+The reason that the account in `quarantinedBy` gave for the quarantine.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 255.
+
+ ** [quarantineStatus](#API_GetRegistryRecord_ResponseSyntax) **   <a name="agentregistrycontrol-GetRegistryRecord-response-quarantineStatus"></a>
+The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+Type: String
+Valid Values: `QUARANTINING | QUARANTINED | UNQUARANTINING`
 
  ** [recordArn](#API_GetRegistryRecord_ResponseSyntax) **   <a name="agentregistrycontrol-GetRegistryRecord-response-recordArn"></a>
 The Amazon Resource Name (ARN) of the registry record.

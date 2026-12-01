@@ -79,7 +79,7 @@ The expires At.
 Type: Timestamp
 
  ** [state](#API_StartIntegrationAuthorization_ResponseSyntax) **   <a name="continuum-StartIntegrationAuthorization-response-state"></a>
-The state.
+An opaque OAuth `state` value that binds the authorization callback to the request that started it.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
 
@@ -89,23 +89,35 @@ Length Constraints: Minimum length of 1. Maximum length of 1024.
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** AccessDeniedException **
-The request is not authorized. Verify that your credentials and request signature are valid and that you have permission to perform this action.
+You don't have permission to perform this action. Verify that your IAM policy includes the required permissions.
+ ** message **
+Error description.
 HTTP Status Code: 403
 
  ** ConflictException **
-The request could not be completed due to a conflict with the current state of the resource.
+The request conflicts with the current state of the resource. Check the state of the resource and try again.
+ ** message **
+Error description.
 HTTP Status Code: 409
 
  ** InternalServerException **
-The request couldn't be processed because of an internal server issue. Try again later. If the problem persists, contact AWS Support.
+An unexpected error occurred on the server. Try the request again.
+ ** message **
+Error description.
 HTTP Status Code: 500
 
  ** ThrottlingException **
 The request was denied due to request throttling.
+ ** message **
+Description of the throttling error.
 HTTP Status Code: 429
 
  ** ValidationException **
-The request failed to satisfy the constraints specified by AWS Continuum. Correct the fields identified in the error and retry the request.
+The request isn't valid. Check the request parameters and try again.
+ ** fieldList **
+The fields that failed validation, if the failure is about specific fields.
+ ** message **
+Error description.
 HTTP Status Code: 400
 
 ## See Also

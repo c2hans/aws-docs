@@ -17,9 +17,19 @@ The Coinbase CDP token response.
 Type: [CoinbaseCdpTokenResponseOutput](API_CoinbaseCdpTokenResponseOutput.md) object
 Required: No
 
+ ** payPalTokenResponse **   <a name="BedrockAgentCore-Type-PaymentTokenResponseOutput-payPalTokenResponse"></a>
+The PayPal token response, containing a short-lived OAuth 2.0 access token and its PayPal environment.
+Type: [PayPalTokenResponseOutput](API_PayPalTokenResponseOutput.md) object
+Required: No
+
  ** stripePrivyTokenResponse **   <a name="BedrockAgentCore-Type-PaymentTokenResponseOutput-stripePrivyTokenResponse"></a>
 The Stripe Privy token response.
 Type: [StripePrivyTokenResponseOutput](API_StripePrivyTokenResponseOutput.md) object
+Required: No
+
+ ** stripeTokenResponse **   <a name="BedrockAgentCore-Type-PaymentTokenResponseOutput-stripeTokenResponse"></a>
+The Stripe token response, containing the Stripe restricted key.
+Type: [StripeTokenResponseOutput](API_StripeTokenResponseOutput.md) object
 Required: No
 
 ## See Also

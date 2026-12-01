@@ -4,9 +4,9 @@ source_url: https://docs.aws.amazon.com/agent-registry-control/latest/APIReferen
 
 # CreatePublisher
 
-Creates a publisher for a domain that you control. A publisher lets you assign public identifiers under your domain to registry records. The publisher starts in `ACTION_REQUIRED`, and the response includes a `domainChallenge`. To verify that you control the domain, create a Domain Name System (DNS) TXT record with the challenge's `recordName` and `recordValue`. When the registry finds the record, the publisher becomes `ACTIVE` and you can associate registry records with it by calling `AssociatePublisher`.
+Creates a publisher for a domain that you control. With a publisher, you can assign public identifiers under your domain to registry records. The publisher starts in `ACTION_REQUIRED` and becomes `ACTIVE` after you complete the `domainChallenge` in the response.
 
-Your account can have one publisher for each domain. Creating a second publisher for the same domain fails with `ConflictException`, unless the request repeats the original `clientToken`, which returns the existing publisher. The request also fails with `ConflictException` if another account has already verified the domain. If your account has reached its publisher quota, the request fails with `ServiceQuotaExceededException`. Delete an unused publisher or request a quota increase.
+Your account can have one publisher for each domain. Creating a second publisher for the same domain fails with `ConflictException`, unless the request repeats the original `clientToken`, which returns the existing publisher. The request also fails with `ConflictException` if another account has already verified the domain. If your account has reached its publisher quota, the request fails with `ServiceQuotaExceededException`. You can delete an unused publisher or request a quota increase.
 
 ## Request Syntax
 <a name="API_CreatePublisher_RequestSyntax"></a>
@@ -35,7 +35,7 @@ The request does not use any URI parameters.
 The request accepts the following data in JSON format.
 
  ** [clientToken](#API_CreatePublisher_RequestSyntax) **   <a name="agentregistrycontrol-CreatePublisher-request-clientToken"></a>
-A unique, case-sensitive identifier that you provide to ensure the idempotency of the request. If you retry a request with the same client token, the operation returns the original publisher instead of creating another one.
+A unique, case-sensitive identifier that you provide to ensure that the operation completes no more than one time. If you retry a request with the same client token, the service returns the existing publisher instead of creating a new one.
 Type: String
 Length Constraints: Minimum length of 33. Maximum length of 256.
 Pattern: `[a-zA-Z0-9](-*[a-zA-Z0-9]){0,256}`
@@ -94,7 +94,7 @@ The date and time that the publisher was created.
 Type: Timestamp
 
  ** [domainChallenge](#API_CreatePublisher_ResponseSyntax) **   <a name="agentregistrycontrol-CreatePublisher-response-domainChallenge"></a>
-The DNS TXT record to create to verify that you control the publisher's domain.
+The Domain Name System (DNS) TXT record to create to prove that you control the publisher's domain. While the publisher is `ACTION_REQUIRED`, create a TXT record with this `recordName` and `recordValue`. After the registry finds the record, the publisher becomes `ACTIVE`. You can then associate registry records with it by calling `AssociatePublisher`.
 Type: [DomainChallenge](API_DomainChallenge.md) object
 
  ** [identifierType](#API_CreatePublisher_ResponseSyntax) **   <a name="agentregistrycontrol-CreatePublisher-response-identifierType"></a>

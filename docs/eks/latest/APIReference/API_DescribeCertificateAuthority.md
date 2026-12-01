@@ -75,7 +75,7 @@ Type: [CertificateAuthority](API_CertificateAuthority.md) object
 ## Errors
 <a name="API_DescribeCertificateAuthority_Errors"></a>
 
-For information about the errors that are common to all actions, see [Common Errors](CommonErrors.md).
+For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** ResourceNotFoundException **
 The specified resource could not be found. You can view your available clusters with `ListClusters`. You can view your available managed node groups with `ListNodegroups`. Amazon EKS clusters and node groups are AWS Region specific.

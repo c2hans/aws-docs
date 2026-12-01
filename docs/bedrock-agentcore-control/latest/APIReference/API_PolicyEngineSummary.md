@@ -24,7 +24,7 @@ Required: Yes
  ** policyEngineArn **   <a name="bedrockagentcorecontrol-Type-PolicyEngineSummary-policyEngineArn"></a>
 The Amazon Resource Name (ARN) of the policy engine.
 Type: String
-Length Constraints: Minimum length of 76. Maximum length of 136.
+Length Constraints: Minimum length of 75. Maximum length of 135.
 Pattern: `arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}`
 Required: Yes
 

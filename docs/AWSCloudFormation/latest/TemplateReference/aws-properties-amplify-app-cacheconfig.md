@@ -6,9 +6,9 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::Amplify::App CacheConfig
 
-Describes the cache configuration for an Amplify app.
+Describes the cache configuration for an Amplify Hosting app.
 
-For more information about how Amplify applies an optimal cache configuration for your app based on the type of content that is being served, see [Managing cache configuration](https://docs.aws.amazon.com/amplify/latest/userguide/managing-cache-configuration) in the * Amplify User guide*.
+For more information about how Amplify Hosting applies an optimal cache configuration for your app based on the type of content that is being served, see [Managing cache configuration](https://docs.aws.amazon.com/amplify/hosting/userguide/caching.html) in the * Amplify Hosting User Guide*.
 
 ## Syntax
 <a name="aws-properties-amplify-app-cacheconfig-syntax"></a>
@@ -35,7 +35,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-amplify-app-cacheconfig-properties"></a>
 
 `Type`  <a name="cfn-amplify-app-cacheconfig-type"></a>
-The type of cache configuration to use for an Amplify app.
+The type of cache configuration to use for an Amplify Hosting app.
 The `AMPLIFY_MANAGED` cache configuration automatically applies an optimized cache configuration for your app based on its platform, routing rules, and rewrite rules.
 The `AMPLIFY_MANAGED_NO_COOKIES` cache configuration type is the same as `AMPLIFY_MANAGED`, except that it excludes all cookies from the cache key. This is the default setting.
 *Required*: No

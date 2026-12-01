@@ -50,7 +50,7 @@ Pattern: `[a-zA-Z0-9_-]+`
 Required: No
 
  ** rule **
-The rule that defines how the alert is evaluated. Omit to leave unchanged. Each sub-block is replaced whole when present: `query`, `condition`, `evaluation` and `noData` are applied only when supplied, and within a supplied block an omitted optional member is cleared to unset (null/absent) rather than preserved from the stored alert or defaulted. See `AlertCondition` and `AlertEvaluation`.
+The rule that defines how the alert is evaluated. Omit to leave unchanged. For a telemetryRule, each of `query`, `condition`, `evaluation` and `noData` is replaced whole when present. For an sloRule, each of `sloId`, `condition`, `evaluation` and `noData` is applied only when supplied; omitted members keep their stored value, and a supplied block is replaced whole. Within any supplied block, an omitted optional member is cleared to unset (null/absent), not preserved from the stored alert or defaulted. The rule kind cannot change: supplying a sloRule for a telemetry alert, or a telemetryRule for an SLO alert, is a validation error.
 Type: [Rule](API_Rule.md) object
  **Note: **This object is a Union. Only one member of this object can be specified or returned.
 Required: No
@@ -68,6 +68,8 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** AccessDeniedException **
 The caller is not authorized to perform this action.
+ ** errorCode **
+The error code associated with the access denial. Not always present.
 HTTP Status Code: 403
 
  ** ConflictException **

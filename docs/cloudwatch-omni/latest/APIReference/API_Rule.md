@@ -4,15 +4,20 @@ source_url: https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/API_
 
 # Rule
 
-Top-level rule definition.
+Top-level rule definition. Exactly one member is set.
 
- `telemetryRule` members are optional at the Smithy level to support PATCH semantics on UpdateAlert (send only the sub-blocks you want to change). On CreateAlert, presence is enforced by the service-side validator.
+Rule members are optional at the Smithy level to support PATCH semantics on UpdateAlert. Both rule kinds apply only the sub-blocks supplied; a present block replaces that block whole. CreateAlert requires a complete rule through service-side validation.
 
 ## Contents
 <a name="API_Rule_Contents"></a>
 
 **Important**
 This data type is a UNION, so only one of the following members can be specified when used or returned.
+
+ ** sloRule **   <a name="cloudwatchomni-Type-Rule-sloRule"></a>
+An alert on the burn rate or the error budget of a service level objective (SLO) in the same space. On UpdateAlert, omitted members stay unchanged and a supplied block replaces that block whole. An alert cannot switch between telemetryRule and sloRule.
+Type: [SloRule](API_SloRule.md) object
+Required: No
 
  ** telemetryRule **   <a name="cloudwatchomni-Type-Rule-telemetryRule"></a>
 The telemetry-based rule definition.

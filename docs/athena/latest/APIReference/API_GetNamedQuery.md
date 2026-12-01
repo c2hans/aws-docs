@@ -35,6 +35,13 @@ Required: Yes
 ```
 {
    "NamedQuery": {
+      "CompatibilityResult": {
+         "Confidence": "string",
+         "Id": "string",
+         "ResultSummary": "string",
+         "Status": "string",
+         "TargetQuery": "string"
+      },
       "Database": "string",
       "Description": "string",
       "Name": "string",

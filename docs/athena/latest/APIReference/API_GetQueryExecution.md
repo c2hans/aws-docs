@@ -35,6 +35,40 @@ Required: Yes
 ```
 {
    "QueryExecution": {
+      "CompatibilityContext": {
+         "Id": "string",
+         "SourceQueryExecutionId": "string",
+         "SourceWorkGroup": "string"
+      },
+      "CompatibilityResult": {
+         "Confidence": "string",
+         "Id": "string",
+         "ResultSummary": "string",
+         "SourceQueryExecutionId": "string",
+         "Status": "string",
+         "TargetQuery": "string",
+         "TargetQueryExecutionAttempts": [ "string" ],
+         "TargetQueryExecutionId": "string"
+      },
+      "EngineConfiguration": {
+         "AdditionalConfigs": {
+            "string" : "string"
+         },
+         "Classifications": [
+            {
+               "Name": "string",
+               "Properties": {
+                  "string" : "string"
+               }
+            }
+         ],
+         "CoordinatorDpuSize": number,
+         "DefaultExecutorDpuSize": number,
+         "MaxConcurrentDpus": number,
+         "SparkProperties": {
+            "string" : "string"
+         }
+      },
       "EngineVersion": {
          "EffectiveEngineVersion": "string",
          "SelectedEngineVersion": "string"
@@ -78,6 +112,7 @@ Required: Yes
       "Statistics": {
          "DataManifestLocation": "string",
          "DataScannedInBytes": number,
+         "DpuConsumedInMillis": number,
          "DpuCount": number,
          "EngineExecutionTimeInMillis": number,
          "QueryPlanningTimeInMillis": number,

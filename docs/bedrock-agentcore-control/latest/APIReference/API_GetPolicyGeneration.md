@@ -86,7 +86,7 @@ Pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}`
  ** [policyGenerationArn](#API_GetPolicyGeneration_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetPolicyGeneration-response-policyGenerationArn"></a>
 The Amazon Resource Name (ARN) of the policy generation. This globally unique identifier can be used for tracking, auditing, and cross-service references.
 Type: String
-Length Constraints: Minimum length of 103. Maximum length of 210.
+Length Constraints: Minimum length of 106. Maximum length of 213.
 Pattern: `arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}/policy-generation/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}`
 
  ** [policyGenerationId](#API_GetPolicyGeneration_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetPolicyGeneration-response-policyGenerationId"></a>

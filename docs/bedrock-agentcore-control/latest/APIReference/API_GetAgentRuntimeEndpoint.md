@@ -50,6 +50,7 @@ Content-type: application/json
    "lastUpdatedAt": "string",
    "liveVersion": "string",
    "name": "string",
+   "quarantineStatus": "string",
    "status": "string",
    "targetVersion": "string"
 }
@@ -104,6 +105,11 @@ Pattern: `([1-9][0-9]{0,4})`
 The name of the AgentCore Runtime endpoint.
 Type: String
 Pattern: `[a-zA-Z][a-zA-Z0-9_]{0,47}`
+
+ ** [quarantineStatus](#API_GetAgentRuntimeEndpoint_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetAgentRuntimeEndpoint-response-quarantineStatus"></a>
+The quarantine status of the AgentCore Runtime endpoint. This field is present only when the endpoint is quarantined or its quarantine is being applied. Use GetAgentRuntime for the runtime's quarantine status.
+Type: String
+Valid Values: `QUARANTINING | QUARANTINED | UNQUARANTINING`
 
  ** [status](#API_GetAgentRuntimeEndpoint_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetAgentRuntimeEndpoint-response-status"></a>
 The current status of the AgentCore Runtime endpoint.

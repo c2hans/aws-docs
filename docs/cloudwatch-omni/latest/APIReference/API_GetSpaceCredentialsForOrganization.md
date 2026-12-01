@@ -17,9 +17,9 @@ Type: [SpaceCredentialRequestContext](API_SpaceCredentialRequestContext.md) obje
 Required: Yes
 
  ** credentialType **
-Selects which member-account credential to return. Set this to SPACE\_OPERATION.
+Selects which member-account credential to return.
 Type: String
-Valid Values: `SPACE_OPERATION`
+Valid Values: `SPACE_OPERATION | PROVISIONING`
 Required: Yes
 
 ## Response Elements
@@ -38,6 +38,8 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** AccessDeniedException **
 The caller is not authorized to perform this action.
+ ** errorCode **
+The error code associated with the access denial. Not always present.
 HTTP Status Code: 403
 
  ** InternalServerException **

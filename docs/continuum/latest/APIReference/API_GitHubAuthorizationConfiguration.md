@@ -10,13 +10,13 @@ Write-only OAuth credentials used to authorize a GitHub.com integration. Not sto
 <a name="API_GitHubAuthorizationConfiguration_Contents"></a>
 
  ** authorizationCode **   <a name="continuum-Type-GitHubAuthorizationConfiguration-authorizationCode"></a>
-The authorization Code.
+An OAuth authorization code returned by the provider after the user authorizes.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 512.
 Required: Yes
 
  ** state **   <a name="continuum-Type-GitHubAuthorizationConfiguration-state"></a>
-The state.
+An opaque OAuth `state` value that binds the authorization callback to the request that started it.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
 Required: Yes
@@ -25,7 +25,7 @@ Required: Yes
 The redirect Url.
 Type: String
 Length Constraints: Minimum length of 9. Maximum length of 2083.
-Pattern: `https://.*`
+Pattern: `https://(.*)`
 Required: No
 
 ## See Also

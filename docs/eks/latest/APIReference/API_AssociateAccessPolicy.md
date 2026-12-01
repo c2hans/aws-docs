@@ -94,7 +94,7 @@ Type: String
 ## Errors
 <a name="API_AssociateAccessPolicy_Errors"></a>
 
-For information about the errors that are common to all actions, see [Common Errors](CommonErrors.md).
+For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** InvalidParameterException **
 The specified parameter is invalid. Review the available parameters for the API request.

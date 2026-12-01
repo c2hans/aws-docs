@@ -17,7 +17,7 @@ Required: Yes
  ** integrationType **   <a name="cloudwatchomni-Type-Integration-integrationType"></a>
 The type of external system that an integration connects to, such as a source of configuration data, a messaging destination, or a model provider.
 Type: String
-Valid Values: `AWS_CONFIG_SLREC | SLACK | EXTERNAL_AGENT | AWS_INTEGRATION`
+Valid Values: `AWS_CONFIG_SLREC | AWS_CONFIG_AZURE_SLREC | GITHUB | SLACK | EXTERNAL_AGENT | AWS_INTEGRATION | PAGERDUTY | GITHUB_ENTERPRISE`
 Required: Yes
 
  ** name **   <a name="cloudwatchomni-Type-Integration-name"></a>

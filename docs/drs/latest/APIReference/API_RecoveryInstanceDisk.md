@@ -18,7 +18,7 @@ Required: No
  ** ebsVolumeID **   <a name="drs-Type-RecoveryInstanceDisk-ebsVolumeID"></a>
 The EBS Volume ID of this disk.
 Type: String
-Length Constraints: Minimum length of 10. Maximum length of 19.
+Length Constraints: Minimum length of 12. Maximum length of 21.
 Pattern: `vol-([0-9a-fA-F]{8}|[0-9a-fA-F]{17})`
 Required: No
 

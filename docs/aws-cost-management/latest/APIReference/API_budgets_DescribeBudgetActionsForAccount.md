@@ -13,6 +13,7 @@ source_url: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/
 {
    "AccountId": "{{string}}",
    "MaxResults": {{number}},
+   "Metrics": [ "{{string}}" ],
    "NextToken": "{{string}}"
 }
 ```
@@ -35,6 +36,13 @@ Required: Yes
  An integer that represents how many entries a paginated response contains. The maximum is 100.
 Type: Integer
 Valid Range: Minimum value of 1. Maximum value of 100.
+Required: No
+
+ ** [Metrics](#API_budgets_DescribeBudgetActionsForAccount_RequestSyntax) **   <a name="awscostmanagement-budgets_DescribeBudgetActionsForAccount-request-Metrics"></a>
+ The metrics to filter by. If you specify this parameter, the response includes only the actions for budgets that use one of the specified metrics.
+Type: Array of strings
+Array Members: Minimum number of 1 item. Maximum number of 10 items.
+Valid Values: `BlendedCost | UnblendedCost | AmortizedCost | NetUnblendedCost | NetAmortizedCost | UsageQuantity | NormalizedUsageAmount | Hours | PublicOnDemandCost | EstimatedContractedCost`
 Required: No
 
  ** [NextToken](#API_budgets_DescribeBudgetActionsForAccount_RequestSyntax) **   <a name="awscostmanagement-budgets_DescribeBudgetActionsForAccount-request-NextToken"></a>
@@ -60,6 +68,9 @@ Required: No
          "ApprovalModel": "string",
          "BudgetName": "string",
          "Definition": {
+            "BlockServiceActionDefinition": {
+               "Service": "string"
+            },
             "IamActionDefinition": {
                "Groups": [ "string" ],
                "PolicyArn": "string",

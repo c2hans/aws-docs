@@ -82,6 +82,8 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** AccessDeniedException **
 The caller is not authorized to perform this action.
+ ** errorCode **
+The error code associated with the access denial. Not always present.
 HTTP Status Code: 403
 
  ** InternalServerException **
@@ -187,6 +189,85 @@ The following example returns context graph nodes matching the filter and traver
       },
       "nodeType": "SERVICE",
       "signalTypes": [
+        "TRACES"
+      ],
+      "sources": [
+        "TELEMETRY"
+      ]
+    }
+  ]
+}
+```
+
+### Return metric aggregation metadata
+<a name="API_GetContextGraph_Example_2"></a>
+
+The following example returns aggregation metadata for a metric stream observed on a service over a one-hour window. The metric attributes identify its producing service and instrumentation scope; additional data point dimensions can identify multiple time series. The metric lists the operations it measures, and the node's operationDetails gives the dimension sets that select each one. Payloads are shown as JSON; on the wire they are CBOR-encoded.
+
+#### Sample Request
+<a name="API_GetContextGraph_Example_2_Request"></a>
+
+```
+{
+  "depth": 0,
+  "endTime": "2026-09-16T01:00:00Z",
+  "includeMetadata": true,
+  "maxResults": 1,
+  "nodeFilters": {
+    "nodeId": "svc:checkout-service"
+  },
+  "startTime": "2026-09-16T00:00:00Z"
+}
+```
+
+#### Sample Response
+<a name="API_GetContextGraph_Example_2_Response"></a>
+
+```
+{
+  "nodes": [
+    {
+      "firstObservedAt": "2026-09-16T00:03:00Z",
+      "lastObservedAt": "2026-09-16T00:58:00Z",
+      "metadata": {
+        "metrics": [
+          {
+            "aggregationTemporality": "cumulative",
+            "attributes": {
+              "@instrumentation.@name": "io.opentelemetry.tomcat-10.0",
+              "@resource.service.name": "checkout-service",
+              "@resource.service.namespace": "ecommerce"
+            },
+            "metricType": "histogram",
+            "name": "http.server.request.duration",
+            "operations": [
+              "POST /checkout"
+            ],
+            "semantics": {
+              "unit": "s"
+            }
+          }
+        ]
+      },
+      "name": "checkout-service",
+      "nodeId": "svc:checkout-service",
+      "nodeProperties": {
+        "cloudProvider": "aws",
+        "namespace": "ecommerce",
+        "region": "us-east-1",
+        "sourceAccountId": "123456789012"
+      },
+      "nodeType": "SERVICE",
+      "operationDetails": {
+        "POST /checkout": [
+          {
+            "http.request.method": "POST",
+            "http.route": "/checkout"
+          }
+        ]
+      },
+      "signalTypes": [
+        "METRICS",
         "TRACES"
       ],
       "sources": [

@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com//solutions/dynamic-image-transformation-
 title: 'Dynamic Image Transformation for Amazon CloudFront'
 canonical_url: https://docs.aws.amazon.com/solutions/dynamic-image-transformation-for-amazon-cloudfront/
 source: aws-documentation
-generated_on: 2026-11-27
+generated_on: 2026-12-01
 ---
 
 # Dynamic Image Transformation for Amazon CloudFront

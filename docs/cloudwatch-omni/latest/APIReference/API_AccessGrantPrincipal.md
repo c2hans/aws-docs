@@ -12,7 +12,7 @@ The principal receiving the grant. Specify principalId, principalAttributes, or 
  ** principalType **   <a name="cloudwatchomni-Type-AccessGrantPrincipal-principalType"></a>
 The type of principal receiving the grant.
 Type: String
-Valid Values: `IDC_USER | IDC_GROUP | IAM_USER | IAM_ROLE | IAM_ROOT | ACCESS_PROFILE | ALERT | AGENT`
+Valid Values: `IDC_USER | IDC_GROUP | IAM_USER | IAM_ROLE | IAM_ROOT | ACCESS_PROFILE | ALERT | AGENT | SLO`
 Required: Yes
 
  ** principalAttributes **   <a name="cloudwatchomni-Type-AccessGrantPrincipal-principalAttributes"></a>

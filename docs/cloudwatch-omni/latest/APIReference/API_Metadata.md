@@ -21,6 +21,12 @@ Type: Array of [MetricMetadata](API_MetricMetadata.md) objects
 Array Members: Minimum number of 0 items. Maximum number of 50 items.
 Required: No
 
+ ** profiles **   <a name="cloudwatchomni-Type-Metadata-profiles"></a>
+Profile query selectors. Attributes within one block are ANDed, and blocks are ORed. Present on nodes only. Label names and values match the Profile query API exactly. Returned when the request sets includeMetadata.
+Type: Array of [ProfileMetadata](API_ProfileMetadata.md) objects
+Array Members: Minimum number of 0 items. Maximum number of 10 items.
+Required: No
+
  ** semantics **   <a name="cloudwatchomni-Type-Metadata-semantics"></a>
 Semantic description of the node. Absent on an edge, because semantics describe a service rather than a relationship.
 Type: [NodeSemantics](API_NodeSemantics.md) object

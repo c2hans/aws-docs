@@ -42,7 +42,7 @@ Specifies a timeout period, in seconds, after which Amazon Data Lifecycle Manage
 If you are automating VSS Backups, omit this parameter.
 Default: 10
 Type: Integer
-Valid Range: Minimum value of 10. Maximum value of 120.
+Valid Range: Minimum value of 10. Maximum value of 300.
 Required: No
 
  ** MaximumRetryCount **   <a name="dlm-Type-Script-MaximumRetryCount"></a>

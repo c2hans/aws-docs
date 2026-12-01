@@ -8,6 +8,9 @@ source_url: https://docs.aws.amazon.com/redshift/latest/mgmt/query-editor-v2-con
 
 To connect to a database, choose the cluster or workgroup name in the tree-view panel. If prompted, enter the connection parameters.
 
+**Note**
+To query Amazon Redshift Serverless with express configuration, choose the **Redshift Serverless (SQL)** connection in the tree-view panel. For more information, see [Running queries](serverless-express-connecting.md).
+
 When you connect to a cluster or workgroup and its databases, you usually provide a **Database** name. You also provide parameters required for one of the following authentication methods:
 
 **IAM Identity Center**

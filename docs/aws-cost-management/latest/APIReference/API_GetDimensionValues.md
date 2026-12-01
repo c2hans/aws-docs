@@ -108,6 +108,9 @@ If you set the context to `COST_AND_USAGE`, you can use the following dimensions
 + REGION - The AWS Region.
 + RECORD\_TYPE - The different types of charges such as Reserved Instance (RI) fees, usage costs, tax refunds, and credits. Examples include `Usage`, `Credit`, `Tax`, `Recurring`, `Upfront`, and `Support`.
 + RESOURCE\_ID - The unique identifier of the resource. ResourceId is an opt-in feature that is available for the last 14 days, for the services that you opt in to in AWS Cost Management Console preferences.
++ IAM\_PRINCIPAL – The IAM principal that made your AI requests. Cost Explorer removes the session name from an assumed role, and keeps it for an IAM Identity Center session.
++ IDENTITY\_CENTER\_GROUP – The IAM Identity Center group ID on your AI usage. Your usage counts under every group that its IAM Identity Center user belongs to.
++ IDENTITY\_CENTER\_USER – The IAM Identity Center user ID on your AI usage.
 Dimension values are case-sensitive and must match exactly when you use them in a filter. Use `GetDimensionValues` to list the values that are available for your account.
 If you set the context to `RESERVATIONS`, you can use the following dimensions for searching:
 + AZ - The Availability Zone. An example is `us-east-1a`.
@@ -133,8 +136,9 @@ Required: No
  ** [Dimension](#API_GetDimensionValues_RequestSyntax) **   <a name="awscostmanagement-GetDimensionValues-request-Dimension"></a>
 The name of the dimension. Each `Dimension` is available for a different `Context`. For more information, see `Context`. `LINK_ACCOUNT_NAME` and `SERVICE_CODE` can only be used in [CostCategoryRule](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/AAPI_CostCategoryRule.html).
  `PRODUCT_ATTRIBUTE` returns the product attribute keys that are available for your costs of supported services, or the values of the key that you specify in `DimensionKey`. `PRODUCT_ATTRIBUTE` is supported only in the `COST_AND_USAGE` context.
+ `IAM_PRINCIPAL`, `IDENTITY_CENTER_GROUP`, and `IDENTITY_CENTER_USER` return values from your artificial intelligence (AI) usage only.
 Type: String
-Valid Values: `AZ | INSTANCE_TYPE | LINKED_ACCOUNT | PAYER_ACCOUNT | LINKED_ACCOUNT_NAME | OPERATION | PURCHASE_TYPE | REGION | SERVICE | SERVICE_CODE | USAGE_TYPE | USAGE_TYPE_GROUP | RECORD_TYPE | OPERATING_SYSTEM | TENANCY | SCOPE | PLATFORM | SUBSCRIPTION_ID | LEGAL_ENTITY_NAME | DEPLOYMENT_OPTION | DATABASE_ENGINE | CACHE_ENGINE | INSTANCE_TYPE_FAMILY | BILLING_ENTITY | RESERVATION_ID | RESOURCE_ID | RIGHTSIZING_TYPE | SAVINGS_PLANS_TYPE | SAVINGS_PLAN_ARN | PAYMENT_OPTION | AGREEMENT_END_DATE_TIME_AFTER | AGREEMENT_END_DATE_TIME_BEFORE | INVOICING_ENTITY | ANOMALY_TOTAL_IMPACT_ABSOLUTE | ANOMALY_TOTAL_IMPACT_PERCENTAGE | PRODUCT_ATTRIBUTE`
+Valid Values: `AZ | INSTANCE_TYPE | LINKED_ACCOUNT | PAYER_ACCOUNT | LINKED_ACCOUNT_NAME | OPERATION | PURCHASE_TYPE | REGION | SERVICE | SERVICE_CODE | USAGE_TYPE | USAGE_TYPE_GROUP | RECORD_TYPE | OPERATING_SYSTEM | TENANCY | SCOPE | PLATFORM | SUBSCRIPTION_ID | LEGAL_ENTITY_NAME | DEPLOYMENT_OPTION | DATABASE_ENGINE | CACHE_ENGINE | INSTANCE_TYPE_FAMILY | BILLING_ENTITY | RESERVATION_ID | RESOURCE_ID | RIGHTSIZING_TYPE | SAVINGS_PLANS_TYPE | SAVINGS_PLAN_ARN | PAYMENT_OPTION | AGREEMENT_END_DATE_TIME_AFTER | AGREEMENT_END_DATE_TIME_BEFORE | INVOICING_ENTITY | ANOMALY_TOTAL_IMPACT_ABSOLUTE | ANOMALY_TOTAL_IMPACT_PERCENTAGE | PRODUCT_ATTRIBUTE | IDENTITY_CENTER_USER | IAM_PRINCIPAL | IDENTITY_CENTER_GROUP`
 Required: Yes
 
  ** [DimensionKey](#API_GetDimensionValues_RequestSyntax) **   <a name="awscostmanagement-GetDimensionValues-request-DimensionKey"></a>

@@ -9,6 +9,21 @@ Information about a single instance of a query execution.
 ## Contents
 <a name="API_QueryExecution_Contents"></a>
 
+ ** CompatibilityContext **   <a name="athena-Type-QueryExecution-CompatibilityContext"></a>
+For a query that ran on DuckDB as part of a compatibility validation, identifies the original query that it was translated from.
+Type: [CompatibilityContext](API_CompatibilityContext.md) object
+Required: No
+
+ ** CompatibilityResult **   <a name="athena-Type-QueryExecution-CompatibilityResult"></a>
+The result of translating this query to DuckDB, and of validating the translated query, if performed. Returned only for queries in the `SUCCEEDED` state.
+Type: [CompatibilityResult](API_CompatibilityResult.md) object
+Required: No
+
+ ** EngineConfiguration **   <a name="athena-Type-QueryExecution-EngineConfiguration"></a>
+The effective engine configuration that was applied to the query, such as the minimum and maximum number of DPUs used when the query runs in a capacity reservation.
+Type: [EngineConfiguration](API_EngineConfiguration.md) object
+Required: No
+
  ** EngineVersion **   <a name="athena-Type-QueryExecution-EngineVersion"></a>
 The engine version that executed the query.
 Type: [EngineVersion](API_EngineVersion.md) object

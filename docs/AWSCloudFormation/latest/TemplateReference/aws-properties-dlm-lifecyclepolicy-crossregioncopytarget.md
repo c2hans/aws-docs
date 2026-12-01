@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::DLM::LifecyclePolicy CrossRegionCopyTarget
 
-**[Default policies only]** Specifies a destination Region for cross-Region copy actions.
+**[Default and MultiAvailabilityZone policies only]** Specifies a destination Region for cross-Region copy actions.
 
 ## Syntax
 <a name="aws-properties-dlm-lifecyclepolicy-crossregioncopytarget-syntax"></a>

@@ -61,7 +61,7 @@ Required: Yes
  ** status **   <a name="continuum-Type-FindingSummary-status"></a>
 The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.
 Type: String
-Valid Values: `SUBMITTED | VALIDATING | CONFIRMED | DISCARDED`
+Valid Values: `SUBMITTED | VALIDATING | CONFIRMED | DISCARDED | NOT_PURSUED`
 Required: Yes
 
  ** statusUpdatedAt **   <a name="continuum-Type-FindingSummary-statusUpdatedAt"></a>
@@ -122,6 +122,12 @@ Required: No
 The file Path.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 4096.
+Required: No
+
+ ** notPursuedReason **   <a name="continuum-Type-FindingSummary-notPursuedReason"></a>
+May be present when status is NOT\_PURSUED: why Continuum did not pursue it. Only findings submitted with CreateCodeFinding are listed when not pursued, so in practice FOCUS\_MODE.
+Type: String
+Valid Values: `FOCUS_MODE | ISSUE_BUDGET`
 Required: No
 
  ** scanRunId **   <a name="continuum-Type-FindingSummary-scanRunId"></a>

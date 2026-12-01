@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::Amplify::Webhook
 
-Describes a webhook that connects repository events to an Amplify app.
+Describes a webhook that connects repository events to an Amplify Hosting app.
 
 ## Syntax
 <a name="aws-resource-amplify-webhook-syntax"></a>
@@ -45,7 +45,7 @@ Properties:
 <a name="aws-resource-amplify-webhook-properties"></a>
 
 `AppId`  <a name="cfn-amplify-webhook-appid"></a>
-The unique ID of an Amplify app.
+The unique ID of an Amplify Hosting app.
 *Required*: No
 *Type*: String
 *Pattern*: `^d[a-z0-9]+$`
@@ -54,7 +54,7 @@ The unique ID of an Amplify app.
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `BranchName`  <a name="cfn-amplify-webhook-branchname"></a>
-The name for a branch that is part of an Amplify app.
+The name for a branch that is part of an Amplify Hosting app.
 *Required*: Yes
 *Type*: String
 *Pattern*: `^(?s).+$`

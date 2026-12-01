@@ -15,6 +15,12 @@ Type: String
 Length Constraints: Minimum length of 1. Maximum length of 131072.
 Required: Yes
 
+ ** path **   <a name="continuum-Type-ValidationProofMaterial-path"></a>
+Where the file lived, relative to the validation workspace root, e.g. ".scanner/harness/ctxmod.py". Absent on command-only entries or when not recorded.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1024.
+Required: No
+
 ## See Also
 <a name="API_ValidationProofMaterial_SeeAlso"></a>
 

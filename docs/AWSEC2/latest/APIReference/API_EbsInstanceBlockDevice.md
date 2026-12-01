@@ -29,6 +29,11 @@ The index of the EBS card. Some instance types support multiple EBS cards. The d
 Type: Integer
 Required: No
 
+ ** multiAvailabilityZoneConfiguration **
+Reserved for future use.
+Type: [MultiAvailabilityZoneVolumeConfiguration](API_MultiAvailabilityZoneVolumeConfiguration.md) object
+Required: No
+
  ** operator **
 The service provider that manages the EBS volume.
 Type: [OperatorResponse](API_OperatorResponse.md) object
@@ -38,6 +43,15 @@ Required: No
 The attachment state.
 Type: String
 Valid Values: `attaching | attached | detaching | detached`
+Required: No
+
+ ** trimState **
+A read-only value that indicates whether the volume is reporting TRIM support to the operating system for this attachment. Amazon EBS sets this value from the volume's `TrimOnAttach` setting when the volume attaches, and the value doesn't change for the life of the attachment. You can't set `TrimState` directly. To change it, modify `TrimOnAttach`, then detach and reattach the volume. For volumes with Multi-Attach enabled, each attachment has its own `TrimState`. This value isn't returned for unattached volumes.
+Valid values:
++  `enabled`: The volume reports TRIM support to the operating system.
++  `disabled`: The volume does not report TRIM support to the operating system.
+Type: String
+Valid Values: `enabled | disabled`
 Required: No
 
  ** volumeId **

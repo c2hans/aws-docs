@@ -24,6 +24,11 @@ The specific Dimension to use for Expression.
 Type: [ExpressionDimensionValues](API_budgets_ExpressionDimensionValues.md) object
 Required: No
 
+ ** IdentityCenterAttributes **   <a name="awscostmanagement-Type-budgets_Expression-IdentityCenterAttributes"></a>
+The filter that limits results based on the attributes of IAM Identity Center users.
+Type: [IdentityCenterAttributeValues](API_budgets_IdentityCenterAttributeValues.md) object
+Required: No
+
  ** Not **   <a name="awscostmanagement-Type-budgets_Expression-Not"></a>
 Return results that don't match a Dimension object.
 Type: [Expression](API_budgets_Expression.md) object

@@ -34,7 +34,7 @@ Required: No
 The name of the view. Must begin with the "view." prefix. View names must be unique within the account and region.
 Type: String
 Length Constraints: Minimum length of 6. Maximum length of 256.
-Pattern: `view\.[a-z0-9][a-z0-9_-]{0,250}`
+Pattern: `view\.[a-z0-9][a-z0-9._-]{0,250}`
 Required: Yes
 
  ** tags **
@@ -86,6 +86,8 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** AccessDeniedException **
 The caller is not authorized to perform this action.
+ ** errorCode **
+The error code associated with the access denial. Not always present.
 HTTP Status Code: 403
 
  ** ConflictException **

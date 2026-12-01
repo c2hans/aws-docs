@@ -70,7 +70,8 @@ Content-type: application/json
          "minimumMemoryInMiB": {{number}}
       }
    ],
-   "roleArn": "{{string}}"
+   "roleArn": "{{string}}",
+   "workloadIdentityTemplateArn": "{{string}}"
 }
 ```
 
@@ -196,6 +197,13 @@ Length Constraints: Minimum length of 1. Maximum length of 2048.
 Pattern: `arn:aws(-[^:]+)?:iam::([0-9]{12})?:role/.+`
 Required: Yes
 
+ ** [workloadIdentityTemplateArn](#API_UpdateAgentRuntime_RequestSyntax) **   <a name="bedrockagentcorecontrol-UpdateAgentRuntime-request-workloadIdentityTemplateArn"></a>
+The Amazon Resource Name (ARN) of a workload identity template to replace the runtime's current template. You can change the template only on a runtime that was created with one; a runtime created without a template can't have one added. Omit this field to keep the runtime's current template. The new template must be in your own account or owned by your organization, and you need the `iam:PassWorkloadIdentityTemplate` permission to pass it.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1011.
+Pattern: `arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+`
+Required: No
+
 ## Response Syntax
 <a name="API_UpdateAgentRuntime_ResponseSyntax"></a>
 
@@ -212,7 +220,8 @@ Content-type: application/json
    "status": "string",
    "workloadIdentityDetails": {
       "workloadIdentityArn": "string"
-   }
+   },
+   "workloadIdentityTemplateArn": "string"
 }
 ```
 
@@ -255,6 +264,12 @@ Valid Values: `CREATING | CREATE_FAILED | UPDATING | UPDATE_FAILED | READY | DEL
  ** [workloadIdentityDetails](#API_UpdateAgentRuntime_ResponseSyntax) **   <a name="bedrockagentcorecontrol-UpdateAgentRuntime-response-workloadIdentityDetails"></a>
 The workload identity details for the updated AgentCore Runtime.
 Type: [WorkloadIdentityDetails](API_WorkloadIdentityDetails.md) object
+
+ ** [workloadIdentityTemplateArn](#API_UpdateAgentRuntime_ResponseSyntax) **   <a name="bedrockagentcorecontrol-UpdateAgentRuntime-response-workloadIdentityTemplateArn"></a>
+The Amazon Resource Name (ARN) of the workload identity template that the updated AgentCore Runtime uses.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1011.
+Pattern: `arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+`
 
 ## Errors
 <a name="API_UpdateAgentRuntime_Errors"></a>

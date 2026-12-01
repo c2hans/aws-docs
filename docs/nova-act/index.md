@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/nova-act/index.html
 title: 'Amazon Nova Act Documentation'
 canonical_url: https://docs.aws.amazon.com/nova-act/
 source: aws-documentation
-generated_on: 2026-11-27
+generated_on: 2026-12-01
 ---
 
 # Amazon Nova Act Documentation

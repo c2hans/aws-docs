@@ -44,7 +44,8 @@ Content-type: application/json
          "optionalValue": { ... }
       }
    },
-   "name": "{{string}}"
+   "name": "{{string}}",
+   "recordVisibilityConfiguration": { ... }
 }
 ```
 
@@ -96,6 +97,12 @@ Length Constraints: Minimum length of 1. Maximum length of 64.
 Pattern: `[a-zA-Z0-9][a-zA-Z0-9_\-\.\/]*`
 Required: No
 
+ ** [recordVisibilityConfiguration](#API_UpdateRegistry_RequestSyntax) **   <a name="agentregistrycontrol-UpdateRegistry-request-recordVisibilityConfiguration"></a>
+The change to the registry's record visibility configuration. Omit this field to leave the configuration unchanged, unless a failed update left a `pending` change. To use this field, you must also have the `agent-registry:PutRecordVisibilityConfiguration` permission on the registry.
+Type: [RecordVisibilityConfigurationUpdate](API_RecordVisibilityConfigurationUpdate.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
+Required: No
+
 ## Response Syntax
 <a name="API_UpdateRegistry_ResponseSyntax"></a>
 
@@ -134,6 +141,16 @@ Content-type: application/json
       "kmsKeyArn": "string"
    },
    "name": "string",
+   "recordVisibilityConfigurationState": {
+      "current": {
+         "document": "string",
+         "revision": "string"
+      },
+      "pending": {
+         "change": "string",
+         "document": "string"
+      }
+   },
    "registryArn": "string",
    "registryId": "string",
    "status": "string",
@@ -183,6 +200,10 @@ The name of the registry
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 64.
 Pattern: `[a-zA-Z0-9][a-zA-Z0-9_\-\.\/]*`
+
+ ** [recordVisibilityConfigurationState](#API_UpdateRegistry_ResponseSyntax) **   <a name="agentregistrycontrol-UpdateRegistry-response-recordVisibilityConfigurationState"></a>
+The registry's record visibility configuration and any pending change, as this update leaves them. Absent when the registry has no configuration and no pending change.
+Type: [RecordVisibilityConfigurationState](API_RecordVisibilityConfigurationState.md) object
 
  ** [registryArn](#API_UpdateRegistry_ResponseSyntax) **   <a name="agentregistrycontrol-UpdateRegistry-response-registryArn"></a>
 The ARN of the registry

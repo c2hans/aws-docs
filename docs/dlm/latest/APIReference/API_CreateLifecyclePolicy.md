@@ -10,11 +10,13 @@ Creates an Amazon Data Lifecycle Manager lifecycle policy. Amazon Data Lifecycle
 + Cross-account copy event policy
 + Default policy for EBS snapshots
 + Default policy for EBS-backed AMIs
++ MultiAvailabilityZone policy for EBS snapshots
 
 For more information, see [ Default policies vs custom policies](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/policy-differences.html).
 
 **Important**
 If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.
+If you create a MultiAvailabilityZone policy, specify the request parameters in the request body. You can't use the PolicyDetails request structure.
 
 ## Request Syntax
 <a name="API_CreateLifecyclePolicy_RequestSyntax"></a>
@@ -26,6 +28,17 @@ Content-type: application/json
 {
    "CopyTags": {{boolean}},
    "CreateInterval": {{number}},
+   "CrossRegionCopyConfiguration": {
+      "CopyInterval": {
+         "Interval": {{number}},
+         "IntervalUnit": "{{string}}"
+      },
+      "Destinations": [
+         {
+            "TargetRegion": "{{string}}"
+         }
+      ]
+   },
    "CrossRegionCopyTargets": [
       {
          "TargetRegion": "{{string}}"
@@ -45,6 +58,7 @@ Content-type: application/json
    },
    "ExecutionRoleArn": "{{string}}",
    "ExtendDeletion": {{boolean}},
+   "PolicyClass": "{{string}}",
    "PolicyDetails": {
       "Actions": [
          {
@@ -66,6 +80,17 @@ Content-type: application/json
       ],
       "CopyTags": {{boolean}},
       "CreateInterval": {{number}},
+      "CrossRegionCopyConfiguration": {
+         "CopyInterval": {
+            "Interval": {{number}},
+            "IntervalUnit": "{{string}}"
+         },
+         "Destinations": [
+            {
+               "TargetRegion": "{{string}}"
+            }
+         ]
+      },
       "CrossRegionCopyTargets": [
          {
             "TargetRegion": "{{string}}"
@@ -217,7 +242,7 @@ The request does not use any URI parameters.
 The request accepts the following data in JSON format.
 
  ** [CopyTags](#API_CreateLifecyclePolicy_RequestSyntax) **   <a name="dlm-CreateLifecyclePolicy-request-CopyTags"></a>
- **[Default policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is `false`.
+ **[Default and MultiAvailabilityZone policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is `false`.
 Default: false
 Type: Boolean
 Required: No
@@ -229,8 +254,14 @@ Type: Integer
 Valid Range: Minimum value of 1.
 Required: No
 
+ ** [CrossRegionCopyConfiguration](#API_CreateLifecyclePolicy_RequestSyntax) **   <a name="dlm-CreateLifecyclePolicy-request-CrossRegionCopyConfiguration"></a>
+ **[MultiAvailabilityZone policies only]** Specifies cross-Region copy settings for the policy. You can copy each snapshot to up to 3 destination Regions, at a minimum copy interval of 1 hour. If you do not want to create cross-Region copies, omit this parameter.
+Type: [CrossRegionCopyConfiguration](API_CrossRegionCopyConfiguration.md) object
+Required: No
+
  ** [CrossRegionCopyTargets](#API_CreateLifecyclePolicy_RequestSyntax) **   <a name="dlm-CreateLifecyclePolicy-request-CrossRegionCopyTargets"></a>
  **[Default policies only]** Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
+ **[MultiAvailabilityZone policies only]** Use `CrossRegionCopyConfiguration` instead.
 Type: Array of [CrossRegionCopyTarget](API_CrossRegionCopyTarget.md) objects
 Array Members: Minimum number of 0 items. Maximum number of 3 items.
 Required: No
@@ -251,7 +282,7 @@ Pattern: `[0-9A-Za-z _-]+`
 Required: Yes
 
  ** [Exclusions](#API_CreateLifecyclePolicy_RequestSyntax) **   <a name="dlm-CreateLifecyclePolicy-request-Exclusions"></a>
- **[Default policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
+ **[Default and MultiAvailabilityZone policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
 Type: [Exclusions](API_Exclusions.md) object
 Required: No
 
@@ -273,9 +304,17 @@ Default: false
 Type: Boolean
 Required: No
 
+ ** [PolicyClass](#API_CreateLifecyclePolicy_RequestSyntax) **   <a name="dlm-CreateLifecyclePolicy-request-PolicyClass"></a>
+Specifies the class of the lifecycle policy. A policy's class defines its overall behavior, including target selection, cadence, and retention. Currently, the only supported class is:
++  `MULTI_AVAILABILITY_ZONE_POLICY` - Creates a MultiAvailabilityZone policy that takes a snapshot of each Multi-AZ volume every 15 minutes and retains only the most recent completed snapshot. If a snapshot takes longer than 15 minutes, the policy creates the next snapshot as soon as the previous one completes. MultiAvailabilityZone policies create EBS snapshots only. They do not create EBS-backed AMIs. You can create one MultiAvailabilityZone policy per Region.
+Type: String
+Valid Values: `MULTI_AVAILABILITY_ZONE_POLICY`
+Required: No
+
  ** [PolicyDetails](#API_CreateLifecyclePolicy_RequestSyntax) **   <a name="dlm-CreateLifecyclePolicy-request-PolicyDetails"></a>
 The configuration details of the lifecycle policy.
 If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.
+If you create a MultiAvailabilityZone policy, specify the request parameters in the request body. You can't use the PolicyDetails request structure.
 Type: [PolicyDetails](API_PolicyDetails.md) object
 Required: No
 

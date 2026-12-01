@@ -102,6 +102,17 @@ Type: Array of [ProvenanceSummary](API_ProvenanceSummary.md) objects
 Array Members: Minimum number of 0 items. Maximum number of 1 item.
 Required: No
 
+ ** publisherAssociation **   <a name="agentregistrycontrol-Type-RegistryRecordSummary-publisherAssociation"></a>
+The association between the registry record and a publisher. Present only when the registry record is associated with a publisher.
+Type: [RegistryRecordPublisherAssociation](API_RegistryRecordPublisherAssociation.md) object
+Required: No
+
+ ** quarantineStatus **   <a name="agentregistrycontrol-Type-RegistryRecordSummary-quarantineStatus"></a>
+The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+Type: String
+Valid Values: `QUARANTINING | QUARANTINED | UNQUARANTINING`
+Required: No
+
 ## See Also
 <a name="API_RegistryRecordSummary_SeeAlso"></a>
 

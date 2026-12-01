@@ -18,6 +18,17 @@ Content-type: application/json
 {
    "CopyTags": {{boolean}},
    "CreateInterval": {{number}},
+   "CrossRegionCopyConfiguration": {
+      "CopyInterval": {
+         "Interval": {{number}},
+         "IntervalUnit": "{{string}}"
+      },
+      "Destinations": [
+         {
+            "TargetRegion": "{{string}}"
+         }
+      ]
+   },
    "CrossRegionCopyTargets": [
       {
          "TargetRegion": "{{string}}"
@@ -57,6 +68,17 @@ Content-type: application/json
       ],
       "CopyTags": {{boolean}},
       "CreateInterval": {{number}},
+      "CrossRegionCopyConfiguration": {
+         "CopyInterval": {
+            "Interval": {{number}},
+            "IntervalUnit": "{{string}}"
+         },
+         "Destinations": [
+            {
+               "TargetRegion": "{{string}}"
+            }
+         ]
+      },
       "CrossRegionCopyTargets": [
          {
             "TargetRegion": "{{string}}"
@@ -211,7 +233,7 @@ Required: Yes
 The request accepts the following data in JSON format.
 
  ** [CopyTags](#API_UpdateLifecyclePolicy_RequestSyntax) **   <a name="dlm-UpdateLifecyclePolicy-request-CopyTags"></a>
- **[Default policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI.
+ **[Default and MultiAvailabilityZone policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI.
 Type: Boolean
 Required: No
 
@@ -221,8 +243,14 @@ Type: Integer
 Valid Range: Minimum value of 1.
 Required: No
 
+ ** [CrossRegionCopyConfiguration](#API_UpdateLifecyclePolicy_RequestSyntax) **   <a name="dlm-UpdateLifecyclePolicy-request-CrossRegionCopyConfiguration"></a>
+ **[MultiAvailabilityZone policies only]** Specifies a new `CrossRegionCopyConfiguration` for the policy. The value you specify replaces the existing `CrossRegionCopyConfiguration` on the policy. To stop creating cross-Region copies, specify an empty configuration (`{}`). To leave the existing configuration unchanged, omit this parameter.
+Type: [CrossRegionCopyConfiguration](API_CrossRegionCopyConfiguration.md) object
+Required: No
+
  ** [CrossRegionCopyTargets](#API_UpdateLifecyclePolicy_RequestSyntax) **   <a name="dlm-UpdateLifecyclePolicy-request-CrossRegionCopyTargets"></a>
  **[Default policies only]** Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
+ **[MultiAvailabilityZone policies only]** Use `CrossRegionCopyConfiguration` instead.
 Type: Array of [CrossRegionCopyTarget](API_CrossRegionCopyTarget.md) objects
 Array Members: Minimum number of 0 items. Maximum number of 3 items.
 Required: No
@@ -235,7 +263,7 @@ Pattern: `[0-9A-Za-z _-]+`
 Required: No
 
  ** [Exclusions](#API_UpdateLifecyclePolicy_RequestSyntax) **   <a name="dlm-UpdateLifecyclePolicy-request-Exclusions"></a>
- **[Default policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
+ **[Default and MultiAvailabilityZone policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
 Type: [Exclusions](API_Exclusions.md) object
 Required: No
 

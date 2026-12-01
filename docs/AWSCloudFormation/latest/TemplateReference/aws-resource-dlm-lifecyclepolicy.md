@@ -66,7 +66,7 @@ Properties:
 <a name="aws-resource-dlm-lifecyclepolicy-properties"></a>
 
 `CopyTags`  <a name="cfn-dlm-lifecyclepolicy-copytags"></a>
-**[Default policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is `false`.
+**[Default and MultiAvailabilityZone policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is `false`.
 Default: false
 *Required*: No
 *Type*: Boolean
@@ -82,6 +82,7 @@ Default: 1
 
 `CrossRegionCopyTargets`  <a name="cfn-dlm-lifecyclepolicy-crossregioncopytargets"></a>
 **[Default policies only]** Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
+**[MultiAvailabilityZone policies only]** Use `CrossRegionCopyConfiguration` instead.
 *Required*: No
 *Type*: Array of [CrossRegionCopyTarget](aws-properties-dlm-lifecyclepolicy-crossregioncopytarget.md)
 *Minimum*: `0`
@@ -107,7 +108,7 @@ A description of the lifecycle policy. The characters ^[0-9A-Za-z \_-]\+$ are su
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Exclusions`  <a name="cfn-dlm-lifecyclepolicy-exclusions"></a>
-**[Default policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
+**[Default and MultiAvailabilityZone policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
 *Required*: No
 *Type*: [Exclusions](aws-properties-dlm-lifecyclepolicy-exclusions.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
@@ -136,6 +137,7 @@ Default: false
 `PolicyDetails`  <a name="cfn-dlm-lifecyclepolicy-policydetails"></a>
 The configuration details of the lifecycle policy.
 If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.
+If you create a MultiAvailabilityZone policy, specify the request parameters in the request body. You can't use the PolicyDetails request structure.
 *Required*: Conditional
 *Type*: [PolicyDetails](aws-properties-dlm-lifecyclepolicy-policydetails.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

@@ -58,7 +58,8 @@ Content-type: application/json
    "roleArn": "{{string}}",
    "wafConfiguration": {
       "failureMode": "{{string}}"
-   }
+   },
+   "workloadIdentityTemplateArn": "{{string}}"
 }
 ```
 
@@ -161,6 +162,13 @@ The updated AWS WAF configuration for the gateway.
 Type: [WafConfiguration](API_WafConfiguration.md) object
 Required: No
 
+ ** [workloadIdentityTemplateArn](#API_UpdateGateway_RequestSyntax) **   <a name="bedrockagentcorecontrol-UpdateGateway-request-workloadIdentityTemplateArn"></a>
+The updated Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1011.
+Pattern: `arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+`
+Required: No
+
 ## Response Syntax
 <a name="API_UpdateGateway_ResponseSyntax"></a>
 
@@ -222,7 +230,8 @@ Content-type: application/json
    "webAclArn": "string",
    "workloadIdentityDetails": {
       "workloadIdentityArn": "string"
-   }
+   },
+   "workloadIdentityTemplateArn": "string"
 }
 ```
 
@@ -346,6 +355,12 @@ Pattern: `arn:[a-z0-9\-]+:wafv2:[a-z0-9\-]+:[0-9]{12}:regional/webacl/.+`
  ** [workloadIdentityDetails](#API_UpdateGateway_ResponseSyntax) **   <a name="bedrockagentcorecontrol-UpdateGateway-response-workloadIdentityDetails"></a>
 The workload identity details for the updated gateway.
 Type: [WorkloadIdentityDetails](API_WorkloadIdentityDetails.md) object
+
+ ** [workloadIdentityTemplateArn](#API_UpdateGateway_ResponseSyntax) **   <a name="bedrockagentcorecontrol-UpdateGateway-response-workloadIdentityTemplateArn"></a>
+The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1011.
+Pattern: `arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+`
 
 ## Errors
 <a name="API_UpdateGateway_Errors"></a>

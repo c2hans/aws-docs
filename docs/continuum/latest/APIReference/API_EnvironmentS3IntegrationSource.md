@@ -10,10 +10,10 @@ An S3 source for one environment, backed by a previously-created S3 integration.
 <a name="API_EnvironmentS3IntegrationSource_Contents"></a>
 
  ** integrationId **   <a name="continuum-Type-EnvironmentS3IntegrationSource-integrationId"></a>
-The identifier of the integration.
+Unique identifier of a Continuum integration.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 64.
-Pattern: `[a-z0-9]+`
+Pattern: `[a-z0-9-]+`
 Required: Yes
 
  ** codePrefix **   <a name="continuum-Type-EnvironmentS3IntegrationSource-codePrefix"></a>

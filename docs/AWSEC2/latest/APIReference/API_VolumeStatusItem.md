@@ -41,6 +41,11 @@ For more information, see [ Initialize Amazon EBS volumes](https://docs.aws.amaz
 Type: [InitializationStatusDetails](API_InitializationStatusDetails.md) object
 Required: No
 
+ ** multiAvailabilityZoneStatusDetails **
+The status information related to the Multi-Availability Zone volume. Returned only for Multi-Availability Zone volumes.
+Type: [MultiAvailabilityZoneStatusDetails](API_MultiAvailabilityZoneStatusDetails.md) object
+Required: No
+
  ** operator **
 The service provider that manages the resource.
 Type: [OperatorResponse](API_OperatorResponse.md) object

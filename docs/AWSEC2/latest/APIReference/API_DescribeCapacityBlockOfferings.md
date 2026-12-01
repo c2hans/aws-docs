@@ -43,6 +43,12 @@ The type of instance for which the Capacity Block offering reserves capacity.
 Type: String
 Required: No
 
+ **InstanceTypePreference.N**
+List of instance type preferences for the Capacity Block offering search. Accepts one or more instance type names. Either this or the legacy `InstanceType` parameter is required.
+Type: Array of [CapacityBlockInstanceTypePreference](API_CapacityBlockInstanceTypePreference.md) objects
+Array Members: Minimum number of 0 items. Maximum number of 10 items.
+Required: No
+
  **MaxResults**
 The maximum number of items to return for this request. To get the next page of items, make another request with the token returned in the output. For more information, see [Pagination](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/Query-Requests.html#api-pagination).
 Type: Integer

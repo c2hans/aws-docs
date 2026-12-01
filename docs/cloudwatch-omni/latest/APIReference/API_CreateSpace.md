@@ -43,6 +43,11 @@ How to encrypt the space's data at rest. Omit for service owned encryption, whic
 Type: [EncryptionConfiguration](API_EncryptionConfiguration.md) object
 Required: No
 
+ ** identityCenterConfiguration **
+Identity Center settings for this space. Omit to use the space's Region.
+Type: [SpaceIdentityCenterConfiguration](API_SpaceIdentityCenterConfiguration.md) object
+Required: No
+
  ** name **
 A name that identifies the space. Must be 3-64 characters: lowercase letters, numbers, and hyphens. It must begin and end with a letter or number and cannot contain consecutive hyphens.
 Type: String
@@ -74,6 +79,8 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** AccessDeniedException **
 The caller is not authorized to perform this action.
+ ** errorCode **
+The error code associated with the access denial. Not always present.
 HTTP Status Code: 403
 
  ** ConflictException **

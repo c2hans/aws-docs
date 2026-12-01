@@ -38,8 +38,8 @@ An IAM policy in JSON format that you want to use as a scope down policy.
 A request must provide at least one of `Policy` or `DurationSeconds`. Both parameters are optional individually, but you must specify at least one of them.
 The resulting session's permissions are the intersection of the calling session's existing permissions and this scope down policy. You cannot use this scope down policy to grant more permissions than the calling session already has.
 The plaintext of the scope down policy cannot exceed 2,048 characters. The JSON policy characters can be any ASCII character from the space character to the end of the valid character list (\\u0020 through \\u00FF). It can also include the tab (\\u0009), linefeed (\\u000A), and carriage return (\\u000D) characters.
-An internal conversion compresses the inline scope down policy into a packed binary format that has a separate limit. If the packed policy exceeds this limit, the request fails with `PackedPolicyTooLarge`.
-If the document is not valid IAM policy JSON, the request fails with `MalformedPolicyDocument`.
+If the session token exceeds the maximum allowed size, `GetScopedCredentials` returns a `PackedPolicyTooLarge` error. Reduce the size of the scope down policy and try again.
+If the document is not valid IAM policy JSON, `GetScopedCredentials` returns a `MalformedPolicyDocument` error. Correct the policy document and try again.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 2048.
 Pattern: `[\u0009\u000A\u000D\u0020-\u00FF]+`

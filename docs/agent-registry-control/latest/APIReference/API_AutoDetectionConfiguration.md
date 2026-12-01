@@ -15,9 +15,11 @@ Type: Boolean
 Required: Yes
 
  ** scope **   <a name="agentregistrycontrol-Type-AutoDetectionConfiguration-scope"></a>
-The source from which resources are detected. For example, `ORGANIZATION` sources resources from all member accounts of an AWS organization.
+The registry detects resources from this source. Valid values are:
++  `ORGANIZATION` – Sources resources from the management account and all member accounts of an AWS organization.
++  `ACCOUNT` – Sources resources from only the AWS account that owns the registry, and doesn't require an organization.
 Type: String
-Valid Values: `ORGANIZATION`
+Valid Values: `ORGANIZATION | ACCOUNT`
 Required: Yes
 
 ## See Also

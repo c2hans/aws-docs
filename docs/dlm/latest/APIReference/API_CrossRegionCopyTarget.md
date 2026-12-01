@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/dlm/latest/APIReference/API_CrossRegionC
 
 # CrossRegionCopyTarget
 
- **[Default policies only]** Specifies a destination Region for cross-Region copy actions.
+ **[Default and MultiAvailabilityZone policies only]** Specifies a destination Region for cross-Region copy actions.
 
 ## Contents
 <a name="API_CrossRegionCopyTarget_Contents"></a>

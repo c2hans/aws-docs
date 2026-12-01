@@ -67,6 +67,16 @@ Content-type: application/json
       "kmsKeyArn": "string"
    },
    "name": "string",
+   "recordVisibilityConfigurationState": {
+      "current": {
+         "document": "string",
+         "revision": "string"
+      },
+      "pending": {
+         "change": "string",
+         "document": "string"
+      }
+   },
    "registryArn": "string",
    "registryId": "string",
    "status": "string",
@@ -116,6 +126,10 @@ The name of the registry
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 64.
 Pattern: `[a-zA-Z0-9][a-zA-Z0-9_\-\.\/]*`
+
+ ** [recordVisibilityConfigurationState](#API_GetRegistry_ResponseSyntax) **   <a name="agentregistrycontrol-GetRegistry-response-recordVisibilityConfigurationState"></a>
+The registry's record visibility configuration and any pending change. Only the registry owner's account receives this member. Absent when the registry has no configuration and no pending change.
+Type: [RecordVisibilityConfigurationState](API_RecordVisibilityConfigurationState.md) object
 
  ** [registryArn](#API_GetRegistry_ResponseSyntax) **   <a name="agentregistrycontrol-GetRegistry-response-registryArn"></a>
 The ARN of the registry

@@ -43,6 +43,67 @@ Content-type: application/json
    "name": "string",
    "policyEngineArn": "string",
    "policyEngineId": "string",
+   "policyInformationProviderConfiguration": {
+      "string" : {
+         "credentialProvider": { ... },
+         "providerCapabilities": {
+            "string" : {
+               "argumentTypes": [
+                  {
+                     "fields": {
+                        "string" : "PolicyInformationProviderParameterType"
+                     },
+                     "items": "PolicyInformationProviderParameterType",
+                     "paramType": "string",
+                     "required": [ "string" ]
+                  }
+               ],
+               "availableMethods": {
+                  "string" : {
+                     "argumentTypes": [
+                        {
+                           "fields": {
+                              "string" : "PolicyInformationProviderParameterType"
+                           },
+                           "items": "PolicyInformationProviderParameterType",
+                           "paramType": "string",
+                           "required": [ "string" ]
+                        }
+                     ],
+                     "inputType": {
+                        "fields": {
+                           "string" : "PolicyInformationProviderParameterType"
+                        },
+                        "items": "PolicyInformationProviderParameterType",
+                        "paramType": "string",
+                        "required": [ "string" ]
+                     },
+                     "outputType": {
+                        "fields": {
+                           "string" : "PolicyInformationProviderParameterType"
+                        },
+                        "items": "PolicyInformationProviderParameterType",
+                        "paramType": "string",
+                        "required": [ "string" ]
+                     }
+                  }
+               },
+               "outputType": {
+                  "fields": {
+                     "string" : "PolicyInformationProviderParameterType"
+                  },
+                  "items": "PolicyInformationProviderParameterType",
+                  "paramType": "string",
+                  "required": [ "string" ]
+               }
+            }
+         },
+         "settings": {
+            "string" : JSON value
+         },
+         "url": "string"
+      }
+   },
    "status": "string",
    "statusReasons": [ "string" ],
    "updatedAt": "string"
@@ -80,7 +141,7 @@ Pattern: `[A-Za-z][A-Za-z0-9_]*`
  ** [policyEngineArn](#API_GetPolicyEngine_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetPolicyEngine-response-policyEngineArn"></a>
 The Amazon Resource Name (ARN) of the policy engine. This globally unique identifier can be used for cross-service references and IAM policy statements.
 Type: String
-Length Constraints: Minimum length of 76. Maximum length of 136.
+Length Constraints: Minimum length of 75. Maximum length of 135.
 Pattern: `arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}`
 
  ** [policyEngineId](#API_GetPolicyEngine_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetPolicyEngine-response-policyEngineId"></a>
@@ -88,6 +149,13 @@ The unique identifier of the retrieved policy engine. This matches the policy en
 Type: String
 Length Constraints: Minimum length of 12. Maximum length of 59.
 Pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}`
+
+ ** [policyInformationProviderConfiguration](#API_GetPolicyEngine_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetPolicyEngine-response-policyInformationProviderConfiguration"></a>
+The guardrail providers registered on the policy engine, keyed by provider ID, including the built-in `BedrockGuardrails` provider. For each provider, the entry shows the credential provider, the URL through which the policy engine calls the provider, the provider settings, and the checks that the provider offers.
+Type: String to [PolicyInformationProviderConfiguration](API_PolicyInformationProviderConfiguration.md) object map
+Map Entries: Minimum number of 0 items. Maximum number of 7 items.
+Key Length Constraints: Minimum length of 1. Maximum length of 48.
+Key Pattern: `[A-Za-z][A-Za-z0-9_]*`
 
  ** [status](#API_GetPolicyEngine_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetPolicyEngine-response-status"></a>
 The current status of the policy engine.

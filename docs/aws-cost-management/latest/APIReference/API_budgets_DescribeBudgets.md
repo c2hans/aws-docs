@@ -16,6 +16,7 @@ The Request Syntax section shows the `BudgetLimit` syntax. For `PlannedBudgetLim
 {
    "AccountId": "{{string}}",
    "MaxResults": {{number}},
+   "Metrics": [ "{{string}}" ],
    "NextToken": "{{string}}",
    "ShowFilterExpression": {{boolean}}
 }
@@ -39,6 +40,13 @@ Required: Yes
 An integer that represents how many budgets a paginated response contains. The default is 100.
 Type: Integer
 Valid Range: Minimum value of 1. Maximum value of 1000.
+Required: No
+
+ ** [Metrics](#API_budgets_DescribeBudgets_RequestSyntax) **   <a name="awscostmanagement-budgets_DescribeBudgets-request-Metrics"></a>
+The metrics to filter by. If you specify this parameter, the response includes only budgets that use one of the specified metrics.
+Type: Array of strings
+Array Members: Minimum number of 1 item. Maximum number of 10 items.
+Valid Values: `BlendedCost | UnblendedCost | AmortizedCost | NetUnblendedCost | NetAmortizedCost | UsageQuantity | NormalizedUsageAmount | Hours | PublicOnDemandCost | EstimatedContractedCost`
 Required: No
 
  ** [NextToken](#API_budgets_DescribeBudgets_RequestSyntax) **   <a name="awscostmanagement-budgets_DescribeBudgets-request-NextToken"></a>
@@ -73,6 +81,12 @@ Required: No
             "Amount": "string",
             "Unit": "string"
          },
+         "BudgetLimitDimensions": [
+            {
+               "Key": "string",
+               "Type": "string"
+            }
+         ],
          "BudgetName": "string",
          "BudgetType": "string",
          "CalculatedSpend": {
@@ -115,6 +129,11 @@ Required: No
                "MatchOptions": [ "string" ],
                "Values": [ "string" ]
             },
+            "IdentityCenterAttributes": {
+               "Key": "string",
+               "MatchOptions": [ "string" ],
+               "Values": [ "string" ]
+            },
             "Not": "Expression",
             "Or": [
                "Expression"
@@ -139,6 +158,16 @@ Required: No
          "Metrics": [ "string" ],
          "PlannedBudgetLimits": {
             "string" : {
+               "Amount": "string",
+               "Unit": "string"
+            }
+         },
+         "SpendAttributions": [ "string" ],
+         "SpendSummary": {
+            "LastUpdatedTime": number,
+            "LimitsReached": number,
+            "PrincipalsWithSpend": number,
+            "TotalSpend": {
                "Amount": "string",
                "Unit": "string"
             }

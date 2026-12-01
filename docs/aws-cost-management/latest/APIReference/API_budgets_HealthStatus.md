@@ -26,8 +26,9 @@ The reason for the current status.
 +  `BILLING_VIEW_UNHEALTHY`: The billing view associated with the budget is unhealthy.
 +  `FILTER_INVALID`: The filter contains reference to an account you do not have access to.
 +  `MULTI_YEAR_HISTORICAL_DATA_DISABLED`: The budget is not being updated. Enable multi-year historical data in your Cost Management preferences.
++  `IDENTITY_CENTER_PREFERENCE_CHANGED`: The IAM Identity Center instance that the budget uses no longer matches the instance in your account's Cost Management preferences.
 Type: String
-Valid Values: `BILLING_VIEW_NO_ACCESS | BILLING_VIEW_UNHEALTHY | FILTER_INVALID | MULTI_YEAR_HISTORICAL_DATA_DISABLED`
+Valid Values: `BILLING_VIEW_NO_ACCESS | BILLING_VIEW_UNHEALTHY | FILTER_INVALID | MULTI_YEAR_HISTORICAL_DATA_DISABLED | IDENTITY_CENTER_PREFERENCE_CHANGED`
 Required: No
 
 ## See Also

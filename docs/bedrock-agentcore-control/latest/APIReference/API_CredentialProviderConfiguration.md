@@ -12,7 +12,7 @@ The configuration for a credential provider. This structure defines how the gate
  ** credentialProviderType **   <a name="bedrockagentcorecontrol-Type-CredentialProviderConfiguration-credentialProviderType"></a>
 The type of credential provider. This field specifies which authentication method the gateway uses.
 Type: String
-Valid Values: `GATEWAY_IAM_ROLE | OAUTH | API_KEY | CALLER_IAM_CREDENTIALS | JWT_PASSTHROUGH`
+Valid Values: `GATEWAY_IAM_ROLE | OAUTH | API_KEY | CALLER_IAM_CREDENTIALS | JWT_PASSTHROUGH | JWT_SVID`
 Required: Yes
 
  ** credentialProvider **   <a name="bedrockagentcorecontrol-Type-CredentialProviderConfiguration-credentialProvider"></a>

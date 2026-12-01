@@ -49,6 +49,67 @@ Content-type: application/json
          "name": "string",
          "policyEngineArn": "string",
          "policyEngineId": "string",
+         "policyInformationProviderConfiguration": {
+            "string" : {
+               "credentialProvider": { ... },
+               "providerCapabilities": {
+                  "string" : {
+                     "argumentTypes": [
+                        {
+                           "fields": {
+                              "string" : "PolicyInformationProviderParameterType"
+                           },
+                           "items": "PolicyInformationProviderParameterType",
+                           "paramType": "string",
+                           "required": [ "string" ]
+                        }
+                     ],
+                     "availableMethods": {
+                        "string" : {
+                           "argumentTypes": [
+                              {
+                                 "fields": {
+                                    "string" : "PolicyInformationProviderParameterType"
+                                 },
+                                 "items": "PolicyInformationProviderParameterType",
+                                 "paramType": "string",
+                                 "required": [ "string" ]
+                              }
+                           ],
+                           "inputType": {
+                              "fields": {
+                                 "string" : "PolicyInformationProviderParameterType"
+                              },
+                              "items": "PolicyInformationProviderParameterType",
+                              "paramType": "string",
+                              "required": [ "string" ]
+                           },
+                           "outputType": {
+                              "fields": {
+                                 "string" : "PolicyInformationProviderParameterType"
+                              },
+                              "items": "PolicyInformationProviderParameterType",
+                              "paramType": "string",
+                              "required": [ "string" ]
+                           }
+                        }
+                     },
+                     "outputType": {
+                        "fields": {
+                           "string" : "PolicyInformationProviderParameterType"
+                        },
+                        "items": "PolicyInformationProviderParameterType",
+                        "paramType": "string",
+                        "required": [ "string" ]
+                     }
+                  }
+               },
+               "settings": {
+                  "string" : JSON value
+               },
+               "url": "string"
+            }
+         },
          "status": "string",
          "statusReasons": [ "string" ],
          "updatedAt": "string"

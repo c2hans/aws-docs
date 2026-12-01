@@ -10,12 +10,12 @@ An association between a registry record and a publisher, including the public i
 <a name="API_PublisherAssociation_Contents"></a>
 
  ** publicIdentifier **   <a name="agentregistrycontrol-Type-PublisherAssociation-publicIdentifier"></a>
-The public identifier assigned to the registry record. It has the form `urn:air:authority[:category...]:name[;kind]`:
-+  `authority` - The publisher's domain, prefixed by the subdomain if you specified one.
-+  `category` - The categories that you specified, if any.
+The public identifier assigned to the registry record. It has the form `urn:air:authority:[category/...]name[:kind]`:
++  `authority` - The publisher's domain, prefixed by the subdomain if you specified one, in lowercase.
++  `category` - The categories that you specified, in order, each followed by `/`. Absent if you specified none.
 +  `name` - The registry record's name.
-+  `kind` - A suffix derived from the record type: `mcp`, `agent`, `skill`, or `webbot`. Gateway records have no suffix.
-For example, `urn:air:agents.example.com:finance:weather;mcp`.
++  `kind` - A suffix derived from the record type: `mcp` for `MCP`, `agent` for `AGENT` and `CUSTOM`, `skill` for `SKILL`, and `webbot` for `WEB_BOT`. Gateway records have no suffix.
+For example, `urn:air:example.com:finance-agent`, `urn:air:agents.example.com:financial/money/finance-agent`, and `urn:air:example.com:weather:mcp`.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 512.
 Pattern: `[uU][rR][nN]:[aA][iI][rR]:([a-zA-Z0-9]([a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?\.)+[a-zA-Z]{2,63}:([a-zA-Z0-9._~!$&'()*+,;=:@/-]|%[0-9a-fA-F]{2})+(\?\+([a-zA-Z0-9._~!$&'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(\?=([a-zA-Z0-9._~!$&'()*+,;=:@-]|%[0-9a-fA-F]{2})([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?(#([a-zA-Z0-9._~!$&'()*+,;=:@/?-]|%[0-9a-fA-F]{2})*)?`

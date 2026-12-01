@@ -50,7 +50,7 @@ If the action is successful, the service sends back an HTTP 200 response with an
 ## Errors
 <a name="API_DisassociateAccessPolicy_Errors"></a>
 
-For information about the errors that are common to all actions, see [Common Errors](CommonErrors.md).
+For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** InvalidRequestException **
 The request is invalid given the state of the cluster. Check the state of the cluster and the associated operations.

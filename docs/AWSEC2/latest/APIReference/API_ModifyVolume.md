@@ -40,6 +40,11 @@ Specifies whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach,
 Type: Boolean
 Required: No
 
+ **MultiAvailabilityZoneConfiguration**
+The Multi-Availability Zone configuration for the volume. To move the standby replica to a different Availability Zone, specify the new standby Availability Zone in `StandbyAvailabilityZones`.
+Type: [MultiAvailabilityZoneVolumeConfigurationModifyRequest](API_MultiAvailabilityZoneVolumeConfigurationModifyRequest.md) object
+Required: No
+
  **Size**
 The target size of the volume, in GiB. The target volume size must be greater than or equal to the existing size of the volume.
 The following are the supported volumes sizes for each volume type:
@@ -60,6 +65,16 @@ Valid Range: Minimum value of 125. Maximum value of 2,000.
 Type: Integer
 Required: No
 
+ **TrimOnAttach**
+Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use `TrimState` in the attachments of the volume using `DescribeVolumes`. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see [Amazon EBS TRIM](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html) in the *Amazon EBS User Guide*.
+If you use `ModifyVolume` to change this setting, you must detach and reattach the volume to the EC2 instance.
+Valid values:
++  `enabled`: The volume reports TRIM support to the operating system.
++  `disabled`: The volume does not report TRIM support to the operating system.
+Type: String
+Valid Values: `enabled | disabled`
+Required: No
+
  **VolumeId**
 The ID of the volume.
 Type: String
@@ -69,7 +84,7 @@ Required: Yes
 The target EBS volume type of the volume. For more information, see [Amazon EBS volume types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html) in the *Amazon EBS User Guide*.
 Default: The existing type is retained.
 Type: String
-Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3`
+Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3 | gp3a | io2a`
 Required: No
 
 ## Response Elements

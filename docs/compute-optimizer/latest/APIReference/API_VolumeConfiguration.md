@@ -42,8 +42,8 @@ Required: No
  ** volumeType **   <a name="computeoptimizer-Type-VolumeConfiguration-volumeType"></a>
 The volume type.
 The volume types can be the following:
-+ General Purpose SSD `gp2` and `gp3`
-+ Provisioned IOPS SSD `io1`, `io2`, and `io2 Block Express`
++ General Purpose SSD `gp2`, `gp3`, and `gp3a`
++ Provisioned IOPS SSD `io1`, `io2`, `io2 Block Express`, and `io2a`
 + Throughput Optimized HDD `st1`
 + Cold HDD `sc1`
 + Magnetic volumes `standard`

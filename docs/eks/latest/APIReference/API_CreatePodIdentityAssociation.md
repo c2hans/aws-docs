@@ -33,7 +33,12 @@ Content-type: application/json
    "tags": {
       "{{string}}" : "{{string}}"
    },
-   "targetRoleArn": "{{string}}"
+   "targetRoleArn": "{{string}}",
+   "workloadIdentityConfig": {
+      "enabled": {{boolean}},
+      "providerArn": "{{string}}",
+      "templateArn": "{{string}}"
+   }
 }
 ```
 
@@ -108,6 +113,13 @@ When you run applications on Amazon EKS, your application might need to access A
 Type: String
 Required: No
 
+ ** [workloadIdentityConfig](#API_CreatePodIdentityAssociation_RequestSyntax) **   <a name="AmazonEKS-CreatePodIdentityAssociation-request-workloadIdentityConfig"></a>
+The workload identity configuration for the association. Workload identity gives each workload a SPIFFE ID in addition to the permissions that the IAM role grants. By default, the SPIFFE ID is carried in the workload's AWS credentials, with no additional configuration. It can also be delivered as an X.509 certificate or a JWT. Workload identity applies only to Pods that are created after it's enabled.
+To enable workload identity, set `enabled` to `true` and provide `templateArn` and `providerArn`. You can't enable workload identity on an association that also sets `targetRoleArn`.
+You create the workload identity template, its policy, and the IAM Workload Identity Provider before you create the association. EKS Pod Identity doesn't create them for you. The trust policy of the IAM role in `roleArn` must also allow the `sts:SetContext` action in addition to `sts:AssumeRole`. EKS Pod Identity can't add this permission. If it's missing, credential requests from workloads that use this association fail.
+Type: [WorkloadIdentityConfigRequest](API_WorkloadIdentityConfigRequest.md) object
+Required: No
+
 ## Response Syntax
 <a name="API_CreatePodIdentityAssociation_ResponseSyntax"></a>
 
@@ -132,7 +144,12 @@ Content-type: application/json
       "tags": {
          "string" : "string"
       },
-      "targetRoleArn": "string"
+      "targetRoleArn": "string",
+      "workloadIdentityConfig": {
+         "enabled": boolean,
+         "providerArn": "string",
+         "templateArn": "string"
+      }
    }
 }
 ```
@@ -152,7 +169,7 @@ Type: [PodIdentityAssociation](API_PodIdentityAssociation.md) object
 ## Errors
 <a name="API_CreatePodIdentityAssociation_Errors"></a>
 
-For information about the errors that are common to all actions, see [Common Errors](CommonErrors.md).
+For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** InvalidParameterException **
 The specified parameter is invalid. Review the available parameters for the API request.

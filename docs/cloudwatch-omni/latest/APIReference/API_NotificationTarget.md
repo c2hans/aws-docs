@@ -19,7 +19,7 @@ Required: Yes
  ** type **   <a name="cloudwatchomni-Type-NotificationTarget-type"></a>
 The type of notification target.
 Type: String
-Valid Values: `sns | slack | pagerduty`
+Valid Values: `sns | slack | pagerduty | investigation`
 Required: Yes
 
  ** metadata **   <a name="cloudwatchomni-Type-NotificationTarget-metadata"></a>

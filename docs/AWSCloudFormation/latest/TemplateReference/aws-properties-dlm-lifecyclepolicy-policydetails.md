@@ -80,7 +80,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `CopyTags`  <a name="cfn-dlm-lifecyclepolicy-policydetails-copytags"></a>
-**[Default policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is `false`.
+**[Default and MultiAvailabilityZone policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is `false`.
 Default: false
 *Required*: No
 *Type*: Boolean
@@ -96,6 +96,7 @@ Default: 1
 
 `CrossRegionCopyTargets`  <a name="cfn-dlm-lifecyclepolicy-policydetails-crossregioncopytargets"></a>
 **[Default policies only]** Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
+**[MultiAvailabilityZone policies only]** Use `CrossRegionCopyConfiguration` instead.
 *Required*: No
 *Type*: Array of [CrossRegionCopyTarget](aws-properties-dlm-lifecyclepolicy-crossregioncopytarget.md)
 *Minimum*: `0`
@@ -109,7 +110,7 @@ Default: 1
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Exclusions`  <a name="cfn-dlm-lifecyclepolicy-policydetails-exclusions"></a>
-**[Default policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
+**[Default and MultiAvailabilityZone policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
 *Required*: No
 *Type*: [Exclusions](aws-properties-dlm-lifecyclepolicy-exclusions.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
@@ -135,7 +136,7 @@ If you are modifying a policy that was created or previously modified using the 
 
 `PolicyLanguage`  <a name="cfn-dlm-lifecyclepolicy-policydetails-policylanguage"></a>
 The type of policy to create. Specify one of the following:
-+ `SIMPLIFIED` To create a default policy.
++ `SIMPLIFIED` To create a default or MultiAvailabilityZone policy.
 + `STANDARD` To create a custom policy.
 *Required*: No
 *Type*: String
@@ -166,6 +167,7 @@ The default is `EBS_SNAPSHOT_MANAGEMENT`.
 **[Default policies only]** Specify the type of default policy to create.
 + To create a default policy for EBS snapshots, that creates snapshots of all volumes in the Region that do not have recent backups, specify `VOLUME`.
 + To create a default policy for EBS-backed AMIs, that creates EBS-backed AMIs from all instances in the Region that do not have recent backups, specify `INSTANCE`.
+**[MultiAvailabilityZone policies only]** For MultiAvailabilityZone policies, this value is always `VOLUME`.
 *Required*: No
 *Type*: String
 *Allowed values*: `VOLUME | INSTANCE`

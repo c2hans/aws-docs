@@ -4,29 +4,17 @@ source_url: https://docs.aws.amazon.com/amplify/latest/APIReference/API_UpdateDo
 
 # UpdateDomainAssociation
 
-Creates a new domain association for an Amplify app.
+Updates a domain association for an Amplify Gen 3 app.
 
 ## Request Syntax
 <a name="API_UpdateDomainAssociation_RequestSyntax"></a>
 
 ```
-POST /apps/{{appId}}/domains/{{domainName}} HTTP/1.1
+PATCH /apps/{{AppName}}/domains/{{DomainName}} HTTP/1.1
 Content-type: application/json
 
 {
-   "autoSubDomainCreationPatterns": [ "{{string}}" ],
-   "autoSubDomainIAMRole": "{{string}}",
-   "certificateSettings": {
-      "customCertificateArn": "{{string}}",
-      "type": "{{string}}"
-   },
-   "enableAutoSubDomain": {{boolean}},
-   "subDomainSettings": [
-      {
-         "branchName": "{{string}}",
-         "prefix": "{{string}}"
-      }
-   ]
+   "Routing": { ... }
 }
 ```
 
@@ -35,16 +23,15 @@ Content-type: application/json
 
 The request uses the following URI parameters.
 
- ** [appId](#API_UpdateDomainAssociation_RequestSyntax) **   <a name="amplify-UpdateDomainAssociation-request-uri-appId"></a>
-The unique ID for an Amplify app.
-Length Constraints: Minimum length of 1. Maximum length of 20.
-Pattern: `d[a-z0-9]+`
+ ** [AppName](#API_UpdateDomainAssociation_RequestSyntax) **   <a name="amplifygen3-UpdateDomainAssociation-request-uri-AppName"></a>
+The name of the app.
+Length Constraints: Minimum length of 1. Maximum length of 40.
 Required: Yes
 
- ** [domainName](#API_UpdateDomainAssociation_RequestSyntax) **   <a name="amplify-UpdateDomainAssociation-request-uri-domainName"></a>
-The name of the domain.
-Length Constraints: Minimum length of 0. Maximum length of 64.
-Pattern: `(((?!-)[A-Za-z0-9-]{0,62}[A-Za-z0-9])\.)+((?!-)[A-Za-z0-9-]{1,62}[A-Za-z0-9])(\.)?`
+ ** [DomainName](#API_UpdateDomainAssociation_RequestSyntax) **   <a name="amplifygen3-UpdateDomainAssociation-request-uri-DomainName"></a>
+The fully qualified domain name.
+Length Constraints: Minimum length of 4. Maximum length of 64.
+Pattern: `([a-z0-9]([a-z0-9-]*[a-z0-9])?\.){1,31}[a-z]{2,}`
 Required: Yes
 
 ## Request Body
@@ -52,120 +39,96 @@ Required: Yes
 
 The request accepts the following data in JSON format.
 
- ** [autoSubDomainCreationPatterns](#API_UpdateDomainAssociation_RequestSyntax) **   <a name="amplify-UpdateDomainAssociation-request-autoSubDomainCreationPatterns"></a>
-Sets the branch patterns for automatic subdomain creation.
-Type: Array of strings
-Length Constraints: Minimum length of 1. Maximum length of 2048.
-Pattern: `(?s).+`
-Required: No
-
- ** [autoSubDomainIAMRole](#API_UpdateDomainAssociation_RequestSyntax) **   <a name="amplify-UpdateDomainAssociation-request-autoSubDomainIAMRole"></a>
-The required AWS Identity and Access Management (IAM) service role for the Amazon Resource Name (ARN) for automatically creating subdomains.
-Type: String
-Length Constraints: Minimum length of 0. Maximum length of 1000.
-Pattern: `$|^arn:aws:iam::\d{12}:role.+`
-Required: No
-
- ** [certificateSettings](#API_UpdateDomainAssociation_RequestSyntax) **   <a name="amplify-UpdateDomainAssociation-request-certificateSettings"></a>
-The type of SSL/TLS certificate to use for your custom domain.
-Type: [CertificateSettings](API_CertificateSettings.md) object
-Required: No
-
- ** [enableAutoSubDomain](#API_UpdateDomainAssociation_RequestSyntax) **   <a name="amplify-UpdateDomainAssociation-request-enableAutoSubDomain"></a>
-Enables the automated creation of subdomains for branches.
-Type: Boolean
-Required: No
-
- ** [subDomainSettings](#API_UpdateDomainAssociation_RequestSyntax) **   <a name="amplify-UpdateDomainAssociation-request-subDomainSettings"></a>
-Describes the settings for the subdomain.
-Type: Array of [SubDomainSetting](API_SubDomainSetting.md) objects
-Array Members: Minimum number of 0 items. Maximum number of 500 items.
+ ** [Routing](#API_UpdateDomainAssociation_RequestSyntax) **   <a name="amplifygen3-UpdateDomainAssociation-request-Routing"></a>
+The routing configuration for the domain.
+Type: [Routing](API_Routing.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
 Required: No
 
 ## Response Syntax
 <a name="API_UpdateDomainAssociation_ResponseSyntax"></a>
 
 ```
-HTTP/1.1 200
+HTTP/1.1 202
 Content-type: application/json
 
 {
-   "domainAssociation": {
-      "autoSubDomainCreationPatterns": [ "string" ],
-      "autoSubDomainIAMRole": "string",
-      "certificate": {
-         "certificateVerificationDNSRecord": "string",
-         "customCertificateArn": "string",
-         "type": "string"
-      },
-      "certificateVerificationDNSRecord": "string",
-      "domainAssociationArn": "string",
-      "domainName": "string",
-      "domainStatus": "string",
-      "enableAutoSubDomain": boolean,
-      "statusReason": "string",
-      "subDomains": [
-         {
-            "dnsRecord": "string",
-            "subDomainSetting": {
-               "branchName": "string",
-               "prefix": "string"
-            },
-            "verified": boolean
-         }
-      ],
-      "updateStatus": "string"
-   }
+   "DomainStatus": "string"
 }
 ```
 
 ## Response Elements
 <a name="API_UpdateDomainAssociation_ResponseElements"></a>
 
-If the action is successful, the service sends back an HTTP 200 response.
+If the action is successful, the service sends back an HTTP 202 response.
 
 The following data is returned in JSON format by the service.
 
- ** [domainAssociation](#API_UpdateDomainAssociation_ResponseSyntax) **   <a name="amplify-UpdateDomainAssociation-response-domainAssociation"></a>
-Describes a domain association, which associates a custom domain with an Amplify app.
-Type: [DomainAssociation](API_DomainAssociation.md) object
+ ** [DomainStatus](#API_UpdateDomainAssociation_ResponseSyntax) **   <a name="amplifygen3-UpdateDomainAssociation-response-DomainStatus"></a>
+The status of the domain association.
+Type: String
+Valid Values: `CREATING | PENDING_CERTIFICATE_VALIDATION | PENDING_OWNERSHIP_VALIDATION | PENDING_DNS_VALIDATION | PENDING_NS_DELEGATION | PROVISIONING | ACTIVE | UPDATING | DELETING | CREATE_FAILED | UPDATE_FAILED | DELETE_FAILED`
 
 ## Errors
 <a name="API_UpdateDomainAssociation_Errors"></a>
 
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
- ** BadRequestException **
-A request contains unexpected data.
-HTTP Status Code: 400
+ ** AccessDeniedException **
+You do not have sufficient permissions to perform this action.
+ ** message **
+A message that describes the error.
+HTTP Status Code: 403
 
- ** DependentServiceFailureException **
-An operation failed because a dependent service threw an exception.
-HTTP Status Code: 503
+ ** ConflictException **
+The request conflicts with the current state of the resource.
+ ** message **
+A message that describes the error.
+HTTP Status Code: 409
 
- ** InternalFailureException **
-The service failed to perform an operation due to an internal issue.
+ ** InternalServerException **
+An internal error occurred. Retry the request.
+ ** message **
+A message that describes the error.
+ ** retryAfterSeconds **
+The number of seconds to wait before you retry the request.
 HTTP Status Code: 500
 
- ** NotFoundException **
-An entity was not found during an operation.
+ ** ResourceNotFoundException **
+The requested resource was not found.
+ ** message **
+A message that describes the error.
 HTTP Status Code: 404
 
- ** UnauthorizedException **
-An operation failed due to a lack of access.
-HTTP Status Code: 401
+ ** ThrottlingException **
+The request was denied because the request rate exceeds the allowed limit.
+ ** message **
+A message that describes the error.
+ ** quotaCode **
+The code of the service quota that caused the throttling.
+ ** retryAfterSeconds **
+The number of seconds to wait before you retry the request.
+ ** serviceCode **
+The code of the service that the quota belongs to.
+HTTP Status Code: 429
+
+ ** ValidationException **
+The request contains invalid parameters or is otherwise malformed.
+ ** message **
+A message that describes the error.
+HTTP Status Code: 400
 
 ## See Also
 <a name="API_UpdateDomainAssociation_SeeAlso"></a>
 
 For more information about using this API in one of the language-specific AWS SDKs, see the following:
-+  [AWS Command Line Interface V2](https://docs.aws.amazon.com/goto/cli2/amplify-2017-07-25/UpdateDomainAssociation)
-+  [AWS SDK for .NET V4](https://docs.aws.amazon.com/goto/DotNetSDKV4/amplify-2017-07-25/UpdateDomainAssociation)
-+  [AWS SDK for C\+\+](https://docs.aws.amazon.com/goto/SdkForCpp/amplify-2017-07-25/UpdateDomainAssociation)
-+  [AWS SDK for Go v2](https://docs.aws.amazon.com/goto/SdkForGoV2/amplify-2017-07-25/UpdateDomainAssociation)
-+  [AWS SDK for Java V2](https://docs.aws.amazon.com/goto/SdkForJavaV2/amplify-2017-07-25/UpdateDomainAssociation)
-+  [AWS SDK for JavaScript V3](https://docs.aws.amazon.com/goto/SdkForJavaScriptV3/amplify-2017-07-25/UpdateDomainAssociation)
-+  [AWS SDK for Kotlin](https://docs.aws.amazon.com/goto/SdkForKotlin/amplify-2017-07-25/UpdateDomainAssociation)
-+  [AWS SDK for PHP V3](https://docs.aws.amazon.com/goto/SdkForPHPV3/amplify-2017-07-25/UpdateDomainAssociation)
-+  [AWS SDK for Python (Boto3)](https://docs.aws.amazon.com/goto/boto3/amplify-2017-07-25/UpdateDomainAssociation)
-+  [AWS SDK for Ruby V3](https://docs.aws.amazon.com/goto/SdkForRubyV3/amplify-2017-07-25/UpdateDomainAssociation)
++  [AWS Command Line Interface V2](https://docs.aws.amazon.com/goto/cli2/amplifygen3-2025-09-18/UpdateDomainAssociation)
++  [AWS SDK for .NET V4](https://docs.aws.amazon.com/goto/DotNetSDKV4/amplifygen3-2025-09-18/UpdateDomainAssociation)
++  [AWS SDK for C\+\+](https://docs.aws.amazon.com/goto/SdkForCpp/amplifygen3-2025-09-18/UpdateDomainAssociation)
++  [AWS SDK for Go v2](https://docs.aws.amazon.com/goto/SdkForGoV2/amplifygen3-2025-09-18/UpdateDomainAssociation)
++  [AWS SDK for Java V2](https://docs.aws.amazon.com/goto/SdkForJavaV2/amplifygen3-2025-09-18/UpdateDomainAssociation)
++  [AWS SDK for JavaScript V3](https://docs.aws.amazon.com/goto/SdkForJavaScriptV3/amplifygen3-2025-09-18/UpdateDomainAssociation)
++  [AWS SDK for Kotlin](https://docs.aws.amazon.com/goto/SdkForKotlin/amplifygen3-2025-09-18/UpdateDomainAssociation)
++  [AWS SDK for PHP V3](https://docs.aws.amazon.com/goto/SdkForPHPV3/amplifygen3-2025-09-18/UpdateDomainAssociation)
++  [AWS SDK for Python (Boto3)](https://docs.aws.amazon.com/goto/boto3/amplifygen3-2025-09-18/UpdateDomainAssociation)
++  [AWS SDK for Ruby V3](https://docs.aws.amazon.com/goto/SdkForRubyV3/amplifygen3-2025-09-18/UpdateDomainAssociation)

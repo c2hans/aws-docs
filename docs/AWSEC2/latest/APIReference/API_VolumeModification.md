@@ -35,6 +35,11 @@ The original setting for Amazon EBS Multi-Attach.
 Type: Boolean
 Required: No
 
+ ** originalMultiAvailabilityZoneConfiguration **
+The Multi-Availability Zone configuration of the volume before the modification.
+Type: [MultiAvailabilityZoneVolumeConfiguration](API_MultiAvailabilityZoneVolumeConfiguration.md) object
+Required: No
+
  ** originalSize **
 The original size of the volume, in GiB.
 Type: Integer
@@ -45,10 +50,16 @@ The original throughput of the volume, in MiB/s.
 Type: Integer
 Required: No
 
+ ** originalTrimOnAttach **
+The `TrimOnAttach` setting of the volume before the modification.
+Type: String
+Valid Values: `enabled | disabled`
+Required: No
+
  ** originalVolumeType **
 The original EBS volume type of the volume.
 Type: String
-Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3`
+Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3 | gp3a | io2a`
 Required: No
 
  ** progress **
@@ -76,6 +87,11 @@ The target setting for Amazon EBS Multi-Attach.
 Type: Boolean
 Required: No
 
+ ** targetMultiAvailabilityZoneConfiguration **
+The Multi-Availability Zone configuration that the volume is being modified to.
+Type: [MultiAvailabilityZoneVolumeConfiguration](API_MultiAvailabilityZoneVolumeConfiguration.md) object
+Required: No
+
  ** targetSize **
 The target size of the volume, in GiB.
 Type: Integer
@@ -86,10 +102,16 @@ The target throughput of the volume, in MiB/s.
 Type: Integer
 Required: No
 
+ ** targetTrimOnAttach **
+The `TrimOnAttach` setting that the volume is being modified to.
+Type: String
+Valid Values: `enabled | disabled`
+Required: No
+
  ** targetVolumeType **
 The target EBS volume type of the volume.
 Type: String
-Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3`
+Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3 | gp3a | io2a`
 Required: No
 
  ** volumeId **

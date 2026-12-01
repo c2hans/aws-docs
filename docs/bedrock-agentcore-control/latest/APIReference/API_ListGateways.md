@@ -49,7 +49,8 @@ Content-type: application/json
          "name": "string",
          "protocolType": "string",
          "status": "string",
-         "updatedAt": "string"
+         "updatedAt": "string",
+         "workloadIdentityTemplateArn": "string"
       }
    ],
    "nextToken": "string"

@@ -14,7 +14,7 @@ The following elements are returned by the service.
  **EnabledFeatures.member.N**
 Specifies the features that are currently available in your organization.
 Type: Array of strings
-Valid Values: `RootCredentialsManagement | RootSessions`
+Valid Values: `RootCredentialsManagement | RootSessions | OrganizationIamResources`
 
  ** OrganizationId **
 The unique identifier (ID) of an organization.

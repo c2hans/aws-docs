@@ -96,13 +96,13 @@ Existing Amplify apps deployed from a GitHub repository using OAuth continue to 
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `BasicAuthConfig`  <a name="cfn-amplify-app-basicauthconfig"></a>
-The credentials for basic authorization for an Amplify app. You must base64-encode the authorization credentials and provide them in the format `user:password`.
+The credentials for basic authorization for an Amplify Hosting app. You must base64-encode the authorization credentials and provide them in the format `user:password`.
 *Required*: No
 *Type*: [BasicAuthConfig](aws-properties-amplify-app-basicauthconfig.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `BuildSpec`  <a name="cfn-amplify-app-buildspec"></a>
-The build specification (build spec) for an Amplify app.
+The build specification (build spec) for an Amplify Hosting app.
 *Required*: No
 *Type*: String
 *Pattern*: `(?s).+`
@@ -111,13 +111,13 @@ The build specification (build spec) for an Amplify app.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `CacheConfig`  <a name="cfn-amplify-app-cacheconfig"></a>
-The cache configuration for the Amplify app. If you don't specify the cache configuration `type`, Amplify uses the default `AMPLIFY_MANAGED` setting.
+The cache configuration for the Amplify Hosting app. If you don't specify the cache configuration `type`, Amplify uses the default `AMPLIFY_MANAGED` setting.
 *Required*: No
 *Type*: [CacheConfig](aws-properties-amplify-app-cacheconfig.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `ComputeRoleArn`  <a name="cfn-amplify-app-computerolearn"></a>
-The Amazon Resource Name (ARN) of the IAM role for an SSR app. The Compute role allows the Amplify Hosting compute service to securely access specific AWS resources based on the role's permissions. For more information about the SSR Compute role, see [Adding an SSR Compute role](https://docs.aws.amazon.com/amplify/latest/userguide/amplify-SSR-compute-role.html) in the * Amplify User Guide*.
+The Amazon Resource Name (ARN) of the IAM role for an SSR app. The Compute role allows the Amplify Hosting compute service to securely access specific AWS resources based on the role's permissions. For more information about the SSR Compute role, see [Adding an SSR Compute role](https://docs.aws.amazon.com/amplify/hosting/userguide/amplify-SSR-compute-role.html) in the * Amplify Hosting User Guide*.
 *Required*: No
 *Type*: String
 *Pattern*: `(?s).*`
@@ -135,13 +135,13 @@ The custom HTTP headers for an Amplify app.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `CustomRules`  <a name="cfn-amplify-app-customrules"></a>
-The custom rewrite and redirect rules for an Amplify app.
+The custom rewrite and redirect rules for an Amplify Hosting app.
 *Required*: No
 *Type*: Array of [CustomRule](aws-properties-amplify-app-customrule.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Description`  <a name="cfn-amplify-app-description"></a>
-The description of the Amplify app.
+The description of the Amplify Hosting app.
 *Required*: No
 *Type*: String
 *Pattern*: `(?s).*`
@@ -155,8 +155,8 @@ Automatically disconnect a branch in Amplify Hosting when you delete a branch fr
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `EnvironmentVariables`  <a name="cfn-amplify-app-environmentvariables"></a>
-The environment variables for the Amplify app.
-For a list of the environment variables that are accessible to Amplify by default, see [Amplify Environment variables](https://docs.aws.amazon.com/amplify/latest/userguide/amplify-console-environment-variables.html) in the *Amplify Hosting User Guide*.
+The environment variables for the Amplify Hosting app.
+For a list of the environment variables that are accessible to Amplify by default, see [Amplify Environment variables](https://docs.aws.amazon.com/amplify/hosting/userguide/amplify-console-environment-variables.html) in the *Amplify Hosting User Guide*.
 *Required*: No
 *Type*: Array of [EnvironmentVariable](aws-properties-amplify-app-environmentvariable.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
@@ -171,13 +171,13 @@ AWS Identity and Access Management (IAM) service role for the Amazon Resource Na
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `JobConfig`  <a name="cfn-amplify-app-jobconfig"></a>
-The configuration details that apply to the jobs for an Amplify app.
+The configuration details that apply to the jobs for an Amplify Hosting app.
 *Required*: No
 *Type*: [JobConfig](aws-properties-amplify-app-jobconfig.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Name`  <a name="cfn-amplify-app-name"></a>
-The name of the Amplify app.
+The name of the Amplify Hosting app.
 *Required*: Yes
 *Type*: String
 *Pattern*: `(?s).+`
@@ -197,22 +197,22 @@ Existing Amplify apps deployed from a GitHub repository using OAuth continue to 
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Platform`  <a name="cfn-amplify-app-platform"></a>
-The platform for the Amplify app. For a static app, set the platform type to `WEB`. For a dynamic server-side rendered (SSR) app, set the platform type to `WEB_COMPUTE`. For an app requiring Amplify Hosting's original SSR support only, set the platform type to `WEB_DYNAMIC`.
-If you are deploying an SSG only app with Next.js version 14 or later, you must set the platform type to `WEB_COMPUTE` and set the artifacts `baseDirectory` to `.next` in the application's build settings. For an example of the build specification settings, see [Amplify build settings for a Next.js 14 SSG application](https://docs.aws.amazon.com/amplify/latest/userguide/deploy-nextjs-app.html#build-setting-detection-ssg-14) in the *Amplify Hosting User Guide*.
+The platform for the Amplify Hosting app. For a static app, set the platform type to `WEB`. For a dynamic server-side rendered (SSR) app, set the platform type to `WEB_COMPUTE`. For an app requiring Amplify Hosting's original SSR support only, set the platform type to `WEB_DYNAMIC`.
+If you are deploying an SSG only app with Next.js version 14 or later, you must set the platform type to `WEB_COMPUTE` and set the artifacts `baseDirectory` to `.next` in the application's build settings. For an example of the build specification settings, see [Amplify build settings for a Next.js 14 SSG application](https://docs.aws.amazon.com/amplify/hosting/userguide/deploy-nextjs-app.html#build-setting-detection-ssg-14) in the *Amplify Hosting User Guide*.
 *Required*: No
 *Type*: String
 *Allowed values*: `WEB | WEB_DYNAMIC | WEB_COMPUTE`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Repository`  <a name="cfn-amplify-app-repository"></a>
-The Git repository for the Amplify app.
+The Git repository for the Amplify Hosting app.
 *Required*: No
 *Type*: String
 *Pattern*: `(?s).*`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Tags`  <a name="cfn-amplify-app-tags"></a>
-The tag for an Amplify app.
+The tag for an Amplify Hosting app.
 *Required*: No
 *Type*: Array of [Tag](aws-properties-amplify-app-tag.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

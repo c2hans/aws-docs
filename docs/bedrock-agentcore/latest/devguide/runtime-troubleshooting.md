@@ -213,6 +213,8 @@ If you are using the Bedrock AgentCore SDK, upgrade to the latest version, where
 
  **Solution 1:** For agents using the Bedrock Amazon Bedrock AgentCore SDK, use `context.session_id` from your agent entrypoint
 
+**Example**
+
 ```python
 @app.entrypoint
 def my_agent(payload, context):
@@ -227,6 +229,21 @@ def my_agent(payload, context):
         Tagging=f'SessionId={session_id}'
     )
     return result
+```
+In the invocation handler, call `session_id` on the request context:
+
+```rust
+let session_id = ctx.session_id();
+
+// Use session_id for S3 object tagging/organization
+s3_client
+    .put_object()
+    .bucket("amzn-s3-demo-bucket")
+    .key(format!("agent-outputs/{session_id}/output.json"))
+    .body(ByteStream::from(serde_json::to_vec(&result)?))
+    .tagging(format!("SessionId={session_id}"))
+    .send()
+    .await?;
 ```
 
  **Solution 2:** For custom runtime HTTP servers

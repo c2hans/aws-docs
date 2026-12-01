@@ -36,7 +36,7 @@ The request accepts the following data in JSON format.
  ** [credentialProviderVendor](#API_CreatePaymentCredentialProvider_RequestSyntax) **   <a name="bedrockagentcorecontrol-CreatePaymentCredentialProvider-request-credentialProviderVendor"></a>
 The vendor type for the payment credential provider (e.g., CoinbaseCDP, StripePrivy).
 Type: String
-Valid Values: `CoinbaseCDP | StripePrivy`
+Valid Values: `CoinbaseCDP | StripePrivy | Stripe | PayPal | AmazonPay`
 Required: Yes
 
  ** [name](#API_CreatePaymentCredentialProvider_RequestSyntax) **   <a name="bedrockagentcorecontrol-CreatePaymentCredentialProvider-request-name"></a>
@@ -87,12 +87,12 @@ The following data is returned in JSON format by the service.
  ** [credentialProviderArn](#API_CreatePaymentCredentialProvider_ResponseSyntax) **   <a name="bedrockagentcorecontrol-CreatePaymentCredentialProvider-response-credentialProviderArn"></a>
 The Amazon Resource Name (ARN) of the created payment credential provider.
 Type: String
-Pattern: `arn:(aws|aws-us-gov):acps:[A-Za-z0-9-]{1,64}:[0-9]{12}:token-vault/[a-zA-Z0-9-.]+/paymentcredentialprovider/[a-zA-Z0-9-.]+`
+Pattern: `arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b|aws-iso-e|aws-iso-f|aws-eusc):acps:[A-Za-z0-9-]{1,64}:[0-9]{12}:token-vault/[a-zA-Z0-9-.]+/paymentcredentialprovider/[a-zA-Z0-9-.]+`
 
  ** [credentialProviderVendor](#API_CreatePaymentCredentialProvider_ResponseSyntax) **   <a name="bedrockagentcorecontrol-CreatePaymentCredentialProvider-response-credentialProviderVendor"></a>
 The vendor type for the created payment credential provider.
 Type: String
-Valid Values: `CoinbaseCDP | StripePrivy`
+Valid Values: `CoinbaseCDP | StripePrivy | Stripe | PayPal | AmazonPay`
 
  ** [name](#API_CreatePaymentCredentialProvider_ResponseSyntax) **   <a name="bedrockagentcorecontrol-CreatePaymentCredentialProvider-response-name"></a>
 The name of the created payment credential provider.

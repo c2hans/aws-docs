@@ -15,6 +15,7 @@ Creates a notification. You must create the budget before you create the associa
    "BudgetName": "{{string}}",
    "Notification": {
       "ComparisonOperator": "{{string}}",
+      "InAlarmCount": {{number}},
       "NotificationState": "{{string}}",
       "NotificationType": "{{string}}",
       "Threshold": {{number}},

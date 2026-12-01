@@ -37,6 +37,14 @@ Filter to alerts by whether notifications are enabled.
 Type: Boolean
 Required: No
 
+ ** sloIds **   <a name="cloudwatchomni-Type-AlertFilterCriteria-sloIds"></a>
+Filter to alerts whose `rule.sloRule.sloId` matches any entry (OR semantics). Alerts with a telemetryRule never match, and an unknown id matches nothing. Combines with the other filters using AND; it is not part of the `names`, `namePrefix`, `ids` exclusion.
+Type: Array of strings
+Array Members: Minimum number of 1 item. Maximum number of 50 items.
+Length Constraints: Fixed length of 32.
+Pattern: `[0-9a-f]{32}`
+Required: No
+
  ** stateValue **   <a name="cloudwatchomni-Type-AlertFilterCriteria-stateValue"></a>
 Filter to alerts currently in any of these states (OR semantics).
 Type: Array of strings

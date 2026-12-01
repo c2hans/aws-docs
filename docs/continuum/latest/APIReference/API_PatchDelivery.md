@@ -20,6 +20,11 @@ The timestamp when the resource was last updated.
 Type: Timestamp
 Required: Yes
 
+ ** changeRequest **   <a name="continuum-Type-PatchDelivery-changeRequest"></a>
+The pull request (GitHub) or merge request (GitLab) this patch was delivered as, as Continuum last read it from the provider. Absent until Continuum first reads it, and for deliveries that are not a pull or merge request.
+Type: [DeliveredChangeRequest](API_DeliveredChangeRequest.md) object
+Required: No
+
  ** target **   <a name="continuum-Type-PatchDelivery-target"></a>
 The target.
 Type: [DestinationTarget](API_DestinationTarget.md) object

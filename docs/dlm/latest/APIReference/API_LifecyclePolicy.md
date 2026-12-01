@@ -22,7 +22,7 @@ Required: No
  ** DefaultPolicy **   <a name="dlm-Type-LifecyclePolicy-DefaultPolicy"></a>
 Indicates whether the policy is a default lifecycle policy or a custom lifecycle policy.
 +  `true` - the policy is a default policy.
-+  `false` - the policy is a custom policy.
++  `false` - the policy is a custom policy or a MultiAvailabilityZone policy.
 Type: Boolean
 Required: No
 
@@ -45,6 +45,12 @@ The Amazon Resource Name (ARN) of the policy.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 2048.
 Pattern: `^arn:aws(-[a-z]{1,4}){0,2}:dlm:[A-Za-z0-9_/.-]{0,63}:\d+:policy/[0-9A-Za-z_-]{1,128}$`
+Required: No
+
+ ** PolicyClass **   <a name="dlm-Type-LifecyclePolicy-PolicyClass"></a>
+The class of the lifecycle policy. Returned only for policies that have a class. Currently, the only value returned is `MULTI_AVAILABILITY_ZONE_POLICY`.
+Type: String
+Valid Values: `MULTI_AVAILABILITY_ZONE_POLICY`
 Required: No
 
  ** PolicyDetails **   <a name="dlm-Type-LifecyclePolicy-PolicyDetails"></a>

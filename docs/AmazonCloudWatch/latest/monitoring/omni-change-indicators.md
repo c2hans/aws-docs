@@ -113,7 +113,7 @@ Observations looks for changes up to 7 days before each service's first anomaly.
 ### In service view
 <a name="omni-change-indicators-in-service-view"></a>
 
-Service charts mark the time of each change that affects the service. Hover over a change marker to see details about the change, such as when it happened, its source, its type, and a summary. For more information, see [Monitor a service](omni-monitor-a-service.md).
+Service charts mark the time of each change that affects the service. Hover over a change marker to see details about the change, such as when it happened, its source, its type, and a summary. For more information, see [Service health](omni-monitor-a-service.md).
 
 ### With the Omni agent
 <a name="omni-change-indicators-with-the-omni-agent"></a>

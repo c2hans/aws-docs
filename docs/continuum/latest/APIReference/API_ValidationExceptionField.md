@@ -4,18 +4,18 @@ source_url: https://docs.aws.amazon.com/continuum/latest/APIReference/API_Valida
 
 # ValidationExceptionField
 
-Describes a single field in the request that failed to satisfy the service constraints.
+A field that failed validation.
 
 ## Contents
 <a name="API_ValidationExceptionField_Contents"></a>
 
  ** message **   <a name="continuum-Type-ValidationExceptionField-message"></a>
-A message describing why the request field failed validation.
+Why the field failed validation.
 Type: String
 Required: Yes
 
  ** path **   <a name="continuum-Type-ValidationExceptionField-path"></a>
-The path to the request field that failed validation.
+The path to the field that failed validation.
 Type: String
 Required: Yes
 

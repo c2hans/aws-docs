@@ -17,13 +17,13 @@ Required: Yes
  ** credentialProviderArn **   <a name="bedrockagentcorecontrol-Type-PaymentCredentialProviderItem-credentialProviderArn"></a>
 The Amazon Resource Name (ARN) of the payment credential provider.
 Type: String
-Pattern: `arn:(aws|aws-us-gov):acps:[A-Za-z0-9-]{1,64}:[0-9]{12}:token-vault/[a-zA-Z0-9-.]+/paymentcredentialprovider/[a-zA-Z0-9-.]+`
+Pattern: `arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b|aws-iso-e|aws-iso-f|aws-eusc):acps:[A-Za-z0-9-]{1,64}:[0-9]{12}:token-vault/[a-zA-Z0-9-.]+/paymentcredentialprovider/[a-zA-Z0-9-.]+`
 Required: Yes
 
  ** credentialProviderVendor **   <a name="bedrockagentcorecontrol-Type-PaymentCredentialProviderItem-credentialProviderVendor"></a>
 The vendor type for the payment credential provider.
 Type: String
-Valid Values: `CoinbaseCDP | StripePrivy`
+Valid Values: `CoinbaseCDP | StripePrivy | Stripe | PayPal | AmazonPay`
 Required: Yes
 
  ** lastUpdatedTime **   <a name="bedrockagentcorecontrol-Type-PaymentCredentialProviderItem-lastUpdatedTime"></a>

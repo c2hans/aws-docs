@@ -4,6 +4,11 @@ source_url: https://docs.aws.amazon.com/amplify/latest/APIReference/Welcome.html
 
 # Welcome
 
-Amplify enables developers to develop and deploy cloud-powered mobile and web apps. Amplify Hosting provides a continuous delivery and hosting service for web applications. For more information, see the [Amplify Hosting User Guide](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html). The Amplify Framework is a comprehensive set of SDKs, libraries, tools, and documentation for client app development. For more information, see the [Amplify Framework.](https://docs.amplify.aws/)
+**Note**
+ **Welcome to the new AWS Amplify**
+Amplify now puts hosting, a Postgres database, and sign-in in one AWS account. Deploy from your terminal or from Git, check every change in a preview first, and roll back in one step if something breaks.
+Looking for Amplify Hosting? See the [Amplify Hosting API Reference](https://docs.aws.amazon.com/amplify/hosting/APIReference/Welcome.html).
 
-This document was last published on November 27, 2026.
+Provides API operations to create and manage Amplify apps, environments, deployments, custom domains, integrations, and related resources.
+
+This document was last published on December 1, 2026.

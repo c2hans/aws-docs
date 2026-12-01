@@ -15,10 +15,22 @@ Type: String
 Length Constraints: Minimum length of 1. Maximum length of 16384.
 Required: Yes
 
+ ** diagram **   <a name="continuum-Type-ValidationSourceAnalysis-diagram"></a>
+Mermaid flowchart of the entry-to-sink path. Absent: none produced.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 16384.
+Required: No
+
  ** inferredEffect **   <a name="continuum-Type-ValidationSourceAnalysis-inferredEffect"></a>
 The inferred Effect.
 Type: String
 Valid Values: `DATA_LEAKED | ERROR_REVEALED | BEHAVIOR_CHANGED | NO_EFFECT`
+Required: No
+
+ ** references **   <a name="continuum-Type-ValidationSourceAnalysis-references"></a>
+Exact source lines cited by diagram nodes. Absent: none retained.
+Type: Array of [ValidationSourceReference](API_ValidationSourceReference.md) objects
+Array Members: Minimum number of 1 item. Maximum number of 64 items.
 Required: No
 
 ## See Also

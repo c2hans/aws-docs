@@ -91,6 +91,11 @@ Required: Yes
  ** [GroupBy](#API_GetCostAndUsage_RequestSyntax) **   <a name="awscostmanagement-GetCostAndUsage-request-GroupBy"></a>
 You can group AWS costs using up to two different groups, either dimensions, tag keys, cost categories, product attributes, or any two group by types.
 Valid values for the `DIMENSION` type are `AZ`, `INSTANCE_TYPE`, `LEGAL_ENTITY_NAME`, `INVOICING_ENTITY`, `LINKED_ACCOUNT`, `OPERATION`, `PLATFORM`, `PURCHASE_TYPE`, `SERVICE`, `TENANCY`, `RECORD_TYPE`, and `USAGE_TYPE`.
+In requests that filter on an AI usage type group, the `DIMENSION` type also accepts the following values:
++ IAM\_PRINCIPAL – The IAM principal that made your AI requests.
++ IDENTITY\_CENTER\_GROUP – The IAM Identity Center group ID on your AI usage.
++ IDENTITY\_CENTER\_USER – The IAM Identity Center user ID on your AI usage.
+These requests support only one group. For more information about these values, see `Context` in [GetDimensionValues](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_GetDimensionValues.html).
 When you group by the `TAG` type and include a valid tag key, you get all tag values, including empty strings.
 To group by the `PRODUCT_ATTRIBUTE` type, set `Key` to a product attribute key, such as `model`. For the keys of each supported service, see [ProductAttributeValues](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_ProductAttributeValues.html). The results include only the costs of supported services, and if you have no such costs, the response contains no groups.
 In the response, each group key has the format `key$value`, for example, `model$Claude Sonnet 5`. Costs that have no value for the key are in the group `key$`, for example, `model$`. Remove the `key$` prefix before you use a value in a `ProductAttributes` filter. Keys are case-sensitive: if you group by a key that doesn't exist, such as `Model`, all of your costs of supported services are in the group `Model$`.
@@ -99,8 +104,9 @@ Required: No
 
  ** [Metrics](#API_GetCostAndUsage_RequestSyntax) **   <a name="awscostmanagement-GetCostAndUsage-request-Metrics"></a>
 Which metrics are returned in the query. For more information about blended and unblended rates, see [Why does the "blended" annotation appear on some line items in my bill?](http://aws.amazon.com/premiumsupport/knowledge-center/blended-rates-intro/).
-Valid values are `AmortizedCost`, `BlendedCost`, `NetAmortizedCost`, `NetUnblendedCost`, `NormalizedUsageAmount`, `UnblendedCost`, `UsageQuantity`, `BilledCost`, `ContractedCost`, `ListCost`, `PublicEquivalentBilledCost`, and `PublicOnDemandCost`.
+Valid values are `AmortizedCost`, `BlendedCost`, `NetAmortizedCost`, `NetUnblendedCost`, `NormalizedUsageAmount`, `UnblendedCost`, `UsageQuantity`, `BilledCost`, `ContractedCost`, `ListCost`, `PublicEquivalentBilledCost`, `PublicOnDemandCost`, and `EstimatedContractedCost`.
  `BilledCost`, `ContractedCost`, `ListCost`, `PublicEquivalentBilledCost`, and `PublicOnDemandCost` are cost analytics metrics. They use the same definitions as the cost analytics columns in Cost and Usage Report (CUR) 2.0.
+ `EstimatedContractedCost` is supported only in requests that filter on an artificial intelligence (AI) usage type group with the `USAGE_TYPE_GROUP` dimension, such as `Bedrock: Inference Model (Token)`. These requests can use only the `PublicOnDemandCost`, `EstimatedContractedCost`, and `UsageQuantity` metrics.
 If you return the `UsageQuantity` metric, the service aggregates all usage numbers without taking into account the units. For example, if you aggregate `usageQuantity` across all of Amazon EC2, the results aren't meaningful because Amazon EC2 compute hours and data transfer are measured in different units (for example, hours and GB). To get more meaningful `UsageQuantity` metrics, filter by `UsageType` or `UsageTypeGroups`.
  `Metrics` is required for `GetCostAndUsage` requests.
 Type: Array of strings

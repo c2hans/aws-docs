@@ -10,17 +10,17 @@ One repository selected from a previously-created integration.
 <a name="API_EnvironmentRepositorySource_Contents"></a>
 
  ** integrationId **   <a name="continuum-Type-EnvironmentRepositorySource-integrationId"></a>
-The identifier of the integration.
+Unique identifier of a Continuum integration.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 64.
-Pattern: `[a-z0-9]+`
+Pattern: `[a-z0-9-]+`
 Required: Yes
 
  ** repository **   <a name="continuum-Type-EnvironmentRepositorySource-repository"></a>
 The repository.
 Type: String
-Length Constraints: Minimum length of 1. Maximum length of 255.
-Pattern: `[a-zA-Z0-9_\-\.]+/[a-zA-Z0-9_\-\.]+`
+Length Constraints: Minimum length of 1. Maximum length of 1024.
+Pattern: `[a-zA-Z0-9_\-\.]+(/[a-zA-Z0-9_\-\.]+)+`
 Required: Yes
 
  ** defaultBranch **   <a name="continuum-Type-EnvironmentRepositorySource-defaultBranch"></a>

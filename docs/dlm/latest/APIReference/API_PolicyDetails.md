@@ -16,7 +16,7 @@ Array Members: Fixed number of 1 item.
 Required: No
 
  ** CopyTags **   <a name="dlm-Type-PolicyDetails-CopyTags"></a>
- **[Default policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is `false`.
+ **[Default and MultiAvailabilityZone policies only]** Indicates whether the policy should copy tags from the source resource to the snapshot or AMI. If you do not specify a value, the default is `false`.
 Default: false
 Type: Boolean
 Required: No
@@ -28,8 +28,14 @@ Type: Integer
 Valid Range: Minimum value of 1.
 Required: No
 
+ ** CrossRegionCopyConfiguration **   <a name="dlm-Type-PolicyDetails-CrossRegionCopyConfiguration"></a>
+ **[MultiAvailabilityZone policies only]** Specifies the cross-Region copy settings for the policy, including the copy interval and destination Regions.
+Type: [CrossRegionCopyConfiguration](API_CrossRegionCopyConfiguration.md) object
+Required: No
+
  ** CrossRegionCopyTargets **   <a name="dlm-Type-PolicyDetails-CrossRegionCopyTargets"></a>
  **[Default policies only]** Specifies destination Regions for snapshot or AMI copies. You can specify up to 3 destination Regions. If you do not want to create cross-Region copies, omit this parameter.
+ **[MultiAvailabilityZone policies only]** Use `CrossRegionCopyConfiguration` instead.
 Type: Array of [CrossRegionCopyTarget](API_CrossRegionCopyTarget.md) objects
 Array Members: Minimum number of 0 items. Maximum number of 3 items.
 Required: No
@@ -40,7 +46,7 @@ Type: [EventSource](API_EventSource.md) object
 Required: No
 
  ** Exclusions **   <a name="dlm-Type-PolicyDetails-Exclusions"></a>
- **[Default policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
+ **[Default and MultiAvailabilityZone policies only]** Specifies exclusion parameters for volumes or instances for which you do not want to create snapshots or AMIs. The policy will not create snapshots or AMIs for target resources that match any of the specified exclusion parameters.
 Type: [Exclusions](API_Exclusions.md) object
 Required: No
 
@@ -63,7 +69,7 @@ Required: No
 
  ** PolicyLanguage **   <a name="dlm-Type-PolicyDetails-PolicyLanguage"></a>
 The type of policy to create. Specify one of the following:
-+  `SIMPLIFIED` To create a default policy.
++  `SIMPLIFIED` To create a default or MultiAvailabilityZone policy.
 +  `STANDARD` To create a custom policy.
 Type: String
 Valid Values: `SIMPLIFIED | STANDARD`
@@ -91,6 +97,7 @@ Required: No
  **[Default policies only]** Specify the type of default policy to create.
 + To create a default policy for EBS snapshots, that creates snapshots of all volumes in the Region that do not have recent backups, specify `VOLUME`.
 + To create a default policy for EBS-backed AMIs, that creates EBS-backed AMIs from all instances in the Region that do not have recent backups, specify `INSTANCE`.
+ **[MultiAvailabilityZone policies only]** For MultiAvailabilityZone policies, this value is always `VOLUME`.
 Type: String
 Valid Values: `VOLUME | INSTANCE`
 Required: No

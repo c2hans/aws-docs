@@ -62,6 +62,9 @@ Required: Yes
       "ApprovalModel": "string",
       "BudgetName": "string",
       "Definition": {
+         "BlockServiceActionDefinition": {
+            "Service": "string"
+         },
          "IamActionDefinition": {
             "Groups": [ "string" ],
             "PolicyArn": "string",

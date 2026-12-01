@@ -31,6 +31,12 @@ The workload identity details for the AgentCore Gateway resource. Present when t
 Type: [WorkloadIdentityDetails](API_WorkloadIdentityDetails.md) object
 Required: No
 
+ ** workloadIdentityTemplateArn **   <a name="agentregistrycontrol-Type-AgentCoreGatewaySourceDetails-workloadIdentityTemplateArn"></a>
+The Amazon Resource Name (ARN) of the IAM workload identity template associated with the AgentCore Gateway resource. Present when the gateway has a workload identity template configured. Otherwise, this field is absent.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1011.
+Required: No
+
 ## See Also
 <a name="API_AgentCoreGatewaySourceDetails_SeeAlso"></a>
 

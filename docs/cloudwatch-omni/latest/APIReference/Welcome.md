@@ -4,6 +4,9 @@ source_url: https://docs.aws.amazon.com/cloudwatch-omni/latest/APIReference/Welc
 
 # Welcome
 
+**Note**
+Observations and the `SubmitFeedback` operation are in preview release for Amazon CloudWatch Omni and are subject to change.
+
 CloudWatch Omni is an AI-powered observability experience in Amazon CloudWatch for your applications and AI agents — either alone, or together. You reach Omni through a dedicated URL for your organization and sign in with the identities you already manage; Omni is accessible outside of the AWS Management Console.
 
  **Your applications and your agents, together.** Omni is built on OpenTelemetry. Telemetry you already send to CloudWatch appears in Omni with nothing to reconfigure, and any other workload you instrument with OpenTelemetry sends its telemetry to an OpenTelemetry Protocol (OTLP) endpoint. Work in the Omni web UI, or in the IDE extension for VS Code, Kiro, and Cursor while you develop AI agents.
@@ -28,4 +31,4 @@ Omni is an interface and set of workflows built on Amazon CloudWatch. It is not 
 
 You continue to configure how telemetry is collected and stored — log groups, retention, and ingestion endpoints — in the CloudWatch console.
 
-This document was last published on November 27, 2026.
+This document was last published on December 1, 2026.

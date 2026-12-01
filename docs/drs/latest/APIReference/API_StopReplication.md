@@ -92,6 +92,7 @@ Content-type: application/json
          },
          "lastSeenByServiceDateTime": "string"
       },
+      "multiAzEnabledType": "string",
       "recoveryInstanceId": "string",
       "replicationDirection": "string",
       "reversedDirectionSourceServerArn": "string",

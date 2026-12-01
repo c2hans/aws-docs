@@ -12,9 +12,24 @@ Provider configuration input — contains secrets for creation and update. Varie
 **Important**
 This data type is a UNION, so only one of the following members can be specified when used or returned.
 
+ ** amazonPayConfiguration **   <a name="bedrockagentcorecontrol-Type-PaymentProviderConfigurationInput-amazonPayConfiguration"></a>
+The Amazon Pay configuration.
+Type: [AmazonPayConfigurationInput](API_AmazonPayConfigurationInput.md) object
+Required: No
+
  ** coinbaseCdpConfiguration **   <a name="bedrockagentcorecontrol-Type-PaymentProviderConfigurationInput-coinbaseCdpConfiguration"></a>
 The Coinbase CDP configuration.
 Type: [CoinbaseCdpConfigurationInput](API_CoinbaseCdpConfigurationInput.md) object
+Required: No
+
+ ** payPalConfiguration **   <a name="bedrockagentcorecontrol-Type-PaymentProviderConfigurationInput-payPalConfiguration"></a>
+The PayPal configuration.
+Type: [PayPalConfigurationInput](API_PayPalConfigurationInput.md) object
+Required: No
+
+ ** stripeConfiguration **   <a name="bedrockagentcorecontrol-Type-PaymentProviderConfigurationInput-stripeConfiguration"></a>
+The Stripe configuration.
+Type: [StripeConfigurationInput](API_StripeConfigurationInput.md) object
 Required: No
 
  ** stripePrivyConfiguration **   <a name="bedrockagentcorecontrol-Type-PaymentProviderConfigurationInput-stripePrivyConfiguration"></a>

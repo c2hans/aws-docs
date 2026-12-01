@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/omni-
 
 An integration connects CloudWatch Omni to a tool your team already uses. When you connect GitHub, you give Omni read-only access to the repositories that you choose. Omni reads your code to show what each service does on the application map. Omni also writes repository activity, such as pushes, pull requests, deployments, and workflow runs, as change events to your account's `default` CloudWatch Dataset.
 
-You manage the integration in **Settings**, on the **Integrations** page. A connection applies to your whole space. For information about the application map, see [Monitor applications with the application map](omni-monitor-applications-with-the-application-map.md).
+You manage the integration in **Settings**, on the **Integrations** page. A connection applies to your whole space. For information about the application map, see [Monitor applications](omni-monitor-applications-with-the-application-map.md).
 
 GitHub is available for spaces in these AWS Regions: US East (N. Virginia), US West (Oregon), and Europe (Ireland).
 

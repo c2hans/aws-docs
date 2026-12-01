@@ -17,6 +17,11 @@ Configuration for a GitHub.com integration using the OAuth authorization code fl
 Type: [GitHubConfiguration](API_GitHubConfiguration.md) object
 Required: No
 
+ ** gitlab **   <a name="continuum-Type-ProviderConfiguration-gitlab"></a>
+Configuration for a GitLab integration using a pasted access token.
+Type: [GitLabConfiguration](API_GitLabConfiguration.md) object
+Required: No
+
  ** s3 **   <a name="continuum-Type-ProviderConfiguration-s3"></a>
 Configuration for a customer-managed S3 integration.
 Type: [S3Configuration](API_S3Configuration.md) object

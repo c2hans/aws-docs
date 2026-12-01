@@ -25,7 +25,7 @@ Required: Yes
  ** sourceType **   <a name="agentregistrycontrol-Type-ProvenanceSummary-sourceType"></a>
 The type of the upstream source that the registry record was detected from.
 Type: String
-Valid Values: `AWS::BedrockAgentCore::Runtime | AWS::BedrockAgentCore::Gateway`
+Valid Values: `AWS::BedrockAgentCore::Runtime | AWS::BedrockAgentCore::Gateway | AWS::QuickSight::Agent | AWS::DevOpsAgent::AgentSpace | AWS::EKS::Deployment`
 Required: No
 
 ## See Also

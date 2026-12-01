@@ -13,7 +13,7 @@ Returns the definition and metadata of the specified view.
 The name of the view.
 Type: String
 Length Constraints: Minimum length of 6. Maximum length of 256.
-Pattern: `view\.[a-z0-9][a-z0-9_-]{0,250}`
+Pattern: `view\.[a-z0-9][a-z0-9._-]{0,250}`
 Required: Yes
 
 ## Response Elements

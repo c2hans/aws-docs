@@ -34,6 +34,11 @@ Identifier (key ID, key alias, key ARN, or alias ARN) of the customer managed KM
 Type: String
 Required: No
 
+ ** multiAvailabilityZoneConfiguration **
+The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.
+Type: [MultiAvailabilityZoneVolumeConfiguration](API_MultiAvailabilityZoneVolumeConfiguration.md) object
+Required: No
+
  ** snapshotId **
 The ID of the snapshot.
 Type: String
@@ -57,7 +62,7 @@ Required: No
  ** volumeType **
 The volume type.
 Type: String
-Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3`
+Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3 | gp3a | io2a`
 Required: No
 
 ## See Also

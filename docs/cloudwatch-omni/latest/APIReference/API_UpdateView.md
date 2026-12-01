@@ -27,7 +27,7 @@ Required: No
 The name of the view to update.
 Type: String
 Length Constraints: Minimum length of 6. Maximum length of 256.
-Pattern: `view\.[a-z0-9][a-z0-9_-]{0,250}`
+Pattern: `view\.[a-z0-9][a-z0-9._-]{0,250}`
 Required: Yes
 
 ## Response Elements
@@ -71,6 +71,8 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** AccessDeniedException **
 The caller is not authorized to perform this action.
+ ** errorCode **
+The error code associated with the access denial. Not always present.
 HTTP Status Code: 403
 
  ** ConflictException **

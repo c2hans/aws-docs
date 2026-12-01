@@ -19,6 +19,11 @@ The number of bytes in the data that was queried.
 Type: Long
 Required: No
 
+ ** DpuConsumedInMillis **   <a name="athena-Type-QueryExecutionStatistics-DpuConsumedInMillis"></a>
+The compute that the query consumed, in DPU-milliseconds (the number of DPUs multiplied by the time, in milliseconds, that they were used).
+Type: Long
+Required: No
+
  ** DpuCount **   <a name="athena-Type-QueryExecutionStatistics-DpuCount"></a>
 The number of Data Processing Units (DPUs) that Athena used to run the query.
 Type: Double

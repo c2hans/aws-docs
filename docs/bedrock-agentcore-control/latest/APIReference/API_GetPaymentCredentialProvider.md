@@ -69,12 +69,12 @@ Type: Timestamp
  ** [credentialProviderArn](#API_GetPaymentCredentialProvider_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetPaymentCredentialProvider-response-credentialProviderArn"></a>
 The Amazon Resource Name (ARN) of the payment credential provider.
 Type: String
-Pattern: `arn:(aws|aws-us-gov):acps:[A-Za-z0-9-]{1,64}:[0-9]{12}:token-vault/[a-zA-Z0-9-.]+/paymentcredentialprovider/[a-zA-Z0-9-.]+`
+Pattern: `arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b|aws-iso-e|aws-iso-f|aws-eusc):acps:[A-Za-z0-9-]{1,64}:[0-9]{12}:token-vault/[a-zA-Z0-9-.]+/paymentcredentialprovider/[a-zA-Z0-9-.]+`
 
  ** [credentialProviderVendor](#API_GetPaymentCredentialProvider_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetPaymentCredentialProvider-response-credentialProviderVendor"></a>
 The vendor type for the payment credential provider.
 Type: String
-Valid Values: `CoinbaseCDP | StripePrivy`
+Valid Values: `CoinbaseCDP | StripePrivy | Stripe | PayPal | AmazonPay`
 
  ** [lastUpdatedTime](#API_GetPaymentCredentialProvider_ResponseSyntax) **   <a name="bedrockagentcorecontrol-GetPaymentCredentialProvider-response-lastUpdatedTime"></a>
 The timestamp when the payment credential provider was last updated.

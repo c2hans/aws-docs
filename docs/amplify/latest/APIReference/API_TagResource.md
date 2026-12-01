@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/amplify/latest/APIReference/API_TagResou
 
 # TagResource
 
-Tags the resource with a tag key and value.
+Adds tags to an Amplify resource.
 
 ## Request Syntax
 <a name="API_TagResource_RequestSyntax"></a>
@@ -14,7 +14,7 @@ POST /tags/{{resourceArn}} HTTP/1.1
 Content-type: application/json
 
 {
-   "tags": {
+   "Tags": {
       "{{string}}" : "{{string}}"
    }
 }
@@ -25,10 +25,9 @@ Content-type: application/json
 
 The request uses the following URI parameters.
 
- ** [resourceArn](#API_TagResource_RequestSyntax) **   <a name="amplify-TagResource-request-uri-resourceArn"></a>
-The Amazon Resource Name (ARN) to use to tag a resource.
-Length Constraints: Minimum length of 0. Maximum length of 2048.
-Pattern: `arn:aws:amplify:.*`
+ ** [resourceArn](#API_TagResource_RequestSyntax) **   <a name="amplifygen3-TagResource-request-uri-resourceArn"></a>
+The Amazon Resource Name (ARN) of the resource to tag.
+Length Constraints: Minimum length of 20. Maximum length of 512.
 Required: Yes
 
 ## Request Body
@@ -36,14 +35,13 @@ Required: Yes
 
 The request accepts the following data in JSON format.
 
- ** [tags](#API_TagResource_RequestSyntax) **   <a name="amplify-TagResource-request-tags"></a>
-The tags used to tag the resource.
+ ** [Tags](#API_TagResource_RequestSyntax) **   <a name="amplifygen3-TagResource-request-Tags"></a>
+The tags to add to the resource.
 Type: String to string map
-Map Entries: Minimum number of 0 items. Maximum number of 50 items.
 Key Length Constraints: Minimum length of 1. Maximum length of 128.
-Key Pattern: `(?!aws:)[a-zA-Z+-=._:/]+`
+Key Pattern: `[a-zA-Z0-9 _\.:\/=+\-@]+`
 Value Length Constraints: Minimum length of 0. Maximum length of 256.
-Value Pattern: `([\p{L}\p{Z}\p{N}_.:/=+\-@]*)`
+Value Pattern: `[a-zA-Z0-9 _\.:\/=+\-@]*`
 Required: Yes
 
 ## Response Syntax
@@ -63,29 +61,55 @@ If the action is successful, the service sends back an HTTP 200 response with an
 
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
- ** BadRequestException **
-A request contains unexpected data.
-HTTP Status Code: 400
+ ** AccessDeniedException **
+You do not have sufficient permissions to perform this action.
+ ** message **
+A message that describes the error.
+HTTP Status Code: 403
 
- ** InternalFailureException **
-The service failed to perform an operation due to an internal issue.
+ ** InternalServerException **
+An internal error occurred. Retry the request.
+ ** message **
+A message that describes the error.
+ ** retryAfterSeconds **
+The number of seconds to wait before you retry the request.
 HTTP Status Code: 500
 
  ** ResourceNotFoundException **
-An operation failed due to a non-existent resource.
+The requested resource was not found.
+ ** message **
+A message that describes the error.
 HTTP Status Code: 404
+
+ ** ThrottlingException **
+The request was denied because the request rate exceeds the allowed limit.
+ ** message **
+A message that describes the error.
+ ** quotaCode **
+The code of the service quota that caused the throttling.
+ ** retryAfterSeconds **
+The number of seconds to wait before you retry the request.
+ ** serviceCode **
+The code of the service that the quota belongs to.
+HTTP Status Code: 429
+
+ ** ValidationException **
+The request contains invalid parameters or is otherwise malformed.
+ ** message **
+A message that describes the error.
+HTTP Status Code: 400
 
 ## See Also
 <a name="API_TagResource_SeeAlso"></a>
 
 For more information about using this API in one of the language-specific AWS SDKs, see the following:
-+  [AWS Command Line Interface V2](https://docs.aws.amazon.com/goto/cli2/amplify-2017-07-25/TagResource)
-+  [AWS SDK for .NET V4](https://docs.aws.amazon.com/goto/DotNetSDKV4/amplify-2017-07-25/TagResource)
-+  [AWS SDK for C\+\+](https://docs.aws.amazon.com/goto/SdkForCpp/amplify-2017-07-25/TagResource)
-+  [AWS SDK for Go v2](https://docs.aws.amazon.com/goto/SdkForGoV2/amplify-2017-07-25/TagResource)
-+  [AWS SDK for Java V2](https://docs.aws.amazon.com/goto/SdkForJavaV2/amplify-2017-07-25/TagResource)
-+  [AWS SDK for JavaScript V3](https://docs.aws.amazon.com/goto/SdkForJavaScriptV3/amplify-2017-07-25/TagResource)
-+  [AWS SDK for Kotlin](https://docs.aws.amazon.com/goto/SdkForKotlin/amplify-2017-07-25/TagResource)
-+  [AWS SDK for PHP V3](https://docs.aws.amazon.com/goto/SdkForPHPV3/amplify-2017-07-25/TagResource)
-+  [AWS SDK for Python (Boto3)](https://docs.aws.amazon.com/goto/boto3/amplify-2017-07-25/TagResource)
-+  [AWS SDK for Ruby V3](https://docs.aws.amazon.com/goto/SdkForRubyV3/amplify-2017-07-25/TagResource)
++  [AWS Command Line Interface V2](https://docs.aws.amazon.com/goto/cli2/amplifygen3-2025-09-18/TagResource)
++  [AWS SDK for .NET V4](https://docs.aws.amazon.com/goto/DotNetSDKV4/amplifygen3-2025-09-18/TagResource)
++  [AWS SDK for C\+\+](https://docs.aws.amazon.com/goto/SdkForCpp/amplifygen3-2025-09-18/TagResource)
++  [AWS SDK for Go v2](https://docs.aws.amazon.com/goto/SdkForGoV2/amplifygen3-2025-09-18/TagResource)
++  [AWS SDK for Java V2](https://docs.aws.amazon.com/goto/SdkForJavaV2/amplifygen3-2025-09-18/TagResource)
++  [AWS SDK for JavaScript V3](https://docs.aws.amazon.com/goto/SdkForJavaScriptV3/amplifygen3-2025-09-18/TagResource)
++  [AWS SDK for Kotlin](https://docs.aws.amazon.com/goto/SdkForKotlin/amplifygen3-2025-09-18/TagResource)
++  [AWS SDK for PHP V3](https://docs.aws.amazon.com/goto/SdkForPHPV3/amplifygen3-2025-09-18/TagResource)
++  [AWS SDK for Python (Boto3)](https://docs.aws.amazon.com/goto/boto3/amplifygen3-2025-09-18/TagResource)
++  [AWS SDK for Ruby V3](https://docs.aws.amazon.com/goto/SdkForRubyV3/amplifygen3-2025-09-18/TagResource)

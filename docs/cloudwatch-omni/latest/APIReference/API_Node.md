@@ -73,8 +73,8 @@ Required: No
  ** signalTypes **   <a name="cloudwatchomni-Type-Node-signalTypes"></a>
 The kinds of telemetry signal observed on this node.
 Type: Array of strings
-Array Members: Minimum number of 0 items. Maximum number of 5 items.
-Valid Values: `LOGS | METRICS | TRACES | CONFIG | UNKNOWN`
+Array Members: Minimum number of 0 items. Maximum number of 6 items.
+Valid Values: `LOGS | METRICS | TRACES | CONFIG | UNKNOWN | PROFILES`
 Required: No
 
  ** sources **   <a name="cloudwatchomni-Type-Node-sources"></a>

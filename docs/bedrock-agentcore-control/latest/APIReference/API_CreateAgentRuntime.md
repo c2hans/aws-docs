@@ -71,7 +71,8 @@ Content-type: application/json
    "roleArn": "{{string}}",
    "tags": {
       "{{string}}" : "{{string}}"
-   }
+   },
+   "workloadIdentityTemplateArn": "{{string}}"
 }
 ```
 
@@ -203,6 +204,13 @@ Value Length Constraints: Minimum length of 0. Maximum length of 256.
 Value Pattern: `[a-zA-Z0-9\s._:/=+@-]*`
 Required: No
 
+ ** [workloadIdentityTemplateArn](#API_CreateAgentRuntime_RequestSyntax) **   <a name="bedrockagentcorecontrol-CreateAgentRuntime-request-workloadIdentityTemplateArn"></a>
+The Amazon Resource Name (ARN) of a workload identity template that gives the AgentCore Runtime an identity, so that the agent's AWS calls carry that identity. The template must be in your own account or owned by your organization, and you need the `iam:PassWorkloadIdentityTemplate` permission to pass it. Supported only on a runtime that uses platform version V2 or the Instances compute type. Agent and workload identity is in preview.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1011.
+Pattern: `arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+`
+Required: No
+
 ## Response Syntax
 <a name="API_CreateAgentRuntime_ResponseSyntax"></a>
 
@@ -218,7 +226,8 @@ Content-type: application/json
    "status": "string",
    "workloadIdentityDetails": {
       "workloadIdentityArn": "string"
-   }
+   },
+   "workloadIdentityTemplateArn": "string"
 }
 ```
 
@@ -257,6 +266,12 @@ Valid Values: `CREATING | CREATE_FAILED | UPDATING | UPDATE_FAILED | READY | DEL
  ** [workloadIdentityDetails](#API_CreateAgentRuntime_ResponseSyntax) **   <a name="bedrockagentcorecontrol-CreateAgentRuntime-response-workloadIdentityDetails"></a>
 The workload identity details for the AgentCore Runtime.
 Type: [WorkloadIdentityDetails](API_WorkloadIdentityDetails.md) object
+
+ ** [workloadIdentityTemplateArn](#API_CreateAgentRuntime_ResponseSyntax) **   <a name="bedrockagentcorecontrol-CreateAgentRuntime-response-workloadIdentityTemplateArn"></a>
+The Amazon Resource Name (ARN) of the workload identity template that the AgentCore Runtime uses.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1011.
+Pattern: `arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+`
 
 ## Errors
 <a name="API_CreateAgentRuntime_Errors"></a>

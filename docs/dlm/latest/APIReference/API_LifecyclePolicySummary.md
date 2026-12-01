@@ -23,6 +23,12 @@ Length Constraints: Minimum length of 0. Maximum length of 500.
 Pattern: `[0-9A-Za-z _-]+`
 Required: No
 
+ ** PolicyClass **   <a name="dlm-Type-LifecyclePolicySummary-PolicyClass"></a>
+The class of the lifecycle policy. Returned only for policies that have a class. Currently, the only value returned is `MULTI_AVAILABILITY_ZONE_POLICY`.
+Type: String
+Valid Values: `MULTI_AVAILABILITY_ZONE_POLICY`
+Required: No
+
  ** PolicyId **   <a name="dlm-Type-LifecyclePolicySummary-PolicyId"></a>
 The identifier of the lifecycle policy.
 Type: String

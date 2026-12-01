@@ -18,7 +18,7 @@ The following elements are returned by the service.
  **EnabledFeatures.member.N**
 The features you have enabled for centralized root access.
 Type: Array of strings
-Valid Values: `RootCredentialsManagement | RootSessions`
+Valid Values: `RootCredentialsManagement | RootSessions | OrganizationIamResources`
 
  ** OrganizationId **
 The unique identifier (ID) of an organization.

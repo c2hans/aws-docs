@@ -20,7 +20,7 @@ For more information, see [Create an Amazon EBS volume](https://docs.aws.amazon.
 The following parameters are for this specific action. For more information about required and optional parameters that are common to all actions, see [Common Query Parameters](CommonParameters.md).
 
  **AvailabilityZone**
-The ID of the Availability Zone in which to create the volume. For example, `us-east-1a`.
+The name of the Availability Zone in which to create the volume. For example, `us-east-1a`.
 Either `AvailabilityZone` or `AvailabilityZoneId` must be specified, but not both.
 Type: String
 Required: No
@@ -73,6 +73,11 @@ Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach,
 Type: Boolean
 Required: No
 
+ **MultiAvailabilityZoneConfiguration**
+The Multi-Availability Zone configuration for the volume. To create a Multi-Availability Zone volume, specify the configuration type and the standby Availability Zone.
+Type: [MultiAvailabilityZoneVolumeConfigurationRequest](API_MultiAvailabilityZoneVolumeConfigurationRequest.md) object
+Required: No
+
  **Operator**
 Reserved for internal use.
 Type: [OperatorRequest](API_OperatorRequest.md) object
@@ -112,6 +117,16 @@ Valid Range: `125 - 2000` MiB/s
 Type: Integer
 Required: No
 
+ **TrimOnAttach**
+Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use `TrimState` in the attachments of the volume using `DescribeVolumes`. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see [Amazon EBS TRIM](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html) in the *Amazon EBS User Guide*.
+If you omit this parameter, the default is `enabled` for `gp3a` and `io2a` volumes, and `disabled` for `gp2`, `gp3`, `io1`, `io2`, `sc1`, and `st1` volumes.
+Valid values:
++  `enabled`: The volume reports TRIM support to the operating system.
++  `disabled`: The volume does not report TRIM support to the operating system.
+Type: String
+Valid Values: `enabled | disabled`
+Required: No
+
  **VolumeInitializationRate**
 Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as *volume initialization*. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.
 This parameter is supported only for volumes created from snapshots. Omit this parameter if:
@@ -135,7 +150,7 @@ Throughput Optimized HDD (`st1`) and Cold HDD (`sc1`) volumes can't be used as b
 For more information, see [Amazon EBS volume types](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volume-types.html) in the *Amazon EBS User Guide*.
 Default: `gp2`
 Type: String
-Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3`
+Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3 | gp3a | io2a`
 Required: No
 
 ## Response Elements
@@ -180,6 +195,10 @@ Type: String
  **multiAttachEnabled**
 Indicates whether Amazon EBS Multi-Attach is enabled.
 Type: Boolean
+
+ **multiAvailabilityZoneConfiguration**
+The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.
+Type: [MultiAvailabilityZoneVolumeConfiguration](API_MultiAvailabilityZoneVolumeConfiguration.md) object
 
  **operator**
 The service provider that manages the volume.
@@ -228,6 +247,14 @@ Type: Array of [Tag](API_Tag.md) objects
 The throughput that the volume supports, in MiB/s.
 Type: Integer
 
+ **trimOnAttach**
+Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use `TrimState` in the attachments of the volume. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see [Amazon EBS TRIM](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html) in the *Amazon EBS User Guide*.
+Valid values:
++  `enabled`: The volume reports TRIM support to the operating system.
++  `disabled`: The volume does not report TRIM support to the operating system.
+Type: String
+Valid Values: `enabled | disabled`
+
  **volumeArn**
 The Amazon Resource Name (ARN) of the volume.
 Type: String
@@ -243,7 +270,7 @@ Type: Integer
  **volumeType**
 The volume type.
 Type: String
-Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3`
+Valid Values: `standard | io1 | io2 | gp2 | sc1 | st1 | gp3 | gp3a | io2a`
 
 ## Errors
 <a name="API_CreateVolume_Errors"></a>

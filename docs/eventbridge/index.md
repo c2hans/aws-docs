@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/eventbridge/index.html
 title: 'Amazon EventBridge Documentation'
 canonical_url: https://docs.aws.amazon.com/eventbridge/
 source: aws-documentation
-generated_on: 2026-11-30
+generated_on: 2026-12-01
 ---
 
 # Amazon EventBridge Documentation

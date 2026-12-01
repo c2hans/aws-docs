@@ -43,6 +43,67 @@ Content-type: application/json
    "name": "string",
    "policyEngineArn": "string",
    "policyEngineId": "string",
+   "policyInformationProviderConfiguration": {
+      "string" : {
+         "credentialProvider": { ... },
+         "providerCapabilities": {
+            "string" : {
+               "argumentTypes": [
+                  {
+                     "fields": {
+                        "string" : "PolicyInformationProviderParameterType"
+                     },
+                     "items": "PolicyInformationProviderParameterType",
+                     "paramType": "string",
+                     "required": [ "string" ]
+                  }
+               ],
+               "availableMethods": {
+                  "string" : {
+                     "argumentTypes": [
+                        {
+                           "fields": {
+                              "string" : "PolicyInformationProviderParameterType"
+                           },
+                           "items": "PolicyInformationProviderParameterType",
+                           "paramType": "string",
+                           "required": [ "string" ]
+                        }
+                     ],
+                     "inputType": {
+                        "fields": {
+                           "string" : "PolicyInformationProviderParameterType"
+                        },
+                        "items": "PolicyInformationProviderParameterType",
+                        "paramType": "string",
+                        "required": [ "string" ]
+                     },
+                     "outputType": {
+                        "fields": {
+                           "string" : "PolicyInformationProviderParameterType"
+                        },
+                        "items": "PolicyInformationProviderParameterType",
+                        "paramType": "string",
+                        "required": [ "string" ]
+                     }
+                  }
+               },
+               "outputType": {
+                  "fields": {
+                     "string" : "PolicyInformationProviderParameterType"
+                  },
+                  "items": "PolicyInformationProviderParameterType",
+                  "paramType": "string",
+                  "required": [ "string" ]
+               }
+            }
+         },
+         "settings": {
+            "string" : JSON value
+         },
+         "url": "string"
+      }
+   },
    "status": "string",
    "statusReasons": [ "string" ],
    "updatedAt": "string"
@@ -80,7 +141,7 @@ Pattern: `[A-Za-z][A-Za-z0-9_]*`
  ** [policyEngineArn](#API_DeletePolicyEngine_ResponseSyntax) **   <a name="bedrockagentcorecontrol-DeletePolicyEngine-response-policyEngineArn"></a>
 The Amazon Resource Name (ARN) of the deleted policy engine. This globally unique identifier confirms which policy engine resource was successfully removed.
 Type: String
-Length Constraints: Minimum length of 76. Maximum length of 136.
+Length Constraints: Minimum length of 75. Maximum length of 135.
 Pattern: `arn:aws[-a-z]{0,7}:bedrock-agentcore:[a-z0-9-]{9,15}:[0-9]{12}:policy-engine/[a-zA-Z][a-zA-Z0-9-_]{0,47}-[a-zA-Z0-9_]{10}`
 
  ** [policyEngineId](#API_DeletePolicyEngine_ResponseSyntax) **   <a name="bedrockagentcorecontrol-DeletePolicyEngine-response-policyEngineId"></a>
@@ -88,6 +149,13 @@ The unique identifier of the policy engine being deleted. This confirms which po
 Type: String
 Length Constraints: Minimum length of 12. Maximum length of 59.
 Pattern: `[A-Za-z][A-Za-z0-9_]*-[a-z0-9_]{10}`
+
+ ** [policyInformationProviderConfiguration](#API_DeletePolicyEngine_ResponseSyntax) **   <a name="bedrockagentcorecontrol-DeletePolicyEngine-response-policyInformationProviderConfiguration"></a>
+The guardrail providers that were registered on the deleted policy engine, keyed by provider ID.
+Type: String to [PolicyInformationProviderConfiguration](API_PolicyInformationProviderConfiguration.md) object map
+Map Entries: Minimum number of 0 items. Maximum number of 7 items.
+Key Length Constraints: Minimum length of 1. Maximum length of 48.
+Key Pattern: `[A-Za-z][A-Za-z0-9_]*`
 
  ** [status](#API_DeletePolicyEngine_ResponseSyntax) **   <a name="bedrockagentcorecontrol-DeletePolicyEngine-response-status"></a>
 The status of the policy engine deletion operation. This provides status about any issues that occurred during the deletion process.

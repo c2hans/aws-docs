@@ -62,6 +62,7 @@ A newer platform version, V2, is available. It starts your agent from a snapshot
 + [Deploy AG-UI servers in AgentCore Runtime](runtime-agui.md)
 + [Use isolated sessions for agents](runtime-sessions.md)
 + [File system configurations for AgentCore Runtime](runtime-filesystem-configurations.md)
++ [Control access to attached storage with Strands Box](runtime-box-storage.md)
 + [Configure the privilege mode for Runtime Instances](runtime-instances-privilege-mode.md)
 + [Handle asynchronous and long running agents with Amazon Bedrock AgentCore Runtime](runtime-long-run.md)
 + [Run virtual machines in agents on Runtime Instances](runtime-instances-nested-virtualization.md)

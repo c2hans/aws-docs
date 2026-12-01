@@ -20,7 +20,7 @@ You can't earn credits from activities after you activate advanced features, joi
 ## Launch an instance using Amazon EC2
 <a name="free-tier-plans-activities-ec2"></a>
 
-Use Amazon Elastic Compute Cloud (Amazon EC2) to create virtual machines, or instances, that run on the AWS cloud. In this activity, you will learn how to quickly get started by launching an instance in a server. You also learn how to clean up your instances.
+Use Amazon Elastic Compute Cloud (Amazon EC2) to create virtual machines, or instances, that run on the AWS cloud. In this activity, you launch an instance and then terminate (delete) it to receive credits.
 
 To learn more about Amazon EC2, see the [Amazon Elastic Compute Cloud Documentation](https://docs.aws.amazon.com/ec2/).
 

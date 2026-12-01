@@ -15,7 +15,7 @@ Queries that reference the view fail after it is deleted. Managed views cannot b
 The name of the view to delete.
 Type: String
 Length Constraints: Minimum length of 6. Maximum length of 256.
-Pattern: `view\.[a-z0-9][a-z0-9_-]{0,250}`
+Pattern: `view\.[a-z0-9][a-z0-9._-]{0,250}`
 Required: Yes
 
 ## Errors
@@ -25,6 +25,8 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** AccessDeniedException **
 The caller is not authorized to perform this action.
+ ** errorCode **
+The error code associated with the access denial. Not always present.
 HTTP Status Code: 403
 
  ** InternalServerException **

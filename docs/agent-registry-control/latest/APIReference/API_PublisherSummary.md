@@ -25,9 +25,9 @@ Required: Yes
 The domain verification status of the publisher. Only an `ACTIVE` publisher accepts new registry record associations. The status is one of the following:
 +  `ACTION_REQUIRED` - The registry is waiting to find the Domain Name System (DNS) TXT record described by the publisher's `domainChallenge`, which `GetPublisher` returns.
 +  `ACTIVE` - The domain is verified. You can associate registry records with the publisher.
-+  `SUSPENDED` - The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to `ACTIVE` when the record is found again, and becomes `FAILED` if the record stays missing.
++  `SUSPENDED` - The domain was verified, but a later check found the TXT record missing or changed. The publisher returns to `ACTIVE` when the record is found again, and becomes `FAILED` if the record stays missing. If you can't restore the record, call `ValidatePublisher` to restart verification with a new challenge.
 +  `FAILED` - Verification didn't succeed, for example because the TXT record wasn't found in time or another account verified the domain first. Call `ValidatePublisher` to try again.
-+  `DELETING` - A delete is in progress.
++  `DELETING` - A delete is in progress. You can't associate registry records with the publisher.
 Type: String
 Valid Values: `ACTION_REQUIRED | ACTIVE | FAILED | SUSPENDED | DELETING`
 Required: Yes

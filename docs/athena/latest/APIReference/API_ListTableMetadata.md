@@ -11,6 +11,7 @@ Lists the metadata for the tables in the specified data catalog database.
 
 ```
 {
+   "AttributesToGet": [ "{{string}}" ],
    "CatalogName": "{{string}}",
    "DatabaseName": "{{string}}",
    "Expression": "{{string}}",
@@ -26,6 +27,15 @@ Lists the metadata for the tables in the specified data catalog database.
 For information about the parameters that are common to all actions, see [Common Parameters](CommonParameters.md).
 
 The request accepts the following data in JSON format.
+
+ ** [AttributesToGet](#API_ListTableMetadata_RequestSyntax) **   <a name="athena-ListTableMetadata-request-AttributesToGet"></a>
+Specifies the table properties returned by the `ListTableMetadata` call. This parameter doesn't accept an empty list, and the request must include `NAME`. The valid combinations of values are `NAME`, which returns the name of each table, and `NAME` and `TABLE_TYPE`, which return the name and table type of each table. The remaining properties are omitted. If you omit this parameter, all table properties are returned.
+Requesting only the properties you need can reduce response time for databases that contain many tables.
+This parameter applies only to the AWS Glue Data Catalog. For other data catalog types, it is ignored.
+Type: Array of strings
+Array Members: Minimum number of 1 item. Maximum number of 2 items.
+Valid Values: `NAME | TABLE_TYPE`
+Required: No
 
  ** [CatalogName](#API_ListTableMetadata_RequestSyntax) **   <a name="athena-ListTableMetadata-request-CatalogName"></a>
 The name of the data catalog for which table metadata should be returned.

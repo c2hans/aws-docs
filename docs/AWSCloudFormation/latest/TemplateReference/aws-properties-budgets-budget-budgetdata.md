@@ -153,7 +153,7 @@ After the end date, AWS deletes the budget and all associated notifications and 
 The length of time until a budget resets the actual and forecasted spend. `DAILY` is available only for `RI_UTILIZATION` and `RI_COVERAGE` budgets.
 *Required*: Yes
 *Type*: String
-*Allowed values*: `DAILY | MONTHLY | QUARTERLY | ANNUALLY | CUSTOM`
+*Allowed values*: `DAILY | WEEKLY | MONTHLY | QUARTERLY | ANNUALLY | CUSTOM`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 ## Examples

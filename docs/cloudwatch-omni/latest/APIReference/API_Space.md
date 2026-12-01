@@ -81,6 +81,11 @@ How the space's data at rest is encrypted. Always populated: a space with no cus
 Type: [EncryptionConfiguration](API_EncryptionConfiguration.md) object
 Required: No
 
+ ** identityCenterConfiguration **   <a name="cloudwatchomni-Type-Space-identityCenterConfiguration"></a>
+Identity Center settings for this space. Absent for IAM-only spaces.
+Type: [SpaceIdentityCenterConfiguration](API_SpaceIdentityCenterConfiguration.md) object
+Required: No
+
  ** statusReason **   <a name="cloudwatchomni-Type-Space-statusReason"></a>
 Reason for the current space status.
 Type: String

@@ -6,8 +6,104 @@ source_url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/releas
 
 We recommend subscribing to the RSS feed so updates to these notes are delivered to your Inbox.
 
+## December 2026
+<a name="_december_2026"></a>
+
+### AgentCore SDK: Rust support
+<a name="_agentcore_sdk_rust_support_2"></a>
+
+The AgentCore SDK is now available for Rust, in addition to Python and TypeScript. With the `bedrock-agentcore` crate, you can host an agent on Amazon Bedrock AgentCore Runtime and get API keys and OAuth 2.0 access tokens from AgentCore Identity for the services that your agent calls. The SDK serves the `/invocations` and `/ping` endpoints that AgentCore Runtime requires. It also streams responses, reports a busy status while background tasks run, and supports the build warmup hook. The Runtime and Identity topics now show Rust examples next to the Python examples.
+
+For more information, see [Understand the available interfaces for using Amazon Bedrock AgentCore](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/develop-agents.html) and [AgentCore Rust SDK reference](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-rust-sdk-reference.html) in the *Amazon Bedrock AgentCore Developer Guide*.
+
+### Policy: Third-party guardrail providers and guardrails on streamed responses
+<a name="_policy_third_party_guardrail_providers_and_guardrails_on_streamed_responses_2"></a>
+
+Policy in Amazon Bedrock AgentCore now supports third-party guardrail providers: Check Point, Netskope, Prompt Security, Rubrik, and Zscaler. Store the provider’s API key in AgentCore Identity, register the provider on a policy engine, and call its checks from your policies alongside Amazon Bedrock Guardrails checks. A check that can’t return a result fails closed, and the request is denied. Policies can also apply guardrail checks to streamed responses and to requests. Use the `interruptOutput` and `redactOutput` effects to end a stream or mask text in a streamed response, and the `redactInput` effect to mask a request before it reaches the target. These effects work with Amazon Bedrock Guardrails checks and third-party checks. See [Third-party guardrail providers](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-third-party-guardrails.html) and [Guardrails on streamed responses](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-guardrails-streaming.html).
+
+### Policy: Match agent and workload identity in policies (Preview)
+<a name="_policy_match_agent_and_workload_identity_in_policies_preview_2"></a>
+
+With agent and workload identity in IAM for agents, in preview, an IAM principal in Policy in Amazon Bedrock AgentCore has an `originIdentity` attribute when the caller’s IAM session carries an origin identity. To allow or deny a single agent, even when several agents share an IAM role, match the attribute’s `subject`, `subjectType`, and `issuer` fields in your Cedar policies.
+
+For more information, see [Agent and workload identity in policies](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/policy-scope.html#policy-principal-origin-identity) in the *Amazon Bedrock AgentCore Developer Guide*.
+
+### AWS Agent Registry: Quarantine workloads
+<a name="shared_aws_agent_registry_quarantine_workloads"></a>
+
+When an auto-detected agent misbehaves, you can now quarantine its workload from its AWS Agent Registry record, in the console or with the new `QuarantineRegisteredWorkload` API. Amazon Bedrock AgentCore Runtime denies new invocations of the agent runtime and stops its live sessions, in whichever account owns it. Call `UnquarantineRegisteredWorkload` to restore it. Control who can quarantine and who can lift a quarantine with the `agent-registry:QuarantineRegisteredWorkload` and `agent-registry:UnquarantineRegisteredWorkload` IAM actions, and subscribe to the `Registry Record Quarantine Status changed to Quarantined` Amazon EventBridge event.
+
+For more information, see [Quarantining workloads](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-quarantining-records.html) in the *Amazon Bedrock AgentCore Developer Guide*.
+
+### AWS Agent Registry: More resource types for auto-detection
+<a name="shared_aws_agent_registry_more_resource_types_for_auto_detection"></a>
+
+ AWS Agent Registry auto-detection finds the agents and Model Context Protocol (MCP) servers that run in your AWS environment and keeps a registry record for each one. It now also discovers the following resource types in the covered accounts:
++  **Amazon EKS Deployments**, cataloged as `AGENT` or `MCP` records
++  ** AWS DevOps Agent Agent Spaces**, cataloged as `AGENT` records
++  ** AWS Quick Agents**, cataloged as `AGENT` records
+
+To opt in an Amazon EKS Deployment, add the label `agent-registry.amazonaws.com/workload-type` with the value `AGENT` or `MCP` to the Deployment’s `metadata.labels`. Each labeled Deployment becomes one record. Relabeling a Deployment updates its record, and removing the label or deleting the Deployment removes the record. AWS Agent Registry reads only Deployment metadata, such as the cluster, namespace, name, and `kubernetes.io/description` annotation.
+
+For more information, see [Supported resource types for auto-detection](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-auto-detection-resource-types.html) in the *Amazon Bedrock AgentCore Developer Guide*.
+
+### AWS Agent Registry: Account-scoped auto-detection
+<a name="shared_aws_agent_registry_account_scoped_auto_detection"></a>
+
+ AWS Agent Registry auto-detection previously covered only an AWS organization: an organization-scoped registry, owned by the management account or a delegated administrator, detects resources from every account in the organization. You can now also create an account-scoped registry, which detects resources from the account that owns it. Any account can create one, and it doesn’t require AWS Organizations. Each account can have one account-scoped registry in each Region. The two scopes are independent, so an account in an organization can own an account-scoped registry too, and its resources then get a record in each registry.
+
+For more information, see [Organization scope and account scope](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-auto-detection.html#registry-auto-detection-scopes) and [Turning on auto-detection for your account](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-auto-detection.html#registry-auto-detection-account) in the *Amazon Bedrock AgentCore Developer Guide*.
+
+### AWS Agent Registry: IAM for Agents integration (Preview)
+<a name="shared_aws_agent_registry_iam_for_agents_integration_preview"></a>
+
+Records that auto-detection creates for AgentCore Runtimes, AgentCore Gateways, and Amazon EKS Deployments now show the IAM for Agents workload identity template that the resource uses, in `workloadIdentityTemplateArn` in the record’s provenance. Use it to see which workload identity a detected agent runs as. For an Amazon EKS Deployment, AWS Agent Registry reads the template from the EKS Pod Identity association of the Deployment’s ServiceAccount. The IAM for Agents integration is in public preview. For more information, see [How AWS Agent Registry works with IAM for Agents](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-auto-detection-resource-types.html#registry-auto-detection-resource-types-workload-identity) in the *Amazon Bedrock AgentCore Developer Guide*.
+
+### AWS Agent Registry: Entitlement-based discovery (Preview)
+<a name="shared_aws_agent_registry_entitlement_based_discovery_preview"></a>
+
+ AWS Agent Registry now supports entitlement-based discovery, so different callers can discover different approved records from the same registry. An optional record visibility configuration on a registry compares caller attributes with record attributes, such as custom metadata, to decide which approved records each caller receives. On registries that use IAM authorization, a configuration can test the caller’s account, IAM principal, organization, and principal tags. On registries that use JWT authorization, it can test the token’s claims, scopes, and audiences.
+
+The configuration applies to `SearchDiscoverableRegistryRecords`, `ListDiscoverableRegistryRecords`, `BatchGetDiscoverableRegistryRecord`, and the matching tools on the registry’s MCP endpoint. You manage a configuration with `CreateRegistry` and `UpdateRegistry`, or in the AWS Agent Registry console. Managing a configuration requires the new `agent-registry:PutRecordVisibilityConfiguration` permission. Entitlement-based discovery is in public preview in the commercial AWS Regions where AWS Agent Registry is available.
+
+To learn more, see [Entitlement-based discovery in AWS Agent Registry](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-record-visibility.html) in the *Amazon Bedrock AgentCore Developer Guide*.
+
+### Runtime: Run agents in Strands Box (Preview)
+<a name="_runtime_run_agents_in_strands_box_preview_2"></a>
+
+You can now run a Strands agent in Strands Box on Amazon Bedrock AgentCore Runtime, in preview. Box runs the agent in a sandbox inside its Runtime session, checks each network request against a policy, and denies every request that you do not allow. You declare the hosts that the agent can reach in the Box profile. The AgentCore CLI turns them into targets on a Box gateway that it creates for the agent. Create the project with the `agent-python-strands-box-container` template, and add `--containment private-vpc` to also run the Runtime in a VPC with no internet path.
+
+For more information about Strands Box, see [Get started with Strands Box on AgentCore Runtime](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-get-started-box.html) in the *Amazon Bedrock AgentCore Developer Guide*.
+
+### Runtime, Gateway, and Identity: Agent and workload identity (preview)
+<a name="_runtime_gateway_and_identity_agent_and_workload_identity_preview_2"></a>
+
+Amazon Bedrock AgentCore Runtime and AgentCore Gateway now support agent and workload identity, a feature of IAM for agents, in preview. Each agent runtime or gateway that you create with a workload identity template gets its own identity on the AWS calls that it makes with its IAM role. Resource owners can allow or deny one agent with the `aws:OriginIdentity/Subject` and `aws:OriginIdentity/Issuer` condition keys, and AWS CloudTrail records the identity in `userIdentity.onBehalfOf` on the `AssumeRole` event that starts the role session.
+
+For Runtime, set a workload identity template when you create the agent runtime. Your agent gets credentials that carry its identity through the AgentCore SDK. For Gateway, set a workload identity template when you create the gateway. The gateway can also authenticate to MCP server, OpenAPI, AgentCore Runtime, and HTTP passthrough targets with a short-lived JSON Web Token SPIFFE Verifiable Identity Document (JWT-SVID) instead of stored credentials.
+
+With agent and workload identity, AgentCore doesn’t create an AgentCore Identity workload identity for the resource. OAuth2 tokens, on-behalf-of token exchange, and API keys from AgentCore Identity keep working when you call them with credentials that carry the identity.
+
+For more information, see [Agent and workload identity for AgentCore Runtime (preview)](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-agent-workload-identity.html), [How it relates to AgentCore Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-agent-workload-identity.html#runtime-agent-workload-identity-agentcore-identity), [Set up workload identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-setup-workload-identity.html) for AgentCore Gateway, and [Set up outbound authorization with JWT-SVID (Preview)](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-outbound-auth.html#gateway-outbound-auth-jwt-svid) in the *Amazon Bedrock AgentCore Developer Guide*.
+
+### AWS Agent Registry: Fleet cost and usage (Preview)
+<a name="shared_aws_agent_registry_fleet_cost_and_usage_preview"></a>
+
+The **Observability** tab of an organization-scoped AWS Agent Registry registry now shows the estimated cost, tokens, and sessions of the agents across your AWS organization, in preview. Break cost down by resource type, by agent, and by account. Open a session to see its cost by agent and the tree of agents that called each other. The costs come from the cost-stamped spans that Amazon Bedrock AgentCore records, which a CloudWatch Logs centralization rule copies into the registry’s account.
+
+For more information, see [Viewing agent fleet cost and usage in AWS Agent Registry](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/registry-cost-observability.html) in the *Amazon Bedrock AgentCore Developer Guide*.
+
 ## November 2026
 <a name="_november_2026"></a>
+
+### Runtime: x86\_64 CPU architecture support for microVMs on platform version V2
+<a name="_runtime_x86_64_cpu_architecture_support_for_microvms_on_platform_version_v2_2"></a>
+
+Amazon Bedrock AgentCore Runtime now supports x86\_64 CPU architecture on microVMs with platform version V2, in addition to ARM64 (Graviton). Set the `cpuConfigurations` field in the `CreateAgentRuntime` request to choose x86\_64. If you omit `cpuConfigurations`, the agent runtime uses ARM64. The CPU architecture is immutable after creation — you can’t change it with `UpdateAgentRuntime`.
+
+x86\_64 is available on platform version V2 only, in 14 AWS Regions. All Runtime V2 features available on ARM64 are also available on x86\_64. Your container images and direct code deployment packages must be compatible with the CPU architecture you choose.
+
+For the list of supported Regions, see [Supported AWS Regions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html). For more information, see [CPU architecture](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/runtime-how-it-works.html#runtime-cpu-architecture) in the *Amazon Bedrock AgentCore Developer Guide*.
 
 ### Payments: Accept payments for agentic commerce with Amazon Pay, Stripe, and PayPal
 <a name="_payments_accept_payments_for_agentic_commerce_with_amazon_pay_stripe_and_paypal_2"></a>

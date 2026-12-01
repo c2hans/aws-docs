@@ -18,6 +18,7 @@ Deleting a notification also deletes the subscribers that are associated with th
    "BudgetName": "{{string}}",
    "Notification": {
       "ComparisonOperator": "{{string}}",
+      "InAlarmCount": {{number}},
       "NotificationState": "{{string}}",
       "NotificationType": "{{string}}",
       "Threshold": {{number}},
