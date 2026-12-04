@@ -60,38 +60,38 @@ The following table summarizes Iceberg feature support in Amazon Redshift SQL, g
 |
 | **Category** | **Feature** | **Supported** |
 | --- |--- |--- |
-| **DDL** | `CREATE TABLE ... USING ICEBERG` |  |
-|  | `CREATE TABLE AS SELECT` (CTAS) |  |
-|  | `DROP TABLE` (removes the Data Catalog registration; data files remain in S3) |  |
-|  | `SHOW TABLES` |  |
-|  | `ALTER TABLE RENAME COLUMN` |  |
-|  | `ALTER TABLE ADD` / `DROP COLUMN` |  |
-|  | `ALTER TABLE ALTER COLUMN` (type widening) |  |
-|  | `ALTER TABLE SET TABLE PROPERTIES` |  |
-|  | `ALTER TABLE ADD` / `DROP` / `REPLACE PARTITION FIELD` |  |
-| **DML** | `INSERT INTO` |  |
-|  | `UPDATE` |  merge-on-read only (V2: writes positional deletes; V3: writes deletion vectors) |
-|  | `DELETE` |  merge-on-read only (V2: writes positional deletes; V3: writes deletion vectors) |
-|  | `MERGE` (upsert) |  merge-on-read only (V2: writes positional deletes; V3: writes deletion vectors) |
+| **DDL** | `CREATE TABLE ... USING ICEBERG` | ✓ |
+|  | `CREATE TABLE AS SELECT` (CTAS) | ✓ |
+|  | `DROP TABLE` (removes the Data Catalog registration; data files remain in S3) | ✓ |
+|  | `SHOW TABLES` | ✓ |
+|  | `ALTER TABLE RENAME COLUMN` | ✓ |
+|  | `ALTER TABLE ADD` / `DROP COLUMN` | ✓ |
+|  | `ALTER TABLE ALTER COLUMN` (type widening) | ✓ |
+|  | `ALTER TABLE SET TABLE PROPERTIES` | ✓ |
+|  | `ALTER TABLE ADD` / `DROP` / `REPLACE PARTITION FIELD` | ✓ |
+| **DML** | `INSERT INTO` | ✓ |
+|  | `UPDATE` | ✓ merge-on-read only (V2: writes positional deletes; V3: writes deletion vectors) |
+|  | `DELETE` | ✓ merge-on-read only (V2: writes positional deletes; V3: writes deletion vectors) |
+|  | `MERGE` (upsert) | ✓ merge-on-read only (V2: writes positional deletes; V3: writes deletion vectors) |
 |  | Writes honor Iceberg table sort order | ✗ (Redshift does not apply the Iceberg `sort_order` table property during writes) |
-| **Read** | Query Iceberg tables |  — V2: reads positional deletes , equality deletes ✗; V3: reads deletion vectors , equality deletes ✗ (Redshift cannot read tables that contain equality deletes) |
-|  | Join Iceberg tables with native Redshift tables |  |
+| **Read** | Query Iceberg tables | ✓ — V2: reads positional deletes ✓, equality deletes ✗; V3: reads deletion vectors ✓, equality deletes ✗ (Redshift cannot read tables that contain equality deletes) |
+|  | Join Iceberg tables with native Redshift tables | ✓ |
 |  | Time travel queries | ✗ |
 |  | Incremental queries | ✗ |
 |  | Access Iceberg metadata tables (`$snapshots`, `$files`, ...) | ✗ (Redshift SQL does not expose Iceberg per-table metadata tables) |
-| **Materialized views** | Redshift materialized view over an Iceberg table (create, refresh, and query) |  (V2 only — MVs are not supported on V3 tables) |
-|  | [AWS Glue Iceberg materialized view](apache-iceberg-materialized-views-in-aws-glue-data-catalog.md) |  (query only) |
-| **Partitioning** | Hidden partitioning (all V2 partition transforms except `void`) |  |
-|  | Partition evolution |  (via `ALTER TABLE ADD` / `DROP` / `REPLACE PARTITION FIELD`) |
-|  | Metadata-only partition `DELETE` |  |
-| **Security** | AWS Lake Formation full-table access control |  |
-|  | AWS Lake Formation row/column access control |  (row and column filters on Iceberg tables governed by the AWS Glue Data Catalog \+ Lake Formation) |
+| **Materialized views** | Redshift materialized view over an Iceberg table (create, refresh, and query) | ✓ (V2 only — MVs are not supported on V3 tables) |
+|  | [AWS Glue Iceberg materialized view](apache-iceberg-materialized-views-in-aws-glue-data-catalog.md) | ✓ (query only) |
+| **Partitioning** | Hidden partitioning (all V2 partition transforms except `void`) | ✓ |
+|  | Partition evolution | ✓ (via `ALTER TABLE ADD` / `DROP` / `REPLACE PARTITION FIELD`) |
+|  | Metadata-only partition `DELETE` | ✓ |
+| **Security** | AWS Lake Formation full-table access control | ✓ |
+|  | AWS Lake Formation row/column access control | ✓ (row and column filters on Iceberg tables governed by the AWS Glue Data Catalog \+ Lake Formation) |
 | **Maintenance** | `OPTIMIZE` / compaction | ✗ |
 |  | Snapshot expiration | ✗ |
 |  | Orphan file cleanup | ✗ |
 |  | Sort order / Z-order compaction | ✗ |
-| **Format** | Data files supported | Parquet , Avro ✗, ORC ✗ |
-|  | Data-file compression: `snappy`, `zstd`, `gzip`, `brotli`, uncompressed |  |
+| **Format** | Data files supported | Parquet ✓, Avro ✗, ORC ✗ |
+|  | Data-file compression: `snappy`, `zstd`, `gzip`, `brotli`, uncompressed | ✓ |
 
 **Notes**:
 + Iceberg write support (`INSERT`, `UPDATE`, `DELETE`, `MERGE`) is available on Redshift Serverless and on RG instance types. On RA3 instance types, Redshift Spectrum is used for reads only.

@@ -12,6 +12,11 @@ Union of service-specific details for different service types.
 **Important**
 This data type is a UNION, so only one of the following members can be specified when used or returned.
 
+ ** agentspace **   <a name="devopsagent-Type-AdditionalServiceDetails-agentspace"></a>
+The registered AgentSpace service details. This member is present when the associated or registered service is of type AgentSpace.
+Type: [RegisteredAgentSpaceServiceDetails](API_RegisteredAgentSpaceServiceDetails.md) object
+Required: No
+
  ** azuredevops **   <a name="devopsagent-Type-AdditionalServiceDetails-azuredevops"></a>
 Azure DevOps specific service details.
 Type: [RegisteredAzureDevOpsServiceDetails](API_RegisteredAzureDevOpsServiceDetails.md) object

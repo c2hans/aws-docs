@@ -2,8 +2,6 @@
 source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool-deleting-profiles.html
 ---
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Deleting a profile from AWS WA Tool
 
 If you created a profile, you can delete the profile from the list of profiles available in AWS WA Tool.

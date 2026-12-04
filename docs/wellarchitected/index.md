@@ -6,12 +6,12 @@ source_url: https://docs.aws.amazon.com/wellarchitected/index.html
 title: 'AWS Well-Architected Documentation'
 canonical_url: https://docs.aws.amazon.com/wellarchitected/
 source: aws-documentation
-generated_on: 2026-12-01
+generated_on: 2026-12-02
 ---
 
 # AWS Well-Architected Documentation
 
-Welcome to the documentation home for AWS Well-Architected. Learn about cloud architecture best practices in the Framework, or explore industry-specific and technology-specific guidance in the Lenses. Use the AWS Well-Architected Agent for AI-powered recommendations tailored to your environment, and use the AWS Well-Architected Tool to review your workloads against best practices, measure improvements, and get optimization recommendations.
+Welcome to the documentation home for AWS Well-Architected. Learn about cloud architecture best practices in the Framework, or explore industry-specific and technology-specific guidance in the Lenses. Use Well-Architected optimization for AI-powered recommendations tailored to your environment, and use the AWS Well-Architected Tool to review your workloads against best practices, measure improvements, and get optimization recommendations.
 
 ## What's new
 

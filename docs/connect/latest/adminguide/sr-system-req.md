@@ -19,8 +19,6 @@ Here are the minimum system requirements for agent devices to perform screen rec
 + 64-bit Windows 10 and 11 based on the x86-64 architecture
 + Chrome OS version 140 or higher enrolled in a Google Enterprise Domain
 
-Live Screen Monitoring is available only on Windows based on the x86-64 architecture. It is not available on Chrome OS.
-
 **Note**
 When Windows multi-session configuration is enabled allowing multiple agents to use a single Windows host, make sure that the agent's workstation has the recommended resource availability for each concurrent session.
 
@@ -64,34 +62,10 @@ If you prefer not to use wildcards, allow these specific URLs:
 
 For extension identifiers and deployment instructions, see [Deploy the browser extension](deploy-browser-extension.md).
 
-#### Live Screen Monitoring
-<a name="firewall-live-screen-monitoring"></a>
-
-To use Live Screen Monitoring, add the following to the firewall allow list for the agent workstation and for the supervisor's computer.
-
-| Domain | Subnet | Port | Use |
-| --- | --- | --- | --- |
-| \*.chime.aws | 99.77.128.0/18<br />2600:f0f0:4100::/40 | 443 (TCP) | Required. Starts and controls the monitoring session. Also sends the agent's desktop when UDP is not available. |
-| \*.chime.aws | 99.77.128.0/18<br />2600:f0f0:4100::/40 | 3478 (UDP) | Recommended. Sends the agent's desktop. |
-
-Allow UDP port 3478 for better performance and lower latency. If UDP is blocked, Live Screen Monitoring sends the agent's desktop through TCP port 443.
-
 ### Port used for screen recording
 <a name="port-used-for-screen-recording"></a>
 
 The Connect Customer Client Application communicates with the CCP through a local websocket on port 5431 (on Windows) and 35431 (on Chrome OS).
-
-### Proxy support
-<a name="proxy-support"></a>
-
-The Connect Customer Client Application for Windows, version 3.0.2 or later, can connect through a web proxy for Client App authentication.
-+ The Connect Customer Client Application uses the proxy settings of the Windows user account of the agent. These are the same settings that Microsoft Edge uses.
-+ If the proxy needs authentication, the Connect Customer Client Application sends the Windows credentials of the agent. The Connect Customer Client Application does not ask for a user name and password.
-+ The proxy must permit HTTPS connections to the URL for Client App authentication. See [Client App authentication](#firewall-client-app-authentication).
-
-The following connections do not use the proxy settings of the Connect Customer Client Application:
-+ Screen recording upload – The agent's browser uploads the recording. The upload uses the proxy settings of the browser.
-+ The local connection between the agent's browser and the Connect Customer Client Application – This connection stays on the agent workstation, at `127.0.0.1`. Make sure that the browser does not send this connection to the proxy.
 
 ### Sequence diagram
 <a name="sequence-diagram"></a>

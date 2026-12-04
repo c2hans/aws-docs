@@ -4,4 +4,4 @@ source_url: https://docs.aws.amazon.com/MSKC/latest/mskc/Welcome.html
 
 # Welcome
 
-This document was last published on December 1, 2026.
+This document was last published on December 2, 2026.

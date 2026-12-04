@@ -2,8 +2,6 @@
 source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/workloads-delete.html
 ---
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Delete a workload in AWS Well-Architected Tool
 
 You can delete a workload when it's no longer needed. Deleting a workload removes all data associated with the workload including any milestones and workload share invitations. Only the owner of a workload can delete it.

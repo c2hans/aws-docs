@@ -2,8 +2,6 @@
 source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool-adding-profiles-to-workloads.html
 ---
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Adding a profile to a workload in AWS WA Tool
 
 You can add a profile to an existing workload, or when defining a workload, to speed up the workload review process. AWS WA Tool uses the information gathered from your profile to prioritize questions in the workload review that are relevant to your business.

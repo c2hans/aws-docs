@@ -132,6 +132,8 @@ The status of this DB cluster snapshot. Valid statuses are the following:
 +  `available`
 +  `copying`
 +  `creating`
++  `deleted`
++  `failed`
 
 `StorageEncrypted`  <a name="StorageEncrypted-fn::getatt"></a>
 Specifies whether the DB cluster snapshot is encrypted with an AWS managed key or a customer managed key.

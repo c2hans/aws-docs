@@ -48,6 +48,11 @@ Indicates whether you can use Babelfish for Aurora PostgreSQL with the target en
 Type: Boolean
 Required: No
 
+ ** SupportsDataGroups **
+Specifies whether the target engine version supports data groups.
+Type: Boolean
+Required: No
+
  ** SupportsGlobalDatabases **
 Indicates whether you can use Aurora global databases with the target engine version.
 Type: Boolean

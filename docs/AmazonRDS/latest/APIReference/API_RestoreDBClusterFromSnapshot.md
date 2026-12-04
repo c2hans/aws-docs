@@ -96,6 +96,13 @@ Valid for: Aurora DB clusters and Multi-AZ DB clusters
 Type: String
 Required: No
 
+ **DataGroupRestoreConfigurations.DataGroupRestoreConfiguration.N**
+A list of the data groups to restore, with optional encryption settings for each one.
+If you don't specify this parameter, Amazon RDS restores all of the data groups. If you specify it, Amazon RDS restores only the data groups in the list. Restored data groups get new identifiers.
+Type: Array of [DataGroupRestoreConfiguration](API_DataGroupRestoreConfiguration.md) objects
+Array Members: Minimum number of 0 items. Maximum number of 100 items.
+Required: No
+
  ** DBClusterInstanceClass **
 The compute and memory capacity of the each DB instance in the Multi-AZ DB cluster, for example db.m6gd.xlarge. Not all DB instance classes are available in all AWS Regions, or for all database engines.
 For the full list of DB instance classes, and availability for your engine, see [DB Instance Class](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html) in the *Amazon RDS User Guide.*

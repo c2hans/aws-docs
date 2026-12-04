@@ -32,36 +32,36 @@ The following table summarizes Iceberg feature support in Athena SQL, grouped by
 |
 | **Category** | **Feature** | **Supported** |
 | --- |--- |--- |
-| **DDL** | `CREATE TABLE` |  |
-|  | `CREATE TABLE AS SELECT` (CTAS) |  |
-|  | `DROP TABLE` |  (removes the Data Catalog registration **and** deletes the underlying data files — Iceberg tables are treated as managed tables in Athena) |
-|  | `SHOW TABLES` |  |
-|  | `ALTER TABLE CHANGE COLUMN` (schema evolution - rename column, type promotion, column ordering) |  |
-|  | `ALTER TABLE ADD` / `DROP COLUMNS` (schema evolution) |  |
-|  | `ALTER TABLE SET TBLPROPERTIES` |  |
+| **DDL** | `CREATE TABLE` | ✓ |
+|  | `CREATE TABLE AS SELECT` (CTAS) | ✓ |
+|  | `DROP TABLE` | ✓ (removes the Data Catalog registration **and** deletes the underlying data files — Iceberg tables are treated as managed tables in Athena) |
+|  | `SHOW TABLES` | ✓ |
+|  | `ALTER TABLE CHANGE COLUMN` (schema evolution - rename column, type promotion, column ordering) | ✓ |
+|  | `ALTER TABLE ADD` / `DROP COLUMNS` (schema evolution) | ✓ |
+|  | `ALTER TABLE SET TBLPROPERTIES` | ✓ |
 |  | `ALTER TABLE ADD` / `DROP` / `REPLACE PARTITION FIELD` (partition evolution) | ✗ |
-| **DML** | `INSERT INTO` |  |
-|  | `UPDATE` |  merge-on-read only (writes positional deletes on V2; copy-on-write is not supported and CoW table properties are silently ignored) |
-|  | `DELETE FROM` |  merge-on-read only (writes positional deletes on V2) |
-|  | `MERGE INTO` (upsert) |  merge-on-read only (writes positional deletes on V2) |
+| **DML** | `INSERT INTO` | ✓ |
+|  | `UPDATE` | ✓ merge-on-read only (writes positional deletes on V2; copy-on-write is not supported and CoW table properties are silently ignored) |
+|  | `DELETE FROM` | ✓ merge-on-read only (writes positional deletes on V2) |
+|  | `MERGE INTO` (upsert) | ✓ merge-on-read only (writes positional deletes on V2) |
 |  | Writes honor Iceberg table sort order | ✗ (Athena SQL does not apply the Iceberg `sort_order` table property during `INSERT` / `UPDATE` / `MERGE` writes) |
-| **Read** | Query Iceberg tables |  — V2: reads positional deletes , equality deletes . V3 is not supported for reading or writing in Athena |
-|  | Time travel queries |  (`FOR TIMESTAMP AS OF <ts>`, `FOR VERSION AS OF <snapshot_id>`) |
+| **Read** | Query Iceberg tables | ✓ — V2: reads positional deletes ✓, equality deletes ✓. V3 is not supported for reading or writing in Athena |
+|  | Time travel queries | ✓ (`FOR TIMESTAMP AS OF <ts>`, `FOR VERSION AS OF <snapshot_id>`) |
 |  | Incremental queries | ✗ |
-|  | Access Iceberg metadata tables (`$snapshots`, `$files`, `$partitions`, `$manifests`, ...) |  (query with `SELECT ... FROM "<db>"."<table>$<metadata_table>"`) |
-| **Materialized views** | [AWS Glue Iceberg materialized view](apache-iceberg-materialized-views-in-aws-glue-data-catalog.md) |  (query only) |
-| **Partitioning** | Hidden partitioning (V2 partition transforms) |  |
+|  | Access Iceberg metadata tables (`$snapshots`, `$files`, `$partitions`, `$manifests`, ...) | ✓ (query with `SELECT ... FROM "<db>"."<table>$<metadata_table>"`) |
+| **Materialized views** | [AWS Glue Iceberg materialized view](apache-iceberg-materialized-views-in-aws-glue-data-catalog.md) | ✓ (query only) |
+| **Partitioning** | Hidden partitioning (V2 partition transforms) | ✓ |
 |  | Partition evolution | ✗ (`ALTER TABLE ... ADD` / `DROP` / `REPLACE PARTITION FIELD` is not available in Athena SQL) |
-|  | Metadata-only partition `DELETE` |  (when the `WHERE` clause aligns with the partition spec) |
-| **Security** | AWS Lake Formation full-table access control |  |
-|  | AWS Lake Formation row/column access control |  (row and column filters on Iceberg tables governed by the AWS Glue Data Catalog \+ Lake Formation) |
-| **Maintenance** | Compaction (`OPTIMIZE ... REWRITE DATA USING BIN_PACK`) | Self-managed Iceberg: (binpack strategy only)<br />S3 Tables: ✗ |
-|  | Snapshot expiration (`VACUUM`) | Self-managed Iceberg: (combined with orphan file removal in a single statement) S3 Tables: ✗ |
-|  | Orphan file cleanup (`VACUUM`) | Self-managed Iceberg: (combined with snapshot expiration in a single statement) <br />S3 Tables: ✗ |
+|  | Metadata-only partition `DELETE` | ✓ (when the `WHERE` clause aligns with the partition spec) |
+| **Security** | AWS Lake Formation full-table access control | ✓ |
+|  | AWS Lake Formation row/column access control | ✓ (row and column filters on Iceberg tables governed by the AWS Glue Data Catalog \+ Lake Formation) |
+| **Maintenance** | Compaction (`OPTIMIZE ... REWRITE DATA USING BIN_PACK`) | Self-managed Iceberg: ✓ (binpack strategy only)<br />S3 Tables: ✗ |
+|  | Snapshot expiration (`VACUUM`) | Self-managed Iceberg: ✓ (combined with orphan file removal in a single statement) S3 Tables: ✗ |
+|  | Orphan file cleanup (`VACUUM`) | Self-managed Iceberg: ✓ (combined with snapshot expiration in a single statement) <br />S3 Tables: ✗ |
 |  | Sort order / Z-order compaction | ✗ |
 |  | Rollbacks | ✗ |
-| **Format** | Data files supported | Parquet , Avro , ORC  |
-|  | Data-file compression: `snappy`, `zstd`, `gzip`, `brotli`, uncompressed |  (defaults to `zstd` on Athena engine v3) |
+| **Format** | Data files supported | Parquet ✓, Avro ✓, ORC ✓ |
+|  | Data-file compression: `snappy`, `zstd`, `gzip`, `brotli`, uncompressed | ✓ (defaults to `zstd` on Athena engine v3) |
 
 **Notes**:
 + All DDL operations supported for Iceberg tables are supported for S3 Tables with the following exceptions:

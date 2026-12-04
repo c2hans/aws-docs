@@ -2,8 +2,6 @@
 source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/implement-and-track-improvements.html
 ---
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Implement and track improvements
 
  The ideal outcome of successful implementations is a reduction in HRIs and MRIs, resulting in an improvement to the architectural health of your workload.

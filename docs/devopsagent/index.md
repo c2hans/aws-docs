@@ -3,18 +3,18 @@ source_url: https://docs.aws.amazon.com/devopsagent/index.html
 ---
 
 ---
-title: 'AWS DevOps Agent'
+title: 'AWS Ops Agent (formerly DevOps Agent)'
 canonical_url: https://docs.aws.amazon.com/devopsagent/
 source: aws-documentation
-generated_on: 2026-12-01
+generated_on: 2026-12-02
 ---
 
-# AWS DevOps Agent
+# AWS Ops Agent (formerly DevOps Agent)
 
-AWS DevOps Agent monitors AWS infrastructure, performs automated root cause analysis on operational events, runs remediation procedures, and configures preventive measures to maintain system reliability.
+AWS Ops Agent monitors AWS infrastructure, performs automated root cause analysis on operational events, runs remediation procedures, and configures preventive measures to maintain system reliability. It brings in specialist expertise when you need it.
 
-- [DevOps Agent User Guide](/devopsagent/latest/userguide/): This guide shows you how to set up and manage AWS DevOps Agent for automated infrastructure monitoring and remediation.
-- [DevOps Agent API Reference](/devopsagent/latest/APIReference): Describes the API operations for DevOps Agent.
+- [AWS Ops Agent User Guide](/devopsagent/latest/userguide/): This guide shows you how to set up and manage AWS Ops Agent for automated infrastructure monitoring and remediation.
+- [AWS Ops Agent API Reference](/devopsagent/latest/APIReference): Describes the API operations for AWS Ops Agent.
 
 ---
 

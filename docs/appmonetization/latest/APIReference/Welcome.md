@@ -83,4 +83,4 @@ Tags are key-value labels that you add to apps, plans, metrics, and one-time pri
 +  [UntagResource](API_UntagResource.md) removes tags from an app, pricing plan, billing metric, or one-time price.
 +  [ListTagsForResource](API_ListTagsForResource.md) lists the tags on an app, pricing plan, billing metric, or one-time price.
 
-This document was last published on December 1, 2026.
+This document was last published on December 2, 2026.

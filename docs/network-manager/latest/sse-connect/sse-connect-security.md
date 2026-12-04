@@ -17,6 +17,8 @@ SSE connect control-plane operations use the Network Manager service prefix `net
 
 Grant only the permissions required for each role. For general Network Manager IAM guidance, see [Identity and access management for Network Manager](https://docs.aws.amazon.com/network-manager/latest/tgwnm/nm-security-iam.html). For the current SSE connect operation names, see [API operations for Amazon VPC SSE connect](sse-connect-api-reference.md).
 
+SSE connect uses a service-linked role to read your SSE provider integration secret. For more information, see [Using service-linked roles for Amazon VPC SSE connect](sse-connect-service-linked-roles.md) and [AWS managed policies for Amazon VPC SSE connect](sse-connect-security-iam-awsmanpol.md).
+
 ## Account linking
 <a name="sse-connect-security-account-linking"></a>
 

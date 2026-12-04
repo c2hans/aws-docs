@@ -21,6 +21,22 @@ The destinations.
 Type: Array of [NetworkRouteDestination](API_NetworkRouteDestination.md) objects
 Required: No
 
+ ** DryRunChangeState **   <a name="networkmanager-Type-NetworkRoute-DryRunChangeState"></a>
+How the route changes when the policy version is applied, compared to the current routes of the core network. Only `ListCoreNetworkDryRunRoutes` returns this value.
+Possible values:
+ `ADDED` - The policy version adds the route.
+ `REMOVED` - The policy version removes the route.
+ `UPDATED` - The policy version changes the route.
+ `NO_CHANGES` - The policy version doesn't change the route.
+Type: String
+Valid Values: `ADDED | REMOVED | UPDATED | NO_CHANGES`
+Required: No
+
+ ** IsOverlappingRoute **   <a name="networkmanager-Type-NetworkRoute-IsOverlappingRoute"></a>
+Indicates whether the route overlaps with another route, so that the route used to forward traffic can't be determined. Only `ListCoreNetworkDryRunRoutes` returns this value.
+Type: Boolean
+Required: No
+
  ** PrefixListId **   <a name="networkmanager-Type-NetworkRoute-PrefixListId"></a>
 The ID of the prefix list.
 Type: String
@@ -29,9 +45,10 @@ Pattern: `[\s\S]*`
 Required: No
 
  ** State **   <a name="networkmanager-Type-NetworkRoute-State"></a>
-The route state. The possible values are `active` and `blackhole`.
+The route state. The possible values are `ACTIVE`, `BLACKHOLE`, and `PENDING_DEPLOYMENT`.
+ `PENDING_DEPLOYMENT` - The route might not be installed, because routing policies or service insertion act on an overlapping CIDR block. The route is resolved only after the policy version is deployed. Only `ListCoreNetworkDryRunRoutes` returns this value.
 Type: String
-Valid Values: `ACTIVE | BLACKHOLE`
+Valid Values: `ACTIVE | BLACKHOLE | PENDING_DEPLOYMENT`
 Required: No
 
  ** Type **   <a name="networkmanager-Type-NetworkRoute-Type"></a>

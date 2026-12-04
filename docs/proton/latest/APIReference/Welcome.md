@@ -92,4 +92,4 @@ Asynchronous idempotent delete APIs:
 + DeleteEnvironment
 + DeleteService
 
-This document was last published on December 1, 2026.
+This document was last published on December 2, 2026.

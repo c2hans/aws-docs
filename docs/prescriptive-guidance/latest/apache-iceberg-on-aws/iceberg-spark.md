@@ -63,36 +63,36 @@ The following table summarizes Iceberg feature support in Apache Spark (with the
 |
 | **Category** | **Feature** | **Supported** |
 | --- |--- |--- |
-| **DDL** | `CREATE TABLE ... USING iceberg` |  |
-|  | `CREATE TABLE ... USING iceberg AS SELECT` (CTAS) |  with the AWS Glue Data Catalog. ✗ through the AWS Glue Iceberg REST endpoint (rejects `stageCreate`). Workaround for the AWS Glue Iceberg REST endpoint: `CREATE TABLE <table> (<schema>) WITH (<properties>); then INSERT INTO <table> SELECT ...;`. |
-|  | `DROP TABLE` |  (removes the catalog registration only; add `PURGE` — `DROP TABLE <t> PURGE` — to also delete the underlying data files) |
-|  | `SHOW TABLES` |  |
-|  | `ALTER TABLE RENAME COLUMN` (schema evolution) |  |
-|  | `ALTER TABLE ADD` / `DROP COLUMN` (schema evolution) |  |
-|  | `ALTER TABLE ALTER COLUMN` (schema evolution - type promotion) |  |
-|  | `ALTER TABLE SET TBLPROPERTIES` |  |
-|  | `ALTER TABLE ADD` / `DROP` / `REPLACE PARTITION FIELD` (partition evolution) |  |
-| **DML** | `INSERT INTO` / `INSERT OVERWRITE` |  |
-|  | `UPDATE` |  copy-on-write **or** merge-on-read (per-table via the `write.update.mode` table property; default `copy-on-write`. Merge-on-read writes positional deletes on V2 and deletion vectors on V3) |
-|  | `DELETE FROM` |  copy-on-write **or** merge-on-read (per-table via the `write.delete.mode` table property; default `copy-on-write`. Merge-on-read writes positional deletes on V2 and deletion vectors on V3) |
-|  | `MERGE INTO` (upsert) |  copy-on-write **or** merge-on-read (per-table via the `write.merge.mode` table property; default `copy-on-write`. Merge-on-read writes positional deletes on V2 and deletion vectors on V3) |
-|  | Writes honor table sort order (`WRITE ORDERED BY`) |  (Spark applies the sort order during writes; combine with `write.distribution-mode=range` for range-partitioned shuffles) |
-| **Read** | Query Iceberg tables |  — V2: reads positional deletes , equality deletes ; V3: reads deletion vectors , equality deletes  |
-|  | Time travel queries |  (`VERSION AS OF <id>`, `TIMESTAMP AS OF <ts>`; also branch and tag references) |
-|  | Incremental queries |  (via the `start-snapshot-id` / `end-snapshot-id` DataFrame read options — see [Using incremental queries](#using-incremental-queries)) |
-|  | Access Iceberg metadata tables (`.snapshots`, `.files`, `.partitions`, `.manifests`, `.history`, `.refs`, ...) |  (query with `SELECT ... FROM <catalog>.<db>.<table>.<metadata_table>`) |
-| **Materialized views** | [AWS Glue Iceberg materialized view](apache-iceberg-materialized-views-in-aws-glue-data-catalog.md) |  (create, refresh via `REFRESH MATERIALIZED VIEW`, and query — requires Spark 3.5.6\+: Amazon EMR 7.12.0\+, AWS Glue 5.1\+, or Athena for Spark 3.5) |
-| **Partitioning** | Hidden partitioning (all V2 partition transforms) |  |
-|  | Partition evolution |  (via `ALTER TABLE ADD` / `DROP` / `REPLACE PARTITION FIELD`) |
-|  | Metadata-only partition `DELETE` |  (when the `WHERE` clause aligns with the partition spec) |
-| **Security** | AWS Lake Formation full-table access control |  — on [Amazon EMR 7.8.0\+](https://docs.aws.amazon.com/emr/latest/ManagementGuide/lake-formation-unfiltered-ec2-access.html) and [AWS Glue 5.0\+](https://docs.aws.amazon.com/en_en/glue/latest/dg/security-access-control-fta.html) through the Amazon EMR / AWS Glue Lake Formation Full table access integration; on **open-source Apache Spark 3.5\+** (`iceberg-spark-runtime-3.5_2.12` 1.6.1\+, 1.9.1\+ recommended) through the Glue Iceberg REST catalog endpoint (`spark.sql.catalog.<name>.type=rest`, `rest.sigv4-enabled=true`, `rest.signing-name=glue`), which returns credentials vended by Lake Formation. See [Open-source Apache Spark setup (self-managed Iceberg and S3 Tables)](#open-source-apache-spark-setup) below |
-|  | AWS Lake Formation row/column access control |  on [Amazon EMR 6.15\+](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-lf-enable.html) and [AWS Glue 5.0\+](https://docs.aws.amazon.com/en_en/glue/latest/dg/security-lf-enable.html) (row and column filters on Iceberg tables governed by the AWS Glue Data Catalog \+ Lake Formation); ✗ on open-source Apache Spark (server-side row/column filtering is enforced only by the AWS-integrated runtimes) |
-| **Maintenance** | Compaction (`CALL <catalog>.system.rewrite_data_files`) |  — supports `strategy => 'binpack'` (default) and `strategy => 'sort'`; Z-order is expressed via `strategy => 'sort'` with `sort_order => 'zorder(c1,c2,…)'` |
-|  | Snapshot expiration (`CALL <catalog>.system.expire_snapshots`) |  |
-|  | Orphan file cleanup (`CALL <catalog>.system.remove_orphan_files`) |  |
-|  | Rollbacks (`CALL <catalog>.system.rollback_to_snapshot`, `rollback_to_timestamp`) |  |
-| **Format** | Data files supported | Parquet , Avro , ORC  |
-|  | Data-file compression: `snappy`, `zstd`, `gzip`, `brotli`, uncompressed |  |
+| **DDL** | `CREATE TABLE ... USING iceberg` | ✓ |
+|  | `CREATE TABLE ... USING iceberg AS SELECT` (CTAS) | ✓ with the AWS Glue Data Catalog. ✗ through the AWS Glue Iceberg REST endpoint (rejects `stageCreate`). Workaround for the AWS Glue Iceberg REST endpoint: `CREATE TABLE <table> (<schema>) WITH (<properties>); then INSERT INTO <table> SELECT ...;`. |
+|  | `DROP TABLE` | ✓ (removes the catalog registration only; add `PURGE` — `DROP TABLE <t> PURGE` — to also delete the underlying data files) |
+|  | `SHOW TABLES` | ✓ |
+|  | `ALTER TABLE RENAME COLUMN` (schema evolution) | ✓ |
+|  | `ALTER TABLE ADD` / `DROP COLUMN` (schema evolution) | ✓ |
+|  | `ALTER TABLE ALTER COLUMN` (schema evolution - type promotion) | ✓ |
+|  | `ALTER TABLE SET TBLPROPERTIES` | ✓ |
+|  | `ALTER TABLE ADD` / `DROP` / `REPLACE PARTITION FIELD` (partition evolution) | ✓ |
+| **DML** | `INSERT INTO` / `INSERT OVERWRITE` | ✓ |
+|  | `UPDATE` | ✓ copy-on-write **or** merge-on-read (per-table via the `write.update.mode` table property; default `copy-on-write`. Merge-on-read writes positional deletes on V2 and deletion vectors on V3) |
+|  | `DELETE FROM` | ✓ copy-on-write **or** merge-on-read (per-table via the `write.delete.mode` table property; default `copy-on-write`. Merge-on-read writes positional deletes on V2 and deletion vectors on V3) |
+|  | `MERGE INTO` (upsert) | ✓ copy-on-write **or** merge-on-read (per-table via the `write.merge.mode` table property; default `copy-on-write`. Merge-on-read writes positional deletes on V2 and deletion vectors on V3) |
+|  | Writes honor table sort order (`WRITE ORDERED BY`) | ✓ (Spark applies the sort order during writes; combine with `write.distribution-mode=range` for range-partitioned shuffles) |
+| **Read** | Query Iceberg tables | ✓ — V2: reads positional deletes ✓, equality deletes ✓; V3: reads deletion vectors ✓, equality deletes ✓ |
+|  | Time travel queries | ✓ (`VERSION AS OF <id>`, `TIMESTAMP AS OF <ts>`; also branch and tag references) |
+|  | Incremental queries | ✓ (via the `start-snapshot-id` / `end-snapshot-id` DataFrame read options — see [Using incremental queries](#using-incremental-queries)) |
+|  | Access Iceberg metadata tables (`.snapshots`, `.files`, `.partitions`, `.manifests`, `.history`, `.refs`, ...) | ✓ (query with `SELECT ... FROM <catalog>.<db>.<table>.<metadata_table>`) |
+| **Materialized views** | [AWS Glue Iceberg materialized view](apache-iceberg-materialized-views-in-aws-glue-data-catalog.md) | ✓ (create, refresh via `REFRESH MATERIALIZED VIEW`, and query — requires Spark 3.5.6\+: Amazon EMR 7.12.0\+, AWS Glue 5.1\+, or Athena for Spark 3.5) |
+| **Partitioning** | Hidden partitioning (all V2 partition transforms) | ✓ |
+|  | Partition evolution | ✓ (via `ALTER TABLE ADD` / `DROP` / `REPLACE PARTITION FIELD`) |
+|  | Metadata-only partition `DELETE` | ✓ (when the `WHERE` clause aligns with the partition spec) |
+| **Security** | AWS Lake Formation full-table access control | ✓ — on [Amazon EMR 7.8.0\+](https://docs.aws.amazon.com/emr/latest/ManagementGuide/lake-formation-unfiltered-ec2-access.html) and [AWS Glue 5.0\+](https://docs.aws.amazon.com/en_en/glue/latest/dg/security-access-control-fta.html) through the Amazon EMR / AWS Glue Lake Formation Full table access integration; on **open-source Apache Spark 3.5\+** (`iceberg-spark-runtime-3.5_2.12` 1.6.1\+, 1.9.1\+ recommended) through the Glue Iceberg REST catalog endpoint (`spark.sql.catalog.<name>.type=rest`, `rest.sigv4-enabled=true`, `rest.signing-name=glue`), which returns credentials vended by Lake Formation. See [Open-source Apache Spark setup (self-managed Iceberg and S3 Tables)](#open-source-apache-spark-setup) below |
+|  | AWS Lake Formation row/column access control | ✓ on [Amazon EMR 6.15\+](https://docs.aws.amazon.com/emr/latest/ManagementGuide/emr-lf-enable.html) and [AWS Glue 5.0\+](https://docs.aws.amazon.com/en_en/glue/latest/dg/security-lf-enable.html) (row and column filters on Iceberg tables governed by the AWS Glue Data Catalog \+ Lake Formation); ✗ on open-source Apache Spark (server-side row/column filtering is enforced only by the AWS-integrated runtimes) |
+| **Maintenance** | Compaction (`CALL <catalog>.system.rewrite_data_files`) | ✓ — supports `strategy => 'binpack'` (default) and `strategy => 'sort'`; Z-order is expressed via `strategy => 'sort'` with `sort_order => 'zorder(c1,c2,…)'` |
+|  | Snapshot expiration (`CALL <catalog>.system.expire_snapshots`) | ✓ |
+|  | Orphan file cleanup (`CALL <catalog>.system.remove_orphan_files`) | ✓ |
+|  | Rollbacks (`CALL <catalog>.system.rollback_to_snapshot`, `rollback_to_timestamp`) | ✓ |
+| **Format** | Data files supported | Parquet ✓, Avro ✓, ORC ✓ |
+|  | Data-file compression: `snappy`, `zstd`, `gzip`, `brotli`, uncompressed | ✓ |
 
 ## Open-source Apache Spark setup
 <a name="open-source-apache-spark-setup"></a>

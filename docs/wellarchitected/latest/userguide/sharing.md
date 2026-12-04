@@ -2,8 +2,6 @@
 source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/sharing.html
 ---
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Sharing your AWS WA Tool resources
 
 To share a resource that you own, do the following:

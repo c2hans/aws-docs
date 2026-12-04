@@ -135,6 +135,11 @@ Indicates whether the DB cluster is a clone of a DB cluster owned by a different
 Type: Boolean
 Required: No
 
+ ** CustomDataGroupPresent **
+Specifies whether the DB cluster contains data groups that you created.
+Type: Boolean
+Required: No
+
  ** CustomEndpoints.member.N **
 The custom endpoints associated with the DB cluster.
 Type: Array of strings
@@ -151,9 +156,30 @@ The name of the initial database that was specified for the DB cluster when it w
 Type: String
 Required: No
 
+ ** DataGroupDomainIdentifier **
+The identifier of the data group domain of the DB cluster. You can move data groups only between DB clusters in the same data group domain.
+Type: String
+Length Constraints: Fixed length of 26.
+Pattern: `dg-domain-[a-f0-9]{16}`
+Required: No
+
  ** DBClusterArn **
 The Amazon Resource Name (ARN) for the DB cluster.
 Type: String
+Required: No
+
+ ** DBClusterGroupIdentifier **
+The identifier of the DB cluster group that the DB cluster belongs to.
+This value is returned only for a DB cluster that belongs to a DB cluster group.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 63.
+Pattern: `[a-zA-Z](?:-?[a-zA-Z0-9]+)*`
+Required: No
+
+ ** DBClusterGroupUpgradeWave **
+The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.
+This value is returned only for a DB cluster that belongs to a DB cluster group.
+Type: Integer
 Required: No
 
  ** DBClusterIdentifier **

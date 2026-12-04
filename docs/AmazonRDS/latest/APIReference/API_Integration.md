@@ -29,11 +29,22 @@ Length Constraints: Minimum length of 1. Maximum length of 25600.
 Pattern: `[a-zA-Z0-9_ "\\\-$,*.:?+\/]*`
 Required: No
 
+ ** DataRules **
+Data rules for the integration, provided as a JSON string.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 2097152.
+Required: No
+
  ** Description **
 A description of the integration.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1000.
 Pattern: `.*`
+Required: No
+
+ ** ErrorMessage **
+A message describing any error that occurred for the integration.
+Type: String
 Required: No
 
  ** Errors.IntegrationError.N **
@@ -46,6 +57,11 @@ The ARN of the integration.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 255.
 Pattern: `arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:integration:[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`
+Required: No
+
+ ** IntegrationCreateTime **
+The time when the integration was created, in Universal Coordinated Time (UTC).
+Type: Timestamp
 Required: No
 
  ** IntegrationName **
@@ -65,6 +81,11 @@ The Amazon Resource Name (ARN) of the database used as the source for replicatio
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 255.
 Pattern: `arn:aws[a-z\-]*:rds(-[a-z]*)?:[a-z0-9\-]*:[0-9]*:(cluster|db):[a-z][a-z0-9]*(-[a-z0-9]+)*`
+Required: No
+
+ ** Statistics **
+Replication statistics for the integration. The service returns this field only for integrations with an Amazon S3 Tables target, and only when you describe a single integration.
+Type: [IntegrationStatistics](API_IntegrationStatistics.md) object
 Required: No
 
  ** Status **

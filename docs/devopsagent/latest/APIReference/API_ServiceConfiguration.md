@@ -12,6 +12,11 @@ Union of all supported service configuration types. Each service has its own spe
 **Important**
 This data type is a UNION, so only one of the following members can be specified when used or returned.
 
+ ** agentspace **   <a name="devopsagent-Type-ServiceConfiguration-agentspace"></a>
+The configuration for a service of type AgentSpace. Specify this configuration when associating or registering another AgentSpace as a service.
+Type: [AgentSpaceConfiguration](API_AgentSpaceConfiguration.md) object
+Required: No
+
  ** aws **   <a name="devopsagent-Type-ServiceConfiguration-aws"></a>
  AWS monitor account configuration.
 Type: [AWSConfiguration](API_AWSConfiguration.md) object

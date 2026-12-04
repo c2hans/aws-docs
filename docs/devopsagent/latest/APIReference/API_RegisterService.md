@@ -33,7 +33,7 @@ The request uses the following URI parameters.
 
  ** [service](#API_RegisterService_RequestSyntax) **   <a name="devopsagent-RegisterService-request-uri-service"></a>
 Services that can be registered via the post-registration API (excludes OAuth 3LO services).
-Valid Values: `dynatrace | servicenow | pagerduty | gitlab | eventChannel | mcpservernewrelic | mcpservergrafana | mcpserverdatadog | mcpserver | mcpserversplunk | azureidentity | mcpserversigv4 | remoteagent | remoteagentsigv4`
+Valid Values: `dynatrace | servicenow | pagerduty | gitlab | eventChannel | mcpservernewrelic | mcpservergrafana | mcpserverdatadog | mcpserver | mcpserversplunk | azureidentity | mcpserversigv4 | remoteagent | remoteagentsigv4 | agentspace`
 Required: Yes
 
 ## Request Body

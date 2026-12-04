@@ -10,4 +10,4 @@ We recommend using the latest AWS Amplify for new web app deployments. To get st
 
 Amplify enables developers to develop and deploy cloud-powered mobile and web apps. Amplify Hosting provides a continuous delivery and hosting service for web applications. For more information, see the [Amplify Hosting User Guide](https://docs.aws.amazon.com/amplify/hosting/userguide/welcome.html). The Amplify Framework is a comprehensive set of SDKs, libraries, tools, and documentation for client app development. For more information, see the [Amplify Framework.](https://docs.amplify.aws/)
 
-This document was last published on December 1, 2026.
+This document was last published on December 2, 2026.

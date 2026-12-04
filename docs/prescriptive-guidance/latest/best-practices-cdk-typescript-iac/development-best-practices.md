@@ -154,7 +154,7 @@ To run a test, run the `npm run test` command in your project. The test returns 
 
 ```
 PASS  test/codepipeline-module.test.ts (5.972 s)
-   Code Pipeline Created (97 ms)
+  ✓ Code Pipeline Created (97 ms)
 Test Suites: 1 passed, 1 total
 Tests:       1 passed, 1 total
 Snapshots:   0 total

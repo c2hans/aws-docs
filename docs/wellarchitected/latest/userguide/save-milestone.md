@@ -2,8 +2,6 @@
 source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/save-milestone.html
 ---
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Saving a milestone for a workload in AWS WA Tool
 
 You can save a milestone for a workload at any time. A milestone records the current state of the workload.

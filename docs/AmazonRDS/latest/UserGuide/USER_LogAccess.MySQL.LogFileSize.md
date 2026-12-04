@@ -32,7 +32,7 @@ By design, the error logs are filtered so that only unexpected events such as er
 
 RDS for MySQL writes `mysql-error.log` to disk every 5 minutes. It appends the contents of the log to `mysql-error-running.log`.
 
-RDS for MySQL rotates the `mysql-error-running.log` file every hour. It retains the logs generated during the last two weeks.
+RDS for MySQL rotates the `mysql-error-running.log` file every hour if it contains entries. If no error log entries are written during an hour, RDS for MySQL doesn't create a file for that hour. As a result, you might see gaps in the hourly file names. The UTC hour in the file name is the hour that the file was rotated. The file contains entries from the preceding hour. RDS for MySQL retains the logs generated during the last two weeks.
 
 **Note**
 The log retention period is different between Amazon RDS and Aurora.

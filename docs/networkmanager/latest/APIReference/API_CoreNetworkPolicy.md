@@ -40,6 +40,29 @@ Length Constraints: Minimum length of 0. Maximum length of 256.
 Pattern: `[\s\S]*`
 Required: No
 
+ ** DryRunFailureReason **   <a name="networkmanager-Type-CoreNetworkPolicy-DryRunFailureReason"></a>
+The reason that the dry run failed. The service returns this value only when `DryRunState` is `FAILED`.
+Type: String
+Length Constraints: Minimum length of 0. Maximum length of 10000000.
+Pattern: `[\s\S]*`
+Required: No
+
+ ** DryRunState **   <a name="networkmanager-Type-CoreNetworkPolicy-DryRunState"></a>
+The state of the dry run for the policy version.
+Possible values:
+ `PENDING` - The dry run is in progress.
+ `AVAILABLE` - The dry run results are ready.
+ `STALE` - The dry run no longer reflects the current state of the core network. To get current results, start a new dry run.
+ `FAILED` - The dry run failed. For the reason, see `DryRunFailureReason`.
+Type: String
+Valid Values: `PENDING | AVAILABLE | STALE | FAILED`
+Required: No
+
+ ** DryRunUpdatedAt **   <a name="networkmanager-Type-CoreNetworkPolicy-DryRunUpdatedAt"></a>
+The timestamp when the dry run state of the policy version was last updated.
+Type: Timestamp
+Required: No
+
  ** PolicyDocument **   <a name="networkmanager-Type-CoreNetworkPolicy-PolicyDocument"></a>
 Describes a core network policy.
 Type: String

@@ -18,7 +18,7 @@ Amazon Ergo-1.0 is an open-weight model built for agentic coding and professiona
 + **Context window:** 1M tokens
 + **Max output tokens:** 128K tokens (131,072)
 + **Knowledge cutoff:** May 2026
-+ **End User License Agreements and Terms of Use:** [Amazon Ergo Open-Weights License](model-card-amazon-ergo-1-0-license.md)
++ **End User License Agreements and Terms of Use:** your existing AWS Agreement, including AWS Service Terms
 + **Zero data retention:** On Amazon Bedrock, Amazon Ergo-1.0 runs with Zero Data Retention (ZDR) and Zero Operator Access (ZOA), so your data is never accessed or used to train models.
 + **Open weights:** The model weights for Amazon Ergo-1.0 are available on [Hugging Face](https://huggingface.co/Amazon-FMR/Ergo) for self-hosting.
 

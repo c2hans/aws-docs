@@ -34,6 +34,11 @@ The time when the DB cluster was created, in Universal Coordinated Time (UTC).
 Type: Timestamp
 Required: No
 
+ ** CustomDataGroupPresent **
+Specifies whether the DB cluster snapshot contains data groups that you created.
+Type: Boolean
+Required: No
+
  ** DBClusterIdentifier **
 The DB cluster identifier of the DB cluster that this DB cluster snapshot was created from.
 Type: String
@@ -130,6 +135,8 @@ The status of this DB cluster snapshot. Valid statuses are the following:
 +  `available`
 +  `copying`
 +  `creating`
++  `deleted`
++  `failed`
 Type: String
 Required: No
 

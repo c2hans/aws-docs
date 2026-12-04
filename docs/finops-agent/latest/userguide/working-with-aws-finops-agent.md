@@ -2,9 +2,9 @@
 source_url: https://docs.aws.amazon.com/finops-agent/latest/userguide/working-with-aws-finops-agent.html
 ---
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
-# Working with AWS FinOps Agent
+# Working with AWS Ops Agent for FinOps
 
 After your agent is created, you interact with it through chat in the web application. This chapter describes what you can do with the agent and how to operationalize it. Start with the use cases to see what the agent can do from chat, then set up an automated workflow that runs without manual triage. The remaining topics cover the task queue and automations, teaching the agent about your business through context files and memory, and enabling Jira and Slack.
 

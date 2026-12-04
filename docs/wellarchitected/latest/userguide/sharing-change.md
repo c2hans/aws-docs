@@ -2,8 +2,6 @@
 source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/sharing-change.html
 ---
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Modify shared access in AWS Well-Architected
 
 You can modify a pending or accepted workload invitation.

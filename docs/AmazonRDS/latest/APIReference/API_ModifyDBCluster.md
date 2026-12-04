@@ -122,6 +122,14 @@ Type: String
 Valid Values: `standard | advanced`
 Required: No
 
+ ** DBClusterGroupUpgradeWave **
+The upgrade wave of the DB cluster in its DB cluster group. When the DB cluster group is upgraded, Amazon RDS upgrades its member DB clusters in waves, in ascending order of wave number.
+You can set this only for a DB cluster that belongs to a DB cluster group.
+Constraints: Must be a value from 1 to 10.
+Type: Integer
+Valid Range: Minimum value of 1. Maximum value of 10.
+Required: No
+
  ** DBClusterInstanceClass **
 The compute and memory capacity of each DB instance in the Multi-AZ DB cluster, for example `db.m6gd.xlarge`. Not all DB instance classes are available in all AWS Regions, or for all database engines.
 For the full list of DB instance classes and availability for your engine, see [ DB Instance Class](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Concepts.DBInstanceClass.html) in the *Amazon RDS User Guide*.

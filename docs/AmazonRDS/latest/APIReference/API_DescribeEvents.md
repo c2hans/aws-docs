@@ -68,7 +68,7 @@ Required: No
  ** SourceType **
 The event source to retrieve events for. If no value is specified, all events are returned.
 Type: String
-Valid Values: `db-instance | db-parameter-group | db-security-group | db-snapshot | db-cluster | db-cluster-snapshot | custom-engine-version | db-proxy | blue-green-deployment | db-shard-group | zero-etl`
+Valid Values: `db-instance | db-parameter-group | db-security-group | db-snapshot | db-cluster | db-cluster-snapshot | custom-engine-version | db-proxy | blue-green-deployment | db-shard-group | zero-etl | db-cluster-group | integration-s3tables | db-cluster-group-snapshot | data-group`
 Required: No
 
  ** StartTime **

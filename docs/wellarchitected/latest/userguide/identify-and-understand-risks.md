@@ -2,8 +2,6 @@
 source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/identify-and-understand-risks.html
 ---
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Identify and understand risks
 
  View identified risks as improvement opportunities.

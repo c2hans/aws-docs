@@ -161,6 +161,16 @@ Indicates whether the engine version supports rotating the server certificate wi
 Type: Boolean
 Required: No
 
+ ** SupportsDataGroups **
+Specifies whether the DB engine version supports data groups.
+Type: Boolean
+Required: No
+
+ ** SupportsDBClusterGroup **
+Indicates whether you can add DB clusters that run this DB engine version to a DB cluster group.
+Type: Boolean
+Required: No
+
  ** SupportsGlobalDatabases **
 Indicates whether you can use Aurora global databases with a specific DB engine version.
 Type: Boolean

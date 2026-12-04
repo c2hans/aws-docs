@@ -2,8 +2,6 @@
 source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/uninstalling-jira.html
 ---
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Uninstalling the connector
 
  To fully uninstall the AWS Well-Architected Tool Connector for Jira, perform the following tasks:

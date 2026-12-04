@@ -12,6 +12,11 @@ Union of service-specific configuration details for service registration.
 **Important**
 This data type is a UNION, so only one of the following members can be specified when used or returned.
 
+ ** agentspace **   <a name="devopsagent-Type-ServiceDetails-agentspace"></a>
+The service-specific configuration details to use when registering a service of type AgentSpace.
+Type: [AgentSpaceServiceDetails](API_AgentSpaceServiceDetails.md) object
+Required: No
+
  ** azureidentity **   <a name="devopsagent-Type-ServiceDetails-azureidentity"></a>
 Azure integration with AWS Outbound Identity Federation specific service details.
 Type: [RegisteredAzureIdentityDetails](API_RegisteredAzureIdentityDetails.md) object

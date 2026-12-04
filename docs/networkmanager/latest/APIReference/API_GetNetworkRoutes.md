@@ -109,7 +109,7 @@ Required: Yes
  ** [States](#API_GetNetworkRoutes_RequestSyntax) **   <a name="networkmanager-GetNetworkRoutes-request-States"></a>
 The route states.
 Type: Array of strings
-Valid Values: `ACTIVE | BLACKHOLE`
+Valid Values: `ACTIVE | BLACKHOLE | PENDING_DEPLOYMENT`
 Required: No
 
  ** [SubnetOfMatches](#API_GetNetworkRoutes_RequestSyntax) **   <a name="networkmanager-GetNetworkRoutes-request-SubnetOfMatches"></a>
@@ -164,6 +164,8 @@ Content-type: application/json
                "TransitGatewayAttachmentId": "string"
             }
          ],
+         "DryRunChangeState": "string",
+         "IsOverlappingRoute": boolean,
          "PrefixListId": "string",
          "State": "string",
          "Type": "string"
@@ -223,6 +225,8 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** AccessDeniedException **
 You do not have sufficient access to perform this action.
+ ** ReasonCode **
+A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on `Message`. These are the same codes that a network scope and a network scope principal carry in `StateReason`, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.
 HTTP Status Code: 403
 
  ** InternalServerException **
@@ -253,6 +257,8 @@ The input fails to satisfy the constraints.
 The fields that caused the error, if applicable.
  ** Reason **
 The reason for the error.
+ ** ReasonCode **
+A prerequisite that you must complete before you retry the request. Only the network scope operations return this value. Branch on this value rather than on `Message`. These are the same codes that a network scope and a network scope principal carry in `StateReason`, so a prerequisite that is missing when you make the request and one that is found to be missing later are reported the same way.
 HTTP Status Code: 400
 
 ## See Also

@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/finops-agent/latest/userguide/custom-cost-reporting.html
 ---
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
 # Generating cost reports
 

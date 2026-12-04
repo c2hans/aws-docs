@@ -3,7 +3,6 @@ source_url: https://docs.aws.amazon.com/prescriptive-guidance/latest/patterns/us
 ---
 
 # Use SageMaker Processing for distributed feature engineering of terabyte-scale ML datasets
-<a name="use-sagemaker-processing-for-distributed-feature-engineering-of-terabyte-scale-ml-datasets"></a>
 
 *Chris Boomhower, Amazon Web Services*
 

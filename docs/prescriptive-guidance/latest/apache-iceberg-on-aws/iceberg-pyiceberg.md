@@ -25,11 +25,11 @@ PyIceberg 0.12.0 reads and writes the V2 tables used in this section. Its V3 sup
 |
 | **Operation** | **V2** | **V3 in PyIceberg 0.12.0** |
 | --- |--- |--- |
-| Load table metadata |  | Partial — V3 metadata loads when its schema uses implemented types; an unsupported type such as `variant` prevents the table from loading |
-| Scan data |  | Partial — see the [V3 feature matrix](#v3-feature-support-in-pyiceberg) |
-| Create table metadata in a PyIceberg-managed catalog |  | ✗ — PyIceberg 0.12.0 does not write V3 metadata |
-| Upgrade an existing table |  | ✗ — PyIceberg 0.12.0 does not upgrade tables to V3 |
-| `append`, `overwrite`, `delete`, and `upsert` |  | ✗ — V3 manifest writing is not implemented |
+| Load table metadata | ✓ | Partial — V3 metadata loads when its schema uses implemented types; an unsupported type such as `variant` prevents the table from loading |
+| Scan data | ✓ | Partial — see the [V3 feature matrix](#v3-feature-support-in-pyiceberg) |
+| Create table metadata in a PyIceberg-managed catalog | ✓ | ✗ — PyIceberg 0.12.0 does not write V3 metadata |
+| Upgrade an existing table | ✓ | ✗ — PyIceberg 0.12.0 does not upgrade tables to V3 |
+| `append`, `overwrite`, `delete`, and `upsert` | ✓ | ✗ — V3 manifest writing is not implemented |
 
 When no format version is specified, PyIceberg creates a V2 table. Keep tables written by PyIceberg on V2:
 
@@ -48,9 +48,9 @@ The following table describes PyIceberg 0.12.0 behavior with V3 tables written b
 |
 | **V3 feature** | **PyIceberg 0.12.0 behavior** |
 | --- |--- |
-| Deletion vectors | **Read: ** — scans correctly apply deletion vectors. **Write: ✗** |
-| Nanosecond timestamps (`timestamp_ns`, `timestamptz_ns`) | **Read: ** — returned as Arrow `timestamp[ns]` and `timestamp[ns, tz=UTC]`. **Write: ✗** |
-| Initial default values | **Read: ** — a value added as an Iceberg initial default is projected for older files that do not contain the column. **Write: ✗** |
+| Deletion vectors | **Read: ✓** — scans correctly apply deletion vectors. **Write: ✗** |
+| Nanosecond timestamps (`timestamp_ns`, `timestamptz_ns`) | **Read: ✓** — returned as Arrow `timestamp[ns]` and `timestamp[ns, tz=UTC]`. **Write: ✗** |
+| Initial default values | **Read: ✓** — a value added as an Iceberg initial default is projected for older files that do not contain the column. **Write: ✗** |
 | Row lineage (`_row_id`, `_last_updated_sequence_number`) | **Read: ✗** — **Write: ✗** |
 | Variant without shredding | **Read: ✗** — **Write: ✗** |
 | Variant with shredding | **Read: ✗** — **Write: ✗** |
@@ -67,44 +67,44 @@ The following table summarizes PyIceberg 0.12.0 support when you use the AWS Glu
 |
 | **Category** | **Feature** | **Supported** |
 | --- |--- |--- |
-| **DDL** | Create table (`catalog.create_table(...)`) |  for V1/V2. Keep PyIceberg-written tables on V2 |
+| **DDL** | Create table (`catalog.create_table(...)`) | ✓ for V1/V2. Keep PyIceberg-written tables on V2 |
 |  | `CREATE TABLE ... AS SELECT` (CTAS) | ✗ — PyIceberg does not execute SQL `SELECT`. Create the table, then append the source data in a separate commit |
-|  | Drop a self-managed table (`catalog.drop_table(...)`) |  — removes the catalog registration but leaves the S3 objects in place |
+|  | Drop a self-managed table (`catalog.drop_table(...)`) | ✓ — removes the catalog registration but leaves the S3 objects in place |
 |  | Delete an Amazon S3 Tables table while using the AWS Glue REST catalog | Use `catalog.purge_table(...)`. S3 Tables does not accept `catalog.drop_table(...)` because the service requires purge on delete. Purge permanently deletes the S3 table and its data |
-|  | List tables (`catalog.list_tables(...)`) |  |
-|  | Add, drop, or rename columns (`table.update_schema()`) |  |
-|  | Type promotion (`update_schema().update_column(...)`) |  for Iceberg-supported promotions, such as `int` to `long` |
-|  | Set table properties (`Transaction.set_properties(...)`) | , but setting `format-version` does not upgrade the table |
-|  | Change partition spec (`table.update_spec()`) |  |
-| **DML** | Append rows (`table.append(...)`) |  on V1/V2 |
-|  | Overwrite rows (`table.overwrite(...)`) |  on V1/V2; copy-on-write |
-|  | Delete rows (`table.delete(...)`) |  on V1/V2; copy-on-write |
-|  | Update or upsert rows (`table.upsert(...)`) |  on V1/V2; copy-on-write |
+|  | List tables (`catalog.list_tables(...)`) | ✓ |
+|  | Add, drop, or rename columns (`table.update_schema()`) | ✓ |
+|  | Type promotion (`update_schema().update_column(...)`) | ✓ for Iceberg-supported promotions, such as `int` to `long` |
+|  | Set table properties (`Transaction.set_properties(...)`) | ✓, but setting `format-version` does not upgrade the table |
+|  | Change partition spec (`table.update_spec()`) | ✓ |
+| **DML** | Append rows (`table.append(...)`) | ✓ on V1/V2 |
+|  | Overwrite rows (`table.overwrite(...)`) | ✓ on V1/V2; copy-on-write |
+|  | Delete rows (`table.delete(...)`) | ✓ on V1/V2; copy-on-write |
+|  | Update or upsert rows (`table.upsert(...)`) | ✓ on V1/V2; copy-on-write |
 |  | Write merge-on-read output, positional-delete files, or deletion vectors | ✗ — a merge-on-read delete setting falls back to copy-on-write |
 |  | Automatically honor the table sort order during writes | ✗ — input rows are not automatically sorted |
-| **Read** | Arrow and pandas (`to_arrow()`, `to_pandas()`) |  |
-|  | DuckDB (`to_duckdb(<table_name>)`) and Polars (`to_polars()`) |  when the corresponding optional dependency is installed |
-|  | Positional-delete reads |  |
+| **Read** | Arrow and pandas (`to_arrow()`, `to_pandas()`) | ✓ |
+|  | DuckDB (`to_duckdb(<table_name>)`) and Polars (`to_polars()`) | ✓ when the corresponding optional dependency is installed |
+|  | Positional-delete reads | ✓ |
 |  | Equality-delete reads | ✗ |
-|  | Time travel by snapshot (`table.scan(snapshot_id=...)`) |  |
-|  | Branches and tags (`table.scan().use_ref(...)`) |  |
-|  | Incremental append scan (`table.incremental_append_scan(...)`) |  — returns rows added by append snapshots; it is not a general CDC stream for updates and deletes |
-|  | Metadata inspection (`table.inspect.snapshots()`, `.files()`, `.partitions()`, `.manifests()`, `.history()`) |  |
+|  | Time travel by snapshot (`table.scan(snapshot_id=...)`) | ✓ |
+|  | Branches and tags (`table.scan().use_ref(...)`) | ✓ |
+|  | Incremental append scan (`table.incremental_append_scan(...)`) | ✓ — returns rows added by append snapshots; it is not a general CDC stream for updates and deletes |
+|  | Metadata inspection (`table.inspect.snapshots()`, `.files()`, `.partitions()`, `.manifests()`, `.history()`) | ✓ |
 | **Views** | Iceberg REST View APIs through AWS Glue REST | ✗ — AWS Glue Iceberg REST does not support the Iceberg REST View APIs. PyIceberg's generic REST catalog has `list_views()` and `load_view()` only for servers that implement those endpoints |
-|  | Read an [AWS Glue Iceberg materialized view](https://docs.aws.amazon.com/glue/latest/dg/materialized-views.html) through PyIceberg |  read-only — AWS Glue exposes the materialized result as a V2 Iceberg table through the endpoint. Load it with `catalog.load_table(...)`, not `load_view()`, and scan it like any table. PyIceberg does not create, refresh, alter, or drop the materialized view and does not perform automatic query rewrite |
-| **Partitioning** | Hidden partitioning and V2 partition transforms |  |
-|  | Partition evolution (`table.update_spec()`) |  |
-|  | Metadata-only partition delete |  when the predicate selects complete partitions |
-| **Security** | IAM full-table authorization through the AWS Glue REST endpoint |  |
-|  | Lake Formation full-table access for an external engine |  — enable the Lake Formation setting that allows external engines to access data with full-table access (`AllowFullTableExternalDataAccess`) and grant the principal full table permissions |
+|  | Read an [AWS Glue Iceberg materialized view](https://docs.aws.amazon.com/glue/latest/dg/materialized-views.html) through PyIceberg | ✓ read-only — AWS Glue exposes the materialized result as a V2 Iceberg table through the endpoint. Load it with `catalog.load_table(...)`, not `load_view()`, and scan it like any table. PyIceberg does not create, refresh, alter, or drop the materialized view and does not perform automatic query rewrite |
+| **Partitioning** | Hidden partitioning and V2 partition transforms | ✓ |
+|  | Partition evolution (`table.update_spec()`) | ✓ |
+|  | Metadata-only partition delete | ✓ when the predicate selects complete partitions |
+| **Security** | IAM full-table authorization through the AWS Glue REST endpoint | ✓ |
+|  | Lake Formation full-table access for an external engine | ✓ — enable the Lake Formation setting that allows external engines to access data with full-table access (`AllowFullTableExternalDataAccess`) and grant the principal full table permissions |
 |  | Lake Formation row-, column-, or cell-level filtering | ✗ in PyIceberg. External Iceberg clients must be granted full-table access |
 | **Maintenance** | Compaction, sort-order compaction, or Z-order compaction | ✗ |
-|  | Snapshot metadata expiration (`table.maintenance.expire_snapshots()`) |  |
+|  | Snapshot metadata expiration (`table.maintenance.expire_snapshots()`) | ✓ |
 |  | Orphan-file cleanup | ✗ — there is no `remove_orphan_files()` API |
-|  | Roll back to a snapshot or timestamp (`table.manage_snapshots()`) |  |
-| **Format** | Iceberg data-file reads | Parquet ; ORC ; Avro ✗ |
-|  | Data-file writes through PyIceberg table operations | Parquet ; ORC ✗; Avro ✗ |
-|  | Parquet compression | `snappy`, `zstd`, `gzip`, `brotli`, and uncompressed  |
+|  | Roll back to a snapshot or timestamp (`table.manage_snapshots()`) | ✓ |
+| **Format** | Iceberg data-file reads | Parquet ✓; ORC ✓; Avro ✗ |
+|  | Data-file writes through PyIceberg table operations | Parquet ✓; ORC ✗; Avro ✗ |
+|  | Parquet compression | `snappy`, `zstd`, `gzip`, `brotli`, and uncompressed ✓ |
 
 ## Prerequisites
 <a name="prerequisites"></a>

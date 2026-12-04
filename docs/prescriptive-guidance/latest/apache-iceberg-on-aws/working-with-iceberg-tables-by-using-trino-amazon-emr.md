@@ -31,37 +31,37 @@ The following table summarizes Iceberg V2 feature support in the Trino Iceberg c
 |
 | **Category** | **Feature** | **Supported** |
 | --- |--- |--- |
-| **DDL** | `CREATE TABLE` |  |
-|  | `CREATE TABLE ... AS SELECT` (CTAS) |  on both hosting options for the configs documented below (native AWS Glue Data Catalog, S3 Tables Iceberg REST endpoint) |
-|  | `DROP TABLE` |  (removes the catalog registration **and** deletes the underlying data files — the Trino Iceberg connector always instructs the catalog to purge data on drop; there is no separate `PURGE` keyword) |
-|  | `SHOW TABLES` |  |
-|  | `ALTER TABLE RENAME COLUMN` (schema evolution) |  |
-|  | `ALTER TABLE ADD` / `DROP COLUMN` (schema evolution) |  |
-|  | `ALTER TABLE ALTER COLUMN` (schema evolution - type widening) |  |
-|  | `ALTER TABLE SET PROPERTIES` (partition spec, compression, and other table properties) |  |
-|  | Change partition spec |  (via `ALTER TABLE ... SET PROPERTIES partitioning = ARRAY[...]`; no dedicated `ADD PARTITION FIELD` syntax) |
-| **DML** | `INSERT INTO` |  |
-|  | `UPDATE` |  merge-on-read only (writes positional deletes on V2; the Trino Iceberg connector does not implement copy-on-write) |
-|  | `DELETE FROM` |  merge-on-read for row-level deletes (writes positional deletes on V2); metadata-only when the predicate aligns with the partition spec |
-|  | `MERGE INTO` (upsert) |  merge-on-read only |
-|  | Writes honor table sort order (`sorted_by` table property) |  |
-| **Read** | Query Iceberg tables |  — V2: reads positional deletes , equality deletes ; V3: experimental (see the format-version section above) |
-|  | Time travel queries |  (`FOR VERSION AS OF <id>`, `FOR TIMESTAMP AS OF <ts>`) |
+| **DDL** | `CREATE TABLE` | ✓ |
+|  | `CREATE TABLE ... AS SELECT` (CTAS) | ✓ on both hosting options for the configs documented below (native AWS Glue Data Catalog, S3 Tables Iceberg REST endpoint) |
+|  | `DROP TABLE` | ✓ (removes the catalog registration **and** deletes the underlying data files — the Trino Iceberg connector always instructs the catalog to purge data on drop; there is no separate `PURGE` keyword) |
+|  | `SHOW TABLES` | ✓ |
+|  | `ALTER TABLE RENAME COLUMN` (schema evolution) | ✓ |
+|  | `ALTER TABLE ADD` / `DROP COLUMN` (schema evolution) | ✓ |
+|  | `ALTER TABLE ALTER COLUMN` (schema evolution - type widening) | ✓ |
+|  | `ALTER TABLE SET PROPERTIES` (partition spec, compression, and other table properties) | ✓ |
+|  | Change partition spec | ✓ (via `ALTER TABLE ... SET PROPERTIES partitioning = ARRAY[...]`; no dedicated `ADD PARTITION FIELD` syntax) |
+| **DML** | `INSERT INTO` | ✓ |
+|  | `UPDATE` | ✓ merge-on-read only (writes positional deletes on V2; the Trino Iceberg connector does not implement copy-on-write) |
+|  | `DELETE FROM` | ✓ merge-on-read for row-level deletes (writes positional deletes on V2); metadata-only when the predicate aligns with the partition spec |
+|  | `MERGE INTO` (upsert) | ✓ merge-on-read only |
+|  | Writes honor table sort order (`sorted_by` table property) | ✓ |
+| **Read** | Query Iceberg tables | ✓ — V2: reads positional deletes ✓, equality deletes ✓; V3: experimental (see the format-version section above) |
+|  | Time travel queries | ✓ (`FOR VERSION AS OF <id>`, `FOR TIMESTAMP AS OF <ts>`) |
 |  | Incremental queries | ✗ |
-|  | Access Iceberg metadata tables (`$snapshots`, `$files`, `$partitions`, `$manifests`, `$history`, `$refs`, ...) |  (query with `SELECT ... FROM "<schema>"."<table>$<metadata_table>"`) |
-| **Materialized views** | [AWS Glue Iceberg materialized view](apache-iceberg-materialized-views-in-aws-glue-data-catalog.md) |  (query only) |
-| **Partitioning** | Hidden partitioning (all V2 partition transforms) |  |
-|  | Partition evolution |  (via `ALTER TABLE ... SET PROPERTIES partitioning = ARRAY[...]`) |
-|  | Metadata-only partition `DELETE` |  (when the `WHERE` clause aligns with the partition spec) |
+|  | Access Iceberg metadata tables (`$snapshots`, `$files`, `$partitions`, `$manifests`, `$history`, `$refs`, ...) | ✓ (query with `SELECT ... FROM "<schema>"."<table>$<metadata_table>"`) |
+| **Materialized views** | [AWS Glue Iceberg materialized view](apache-iceberg-materialized-views-in-aws-glue-data-catalog.md) | ✓ (query only) |
+| **Partitioning** | Hidden partitioning (all V2 partition transforms) | ✓ |
+|  | Partition evolution | ✓ (via `ALTER TABLE ... SET PROPERTIES partitioning = ARRAY[...]`) |
+|  | Metadata-only partition `DELETE` | ✓ (when the `WHERE` clause aligns with the partition spec) |
 | **Security** | AWS Lake Formation full-table access control | ✗ (Trino on Amazon EMR does not integrate with AWS Lake Formation for Iceberg) |
 |  | AWS Lake Formation row/column access control | ✗ (Trino on Amazon EMR does not integrate with AWS Lake Formation for Iceberg) |
-| **Maintenance** | Compaction (`ALTER TABLE ... EXECUTE optimize`) |  (binpack strategy only) |
-|  | Snapshot expiration (`ALTER TABLE ... EXECUTE expire_snapshots`) |  |
-|  | Orphan file cleanup (`ALTER TABLE ... EXECUTE remove_orphan_files`) |  |
+| **Maintenance** | Compaction (`ALTER TABLE ... EXECUTE optimize`) | ✓ (binpack strategy only) |
+|  | Snapshot expiration (`ALTER TABLE ... EXECUTE expire_snapshots`) | ✓ |
+|  | Orphan file cleanup (`ALTER TABLE ... EXECUTE remove_orphan_files`) | ✓ |
 |  | Sort order / Z-order compaction | ✗ |
-|  | Rollbacks (`ALTER TABLE ... EXECUTE rollback_to_snapshot`, `rollback_to_timestamp`) |  |
-| **Format** | Data files supported | Parquet , Avro , ORC  |
-|  | Data-file compression: `snappy`, `zstd`, `gzip`, `brotli`, uncompressed |  |
+|  | Rollbacks (`ALTER TABLE ... EXECUTE rollback_to_snapshot`, `rollback_to_timestamp`) | ✓ |
+| **Format** | Data files supported | Parquet ✓, Avro ✓, ORC ✓ |
+|  | Data-file compression: `snappy`, `zstd`, `gzip`, `brotli`, uncompressed | ✓ |
 
 ## Amazon EMR on EC2 setup
 <a name="amazon-emr-on-ec2-setup"></a>

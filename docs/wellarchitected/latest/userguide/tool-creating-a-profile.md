@@ -2,8 +2,6 @@
 source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool-creating-a-profile.html
 ---
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Creating a profile
 
 **To create a profile**

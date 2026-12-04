@@ -2,8 +2,6 @@
 source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/sharing-considerations.html
 ---
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Considerations when sharing AWS Well-Architected Tool workloads
 
 A workload can be shared with up to 20 different AWS accounts and users. A workload can only be shared with accounts and users that are in the same AWS Region as the workload.

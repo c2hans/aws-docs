@@ -37,6 +37,11 @@ The time when the DB cluster was created, in Universal Coordinated Time (UTC).
 Type: Timestamp
 Required: No
 
+ ** CustomDataGroupPresent **
+Specifies whether the automated backup contains data groups that you created.
+Type: Boolean
+Required: No
+
  ** DBClusterArn **
 The Amazon Resource Name (ARN) for the source DB cluster.
 Type: String

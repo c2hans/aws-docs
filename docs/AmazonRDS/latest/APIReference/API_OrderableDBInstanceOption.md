@@ -153,6 +153,11 @@ For more information on Multi-AZ DB clusters, see [ Multi-AZ deployments with tw
 Type: Boolean
 Required: No
 
+ ** SupportsDBClusterGroup **
+Indicates whether you can use this DB instance class with this DB engine version in a DB cluster that belongs to a DB cluster group.
+Type: Boolean
+Required: No
+
  ** SupportsDedicatedLogVolume **
 Indicates whether a DB instance supports using a dedicated log volume (DLV).
 Type: Boolean

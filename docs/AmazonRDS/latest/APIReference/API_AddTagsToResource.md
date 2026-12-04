@@ -32,8 +32,28 @@ For information about the errors that are common to all actions, see [Common Err
  `BlueGreenDeploymentIdentifier` doesn't refer to an existing blue/green deployment.
 HTTP Status Code: 404
 
+ ** BranchNotFound **
+The specified branch doesn't exist.
+HTTP Status Code: 404
+
+ ** DataGroupNotFoundFault **
+Amazon RDS couldn't find the specified data group. Verify that the data group identifier is correct.
+HTTP Status Code: 404
+
  ** DBCapacityReservationNotFound **
  `DBCapacityReservationIdentifier` doesn't refer to an existing DB capacity reservation.
+HTTP Status Code: 404
+
+ ** DBClusterGroupAutomatedBackupNotFound **
+The specified automated backup of the DB cluster group wasn't found. Verify that the DB cluster group identifier or resource ID is correct.
+HTTP Status Code: 404
+
+ ** DBClusterGroupNotFound **
+The specified DB cluster group wasn't found. Verify that the DB cluster group identifier is correct.
+HTTP Status Code: 404
+
+ ** DBClusterGroupSnapshotNotFound **
+The specified DB cluster group snapshot wasn't found. Verify that the DB cluster group snapshot identifier is correct.
 HTTP Status Code: 404
 
  ** DBClusterNotFoundFault **

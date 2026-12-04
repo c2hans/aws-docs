@@ -2,8 +2,6 @@
 source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/lenses-tagging.html
 ---
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Adding tags to a custom lens in AWS WA Tool
 
 **To add tags to a custom lens**

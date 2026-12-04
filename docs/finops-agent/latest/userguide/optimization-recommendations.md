@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/finops-agent/latest/userguide/optimization-recommendations.html
 ---
 
-AWS FinOps Agent is in preview release and is subject to change.
+AWS Ops Agent for FinOps is in preview release and is subject to change.
 
 # Surfacing cost optimization recommendations
 

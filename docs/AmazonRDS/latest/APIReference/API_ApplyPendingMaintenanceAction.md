@@ -52,6 +52,10 @@ Type: [ResourcePendingMaintenanceActions](API_ResourcePendingMaintenanceActions.
 
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
+ ** InvalidDBClusterGroupState **
+The DB cluster group isn't in a valid state.
+HTTP Status Code: 400
+
  ** InvalidDBClusterStateFault **
 The requested operation can't be performed while the cluster is in this state.
 HTTP Status Code: 400

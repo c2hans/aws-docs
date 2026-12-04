@@ -2,8 +2,6 @@
 source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool-sharing-profiles.html
 ---
 
-AWS Well-Architected Agent is in preview release and is subject to change.
-
 # Sharing a profile in AWS WA Tool
 
 Profiles can be shared with users or accounts, or they can be shared with an entire organization or organizational unit.

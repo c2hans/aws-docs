@@ -10,4 +10,4 @@ Use the Cloud Extensions API to browse the extensions that AWS publishes, and to
 
 For more information, see [What is AWS Systems Manager Cloud Extensions?](https://docs.aws.amazon.com/systems-manager/latest/userguide/cloud-extensions.html) in the AWS Systems Manager User Guide.
 
-This document was last published on December 1, 2026.
+This document was last published on December 2, 2026.
