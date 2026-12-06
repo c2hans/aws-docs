@@ -17,18 +17,21 @@ Type: Boolean
 Required: No
 
  **Filter.N**
-The filters.
-+  `ipv4-cidr-block-association.association-id` - The association ID for an IPv4 CIDR block associated with the secondary subnet.
-+  `ipv4-cidr-block-association.cidr-block` - An IPv4 CIDR block associated with the secondary subnet.
-+  `ipv4-cidr-block-association.state` - The state of an IPv4 CIDR block associated with the secondary subnet.
-+  `owner-id` - The ID of the AWS account that owns the secondary subnet.
-+  `secondary-network-id` - The ID of the secondary network.
-+  `secondary-network-type` - The type of the secondary network (`rdma`).
-+  `secondary-subnet-id` - The ID of the secondary subnet.
-+  `secondary-subnet-arn` - The ARN of the secondary subnet.
-+  `state` - The state of the secondary subnet (`create-in-progress` \| `create-complete` \| `create-failed` \| `delete-in-progress` \| `delete-complete` \| `delete-failed`).
+The filters. The following are the possible values:
++  `ipv4-cidr-block-association.association-id` – The association ID for an IPv4 CIDR block associated with the secondary subnet.
++  `ipv4-cidr-block-association.cidr-block` – An IPv4 CIDR block associated with the secondary subnet.
++  `ipv4-cidr-block-association.state` – The state of an IPv4 CIDR block associated with the secondary subnet.
++  `ipv6-cidr-block-association.association-id` – The association ID for an IPv6 CIDR block associated with the secondary subnet.
++  `ipv6-cidr-block-association.ipv6-cidr-block` – An IPv6 CIDR block associated with the secondary subnet.
++  `ipv6-cidr-block-association.state` – The state of an IPv6 CIDR block associated with the secondary subnet.
++  `owner-id` – The ID of the AWS account that owns the secondary subnet.
++  `secondary-network-id` – The ID of the secondary network.
++  `secondary-network-type` – The type of the secondary network (`rdma` \| `virtual-edge`).
++  `secondary-subnet-id` – The ID of the secondary subnet.
++  `secondary-subnet-arn` – The ARN of the secondary subnet.
++  `state` – The state of the secondary subnet (`create-in-progress` \| `create-complete` \| `create-failed` \| `delete-in-progress` \| `delete-complete` \| `delete-failed`).
 +  `tag`:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name and `TeamA` for the filter value.
-+  `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
++  `tag-key` – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
 Type: Array of [Filter](API_Filter.md) objects
 Required: No
 
@@ -73,7 +76,7 @@ For information about the errors that are common to all actions, see [Common Err
 ## Examples
 <a name="API_DescribeSecondarySubnets_Examples"></a>
 
-### Example
+### Example – Describe specific secondary subnets
 <a name="API_DescribeSecondarySubnets_Example_1"></a>
 
 This example describes the specified secondary subnets.
@@ -82,34 +85,34 @@ This example describes the specified secondary subnets.
 <a name="API_DescribeSecondarySubnets_Example_1_Request"></a>
 
 ```
-https://ec2.amazonaws.com/?Action=DescribeSecondarySubnets
-&SecondarySubnetId.1=ss-0123456789abcdef0
-&SecondarySubnetId.2=ss-0987654321fedcba0
+https://ec2.us-east-2.amazonaws.com/?Action=DescribeSecondarySubnets
+&SecondarySubnetId.1=ss-1234567890abcdef0
+&SecondarySubnetId.2=ss-1234567890abcdef1
 &AUTHPARAMS
 ```
 
 #### Sample Response
 <a name="API_DescribeSecondarySubnets_Example_1_Response"></a>
 
-```
+```xml
 <DescribeSecondarySubnetsResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
    <requestId>59dbff89-35bd-4eac-99ed-be587EXAMPLE</requestId>
    <secondarySubnetSet>
       <item>
-         <secondarySubnetId>ss-0123456789abcdef0</secondarySubnetId>
-         <secondarySubnetArn>arn:aws:ec2:us-east-2:123456789012:secondary-subnet/ss-0123456789abcdef0</secondarySubnetArn>
-         <secondaryNetworkId>sn-0123456789abcdef0</secondaryNetworkId>
+         <secondarySubnetId>ss-1234567890abcdef0</secondarySubnetId>
+         <secondarySubnetArn>arn:aws:ec2:us-east-2:111122223333:secondary-subnet/ss-1234567890abcdef0</secondarySubnetArn>
+         <secondaryNetworkId>sn-1234567890abcdef0</secondaryNetworkId>
          <secondaryNetworkType>rdma</secondaryNetworkType>
-         <ownerId>123456789012</ownerId>
+         <ownerId>111122223333</ownerId>
          <availabilityZoneId>use2-az1</availabilityZoneId>
          <availabilityZone>us-east-2a</availabilityZone>
-         <ipv4CidrBlockAssociations>
+         <ipv4CidrBlockAssociationSet>
             <item>
-               <associationId>ss-cidr-assoc-56789901234abcdef0</associationId>
+               <associationId>ss-cidr-assoc-1234567890abcdef01</associationId>
                <cidrBlock>10.0.0.0/24</cidrBlock>
                <state>associated</state>
             </item>
-         </ipv4CidrBlockAssociations>
+         </ipv4CidrBlockAssociationSet>
          <state>create-complete</state>
          <tagSet>
             <item>
@@ -119,20 +122,20 @@ https://ec2.amazonaws.com/?Action=DescribeSecondarySubnets
          </tagSet>
       </item>
       <item>
-         <secondarySubnetId>ss-0987654321fedcba0</secondarySubnetId>
-         <secondarySubnetArn>arn:aws:ec2:us-east-2:123456789012:secondary-subnet/ss-0987654321fedcba0</secondarySubnetArn>
-         <secondaryNetworkId>sn-0123456789abcdef0</secondaryNetworkId>
+         <secondarySubnetId>ss-1234567890abcdef1</secondarySubnetId>
+         <secondarySubnetArn>arn:aws:ec2:us-east-2:111122223333:secondary-subnet/ss-1234567890abcdef1</secondarySubnetArn>
+         <secondaryNetworkId>sn-1234567890abcdef0</secondaryNetworkId>
          <secondaryNetworkType>rdma</secondaryNetworkType>
-         <ownerId>123456789012</ownerId>
+         <ownerId>111122223333</ownerId>
          <availabilityZoneId>use2-az1</availabilityZoneId>
          <availabilityZone>us-east-2a</availabilityZone>
-         <ipv4CidrBlockAssociations>
+         <ipv4CidrBlockAssociationSet>
             <item>
-               <associationId>ss-cidr-assoc-09876543210fedcba0</associationId>
+               <associationId>ss-cidr-assoc-1234567890abcdef02</associationId>
                <cidrBlock>10.0.1.0/24</cidrBlock>
                <state>associated</state>
             </item>
-         </ipv4CidrBlockAssociations>
+         </ipv4CidrBlockAssociationSet>
          <state>create-complete</state>
          <tagSet>
             <item>

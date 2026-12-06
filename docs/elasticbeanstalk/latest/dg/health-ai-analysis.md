@@ -7,7 +7,7 @@ source_url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/health-ai-ana
 AWS Elastic Beanstalk's AI-powered analysis identifies root causes and recommends solutions for environment health issues. When your environment experiences problems, you can request an AI analysis using the `RequestEnvironmentInfo` and `RetrieveEnvironmentInfo` API operations with the `analyze` info type to get AI-generated insights and recommended solutions.
 
 **Note**
-For Beanstalk Standard environments, AI analysis is available on supported Amazon Linux 2 and AL2023 platform versions released on or after February 26, 2026, and on Windows Server platform versions released on or after April 22, 2026. For Beanstalk Cluster environments, AI analysis is available without a platform version requirement.
+For Beanstalk Standard environments, AI analysis is available on Amazon Linux 2 and AL2023 platform versions released on or after February 26, 2026, and on Windows Server platform versions released on or after April 22, 2026. For Beanstalk Cluster environments, AI analysis is available without a platform version requirement.
 
 ## How it works
 <a name="health-ai-analysis-how-it-works"></a>
@@ -65,7 +65,7 @@ Use the [`RequestEnvironmentInfo`](http://docs.aws.amazon.com/elasticbeanstalk/l
 
 **Example AWS CLI - Request AI analysis**
 
-```
+```bash
 aws elasticbeanstalk request-environment-info \
     --environment-name {{my-env}} \
     --info-type analyze \
@@ -77,7 +77,7 @@ Use the [`RetrieveEnvironmentInfo`](http://docs.aws.amazon.com/elasticbeanstalk/
 
 **Example AWS CLI - Retrieve AI analysis**
 
-```
+```bash
 aws elasticbeanstalk retrieve-environment-info \
     --environment-name {{my-env}} \
     --info-type analyze \
@@ -96,7 +96,7 @@ The EB CLI supports Beanstalk Standard environments. For a Beanstalk Cluster env
 
 **Example EB CLI - Request AI analysis**
 
-```
+```bash
 $ eb logs --analyze
 ```
 

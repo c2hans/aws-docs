@@ -8,7 +8,7 @@ Creates a secondary subnet in a secondary network.
 
 A secondary subnet CIDR block must not overlap with the CIDR block of an existing secondary subnet in the secondary network. After you create a secondary subnet, you can't change its CIDR block.
 
-The allowed size for a secondary subnet CIDR block is between /28 netmask (16 IP addresses) and /12 netmask (1,048,576 IP addresses). Amazon reserves the first four IP addresses and the last IP address in each secondary subnet for internal use.
+For an IPv4 CIDR block, the allowed size is between /28 netmask and /12 netmask. For an IPv6 CIDR block, the allowed size is between /44 netmask and /64 netmask. AWS reserves IP addresses in each secondary subnet for internal use. In an `rdma` secondary subnet, AWS reserves the first four IP addresses and the last IP address. In a `virtual-edge` secondary subnet, AWS reserves the first five IP addresses and the last IP address.
 
 ## Request Parameters
 <a name="API_CreateSecondarySubnet_RequestParameters"></a>
@@ -16,12 +16,12 @@ The allowed size for a secondary subnet CIDR block is between /28 netmask (16 IP
 The following parameters are for this specific action. For more information about required and optional parameters that are common to all actions, see [Common Query Parameters](CommonParameters.md).
 
  **AvailabilityZone**
-The Availability Zone for the secondary subnet. You cannot specify both `AvailabilityZone` and `AvailabilityZoneId` in the same request.
+The Availability Zone for the secondary subnet. You must specify either `AvailabilityZone` or `AvailabilityZoneId`, but not both. For a secondary subnet in a `virtual-edge` secondary network, specify the Availability Zone that you specified when you created the secondary network.
 Type: String
 Required: No
 
  **AvailabilityZoneId**
-The ID of the Availability Zone for the secondary subnet. This option is preferred over `AvailabilityZone` as it provides a consistent identifier across AWS accounts. You cannot specify both `AvailabilityZone` and `AvailabilityZoneId` in the same request.
+The ID of the Availability Zone for the secondary subnet. You must specify either `AvailabilityZone` or `AvailabilityZoneId`, but not both. For a secondary subnet in a `virtual-edge` secondary network, specify the Availability Zone that you specified when you created the secondary network. This option is preferred over `AvailabilityZone` because it provides a consistent identifier across AWS accounts.
 Type: String
 Required: No
 
@@ -36,9 +36,14 @@ Type: Boolean
 Required: No
 
  **Ipv4CidrBlock**
-The IPv4 CIDR block for the secondary subnet. The CIDR block size must be between /12 and /28.
+The IPv4 CIDR block for the secondary subnet. The allowed size for the CIDR block is between /28 netmask and /12 netmask.
 Type: String
-Required: Yes
+Required: No
+
+ **Ipv6CidrBlock**
+The IPv6 CIDR block for the secondary subnet. The CIDR block size must be between /44 and /64. Supported only for `virtual-edge` secondary networks.
+Type: String
+Required: No
 
  **SecondaryNetworkId**
 The ID of the secondary network in which to create the secondary subnet.
@@ -75,7 +80,7 @@ For information about the errors that are common to all actions, see [Common Err
 ## Examples
 <a name="API_CreateSecondarySubnet_Examples"></a>
 
-### Example
+### Example – Create a secondary subnet
 <a name="API_CreateSecondarySubnet_Example_1"></a>
 
 This example creates a secondary subnet with a /24 CIDR block in the specified secondary network and Availability Zone.
@@ -84,8 +89,8 @@ This example creates a secondary subnet with a /24 CIDR block in the specified s
 <a name="API_CreateSecondarySubnet_Example_1_Request"></a>
 
 ```
-https://ec2.amazonaws.com/?Action=CreateSecondarySubnet
-   &SecondaryNetworkId=sn-0123456789abcdef0
+https://ec2.us-east-2.amazonaws.com/?Action=CreateSecondarySubnet
+   &SecondaryNetworkId=sn-1234567890abcdef0
    &Ipv4CidrBlock=10.0.0.0/24
    &AvailabilityZoneId=use2-az1
    &ClientToken=550e8400-e29b-41d4-a716-446655440000
@@ -100,24 +105,24 @@ https://ec2.amazonaws.com/?Action=CreateSecondarySubnet
 #### Sample Response
 <a name="API_CreateSecondarySubnet_Example_1_Response"></a>
 
-```
+```xml
 <CreateSecondarySubnetResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
    <requestId>59dbff89-35bd-4eac-99ed-be587EXAMPLE</requestId>
    <secondarySubnet>
-      <secondarySubnetId>ss-0123456789abcdef0</secondarySubnetId>
-      <secondarySubnetArn>arn:aws:ec2:us-east-2:123456789012:secondary-subnet/ss-0123456789abcdef0</secondarySubnetArn>
-      <secondaryNetworkId>sn-0123456789abcdef0</secondaryNetworkId>
+      <secondarySubnetId>ss-1234567890abcdef0</secondarySubnetId>
+      <secondarySubnetArn>arn:aws:ec2:us-east-2:111122223333:secondary-subnet/ss-1234567890abcdef0</secondarySubnetArn>
+      <secondaryNetworkId>sn-1234567890abcdef0</secondaryNetworkId>
       <secondaryNetworkType>rdma</secondaryNetworkType>
-      <ownerId>123456789012</ownerId>
+      <ownerId>111122223333</ownerId>
       <availabilityZoneId>use2-az1</availabilityZoneId>
       <availabilityZone>us-east-2a</availabilityZone>
-      <ipv4CidrBlockAssociations>
+      <ipv4CidrBlockAssociationSet>
          <item>
-            <associationId>ss-cidr-assoc-56789901234abcdef0</associationId>
+            <associationId>ss-cidr-assoc-1234567890abcdef01</associationId>
             <cidrBlock>10.0.0.0/24</cidrBlock>
             <state>associating</state>
          </item>
-      </ipv4CidrBlockAssociations>
+      </ipv4CidrBlockAssociationSet>
       <state>create-in-progress</state>
       <tagSet>
          <item>

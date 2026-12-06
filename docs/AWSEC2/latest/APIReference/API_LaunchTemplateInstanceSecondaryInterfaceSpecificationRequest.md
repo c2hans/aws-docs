@@ -20,10 +20,25 @@ The device index for the secondary interface attachment.
 Type: Integer
 Required: No
 
+ ** EnaQueueCount **
+The number of ENA queues to create for the secondary interface. When you launch an instance from the launch template, the same rules apply as for `EnaQueueCount` in [InstanceSecondaryInterfaceSpecificationRequest](API_InstanceSecondaryInterfaceSpecificationRequest.md).
+Type: Integer
+Required: No
+
  ** InterfaceType **
 The type of secondary interface.
 Type: String
 Valid Values: `secondary`
+Required: No
+
+ ** Ipv6Address.N **
+The IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for `Ipv6Addresses` in [InstanceSecondaryInterfaceSpecificationRequest](API_InstanceSecondaryInterfaceSpecificationRequest.md).
+Type: Array of [LaunchTemplateSecondaryInterfaceIpv6AddressRequest](API_LaunchTemplateSecondaryInterfaceIpv6AddressRequest.md) objects
+Required: No
+
+ ** Ipv6AddressCount **
+The number of IPv6 addresses to assign to the secondary interface. When you launch an instance from the launch template, the same rules apply as for `Ipv6AddressCount` in [InstanceSecondaryInterfaceSpecificationRequest](API_InstanceSecondaryInterfaceSpecificationRequest.md).
+Type: Integer
 Required: No
 
  ** NetworkCardIndex **
@@ -44,6 +59,12 @@ Required: No
  ** SecondarySubnetId **
 The ID of the secondary subnet.
 Type: String
+Required: No
+
+ ** VlanMode **
+The VLAN mode of the secondary interface. When you launch an instance from the launch template, the same rules apply as for `VlanMode` in [InstanceSecondaryInterfaceSpecificationRequest](API_InstanceSecondaryInterfaceSpecificationRequest.md).
+Type: String
+Valid Values: `access`
 Required: No
 
 ## See Also

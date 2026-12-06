@@ -34,8 +34,6 @@ The following table lists the models available in Amazon Bedrock that add a wate
 | Anthropic | Claude Sonnet 5 | Text | On | Anthropic watermark detection |
 | Anthropic | Claude Sonnet 5.5 | Text | On | Anthropic watermark detection |
 | OpenAI | Daybreak Red: GPT-5.6 Cyber | Text | Off | OpenAI text verification |
-| OpenAI | GPT-5.4 | Text | Off | OpenAI text verification |
-| OpenAI | GPT-5.5 | Text | Off | OpenAI text verification |
 | OpenAI | GPT-5.6 Luna | Text | Off | OpenAI text verification |
 | OpenAI | GPT-5.6 Sol | Text | Off | OpenAI text verification |
 | OpenAI | GPT-5.6 Terra | Text | Off | OpenAI text verification |

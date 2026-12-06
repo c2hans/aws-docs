@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_
 
 # DeleteAgentProfilePolicy
 
-Removes the resource-based policy from an Agent Profile. This revokes all cross-account access previously granted by the policy. Only the profile owner can call this operation.
+Removes the resource-based policy from an optimization profile. This revokes all cross-account access previously granted by the policy. Only the profile owner can call this operation.
 
 ## Request Syntax
 <a name="API_DeleteAgentProfilePolicy_RequestSyntax"></a>
@@ -19,7 +19,7 @@ DELETE /api/v1/agent-profiles/{{profileArn}}/policy HTTP/1.1
 The request uses the following URI parameters.
 
  ** [profileArn](#API_DeleteAgentProfilePolicy_RequestSyntax) **   <a name="wellarchitected-DeleteAgentProfilePolicy-request-uri-profileArn"></a>
-The ARN of the Agent Profile whose policy to delete.
+The ARN of the optimization profile whose policy to delete.
 Length Constraints: Minimum length of 0. Maximum length of 2048.
 Pattern: `arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\d{12}:agent-profile/([a-zA-Z0-9_-]+)`
 Required: Yes

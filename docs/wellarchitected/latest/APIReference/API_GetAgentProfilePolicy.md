@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_
 
 # GetAgentProfilePolicy
 
-Retrieves the resource-based policy attached to an Agent Profile. Only the profile owner can call this operation.
+Retrieves the resource-based policy attached to an optimization profile. Only the profile owner can call this operation.
 
 ## Request Syntax
 <a name="API_GetAgentProfilePolicy_RequestSyntax"></a>
@@ -19,7 +19,7 @@ GET /api/v1/agent-profiles/{{profileArn}}/policy HTTP/1.1
 The request uses the following URI parameters.
 
  ** [profileArn](#API_GetAgentProfilePolicy_RequestSyntax) **   <a name="wellarchitected-GetAgentProfilePolicy-request-uri-profileArn"></a>
-The ARN of the Agent Profile whose policy to retrieve.
+The ARN of the optimization profile whose policy to retrieve.
 Length Constraints: Minimum length of 0. Maximum length of 2048.
 Pattern: `arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\d{12}:agent-profile/([a-zA-Z0-9_-]+)`
 Required: Yes
@@ -56,7 +56,7 @@ Length Constraints: Minimum length of 1. Maximum length of 51200.
 Pattern: `[\u0009\u000A\u000D\u0020-\u00FF]+`
 
  ** [profileArn](#API_GetAgentProfilePolicy_ResponseSyntax) **   <a name="wellarchitected-GetAgentProfilePolicy-response-profileArn"></a>
-The ARN of the Agent Profile.
+The ARN of the optimization profile.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 2048.
 Pattern: `arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\d{12}:agent-profile/([a-zA-Z0-9_-]+)`

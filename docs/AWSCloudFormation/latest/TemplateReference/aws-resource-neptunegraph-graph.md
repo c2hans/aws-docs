@@ -99,6 +99,7 @@ You cannot change the KMS key after the graph is created.
 `ProvisionedMemory`  <a name="cfn-neptunegraph-graph-provisionedmemory"></a>
 The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
 Min = 16
+This field is deprecated. For backward compatibility, it returns `memory` for a `provisionedGraph` and `minMemory` for a `graphSession`. Use `computeConfiguration` instead.
 *Required*: Yes
 *Type*: Integer
 *Update requires*: [Some interruptions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-some-interrupt)

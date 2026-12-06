@@ -20,6 +20,11 @@ Type: String
 Valid Values: `secondary`
 Required: No
 
+ ** Ipv6AddressSet.N **
+The IPv6 addresses associated with the secondary interface. This value is returned only for secondary interfaces in `virtual-edge` secondary networks. A secondary interface in an IPv6 secondary subnet has only IPv6 addresses.
+Type: Array of [InstanceSecondaryInterfaceIpv6Address](API_InstanceSecondaryInterfaceIpv6Address.md) objects
+Required: No
+
  ** macAddress **
 The MAC address of the secondary interface.
 Type: String
@@ -59,6 +64,12 @@ Required: No
 The status of the secondary interface.
 Type: String
 Valid Values: `available | in-use`
+Required: No
+
+ ** vlanMode **
+The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in `virtual-edge` secondary networks.
+Type: String
+Valid Values: `access`
 Required: No
 
 ## See Also

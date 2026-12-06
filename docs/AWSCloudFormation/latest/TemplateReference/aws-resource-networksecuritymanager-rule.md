@@ -53,18 +53,18 @@ Properties:
 <a name="aws-resource-networksecuritymanager-rule-properties"></a>
 
 `Configuration`  <a name="cfn-networksecuritymanager-rule-configuration"></a>
-The firewall configuration for the rule, as a JSON string. The structure depends on the values of `FirewallType` and `RuleType`. For an AWS WAF`INSPECTION` rule, provide an AWS WAF rule group. For an AWS WAF`CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`.
-For an `IGW_FIREWALL` rule, provide a JSON object with exactly one top-level key, which names the AWS Network Firewall setting that the rule configures. For an `INSPECTION` rule, the key is one of `FirewallRuleGroupEntry`, `IpsRuleGroupEntry`, `PolicyMode`, `FirewallDefaultAction`, or `StatefulEngineOptions`, and its value uses the format of the matching member of the AWS Network Firewall `FirewallPolicyV2` structure. `FirewallRuleGroupEntry` and `IpsRuleGroupEntry` each take a single entry rather than a list. For a `CONFIGURATION` rule, the key is `LoggingConfiguration`. For example: `{"PolicyMode":"ENFORCE"}`.
+The firewall configuration for the rule, as a JSON string. The structure depends on the values of `FirewallType` and `RuleType`. For an AWS WAF`INSPECTION` rule, provide an AWS WAF rule group. For an AWS WAF`CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction`, `VisibilityConfig`, or `LoggingConfiguration`.
+For an `IGW_FIREWALL` rule, provide a JSON object with exactly one top-level key, which names the AWS Network Firewall setting that the rule configures. For an `INSPECTION` rule, the key is one of `FirewallRuleGroupEntry`, `IpsRuleGroupEntry`, `PolicyMode`, `FirewallDefaultAction`, or `StatefulEngineOptions`, and its value uses the format of the matching member of the AWS Network Firewall [FirewallPolicyV2](https://docs.aws.amazon.com/network-firewall/latest/APIReference/API_CreateFirewallPolicyV2.html) structure. `FirewallRuleGroupEntry` and `IpsRuleGroupEntry` each take a single entry rather than a list. For a `CONFIGURATION` rule, the key is [LoggingConfiguration](https://docs.aws.amazon.com/network-firewall/latest/APIReference/API_UpdateLoggingConfiguration.html). For example: `{"PolicyMode":"ENFORCE"}`.
 When you create or update an `IGW_FIREWALL` rule, AWS Network Security Manager validates the configuration with an AWS Network Firewall dry run that uses your credentials. The IAM principal that runs the stack operation needs the `network-firewall:CreateFirewallPolicyV2` and `network-firewall:TagResource` permissions for `INSPECTION` rules, and the AWS Network Firewall logging permissions for `CONFIGURATION` rules.
 This property is a JSON string, not a JSON object. In a template, supply the configuration as a quoted string, or generate it with the [Fn::ToJsonString](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-tojsonstring.html) intrinsic function.
 This property is required when you create a rule.
-For the schema of each setting and complete examples, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the *AWS Network Security Manager Developer Guide*.
+For more information about the schema of each setting and complete examples, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/managing-waf.html#concepts-waf) in the *AWS Network Security Manager Developer Guide*.
 *Required*: Conditional
 *Type*: String
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `FirewallType`  <a name="cfn-networksecuritymanager-rule-firewalltype"></a>
-The type of firewall that the rule configures. `WAF` specifies an AWS WAF rule. `IGW_FIREWALL` specifies a rule for AWS Network Firewall automated internet firewall policies.
+The type of firewall that the rule configures. `WAF` specifies an AWS WAF rule. `IGW_FIREWALL` specifies a rule for AWS Network Firewall automatic Internet firewall policies.
 This property is required when you create a rule. You can't change the firewall type after you create the rule.
 *Required*: Conditional
 *Type*: String

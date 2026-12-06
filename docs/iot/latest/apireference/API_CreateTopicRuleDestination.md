@@ -20,6 +20,13 @@ Content-type: application/json
       "httpUrlConfiguration": {
          "confirmationUrl": "{{string}}"
       },
+      "influxDBConfiguration": {
+         "endpoint": "{{string}}",
+         "influxDBVersion": "{{string}}",
+         "secretId": "{{string}}",
+         "secretKey": "{{string}}",
+         "secretType": "{{string}}"
+      },
       "vpcConfiguration": {
          "roleArn": "{{string}}",
          "securityGroups": [ "{{string}}" ],
@@ -58,6 +65,13 @@ Content-type: application/json
       "createdAt": number,
       "httpUrlProperties": {
          "confirmationUrl": "string"
+      },
+      "influxDBProperties": {
+         "endpoint": "string",
+         "influxDBVersion": "string",
+         "secretId": "string",
+         "secretKey": "string",
+         "secretType": "string"
       },
       "lastUpdatedAt": number,
       "status": "string",

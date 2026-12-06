@@ -19,8 +19,9 @@ The CLI source code and full documentation live in the solution’s GitHub repos
 |  `login`  | Authenticate with the DLT service and obtain the credentials needed to call the API. |
 |  `logout`  | Remove stored credentials from the local machine. |
 |  `token`  | Inspect and output authentication tokens and credential expiry status. |
-|  `scenarios`  | Create, update, list, view details, start (re-run), cancel, and delete test scenarios. Creation supports simple HTTP tests, script file uploads (JMeter, k6, Locust), and recurring schedules. The `results` subcommand fetches the latest completed run’s metrics. It can also gate CI/CD pipelines using threshold flags. |
+|  `scenarios`  | Create, update, list, view details, start (re-run), cancel, and delete test scenarios. Creation supports simple HTTP tests, script file uploads (JMeter, k6, Locust), recurring schedules, and custom k6 binaries (`--k6-binary`). The `results` subcommand fetches the latest completed run’s metrics. It can also gate CI/CD pipelines using threshold flags. |
 |  `runs`  | Query test run results, view run details, delete run history, manage baseline runs (set, get, and clear), compare runs against a baseline, and download run artifacts. |
+|  `frameworks`  | List the custom k6 binaries uploaded to the `frameworks/k6/` folder of the scenarios bucket (`dlt frameworks k6 list`), with whether each is usable. |
 
 The CLI supports three authentication modes: browser-based login using the Proof Key for Code Exchange (PKCE) flow through the Cognito Hosted UI; headless Secure Remote Password (SRP) authentication; and direct IAM credential authentication. For full setup details on each mode, see the [DLT CLI README](https://github.com/aws-solutions/distributed-load-testing-on-aws/blob/main/source/cli/README.md) on the GitHub website.
 

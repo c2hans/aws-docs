@@ -236,6 +236,9 @@ Returns the Lustre file system's `LustreMountName`.
 Example for `SCRATCH_1` deployment types: This value is always `fsx`.
 Example for `SCRATCH_2` and `PERSISTENT` deployment types: `2p3fhbmv`
 
+`OntapInterclusterIpAddresses`  <a name="OntapInterclusterIpAddresses-fn::getatt"></a>
+Property description not available.
+
 `ResourceARN`  <a name="ResourceARN-fn::getatt"></a>
 Returns the Amazon Resource Name (ARN) for the Amazon FSx file system.
 Example: `arn:aws:fsx:us-east-2:111122223333:file-system/fs-0123abcd56789ef0a`

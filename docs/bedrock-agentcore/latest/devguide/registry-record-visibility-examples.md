@@ -4,6 +4,9 @@ source_url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/regist
 
 # Record visibility configuration examples
 
+**Public preview**
+Entitlement-based discovery is in public preview. Features and APIs may change before general availability.
+
 The following recipes show record visibility configurations for common access needs. Each primary recipe states the need and the metadata fields and caller attributes that it relies on. It then shows a complete configuration and explains the result. A fragment shows only the statement or field test that changes.
 
 A record visibility configuration chooses among the approved records that a caller is already authorized to discover. It grants no API permission. To set a configuration, see [Add or replace a configuration](registry-record-visibility-configure.md#registry-record-visibility-configure-api). Validation doesn’t show which records a caller receives, so test each configuration with real callers before you rely on it. For a procedure, see [Test a configuration](registry-record-visibility-configure.md#registry-record-visibility-configure-test).

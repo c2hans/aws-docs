@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/solutions/latest/cost-optimizer-for-work
 
 If you have previously deployed the solution, follow this procedure to update the Cost Optimizer for Amazon WorkSpaces on AWS CloudFormation stack to get the latest version of the solution’s framework.
 
-1. Log in to [AWS CloudFormation console](https://console.aws.amazon.com/cloudformation/home), select your existing `workspaces-cost-optimizer `CloudFormation stack, and select Update. stack, and choose **Update**.
+1. Log in to [AWS CloudFormation console](https://console.aws.amazon.com/cloudformation/home), select your existing `workspaces-cost-optimizer` CloudFormation stack, and choose **Update**.
 
 1. Select **Replace current template**.
 
@@ -29,3 +29,6 @@ If you have previously deployed the solution, follow this procedure to update th
 1. Choose **Update stack** to deploy the stack.
 
 You can view the status of the stack in the AWS CloudFormation console in the **Status** column. You should receive a `UPDATE COMPLETE` status in approximately 15 minutes.
+
+**Note**
+If you use stable tagging, the Amazon ECS task picks up the latest container image automatically. However, the hub account’s spoke registration function is updated only when you update the hub stack. Update the hub stack to get the latest version of the solution.

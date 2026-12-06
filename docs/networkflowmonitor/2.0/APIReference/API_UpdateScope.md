@@ -52,13 +52,13 @@ The request accepts the following data in JSON format.
  ** [resourcesToAdd](#API_UpdateScope_RequestSyntax) **   <a name="networkflowmonitor-UpdateScope-request-resourcesToAdd"></a>
 A list of resources to add to a scope.
 Type: Array of [TargetResource](API_TargetResource.md) objects
-Array Members: Minimum number of 1 item. Maximum number of 99 items.
+Array Members: Minimum number of 1 item. Maximum number of 1000 items.
 Required: No
 
  ** [resourcesToDelete](#API_UpdateScope_RequestSyntax) **   <a name="networkflowmonitor-UpdateScope-request-resourcesToDelete"></a>
 A list of resources to delete from a scope.
 Type: Array of [TargetResource](API_TargetResource.md) objects
-Array Members: Minimum number of 1 item. Maximum number of 99 items.
+Array Members: Minimum number of 1 item. Maximum number of 1000 items.
 Required: No
 
 ## Response Syntax

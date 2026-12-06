@@ -1564,6 +1564,8 @@ If you must use a proxy, please locate your proxy server as close to the WorkSpa
 
 Zoom supports optimized real-time communication for DCV and PCoIP Windows-based WorkSpaces, with the Zoom VDI Plugin. Direct client communication allows video calls to bypass the cloud-based virtual desktop and provide a local-like Zoom experience when the meeting is running inside the your user's WorkSpace.
 
+In Amazon WorkSpaces, the Zoom VDI Plugin runs locally on the computer that you use to connect to the WorkSpace. It supports Windows and macOS clients. This section covers the WorkSpace-side configuration, which is required before your users can use Zoom media offloading to improve call performance. For the client support table, macOS pairing steps, and how to verify the connection, see [Zoom media offloading on Windows and macOS clients](communication-optimization.md#zoom-media-optimized-rtc).
+
 ### Enable Zoom Meeting Media Plugin for DCV
 <a name="zoom-wsp"></a>
 

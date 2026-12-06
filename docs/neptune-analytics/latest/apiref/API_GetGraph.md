@@ -38,6 +38,7 @@ Content-type: application/json
 {
    "arn": "string",
    "buildNumber": "string",
+   "computeConfiguration": { ... },
    "createTime": number,
    "deletionProtection": boolean,
    "endpoint": "string",
@@ -71,6 +72,11 @@ Type: String
 The build number of the graph.
 Type: String
 
+ ** [computeConfiguration](#API_GetGraph_ResponseSyntax) **   <a name="neptunegraph-GetGraph-response-computeConfiguration"></a>
+The compute configuration of the graph: either a provisioned graph or a graph session.
+Type: [ComputeConfiguration](API_ComputeConfiguration.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
+
  ** [createTime](#API_GetGraph_ResponseSyntax) **   <a name="neptunegraph-GetGraph-response-createTime"></a>
 The time at which the graph was created.
 Type: Timestamp
@@ -92,7 +98,7 @@ Pattern: `g-[a-z0-9]{10}`
 The ID of the KMS key used to encrypt and decrypt graph data.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
-Pattern: `arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
+Pattern: `arn:aws[^:]*:kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
 
  ** [name](#API_GetGraph_ResponseSyntax) **   <a name="neptunegraph-GetGraph-response-name"></a>
 The name of the graph.
@@ -102,8 +108,9 @@ Pattern: `(?!g-)[a-z][a-z0-9]*(-[a-z0-9]+)*`
 
  ** [provisionedMemory](#API_GetGraph_ResponseSyntax) **   <a name="neptunegraph-GetGraph-response-provisionedMemory"></a>
 The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.
+This field is deprecated. For backward compatibility, it returns `memory` for a `provisionedGraph` and `minMemory` for a `graphSession`. Use `computeConfiguration` instead.
 Type: Integer
-Valid Range: Minimum value of 16. Maximum value of 24576.
+Valid Range: Minimum value of 1. Maximum value of 24576.
 
  ** [publicConnectivity](#API_GetGraph_ResponseSyntax) **   <a name="neptunegraph-GetGraph-response-publicConnectivity"></a>
 If `true`, the graph has a public endpoint, otherwise not.
@@ -129,7 +136,7 @@ The reason that the graph has this status.
 Type: String
 
  ** [vectorSearchConfiguration](#API_GetGraph_ResponseSyntax) **   <a name="neptunegraph-GetGraph-response-vectorSearchConfiguration"></a>
-Specifies the number of dimensions for vector embeddings loaded into the graph. Max = 65535
+The vector-search configuration for the graph, which specifies the vector dimension to use in the vector index, if any.
 Type: [VectorSearchConfiguration](API_VectorSearchConfiguration.md) object
 
 ## Errors

@@ -22,7 +22,7 @@ Required: No
  ** resourceType **
 The type of resource, for example a VPC attachment.
 Type: String
-Valid Values: `vpc | vpn | vpn-concentrator | direct-connect-gateway | connect | peering | tgw-peering | client-vpn`
+Valid Values: `vpc | vpn | vpn-concentrator | direct-connect-gateway | connect | peering | tgw-peering | client-vpn | sse-connect`
 Required: No
 
  ** subnet **

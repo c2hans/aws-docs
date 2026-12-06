@@ -10,6 +10,7 @@ The Amazon Neptune Graph API contains several data types that various actions us
 The order of each element in a data type structure is not guaranteed. Applications should not assume a particular order.
 
 The following data types are supported:
++  [ComputeConfiguration](API_ComputeConfiguration.md)
 +  [EdgeStructure](API_EdgeStructure.md)
 +  [ExportFilter](API_ExportFilter.md)
 +  [ExportFilterElement](API_ExportFilterElement.md)
@@ -17,6 +18,7 @@ The following data types are supported:
 +  [ExportTaskDetails](API_ExportTaskDetails.md)
 +  [ExportTaskSummary](API_ExportTaskSummary.md)
 +  [GraphDataSummary](API_GraphDataSummary.md)
++  [GraphSessionConfiguration](API_GraphSessionConfiguration.md)
 +  [GraphSnapshotSummary](API_GraphSnapshotSummary.md)
 +  [GraphSummary](API_GraphSummary.md)
 +  [ImportOptions](API_ImportOptions.md)
@@ -25,5 +27,6 @@ The following data types are supported:
 +  [NeptuneImportOptions](API_NeptuneImportOptions.md)
 +  [NodeStructure](API_NodeStructure.md)
 +  [PrivateGraphEndpointSummary](API_PrivateGraphEndpointSummary.md)
++  [ProvisionedGraphConfiguration](API_ProvisionedGraphConfiguration.md)
 +  [QuerySummary](API_QuerySummary.md)
 +  [VectorSearchConfiguration](API_VectorSearchConfiguration.md)

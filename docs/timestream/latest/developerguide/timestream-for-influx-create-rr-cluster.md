@@ -108,7 +108,7 @@ aws timestream-influxdb create-db-cluster \
       --name {{cluster-name}} \
       --deployment-type MULTI_NODE_READ_REPLICAS \
       --publicly-accessible
-      //--failover-mode is optional and defaults to AUTOMATIC.
+      # --failover-mode is optional and defaults to AUTOMATIC.
 ```
 
 ------

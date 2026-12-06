@@ -20,10 +20,25 @@ The device index for the secondary interface attachment.
 Type: Integer
 Required: No
 
+ ** enaQueueCount **
+The number of ENA queues to create for the secondary interface. This value is returned only for secondary interfaces in `virtual-edge` secondary networks.
+Type: Integer
+Required: No
+
  ** interfaceType **
 The type of secondary interface.
 Type: String
 Valid Values: `secondary`
+Required: No
+
+ ** ipv6AddressCount **
+The number of IPv6 addresses to assign to the secondary interface. This value is returned only for secondary interfaces in `virtual-edge` secondary networks.
+Type: Integer
+Required: No
+
+ ** Ipv6AddressSet.N **
+The IPv6 addresses to assign to the secondary interface. This value is returned only for secondary interfaces in `virtual-edge` secondary networks.
+Type: Array of [LaunchTemplateSecondaryInterfaceIpv6Address](API_LaunchTemplateSecondaryInterfaceIpv6Address.md) objects
 Required: No
 
  ** networkCardIndex **
@@ -46,6 +61,12 @@ Required: No
  ** secondarySubnetId **
 The ID of the secondary subnet.
 Type: String
+Required: No
+
+ ** vlanMode **
+The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in `virtual-edge` secondary networks.
+Type: String
+Valid Values: `access`
 Required: No
 
 ## See Also

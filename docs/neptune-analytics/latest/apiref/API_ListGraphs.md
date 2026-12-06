@@ -44,6 +44,7 @@ Content-type: application/json
    "graphs": [
       {
          "arn": "string",
+         "computeConfiguration": { ... },
          "deletionProtection": boolean,
          "endpoint": "string",
          "id": "string",

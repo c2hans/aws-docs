@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_
 
 # PutAgentRecommendationPolicy
 
-Attaches or replaces a resource-based policy on an individual Agent Recommendation. The policy controls cross-account access to the recommendation and its child resources such as items and remediations. The recommendation owner or any principal with profile write access on the parent profile can call this operation. The policy must be valid IAM JSON with Allow-only statements and no negation condition operators.
+Attaches or replaces a resource-based policy on an individual recommendation. The policy controls cross-account access to the recommendation and its child resources such as items and remediations. The recommendation owner or any principal with profile write access on the parent profile can call this operation. The policy must be valid IAM JSON with Allow-only statements and no negation condition operators.
 
 ## Request Syntax
 <a name="API_PutAgentRecommendationPolicy_RequestSyntax"></a>
@@ -24,7 +24,7 @@ Content-type: application/json
 The request uses the following URI parameters.
 
  ** [recommendationArn](#API_PutAgentRecommendationPolicy_RequestSyntax) **   <a name="wellarchitected-PutAgentRecommendationPolicy-request-uri-recommendationArn"></a>
-The ARN of the Agent Recommendation to attach the policy to.
+The ARN of the recommendation to attach the policy to.
 Length Constraints: Minimum length of 0. Maximum length of 2048.
 Pattern: `arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\d{12}:agent-recommendation/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`
 Required: Yes

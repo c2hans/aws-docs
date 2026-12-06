@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_
 
 # AgentRecommendationGenerationSummary
 
-Summary of a recommendation generation process initiated through the agent API.
+Summary of a recommendation generation process initiated through Well-Architected optimization.
 
 ## Contents
 <a name="API_AgentRecommendationGenerationSummary_Contents"></a>

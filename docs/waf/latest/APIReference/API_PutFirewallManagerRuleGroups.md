@@ -1950,7 +1950,8 @@ The operation failed because the specified version for the managed rule group ha
 HTTP Status Code: 400
 
  ** WAFFeatureNotIncludedInPricingPlanException **
-The operation failed because the specified AWS WAF feature isn't supported by the CloudFront pricing plan associated with the web ACL.
+The operation failed because the specified AWS WAF feature isn't supported by the CloudFront or Amplify pricing plan associated with the web ACL.
+For an AWS Amplify Gen 3 application, the operation also fails with this exception when the Amplify pricing plan doesn't include web ACLs or has reached its limit of web ACL associations per plan. For more information, see [AWS Amplify pricing](https://docs.aws.amazon.com/amplify/latest/userguide/pricing.html).
  ** DisallowedFeatures **
 The names of the disallowed AWS WAF features.
 HTTP Status Code: 400

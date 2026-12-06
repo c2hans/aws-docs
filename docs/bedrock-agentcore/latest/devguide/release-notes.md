@@ -137,6 +137,11 @@ You can use Instances in the following AWS Region: AWS GovCloud (US-West).
 
 For more information about Region support, see [Supported AWS Regions](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/agentcore-regions.html). For more information about AgentCore in AWS GovCloud (US), see the [AWS GovCloud (US) documentation for AgentCore](https://docs.aws.amazon.com/govcloud-us/latest/UserGuide/govcloud-bedrock-agentcore.html).
 
+### Gateway: Higher default tool-call rate
+<a name="_gateway_higher_default_tool_call_rate_2"></a>
+
+The default tool-call and tool-list rate for Amazon Bedrock AgentCore Gateway is now 2,000 transactions per second per gateway and per account, increased from 200. Both quotas remain adjustable in Service Quotas. For more information, see [AgentCore Gateway service quotas](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/bedrock-agentcore-limits.html#gateway-quotas).
+
 ### Harness: Connect agents to external tools with connections (Preview)
 <a name="_harness_connect_agents_to_external_tools_with_connections_preview_2"></a>
 
@@ -686,7 +691,7 @@ Rate limits use a dimensional scoping model. Each limit defines `dimensionKeys` 
 Three enforcement metrics are supported:
 +  **Requests (RPS/RPM)** — Cap the number of requests per second or per minute. Applies to all target types.
 +  **Tokens (TPM)** — Cap token consumption per minute for inference workloads. Applies to inference targets using known operation paths (`/v1/chat/completions`, `/v1/messages`, `/v1/responses`). Uses pre-check estimation with post-response reconciliation for accurate budget tracking.
-+  **Connections** — Cap the rate of new connections opened per second. Protects downstream targets from connection exhaustion independent of request rate.
++  **Connections** — Cap the requests started each second plus the requests still in flight, so long-running requests are limited by concurrency and short ones by rate. Protects downstream targets from connection exhaustion independent of request rate.
 
 Multiple limits can be configured on a single gateway and are evaluated using AND semantics — a request must pass all applicable limits. The effective rate is `min(service_managed, customer_configured)`, meaning customers can tighten but never exceed the service ceiling. Setting `rate=0` on an entry acts as an explicit block for that dimension combination, enabling emergency caller isolation without gateway reconfiguration.
 

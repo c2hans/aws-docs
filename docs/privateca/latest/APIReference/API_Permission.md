@@ -12,8 +12,8 @@ Permissions designate which private CA actions can be performed by an AWS servic
  ** Actions **   <a name="privateca-Type-Permission-Actions"></a>
 The private CA actions that can be performed by the designated AWS service.
 Type: Array of strings
-Array Members: Minimum number of 1 item. Maximum number of 3 items.
-Valid Values: `IssueCertificate | GetCertificate | ListPermissions`
+Array Members: Minimum number of 1 item. Maximum number of 4 items.
+Valid Values: `IssueCertificate | GetCertificate | ListPermissions | CreateCertificateAuthorityAssociation | DescribeCertificateAuthority | GetCertificateAuthorityCertificate | DeleteCertificateAuthorityAssociation`
 Required: No
 
  ** CertificateAuthorityArn **   <a name="privateca-Type-Permission-CertificateAuthorityArn"></a>

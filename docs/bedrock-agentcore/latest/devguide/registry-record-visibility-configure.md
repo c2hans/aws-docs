@@ -4,6 +4,9 @@ source_url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/regist
 
 # Set up and test a record visibility configuration
 
+**Public preview**
+Entitlement-based discovery is in public preview. Features and APIs may change before general availability.
+
 This topic shows how to add a record visibility configuration to an existing registry, test it with representative callers, and remove it. It also explains when a change takes effect, how to recover from a failed update, and how to read the configuration state.
 
 ## Prerequisites

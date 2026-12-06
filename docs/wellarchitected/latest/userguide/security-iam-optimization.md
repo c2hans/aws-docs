@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/securit
 
 # Well-Architected optimization access model
 
-Well-Architected optimization uses customer-managed IAM roles for cross-account resource discovery and service-linked roles for organization-wide onboarding. The customer-managed roles (through a pass-role and role-chaining model, described in this section) give you full control over the permissions that WA optimization has in your environment and support the cross-account access patterns required for multi-account infrastructure analysis. In addition, WA optimization uses two service-linked roles, the `` role and the `` role, which are created when you enable the organization integration for WA optimization. For details about these service-linked roles, see [Using service-linked roles for AWS Well-Architected](using-service-linked-roles.md).
+Well-Architected optimization uses customer-managed IAM roles for cross-account resource discovery and service-linked roles for organization-wide onboarding. The customer-managed roles (through a pass-role and role-chaining model, described in this section) give you full control over the permissions that WA optimization has in your environment and support the cross-account access patterns required for multi-account infrastructure analysis. In addition, WA optimization uses two service-linked roles, the `` role and the `` role, which are created when you enable the organization integration for WA optimization. For more information about these service-linked roles, see [Using service-linked roles for AWS Well-Architected](using-service-linked-roles.md).
 
 Three principals interact with WA optimization through IAM:
 + **Admin users** create and manage profiles, define scope and goals, configure cross-account access, and provide additional customer context. Admin users need permissions for profile management actions such as `wellarchitected:CreateAgentProfile` and `wellarchitected:DeleteAgentProfile`.
@@ -44,7 +44,7 @@ Use the following trust policy template for your access roles:
 }
 ```
 
-Replace {{ProfileOwningAccountID}} with the AWS account ID where your WA optimization profile is created, and {{ExecutionRoleName}} with the name of the execution role. When the WA optimization console creates the execution role, it places it under the `service-role/` path. Confirm the exact ARN from your profile details page. Onboarding is opt-in per account. For details on setting up roles, see [Getting started with Well-Architected optimization](optimization-getting-started.md).
+Replace {{ProfileOwningAccountID}} with the AWS account ID where your WA optimization profile is created, and {{ExecutionRoleName}} with the name of the execution role. When the WA optimization console creates the execution role, it places it under the `service-role/` path. Confirm the exact ARN from your profile details page. Onboarding is opt-in per account. For more information about setting up roles, see [Getting started with Well-Architected optimization](optimization-getting-started.md).
 <a name="security-iam-optimization-confused-deputy"></a>
 **Confused deputy prevention**
 WA optimization uses the profile ARN as an external ID in the role assumption chain, preventing the execution role from being used outside the context of its configured profile. WA optimization also performs a pass role check during profile creation to validate that the calling principal has permission to pass the execution role to the service.

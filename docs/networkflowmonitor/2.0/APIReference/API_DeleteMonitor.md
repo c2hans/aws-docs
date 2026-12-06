@@ -50,6 +50,10 @@ For information about the errors that are common to all actions, see [Common Err
 You don't have sufficient permission to perform this action.
 HTTP Status Code: 403
 
+ ** ConflictException **
+The requested resource is in use.
+HTTP Status Code: 409
+
  ** InternalServerException **
 An internal error occurred.
 HTTP Status Code: 500

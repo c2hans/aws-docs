@@ -17,6 +17,7 @@ AWS Certificate Manager (ACM) makes it easy to provision, manage, and deploy SSL
 <a name="feature-diffs"></a>
 
 The following differences apply to AWS Certificate Manager:
++ ACM plans is not available.
 + HTTP Validation is not available.
 
 ## Documentation

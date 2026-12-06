@@ -59,6 +59,10 @@ HTTP Status Code: 400
 The requested Amazon Resource Name (ARN) does not refer to an existing resource.
 HTTP Status Code: 400
 
+ ** InvalidRequestException **
+The request action cannot be performed or is prohibited.
+HTTP Status Code: 400
+
  ** InvalidStateException **
 The state of the private CA does not allow this action to occur.
 HTTP Status Code: 400

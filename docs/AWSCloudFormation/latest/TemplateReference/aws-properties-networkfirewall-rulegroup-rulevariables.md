@@ -18,6 +18,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
+  "[ContextSets](#cfn-networkfirewall-rulegroup-rulevariables-contextsets)" : {{{{{Key}}: {{Value}}, ...}}},
   "[IPSets](#cfn-networkfirewall-rulegroup-rulevariables-ipsets)" : {{{{{Key}}: {{Value}}, ...}}},
   "[PortSets](#cfn-networkfirewall-rulegroup-rulevariables-portsets)" : {{{{{Key}}: {{Value}}, ...}}}
 }
@@ -27,6 +28,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-networkfirewall-rulegroup-rulevariables-syntax.yaml"></a>
 
 ```yaml
+  [ContextSets](#cfn-networkfirewall-rulegroup-rulevariables-contextsets): {{
+    {{Key}}: {{Value}}}}
   [IPSets](#cfn-networkfirewall-rulegroup-rulevariables-ipsets): {{
     {{Key}}: {{Value}}}}
   [PortSets](#cfn-networkfirewall-rulegroup-rulevariables-portsets): {{
@@ -35,6 +38,12 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ## Properties
 <a name="aws-properties-networkfirewall-rulegroup-rulevariables-properties"></a>
+
+`ContextSets`  <a name="cfn-networkfirewall-rulegroup-rulevariables-contextsets"></a>
+A list of context sets. Each context set lists resources from the context store that is associated with the firewall.
+*Required*: No
+*Type*: Object of [ContextSet](aws-properties-networkfirewall-rulegroup-contextset.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `IPSets`  <a name="cfn-networkfirewall-rulegroup-rulevariables-ipsets"></a>
 A list of IP addresses and address ranges, in CIDR notation.

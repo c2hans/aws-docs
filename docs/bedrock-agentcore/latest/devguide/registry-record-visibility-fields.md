@@ -4,6 +4,9 @@ source_url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/regist
 
 # Caller and record fields
 
+**Public preview**
+Entitlement-based discovery is in public preview. Features and APIs may change before general availability.
+
 A record visibility configuration tests caller fields in a statement’s `principal` and record fields in its `resource`. This page lists every field that a version 1 configuration can name. For each field, it gives the value’s source and shape, and whether the value can be absent.
 
 To choose an operator for a field, see [Condition operators](registry-record-visibility-operators.md). To compare a record field with the caller’s own value, see [Caller-value references](registry-record-visibility-caller-references.md).

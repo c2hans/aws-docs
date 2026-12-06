@@ -14,7 +14,7 @@ The WA optimization dashboard displays three types of recommendations:
  WA optimization provides both scheduled and manual recommendations. Application- and resource-level recommendations occur in the scheduled recommendations, which are generated roughly every 7 days. Architecture recommendations are only provided through the manual architecture review process.
 
 **Important**
-Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it.
+Application-level recommendations are a new recommendation format currently in beta. AWS is actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it.
 
 **Note**
 To generate Architecture type recommendations, choose **Architecture review** in the left-hand navigation. For more information, see [Conducting architecture reviews](optimization-architecture-reviews.md).

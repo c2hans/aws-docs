@@ -17,7 +17,7 @@ An *offer* becomes an *agreement* when a buyer accepts its terms:
 + An **offer** is a set of terms for the use of a product. Offers can be public or private.
 + An **agreement** is an offer that a buyer accepted. Agreements include purchased and free products that a seller made available using a public or private offer.
 
-You can't amend an agreement to specify a seller of record that's different from the seller of record from the original agreement. To use this feature, you must have permissions to use the **Agreements** tab in the AWS Marketplace Management Portal. For information, see [Permissions for AWS Marketplace sellers](detailed-management-portal-permissions.md#seller-ammp-permissions).
+You can't amend an agreement to specify a seller of record that's different from the seller of record from the original agreement. To use this feature, you must have permissions to use the **Agreements** page in AWS Partner Central. For information, see [Permissions for AWS Marketplace sellers](detailed-management-portal-permissions.md#seller-ammp-permissions).
 
 **Topics**
 + [Supported product types for public and private offer amendments](#private-offers-upgrades-and-renewals-supported-products)
@@ -33,7 +33,7 @@ Only the following product types support offer amendments:
 + RTB Fabric module and ECR Public products with contract pricing
 + SSE Connect products with contract or contract-with-consumption pricing
 
-You can see the following other product types on the **Agreements** tab in the AWS Marketplace Management Portal. However, these product types don't support amendments:
+You can see the following other product types on the **Agreements** page in AWS Partner Central. However, these product types don't support amendments:
 + SaaS usage-based products
 + AMI-based products
 + Container-based products
@@ -43,7 +43,7 @@ You can see the following other product types on the **Agreements** tab in the A
 ## Creating public and private offer upgrades, renewals, and amendments
 <a name="private-offers-upgrades-and-renewals-process"></a>
 
-You can create offer upgrades, renewals, and amendments from the AWS Marketplace Management Portal using the following procedure. For Channel Partner private offers, the Channel Partner must use the currency defined in the selling authorization when creating amendments.
+You can create offer upgrades, renewals, and amendments from AWS Partner Central using the following procedure. For Channel Partner private offers, the Channel Partner must use the currency defined in the selling authorization when creating amendments.
 
 **Note**
 Amended offers cannot have a future agreement start date. Amended offers only target active agreements, and once accepted, the amended agreements immediately become active making future dating impossible.
@@ -51,7 +51,7 @@ If you amend an accepted public offer, it becomes a private offer and no longer 
 
 **To create offer upgrades, renewals, and amendments**
 
-1.  Sign in to the [AWS Marketplace Management Portal](https://us-east-1.console.aws.amazon.com/partnercentral/home) and choose **Agreements**.
+1. Sign in to [AWS Partner Central](https://us-east-1.console.aws.amazon.com/partnercentral/home) and choose **Agreements**.
 
 1. On the **Agreements** page, choose a check box next to an agreement, and then choose **View Details**.
 
@@ -67,9 +67,9 @@ AWS recommends using a custom offer name that includes any additional identifyin
 ### More about amended offers
 <a name="amended-offer"></a>
 
-An amended offer will appear on the **Private Offer** page within approximately 45 minutes. To view the offer, sign in to the AWS Marketplace Management Portal and choose **Private offers**. On the **Private Offer** page, the buyer has the option to accept the offer or to continue the original agreement.
+An amended offer appears on the **Private offers** tab of the **Offers** page within approximately 45 minutes. To view the offer, sign in to AWS Partner Central, choose **Offers**, and then choose the **Private offers** tab. On the **Private Offer** page, the buyer has the option to accept the offer or to continue the original agreement.
 
-If the buyer accepts the public or private offer upgrade or renewal, the new agreement takes effect immediately and the agreement is listed on the **Agreements** page in the AWS Marketplace Management Portal. Any remaining scheduled payments from previous agreements are cancelled. Buyers accept amendments the same way they accept private offers. For more information about the buyer experience for private offers, see [Private offers](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html) in the *AWS Marketplace Buyer Guide*.
+If the buyer accepts the public or private offer upgrade or renewal, the new agreement takes effect immediately and the agreement is listed on the **Agreements** page in AWS Partner Central. Any remaining scheduled payments from previous agreements are cancelled. Buyers accept amendments the same way they accept private offers. For more information about the buyer experience for private offers, see [Private offers](https://docs.aws.amazon.com/marketplace/latest/buyerguide/buyer-private-offers.html) in the *AWS Marketplace Buyer Guide*.
 
 If the buyer doesn't accept the public or private offer upgrade or renewal before it expires, the original agreement will continue unchanged.
 

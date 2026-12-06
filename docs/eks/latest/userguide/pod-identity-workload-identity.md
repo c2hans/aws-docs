@@ -187,16 +187,6 @@ Workload identity builds on the same Pod Identity setup you use for AWS credenti
 }
 ```
 
- **Trust policy on the workload’s role.** Add `sts:SetContext` to the statement in the role’s trust policy that lets the EKS Pod Identity service assume the role, so that AWS STS can attach the workload identity to the role session. Keep the existing actions in the statement. For example:
-
-```json
-{
-  "Effect": "Allow",
-  "Principal": { "Service": "pods.eks.amazonaws.com" },
-  "Action": ["sts:AssumeRole", "sts:TagSession", "sts:SetContext"]
-}
-```
-
  **Permission for the node role.** Add `sts:GetTrustBundles` to the IAM role for your nodes, alongside the permissions from `AmazonEKSWorkerNodePolicy`. For example:
 
 ```json
@@ -252,8 +242,6 @@ To get X.509-SVIDs, the role also needs permission to use your AWS Private CA. A
 To give a workload an identity and use that identity to scope access to an Amazon S3 bucket, complete the following steps. The example uses the `checkout-sa` service account in the `payments` namespace of the cluster `prod-cluster-1`, the IAM role `checkout-role` in account `111122223333`, and the bucket `amzn-s3-demo-bucket`. Replace these with your own values. Before you start, make sure the [Prerequisites](#pod-id-wi-prereqs) are in place.
 
 1.  **Create a provider and a template.** The provider establishes your trust domain and signs the identities issued under it. The template defines the shape of each identity. In the IAM console, choose **Agent and workload identity**, and then choose **Create provider**. For **Name**, enter `payments-prod`. Under **Identity format and scope**, keep the default scheme and trust domain, and choose **This account** for the scope. For **Templates**, choose **Customize templates**. On the **Amazon EKS** card, choose **Add**, enter `eks-prod-1` for the name, and keep the default identity path and attestation policy. Then choose **Create provider and templates**. AWS creates the provider with signing keys, so your workloads can get JWT-SVIDs right away. To get X.509-SVIDs, you also attach an AWS Private CA to the provider.
-
-1.  **Allow the role to accept the identity.** In the trust policy of `checkout-role`, add `sts:SetContext` to the statement that lets the EKS Pod Identity service assume the role. Keep the existing actions in the statement, or pods that use the role stop receiving credentials.
 
 1.  **Turn on workload identity for the Pod Identity association.** Set `workloadIdentityConfig` on the association for `checkout-sa`, with the ARNs of the template and the provider from the first step. You can also set it in the Amazon EKS console. For more information, see [Enable workload identity](#pod-id-wi-enable).
 

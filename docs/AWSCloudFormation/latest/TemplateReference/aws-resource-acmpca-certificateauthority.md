@@ -94,7 +94,7 @@ Name of the algorithm your private CA uses to sign certificate requests.
 This parameter should not be confused with the `SigningAlgorithm` parameter of the `IssueCertificate` API action, which is used to sign certificates when they are issued.
 *Required*: Yes
 *Type*: String
-*Allowed values*: `SHA256WITHECDSA | SHA384WITHECDSA | SHA512WITHECDSA | SHA256WITHRSA | SHA384WITHRSA | SHA512WITHRSA | SM3WITHSM2 | ML_DSA_44 | ML_DSA_65 | ML_DSA_87`
+*Allowed values*: `SHA256WITHECDSA | SHA384WITHECDSA | SHA512WITHECDSA | SHA256WITHRSA | SHA384WITHRSA | SHA512WITHRSA | SHA256WITHRSA_PSS | SHA384WITHRSA_PSS | SHA512WITHRSA_PSS | SM3WITHSM2 | ML_DSA_44 | ML_DSA_65 | ML_DSA_87`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `Subject`  <a name="cfn-acmpca-certificateauthority-subject"></a>
@@ -117,11 +117,12 @@ Type of your private CA.
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `UsageMode`  <a name="cfn-acmpca-certificateauthority-usagemode"></a>
-Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.
+Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated AWS service can issue. Short-lived certificate validity is limited to seven days. For `SERVICE_AFFILIATED`, you must also specify `ServiceAffiliation`.
+You can't change the usage mode after you create the CA.
 The default value is GENERAL\_PURPOSE.
 *Required*: No
 *Type*: String
-*Allowed values*: `GENERAL_PURPOSE | SHORT_LIVED_CERTIFICATE`
+*Allowed values*: `GENERAL_PURPOSE | SHORT_LIVED_CERTIFICATE | SERVICE_AFFILIATED`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 ## Return values

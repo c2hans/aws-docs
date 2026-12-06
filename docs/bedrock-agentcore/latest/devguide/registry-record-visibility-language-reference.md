@@ -4,6 +4,9 @@ source_url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/regist
 
 # Record visibility configuration language reference
 
+**Public preview**
+Entitlement-based discovery is in public preview. Features and APIs may change before general availability.
+
 In AWS Agent Registry, a record visibility configuration is a registry setting that you define in a JavaScript Object Notation (JSON) configuration document. You write the document in version 1 of the record visibility configuration language. This reference describes the document format, its elements and structure, validation, and limit counting. The topics at the end of this page describe the fields, operators, and caller-value references that you use in a statement.
 
 ## Configuration document format

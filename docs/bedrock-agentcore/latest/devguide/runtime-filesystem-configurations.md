@@ -542,6 +542,14 @@ Include `{runtimeSessionId}` in the prefix. AgentCore Runtime replaces it with t
 The following examples create an agent runtime with a per-session S3 bucket mount. Replace `<account-id>` with your AWS account ID, `<region>` with your Region, and {{amzn-s3-demo-bucket}} with your bucket name.
 
 **Example**
+In your AgentCore CLI project, run the following AgentCore CLI commands to add an agent runtime with a per-session Amazon S3 bucket mount and deploy it. Replace {{myagent}} with the name of your agent. The execution role needs the permissions described in this [section](#configure-s3-bucket-mount-per-session-role-policy).
+
+```bash
+agentcore add runtime --name myagent --language python --platform-version V2 \
+  --role-arn "arn:aws:iam::<account-id>:role/AgentExecutionRole" \
+  --filesystem-configurations '[{"s3BucketMount":{"bucket":"amzn-s3-demo-bucket","mountPath":"/mnt/data","prefix":"sessions/{runtimeSessionId}/"}}]'
+agentcore deploy
+```
 
 1.
 
@@ -640,7 +648,7 @@ In this policy:
 
 The execution role still needs permissions that allow access to the bucket, such as the following execution role policy.
 
- **Execution role policy**
+  **Execution role policy**
 
 The following execution role policy allows each session to list, read, write, and delete only its own prefix. Replace {{amzn-s3-demo-bucket}} with the name of your bucket.
 

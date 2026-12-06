@@ -17,7 +17,7 @@ Required: No
  ** resourceType **
 The type of resource. Note that the `tgw-peering` resource type has been deprecated.
 Type: String
-Valid Values: `vpc | vpn | vpn-concentrator | direct-connect-gateway | connect | peering | tgw-peering | client-vpn`
+Valid Values: `vpc | vpn | vpn-concentrator | direct-connect-gateway | connect | peering | tgw-peering | client-vpn | sse-connect`
 Required: No
 
  ** state **

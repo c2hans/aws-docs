@@ -57,7 +57,7 @@ Each registry exposes an MCP-compatible endpoint that MCP clients can connect to
 
 Control plane operations (creating, updating, and managing registries and records) always use IAM authorization regardless of the registry’s search authorization setting.
 
-## Entitlement-based discovery
+## Entitlement-based discovery (Preview)
 <a name="registry-capability-record-visibility"></a>
 
 Different teams often need to see different tools from the same registry. With entitlement-based discovery, you add an optional record visibility configuration to a registry. The configuration decides which approved records each caller discovers through search, list, batch-get, and MCP requests. It compares caller attributes, such as IAM principal tags or JWT claims, with record attributes, such as custom metadata. For more information, see [Entitlement-based discovery in AWS Agent Registry](registry-record-visibility.md).

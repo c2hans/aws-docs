@@ -32,7 +32,7 @@ The solution also features a dry run mode (activated by default) that allows you
 
 \+
 
-At the end of the month, the Amazon ECS task checks the total usage for each Workspace that is on a monthly billing model. If a WorkSpace has not met the monthly usage threshold, the solution will convert the individual WorkSpace from monthly to hourly billing at the start of the next month. . The Amazon ECS task writes the results of the execution to the DynamoDB usage table, session tables, and uploads them to an [Amazon Simple Cloud Storage (Amazon S3)](https://aws.amazon.com/s3/) bucket.
+At the end of the month, the Amazon ECS task checks the total usage for each Workspace that is on a monthly billing model. If a WorkSpace has not met the monthly usage threshold, the solution will convert the individual WorkSpace from monthly to hourly billing at the start of the next month. . The Amazon ECS task writes the results of the execution to the DynamoDB usage table, session tables, and uploads them to an [Amazon Simple Storage Service (Amazon S3)](https://aws.amazon.com/s3/) bucket.
 
 **Note**
 Check your Amazon S3 bucket frequently to track the optimizer’s activity, and to view logs with error messages.

@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/solutions/latest/cost-optimizer-for-work
 
 # AWS Organizations support
 
-The solution supports AWS Organizations through a hub-and-spoke architecture. To monitor WorkSpaces across multiple accounts in your organization, allow trusted access for[AWS Resource Access Manager](https://aws.amazon.com/ram/) (AWS RAM) in the management account of your Organization. For more information on how to allow trusted access for RAM, refer to [AWS Resource Access Manager and AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/services-that-can-integrate-ram.html).
+The solution supports AWS Organizations through a hub-and-spoke architecture. Only accounts in the organization that you specify can register with the hub.
 
 You can deploy the hub template in the central account, and then deploy the spoke template in each account that manages WorkSpaces. The spoke stacks must be deployed in the same Region as the hub stack.
 

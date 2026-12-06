@@ -26,7 +26,7 @@ The request accepts the following data in JSON format.
 The Amazon Resource Name (ARN) of the application that you want to retrieve tag information for.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1011.
-Pattern: `^arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*$`
+Pattern: `arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*`
 Required: Yes
 
 ## Response Syntax
@@ -62,7 +62,7 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** ResourceNotFoundException **
 The resource does not exist in the customer account.
-HTTP Status Code: 400
+HTTP Status Code: 404
 
  ** ValidationException **
 The parameter is not valid.

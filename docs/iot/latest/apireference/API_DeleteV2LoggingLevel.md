@@ -25,7 +25,7 @@ The name of the resource for which you are configuring logging.
 Required: Yes
 
  ** [targetType](#API_DeleteV2LoggingLevel_RequestSyntax) **   <a name="iot-DeleteV2LoggingLevel-request-uri-targetType"></a>
-The type of resource for which you are configuring logging. Must be `THING_Group`.
+The type of resource for which you are configuring logging. Must be `DEFAULT`, `THING_GROUP`, `CLIENT_ID`, `SOURCE_IP`, or `PRINCIPAL_ID`.
 Valid Values: `DEFAULT | THING_GROUP | CLIENT_ID | SOURCE_IP | PRINCIPAL_ID`
 Required: Yes
 

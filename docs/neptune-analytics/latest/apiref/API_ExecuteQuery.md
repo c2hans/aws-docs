@@ -131,6 +131,8 @@ HTTP Status Code: 429
 
  ** UnprocessableException **
 Request cannot be processed due to known reasons. Eg. partition full.
+ ** message **
+A message describing the problem.
  ** reason **
 The reason for the unprocessable exception.
 HTTP Status Code: 422

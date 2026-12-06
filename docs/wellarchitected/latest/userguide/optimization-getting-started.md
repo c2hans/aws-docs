@@ -37,7 +37,7 @@ Organizational profiles also require the following additional prerequisites:
 +  The account that creates an organizational profile must be the management account of an AWS Organization.
 + You have enabled [Trusted Access](optimization-preferences.md#optimization-preferences-trusted-access) in the **Preferences** page of WA optimization.
 **Important**
- Trusted Access must be enabled prior to creating the organizational profile. For more detail, see [Preferences](optimization-preferences.md).
+ Trusted Access must be enabled prior to creating the organizational profile. For more information, see [Preferences](optimization-preferences.md).
 
 ### (Optional) AWS Cost Explorer prerequisites
 <a name="optimization-prerequisites-cost"></a>
@@ -47,7 +47,7 @@ Accurate cost data relies on the following optional prerequisites:
   +  Enable the main AWS Cost Explorer service.
   +  In **Cost Management Preferences** in the Cost Explorer sidebar, under **Granular data**, select the **Resource-level data at daily granularity** checkbox.
 
-   For more detail, see [(Optional) Enable AWS Cost Explorer](#optimization-cost-explorer)
+   For more information, see [(Optional) Enable AWS Cost Explorer](#optimization-cost-explorer)
 **Note**
  Without Cost Explorer enabled, WA optimization estimates costs from public AWS pricing.
 
@@ -103,7 +103,7 @@ If you chose **Manually add accounts**, you select an existing execution role or
 
 1. Choose **Create new role**.
 
-1. The console pre-populates the **Role name** field with `ExecutionRoleForWellArchitectedAgent`. We recommend using this default name.
+1. The console pre-populates the **Role name** field with `ExecutionRoleForWellArchitectedAgent`. Using this default name is recommended.
 
 1. (Optional) To review the trust policy and permissions policy the console will apply, choose **View trust policy**.
 
@@ -140,7 +140,7 @@ The following optional details improve the relevance of your recommendations:
   + **Industry:** The industry the application serves, for domain-specific recommendations.
   + **Additional context:** Any constraints, migrations, known trade-offs, or other context you want WA optimization to consider.
 
-For full per-field detail, see [Updating application context](optimization-update-app-context.md).
+For more information, see [Updating application context](optimization-update-app-context.md).
 
 ## Step 3: Configure optimization goals and settings
 <a name="optimization-goals-pillars"></a>
@@ -179,7 +179,7 @@ This procedure applies only if you chose **Manually add accounts** in [Step 1: E
 
 After you create your profile, create an IAM access role in each AWS account that you selected to monitor. Access roles allow WA optimization to discover and analyze resources in those accounts.
 
-When profile creation finishes, the create-profile page shows an **Action required** prompt indicating that the selected accounts still need an access role. Creating these roles is a separate task that you perform manually in the IAM console. The console does not create the roles for you, and it does not open the IAM console automatically. WA optimization does not monitor or analyze an account until that account's access role exists.
+When profile creation finishes, the create-profile page shows an **Action required** prompt indicating that the selected accounts still need an access role. Creating these roles is a separate task that you perform manually in the IAM console. The console doesn't create the roles for you, and it doesn't open the IAM console automatically. WA optimization doesn't monitor or analyze an account until that account's access role exists.
 
 The role name must match the **Common access role name** that you entered during profile creation. The recommended name is `AccessRoleForWellArchitectedAgent`.
 
@@ -219,7 +219,7 @@ If you created the execution role manually in IAM beforehand and selected it dur
 
 1. Choose **Next**. On the **Add permissions** page, search for and attach the [`WellArchitectedAgentResourceScanning` managed policy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/WellArchitectedAgentResourceScanning.html). This grants read-only access to resource metadata and configuration.
 
-1. Choose **Next**. Enter the role name (it must match the **Common access role name** from profile creation - we recommend `AccessRoleForWellArchitectedAgent`) and choose **Create role**. Use the same name in every workload account.
+1. Choose **Next**. Enter the role name (it must match the **Common access role name** from profile creation - the recommended name is `AccessRoleForWellArchitectedAgent`) and choose **Create role**. Use the same name in every workload account.
 
 **Note**
 If you already created access roles with a broader trust policy, edit each role's **Trust relationships** tab to use the trust policy shown in the preceding template.
@@ -247,7 +247,7 @@ There is no charge for using the Cost Explorer console. Charges apply for Cost E
 
 1. Open Cost Explorer in the AWS Management Console.
 
-1. Configure Cost Explorer for your AWS account. For more detail, see [Getting started with Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-getting-started.html).
+1. Configure Cost Explorer for your AWS account. For more information, see [Getting started with Cost Explorer](https://docs.aws.amazon.com/cost-management/latest/userguide/ce-getting-started.html).
 
  After enabling Cost Explorer, it can take up to 24 hours for the data to be available to WA optimization, and resource-level data at daily granularity can take up to 48 hours to propogate.
 

@@ -42,17 +42,17 @@ Type: Boolean
 Required: No
 
  ** [AutoConfigEnabled](#API_CreateApplication_RequestSyntax) **   <a name="appinsights-CreateApplication-request-AutoConfigEnabled"></a>
- Indicates whether Application Insights automatically configures unmonitored resources in the resource group.
+Indicates whether Application Insights automatically configures unmonitored resources in the resource group.
 Type: Boolean
 Required: No
 
  ** [AutoCreate](#API_CreateApplication_RequestSyntax) **   <a name="appinsights-CreateApplication-request-AutoCreate"></a>
- Configures all of the resources in the resource group by applying the recommended configurations.
+Configures all of the resources in the resource group by applying the recommended configurations.
 Type: Boolean
 Required: No
 
  ** [CWEMonitorEnabled](#API_CreateApplication_RequestSyntax) **   <a name="appinsights-CreateApplication-request-CWEMonitorEnabled"></a>
- Indicates whether Application Insights can listen to CloudWatch events for the application resources, such as `instance terminated`, `failed deployment`, and others.
+Indicates whether Application Insights can listen to CloudWatch events for the application resources, such as `instance terminated`, `failed deployment`, and others.
 Type: Boolean
 Required: No
 
@@ -63,15 +63,15 @@ Valid Values: `ACCOUNT_BASED`
 Required: No
 
  ** [OpsCenterEnabled](#API_CreateApplication_RequestSyntax) **   <a name="appinsights-CreateApplication-request-OpsCenterEnabled"></a>
- When set to `true`, creates opsItems for any problems detected on an application.
+When set to `true`, creates opsItems for any problems detected on an application.
 Type: Boolean
 Required: No
 
  ** [OpsItemSNSTopicArn](#API_CreateApplication_RequestSyntax) **   <a name="appinsights-CreateApplication-request-OpsItemSNSTopicArn"></a>
- The SNS topic provided to Application Insights that is associated to the created opsItem. Allows you to receive notifications for updates to the opsItem.
+The SNS topic provided to Application Insights that is associated to the created opsItem. Allows you to receive notifications for updates to the opsItem.
 Type: String
 Length Constraints: Minimum length of 20. Maximum length of 300.
-Pattern: `^arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*$`
+Pattern: `arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*`
 Required: No
 
  ** [ResourceGroupName](#API_CreateApplication_RequestSyntax) **   <a name="appinsights-CreateApplication-request-ResourceGroupName"></a>
@@ -82,10 +82,10 @@ Pattern: `[a-zA-Z0-9\.\-_]*`
 Required: No
 
  ** [SNSNotificationArn](#API_CreateApplication_RequestSyntax) **   <a name="appinsights-CreateApplication-request-SNSNotificationArn"></a>
- The SNS notification topic ARN.
+The SNS notification topic ARN.
 Type: String
 Length Constraints: Minimum length of 20. Maximum length of 300.
-Pattern: `^arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*$`
+Pattern: `arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*`
 Required: No
 
  ** [Tags](#API_CreateApplication_RequestSyntax) **   <a name="appinsights-CreateApplication-request-Tags"></a>
@@ -132,12 +132,12 @@ Type: [ApplicationInfo](API_ApplicationInfo.md) object
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** AccessDeniedException **
- User does not have permissions to perform this action.
-HTTP Status Code: 400
+User does not have permissions to perform this action.
+HTTP Status Code: 403
 
  ** InternalServerException **
 The server encountered an internal error and is unable to complete the request.
-HTTP Status Code: 400
+HTTP Status Code: 500
 
  ** ResourceInUseException **
 The resource is already created or in use.
@@ -145,7 +145,7 @@ HTTP Status Code: 400
 
  ** ResourceNotFoundException **
 The resource does not exist in the customer account.
-HTTP Status Code: 400
+HTTP Status Code: 404
 
  ** TagsAlreadyExistException **
 Tags are already registered for the specified application ARN.

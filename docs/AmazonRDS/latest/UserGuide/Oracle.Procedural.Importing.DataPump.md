@@ -60,7 +60,7 @@ When you use Oracle Data Pump to import data into an RDS for Oracle instance, we
 
   If database components are invalidated, you can delete the DB instance and re-create it from the DB snapshot. The restored DB instance includes any dump files staged on the DB instance when you took the DB snapshot.
 + Don't import dump files that were created using the Oracle Data Pump export parameters `TRANSPORT_TABLESPACES`, `TRANSPORTABLE`, or `TRANSPORT_FULL_CHECK`. RDS for Oracle DB instances don't support importing these dump files.
-+ Don't import dump files that contain Oracle Scheduler objects in `SYS`, `SYSTEM`, `RDSADMIN`, `RDSSEC`, and `RDS_DATAGUARD`, and belong to the following categories:
++ Don't import dump files that contain Oracle Scheduler objects in `SYS`, `SYSTEM`, `RDSADMIN`, `OPS$RDSDB`, `RDS_DATAGUARD`, `RDSSEC`, `RDSPERFMON`, `RDSDBSNMP`, `RDSZEROETLADMIN`, `RDSADMIN$LIMITED`, and belong to the following categories:
   + Jobs
   + Programs
   + Schedules
@@ -80,7 +80,7 @@ When you use Oracle Data Pump to import data into an RDS for Oracle instance, we
            WHERE TYPE# IN (66,67,74,79,59,62,46)
            AND OWNER# IN
              (SELECT USER# FROM SYS.USER$
-              WHERE NAME IN ('RDSADMIN','SYS','SYSTEM','RDS_DATAGUARD','RDSSEC')
+              WHERE NAME IN ('RDSADMIN','SYS','SYSTEM','RDS_DATAGUARD','RDSSEC','OPS$RDSDB','RDSPERFMON','RDSDBSNMP','RDSZEROETLADMIN','RDSADMIN$LIMITED')
               )
           )
     ]',
@@ -96,7 +96,7 @@ When you use Oracle Data Pump to import data into an RDS for Oracle instance, we
      WHERE TYPE# IN (66,67,74,79,59,62,46)
      AND OWNER# IN
        (SELECT USER# FROM SYS.USER$
-        WHERE NAME IN ('RDSADMIN','SYS','SYSTEM','RDS_DATAGUARD','RDSSEC')
+        WHERE NAME IN ('RDSADMIN','SYS','SYSTEM','RDS_DATAGUARD','RDSSEC','OPS$RDSDB','RDSPERFMON','RDSDBSNMP','RDSZEROETLADMIN','RDSADMIN$LIMITED')
        )
     )"
   ```
@@ -204,7 +204,7 @@ To create a dump file, use the `DBMS_DATAPUMP` package.
               WHERE TYPE# IN (66,67,74,79,59,62,46)
               AND OWNER# IN
                 (SELECT USER# FROM SYS.USER$
-                 WHERE NAME IN ('RDSADMIN','SYS','SYSTEM','RDS_DATAGUARD','RDSSEC')
+                 WHERE NAME IN ('RDSADMIN','SYS','SYSTEM','RDS_DATAGUARD','RDSSEC','OPS$RDSDB','RDSPERFMON','RDSDBSNMP','RDSZEROETLADMIN','RDSADMIN$LIMITED')
                 )
              )
        ]',
@@ -480,7 +480,7 @@ To create a dump file, do the following:
               WHERE TYPE# IN (66,67,74,79,59,62,46)
               AND OWNER# IN
                 (SELECT USER# FROM SYS.USER$
-                 WHERE NAME IN ('RDSADMIN','SYS','SYSTEM','RDS_DATAGUARD','RDSSEC')
+                 WHERE NAME IN ('RDSADMIN','SYS','SYSTEM','RDS_DATAGUARD','RDSSEC','OPS$RDSDB','RDSPERFMON','RDSDBSNMP','RDSZEROETLADMIN','RDSADMIN$LIMITED')
                 )
              )
        ]',

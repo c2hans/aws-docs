@@ -38,9 +38,7 @@ The spoke account template should be deployed in any account you want to monitor
 
 1. Choose **Submit** to deploy the stack.
 
-You can can view the status of the stack in the CloudFormation console in the Status column. You should receive a `CREATE_COMPLETE` status in approximately five minutes
+You can view the status of the stack in the CloudFormation console in the Status column. You should receive a `CREATE_COMPLETE` status in approximately five minutes
 
 **Note**
-In addition to the **CostOptimizerCreateTask** AWS Lambda function, this solution includes the solution-helper Lambda function, which runs only during initial configuration or when resources are updated or deleted.
-
-When running this solution, you will see all Lambda functions in the AWS Management Console, but only the `CostOptimizerCreateTask` function is regularly active. However, don’t delete the `solution-helper` function because it’s necessary to manage associated resources.
+The spoke template includes the `AccountRegistrationProvider` AWS Lambda function, which runs only when the spoke stack is created, updated, or deleted, to register the account with the hub account. Don’t delete this function because it’s necessary to manage the solution.

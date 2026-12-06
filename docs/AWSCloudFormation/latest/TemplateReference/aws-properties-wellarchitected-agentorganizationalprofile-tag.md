@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::WellArchitected::AgentOrganizationalProfile Tag
 
-A key-value pair associated with a resource for cost allocation and access control.
+A key-value pair to associate with the organizational profile.
 
 ## Syntax
 <a name="aws-properties-wellarchitected-agentorganizationalprofile-tag-syntax"></a>

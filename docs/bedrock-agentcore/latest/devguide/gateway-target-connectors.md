@@ -14,8 +14,8 @@ Amazon Bedrock AgentCore lets you add the following built-in connectors as targe
 
 **Topics**
 + [Amazon Bedrock Managed Knowledge Bases as Connector Target](gateway-target-connector-managed-kb.md)
-+ [Web Search Tool](gateway-target-connector-web-search-tool.md)
-+ [Web Answer](gateway-target-connector-web-answer-tool.md)
++ [Getting ranked web search results with the Web Search Tool connector](gateway-target-connector-web-search-tool.md)
++ [Getting cited web answers with the Web Answer connector](gateway-target-connector-web-answer-tool.md)
 + [AWS Step Functions as Connector Target](gateway-target-connector-step-functions.md)
 + [AWS Marketplace as Connector Target](gateway-target-connector-aws-marketplace.md)
 + [Third-party MCP server connectors](gateway-target-connector-mcp-servers.md)

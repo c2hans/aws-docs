@@ -9,7 +9,7 @@ This section describes the type of information you can include in a configuratio
 You may want to customize and configure the software that your application depends on. You can add commands to be executed during instance provisioning; define Linux users and groups; and download or directly create files on your environment instances. These files might be either dependencies required by the application—for example, additional packages from the yum repository—or they might be configuration files such as a replacement for a proxy configuration file to override specific settings that are defaulted by Elastic Beanstalk.
 
 **Notes**
-On Amazon Linux 2 platforms, instead of providing files and commands in .ebextensions configuration files, we highly recommend that you use *Buildfile*. *Procfile*, and *platform hooks* whenever possible to configure and run custom code on your environment instances during instance provisioning. For details about these mechanisms, see [Extending Elastic Beanstalk Linux platforms](platforms-linux-extend.md).
+On AL2023 platforms, instead of providing files and commands in .ebextensions configuration files, we highly recommend that you use *Buildfile*. *Procfile*, and *platform hooks* whenever possible to configure and run custom code on your environment instances during instance provisioning. For details about these mechanisms, see [Extending Elastic Beanstalk Linux platforms](platforms-linux-extend.md).
 YAML relies on consistent indentation. Match the indentation level when replacing content in an example configuration file and ensure that your text editor uses spaces, not tab characters, to indent.
 
 Configuration files support the following keys that affect the Linux server your application runs on.
@@ -37,7 +37,7 @@ You can use the `packages` key to download and install prepackaged applications 
 ### Syntax
 <a name="linux-packages-syntax"></a>
 
-```
+```yaml
 packages:
   {{name of package manager}}:
     {{package name}}: {{version}}
@@ -70,7 +70,7 @@ If you specify a version of a package, Elastic Beanstalk attempts to install tha
 
 The following snippet specifies a version URL for rpm, requests the latest version from yum, and version 0.10.2 of chef from rubygems.
 
-```
+```yaml
 packages:
   yum:
     libmemcached: []
@@ -90,7 +90,7 @@ You can use the `groups` key to create Linux/UNIX groups and to assign group IDs
 ### Syntax
 <a name="linux-groups-syntax"></a>
 
-```
+```yaml
 groups:
   {{name of group}}: {}
   {{name of group}}:
@@ -109,7 +109,7 @@ If a group ID is specified, and the group already exists by name, the group crea
 
 The following snippet specifies a group named groupOne without assigning a group ID and a group named groupTwo that specified a group ID value of 45.
 
-```
+```yaml
 groups:
   groupOne: {}
   groupTwo:
@@ -124,7 +124,7 @@ You can use the `users` key to create Linux/UNIX users on the EC2 instance.
 ### Syntax
 <a name="linux-users-syntax"></a>
 
-```
+```yaml
 users:
   {{name of user}}:
     groups:
@@ -150,7 +150,7 @@ Users are created as noninteractive system users with a shell of `/sbin/nologin`
 ### Example snippet
 <a name="linux-users-snippet"></a>
 
-```
+```yaml
 users:
   myuser:
     groups:
@@ -168,7 +168,7 @@ You can use the `sources` key to download an archive file from a public URL and 
 ### Syntax
 <a name="linux-sources-syntax"></a>
 
-```
+```yaml
 sources:
   {{target directory}}: {{location of archive file}}
 ```
@@ -183,7 +183,7 @@ Supported formats are tar, tar\+gzip, tar\+bz2, and zip. You can reference exter
 
 The following example downloads a public .zip file from an Amazon S3 bucket and unpacks it into `/etc/myapp`:
 
-```
+```yaml
 sources:
   /etc/myapp: https://amzn-s3-demo-bucket.s3.amazonaws.com/myobject
 ```
@@ -203,7 +203,7 @@ If the file path you specify already exists on the instance, the existing file i
 ### Syntax
 <a name="linux-files-syntax"></a>
 
-```
+```yaml
 files:
   "{{target file location on disk}}":
      mode: "{{six-digit octal value}}"
@@ -251,7 +251,7 @@ The name of a [CloudFormation authentication method](https://docs.aws.amazon.com
 ### Example snippet
 <a name="linux-files-snippet"></a>
 
-```
+```yaml
 files:
   "/home/ec2-user/myfile" :
     mode: "000755"
@@ -270,7 +270,7 @@ files:
 
 Example using a symlink. This creates a link `/tmp/myfile2.txt` that points at the existing file `/tmp/myfile1.txt`.
 
-```
+```yaml
 files:
   "/tmp/myfile2.txt" :
     mode: "120400"
@@ -279,7 +279,7 @@ files:
 
 The following example uses the Resources key to add an authentication method named S3Auth and uses it to download a private file from an Amazon S3 bucket:
 
-```
+```yaml
 Resources:
   AWSEBAutoScalingGroup:
     Metadata:
@@ -314,7 +314,7 @@ To troubleshoot issues with your commands, you can find their output in [instanc
 ### Syntax
 <a name="linux-commands-syntax"></a>
 
-```
+```yaml
 commands:
   {{command name}}:
     command: {{command to run}}
@@ -334,7 +334,7 @@ Either an array ([block sequence collection](http://yaml.org/spec/1.2/spec.html#
 + If you use an array, you don't need to escape space characters or enclose command parameters in quotes. Each array element is a single command argument. Don't use an array to specify multiple commands.
 The following examples are all equivalent:
 
-```
+```yaml
 commands:
   command1:
     command: git commit -m "This is a comment."
@@ -351,7 +351,7 @@ commands:
 ```
 To specify multiple commands, use a [literal block scalar](http://yaml.org/spec/1.2/spec.html#id2760844), as shown in the following example.
 
-```
+```yaml
 commands:
   command block:
     command: |
@@ -376,7 +376,7 @@ commands:
 
 The following example snippet runs a Python script.
 
-```
+```yaml
 commands:
   python_install:
     command: myscript.py
@@ -394,7 +394,7 @@ You can use the `services` key to define which services should be started or sto
 ### Syntax
 <a name="linux-services-syntax"></a>
 
-```
+```yaml
 services:
   sysvinit:
     {{name of service}}:
@@ -441,7 +441,7 @@ A list of command names. If Elastic Beanstalk runs the specified command, the se
 
 The following is an example snippet:
 
-```
+```yaml
 services:
   sysvinit:
     myservice:
@@ -464,7 +464,7 @@ You can use `leader_only` to only run the command on a single instance, or confi
 ### Syntax
 <a name="linux-container-commands-syntax"></a>
 
-```
+```yaml
 container_commands:
   {{name of container_command}}:
     command: "{{command to run}}"
@@ -499,7 +499,7 @@ A string or array of strings to run.
 
 The following is an example snippet.
 
-```
+```yaml
 container_commands:
   collectstatic:
     command: "django-admin.py collectstatic --noinput"

@@ -18,6 +18,5 @@ The following AWS services are included in this solution:
 |  [AWS Fargate](https://aws.amazon.com/fargate/)  | The solution uses Fargate launch type to run Amazon ECS tasks. |
 |  [AWS EventBridge](https://aws.amazon.com/eventbridge/)  | The solution creates Amazon EventBridge rules to trigger an Amazon ECS task on a scheduled basis. |
 |  [AWS IAM](https://aws.amazon.com/iam/)  | The solution creates IAM roles needed to access WorkSpaces in the hub and spoke accounts. |
-|  [Amazon DynamoDB](https://aws.amazon.com/dynamodb/)  | The solution creates a DyanamoDB table to store spoke account details. |
-|  [AWS Service Catalog](https://aws.amazon.com/servicecatalog/)  | The solution creates a service catalog application and associates the CloudFormation stack to this application. |
+|  [Amazon DynamoDB](https://aws.amazon.com/dynamodb/)  | The solution creates a DynamoDB table to store spoke account details. |
 |  [AWS CloudFormation](https://aws.amazon.com/cloudformation/)  | The solution uses CloudFormation templates to deploy the resource needed to monitor WorkSpaces. |

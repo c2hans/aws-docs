@@ -70,7 +70,7 @@ Required: No
 Designates a custom ﬁle path in S3 for CRL(s). For example, `http://<CustomName>/ <CustomPath>/<CrlPartition_GUID>.crl`.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 253.
-Pattern: `[-a-zA-Z0-9;?:@&=+$,%_.!~*()']+(/[-a-zA-Z0-9;?:@&=+$,%_.!~*()']+)*`
+Pattern: `(/|[-a-zA-Z0-9;?:@&=+$,%_.!~*()']+(/[-a-zA-Z0-9;?:@&=+$,%_.!~*()']+)*)`
 Required: No
 
  ** ExpirationInDays **   <a name="privateca-Type-CrlConfiguration-ExpirationInDays"></a>

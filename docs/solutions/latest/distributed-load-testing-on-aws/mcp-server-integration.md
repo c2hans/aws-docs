@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/solutions/latest/distributed-load-testin
 
 If you deployed the optional MCP Server component during solution deployment, you can integrate the Distributed Load Testing solution with AI development tools that support the Model Context Protocol. The MCP Server provides programmatic access to retrieve, manage, and analyze load tests through AI assistants.
 
-You can connect to the DLT MCP Server using the client of your choice (Kiro CLI, Claude, and so on), which each have slightly different configuration instructions. This section provides setup instructions for MCP Inspector, Kiro CLI, Cline, and Amazon Quick.
+You can connect to the DLT MCP Server using the client of your choice (Kiro CLI, Claude, and so on), which each have slightly different configuration instructions. This section provides setup instructions for MCP Inspector, Kiro CLI, Cline, and AWS Quick.
 
 ## Step 1: Get MCP endpoint and access token
 <a name="get-mcp-credentials"></a>
@@ -143,14 +143,14 @@ Cline is an AI coding assistant that supports MCP Server integration.
 
 1. Restart Cline to apply the changes.
 
-### Amazon Quick
+### AWS Quick
 <a name="amazon-q-suite-configuration"></a>
 
-Amazon Quick (formerly Amazon Quick Suite) provides a comprehensive AI assistant platform with support for MCP Server actions.
+AWS Quick (formerly Amazon Quick Suite) provides a comprehensive AI assistant platform with support for MCP Server actions.
 
  **Prerequisites**
 
-Before configuring the MCP Server in Amazon Quick, you need to retrieve OAuth credentials from your DLT deployment’s Cognito user pool:
+Before configuring the MCP Server in AWS Quick, you need to retrieve OAuth credentials from your DLT deployment’s Cognito user pool:
 
 1. Navigate to the [AWS CloudFormation console](https://console.aws.amazon.com/cloudformation/).
 
@@ -174,7 +174,7 @@ Before configuring the MCP Server in Amazon Quick, you need to retrieve OAuth cr
 
  **Configuration steps**
 
-1. In Amazon Quick, create a new agent or select an existing agent.
+1. In AWS Quick, create a new agent or select an existing agent.
 
 1. Add an agent prompt that describes how to interact with the DLT MCP Server.
 
@@ -193,7 +193,7 @@ Before configuring the MCP Server in Amazon Quick, you need to retrieve OAuth cr
 
  **Launch and test the agent**
 
-1. Launch the agent in Amazon Quick.
+1. Launch the agent in AWS Quick.
 
 1. Start a conversation with the agent using natural language prompts.
 
@@ -212,9 +212,9 @@ The solution issues two different MCP credentials. Only one of them requires man
 | Credential | Used by | Rotation |
 | --- | --- | --- |
 |  **User access token** — copied from the **MCP Server** page of the web console | MCP Inspector, Kiro CLI, Cline, and other clients that send an `Authorization: Bearer` header | None required. This is a short-lived Amazon Cognito access token that expires approximately one hour after it is issued. To get a new token, return to the **MCP Server** page and copy it again. |
-|  **Machine-to-machine client ID and client secret** — retrieved from the Amazon Cognito user pool | Amazon Quick, and any other client configured for service-based authentication |  **Manual rotation required.** The client secret is long-lived and does not expire on its own. |
+|  **Machine-to-machine client ID and client secret** — retrieved from the Amazon Cognito user pool | AWS Quick, and any other client configured for service-based authentication |  **Manual rotation required.** The client secret is long-lived and does not expire on its own. |
 
-The remainder of this section applies to the machine-to-machine client secret. The solution creates this credential as an Amazon Cognito app client named ` <stack-name>-userpool-client-m2m` when you deploy with **Deploy Optional MCP Server** set to `Yes`. For retrieval instructions, refer to the prerequisites in [Amazon Quick](#amazon-q-suite-configuration).
+The remainder of this section applies to the machine-to-machine client secret. The solution creates this credential as an Amazon Cognito app client named ` <stack-name>-userpool-client-m2m` when you deploy with **Deploy Optional MCP Server** set to `Yes`. For retrieval instructions, refer to the prerequisites in [AWS Quick](#amazon-q-suite-configuration).
 
 **Important**
 Treat the client secret as you would any other long-lived credential:
@@ -251,7 +251,7 @@ Copy the `ClientSecretValue` from the response and store it securely before cont
 
    The original secret remains valid at this point, so any MCP client still configured with it continues to work.
 
-1. Update each MCP client to use the new secret. For Amazon Quick, edit the MCP Server action and replace the **Client Secret** value, leaving **MCP Server URL**, **Token Endpoint**, and **Client ID** unchanged. Save the action.
+1. Update each MCP client to use the new secret. For AWS Quick, edit the MCP Server action and replace the **Client Secret** value, leaving **MCP Server URL**, **Token Endpoint**, and **Client ID** unchanged. Save the action.
 
 1. Validate that the new secret issues tokens. Request a client credentials grant from your user pool’s token endpoint.
 

@@ -3,11 +3,8 @@ source_url: https://docs.aws.amazon.com/prescriptive-guidance/latest/dynamodb-fu
 ---
 
 # Resources
-<a name="resources"></a>
-+ [Cross-account replication with Amazon DynamoDB](https://aws.amazon.com/blogs/database/cross-account-replication-with-amazon-dynamodb/)
-+ [How can I migrate my DynamoDB tables from one AWS account to another?](https://aws.amazon.com/premiumsupport/knowledge-center/dynamodb-cross-account-migration/)
-+ [Reading and writing in batches in DynamoDB](https://docs.aws.amazon.com/sdk-for-javascript/v2/developer-guide/dynamodb-example-table-read-write-batch.html)
-+ [AWS Serverless Application Model (AWS SAM) templates for cross-account DynamoDB replication](https://github.com/aws-samples/cross-account-amazon-dynamodb-replication) (GitHub repository)
++ [How can I migrate my DynamoDB tables from one AWS account to another?](https://repost.aws/knowledge-center/dynamodb-cross-account-migration)
++ [Reading and writing in batches in DynamoDB](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/javascript_dynamodb_code_examples.html)
 + [Using AWS Backup with DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/backuprestore_HowItWorksAWS.html)
 + [DynamoDB data export to Amazon S3: how it works](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataExport.HowItWorks.html)
 + [DynamoDB data import from Amazon S3: how it works](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/S3DataImport.HowItWorks.html)

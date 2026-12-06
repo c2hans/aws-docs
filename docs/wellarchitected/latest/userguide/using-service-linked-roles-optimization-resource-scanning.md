@@ -38,7 +38,7 @@ AWS Well-Architected does not allow you to edit the `` service-linked role. Afte
 ## Deleting a service-linked role for WA optimization resource scanning
 <a name="using-service-linked-roles-optimization-resource-scanning-deleting"></a>
 
-If you no longer need to use Well-Architected optimization, we recommend that you delete the `` service-linked role.
+If you no longer need to use Well-Architected optimization, you should delete the `` service-linked role.
 
 You must first disable trusted access for Well-Architected optimization before you can delete the service-linked role. AWS Well-Architected enforces this order: the service does not allow you to delete the role while trusted access is still enabled. For information about disabling trusted access, see [Trusted access with AWS Organizations](optimization-preferences.md#optimization-preferences-trusted-access).
 

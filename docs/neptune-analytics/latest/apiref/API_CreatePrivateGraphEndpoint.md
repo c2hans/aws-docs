@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_Crea
 
 # CreatePrivateGraphEndpoint
 
-Create a private graph endpoint to allow private access from to the graph from within a VPC. You can attach security groups to the private graph endpoint.
+Create a private graph endpoint to allow private access to the graph from within a VPC. You can attach security groups to the private graph endpoint.
 
 **Note**
 VPC endpoint charges apply.
@@ -52,7 +52,7 @@ Pattern: `vpc-[a-z0-9]+`
 Required: No
 
  ** [vpcSecurityGroupIds](#API_CreatePrivateGraphEndpoint_RequestSyntax) **   <a name="neptunegraph-CreatePrivateGraphEndpoint-request-vpcSecurityGroupIds"></a>
-Security groups to be attached to the private graph endpoint..
+Security groups to be attached to the private graph endpoint.
 Type: Array of strings
 Array Members: Minimum number of 1 item. Maximum number of 10 items.
 Pattern: `sg-[a-z0-9]+`
@@ -92,7 +92,7 @@ Array Members: Minimum number of 1 item. Maximum number of 6 items.
 Pattern: `subnet-[a-z0-9]+`
 
  ** [vpcEndpointId](#API_CreatePrivateGraphEndpoint_ResponseSyntax) **   <a name="neptunegraph-CreatePrivateGraphEndpoint-response-vpcEndpointId"></a>
-Endpoint ID of the prviate grpah endpoint.
+Endpoint ID of the private graph endpoint.
 Type: String
 Pattern: `vpce-[0-9a-f]{17}`
 
@@ -128,6 +128,8 @@ HTTP Status Code: 404
 
  ** ServiceQuotaExceededException **
 A service quota was exceeded.
+ ** message **
+A message describing the problem.
  ** quotaCode **
 Service quota code of the resource for which quota was exceeded.
  ** resourceId **

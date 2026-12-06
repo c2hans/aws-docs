@@ -45,7 +45,9 @@ Pattern: `[\x21-\x7E]+`
 Required: No
 
  ** [configuration](#API_CreateRule_RequestSyntax) **   <a name="networksecuritymanager-CreateRule-request-configuration"></a>
-The firewall configuration for the rule, as a JSON document. The structure depends on the rule's firewall type and rule type. For an AWS WAF `INSPECTION` rule, provide an AWS WAF rule group. For an AWS WAF `CONFIGURATION` rule, provide a single web ACL setting, such as `DefaultAction` or `VisibilityConfig`; use `wafConfigDataType` to declare which setting the document contains. For the schema of each setting and complete examples, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/what-is.html) in the *AWS Network Security Manager Developer Guide*.
+The firewall configuration for the rule, as a JSON document. The structure depends on the rule's firewall type and rule type.
+For an AWS WAF firewall, an `INSPECTION` rule provides an AWS WAF rule group, and a `CONFIGURATION` rule provides a single web ACL setting, such as `DefaultAction`, `VisibilityConfig`, or `LoggingConfiguration`; use `wafConfigDataType` to declare which setting the document contains. For more information about the schema of each setting and complete examples, see [Writing rule configurations](https://docs.aws.amazon.com/network-security-manager/latest/devguide/managing-waf.html#concepts-waf) in the *AWS Network Security Manager Developer Guide*.
+For an AWS Network Firewall automatic Internet firewall, an `INSPECTION` rule provides a configuration under the AWS Network Firewall [FirewallPolicyV2](https://docs.aws.amazon.com/network-firewall/latest/APIReference/API_CreateFirewallPolicyV2.html), and a `CONFIGURATION` rule provides a [LoggingConfiguration](https://docs.aws.amazon.com/network-firewall/latest/APIReference/API_UpdateLoggingConfiguration.html).
 Type: JSON value
 Required: Yes
 

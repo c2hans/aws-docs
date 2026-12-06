@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_Expo
 
 # ExportFilterElement
 
-Specifies whihc properties of that label should be included in the export.
+Specifies which properties of that label should be included in the export.
 
 ## Contents
 <a name="API_ExportFilterElement_Contents"></a>

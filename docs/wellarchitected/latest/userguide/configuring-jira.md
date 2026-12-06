@@ -12,7 +12,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/configu
  By using Automatic sync, you consent to AWS WA Tool modifying your workload in response to changes in Jira.
  If you have sensitive information you do not wish to sync to Jira, do not input this information into the **Notes** field in your workloads.
 +  **Automatic sync:** The connector automatically updates your Jira project and your workload each time a question is updated, including selecting or deselecting a best practice and completing a question.
-+  **Manual sync:** You must choose **Sync with Jira** in the workload dashboard when you want to sync improvement items between Jira and the AWS WA Tool. You can also choose which specific pillars and questions you want to sync. For more detail, see [Syncing a workload](syncing-workload.md).
++  **Manual sync:** You must choose **Sync with Jira** in the workload dashboard when you want to sync improvement items between Jira and the AWS WA Tool. You can also choose which specific pillars and questions you want to sync. For more information about syncing a workload, see [Syncing a workload](syncing-workload.md).
 
 **To configure the connector at the account level**
 
@@ -62,4 +62,4 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/configu
 
 1.  Choose **Save**.
 
- For detail on performing a manual sync, see [Syncing a workload](syncing-workload.md).
+ For more information about performing a manual sync, see [Syncing a workload](syncing-workload.md).

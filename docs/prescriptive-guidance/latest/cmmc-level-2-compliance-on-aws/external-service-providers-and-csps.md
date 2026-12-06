@@ -3,34 +3,33 @@ source_url: https://docs.aws.amazon.com/prescriptive-guidance/latest/cmmc-level-
 ---
 
 # External service providers and CSPs
-<a name="external-service-providers-and-csps"></a>
 
-If your organization uses ESPs in your CUI environment, you must understand how they affect your CMMC assessment scope. An ESP is any external company that provides services to your organization. A CSP is an ESP that provides its own cloud services. A managed service provider (MSP) that provides technical support but does not host its own cloud platform is an ESP, not a CSP.
+If your organization uses external service providers (ESPs) in your CUI environment, you must understand how they affect your CMMC assessment scope. An ESP is any external company that provides services to your organization. A cloud service provider (CSP) is an ESP that provides its own cloud services. A managed service provider (MSP) that provides technical support but does not host its own cloud services is an ESP, not a CSP.
 
 ## FedRAMP requirements for CSPs
 <a name="fed-ramp-requirements-for-csps"></a>
 
-Per DFARS 252.204-7012, contractors using external cloud services to process, store, or transmit CUI must use a CSP that meets security requirements equivalent to the FedRAMP Moderate baseline.
+Under Defense Federal Acquisition Regulation Supplement (DFARS) 252.204-7012, contractors that use external cloud services to process, store, or transmit Controlled Unclassified Information (CUI) must use a cloud service provider (CSP) that meets security requirements equivalent to the Federal Risk and Authorization Management Program (FedRAMP) Moderate baseline.
 
 |
 |
-| CSP environment | FedRAMP status | CMMC eligibility |
+| CSP environment | FedRAMP status | Cybersecurity Maturity Model Certification (CMMC) eligibility |
 | --- |--- |--- |
 | AWS GovCloud (US) | FedRAMP High authorized | Exceeds the Moderate requirement |
-| AWS US East/West (Commercial) | FedRAMP Moderate authorized | Meets the requirement when properly configured |
+| AWS US East/West (Commercial) | FedRAMP Moderate authorized | Can support the requirement when you configure your workloads to meet applicable controls |
 
-If a CSP is not FedRAMP Authorized, it must demonstrate FedRAMP Moderate equivalency per DoD policy, including a Body of Evidence validated by a Third-Party Assessment Organization (3PAO) and approved by DIBCAC.
+If a CSP is not FedRAMP Authorized, it must demonstrate FedRAMP Moderate equivalency under Department of Defense (DoD) policy. This includes providing a Body of Evidence that a Third-Party Assessment Organization (3PAO) validates and the Defense Industrial Base Cybersecurity Assessment Center (DIBCAC) approves.
 
 ## Customer responsibility matrix requirements
 <a name="customer-responsibility-matrix-requirements"></a>
 
-Per 32 CFR Part 170, a CRM is required for every ESP. The CRM must:
+Per 32 CFR Part 170, every external service provider (ESP) requires a customer responsibility matrix (CRM). The CRM must:
 + Describe the responsibilities of your organization and the service provider
-+ Be documented in or referenced by your SSP
-+ Be up-to-date and address all in-scope CMMC requirements performed wholly, partially, or jointly by the provider
++ Be documented in or referenced by your system security plan (SSP)
++ Be current and address all in-scope Cybersecurity Maturity Model Certification (CMMC) requirements that the provider performs wholly, partially, or jointly
 + Be available for the Assessment Team to evaluate using examine, interview, and test methods
 
-ESP respondents must demonstrate sufficient knowledge and credible ownership of CRM requirements during C3PAO interviews. This CRM requirement applies to all ESPs, not just CSPs.
+ESP respondents must demonstrate knowledge and ownership of CRM requirements during interviews with the CMMC third-party assessment organization (C3PAO). This CRM requirement applies to all ESPs, not just cloud service providers (CSPs).
 
 ## ESP assessment rules
 <a name="esp-assessment-rules"></a>
@@ -41,10 +40,10 @@ The assessment treatment of an ESP depends on whether it is a CSP and whether it
 |
 | ESP type | CUI involvement | Assessment treatment |
 | --- |--- |--- |
-| CSP that processes/stores/transmits CUI | Yes | Must meet FedRAMP requirements. FedRAMP authorization is accepted as evidence; services are not directly assessed by C3PAO. CRM required. |
-| CSP that does not handle CUI | No | Not required to meet FedRAMP. Services are still in your assessment scope. |
-| Non-CSP ESP that handles CUI | Yes | Treated as an extension of your environment. ESP services are assessed within your CMMC scope against all applicable requirements. |
+| CSP that processes, stores, or transmits CUI | Yes | The CSP must meet FedRAMP requirements. A C3PAO accepts FedRAMP authorization as evidence and does not directly assess the CSP's services. You need a CRM. |
+| CSP that does not handle CUI | No | The CSP doesn't need to meet FedRAMP requirements. Its services remain in your assessment scope. |
+| Non-CSP ESP that handles CUI | Yes | Assessors treat the ESP as an extension of your environment. They assess ESP services within your CMMC scope against all applicable requirements. |
 | Non-CSP ESP that does not handle CUI | No | Does not require its own CMMC assessment. Services are in your assessment scope. |
 | Staff augmentation ESP | Varies | If you provide all processes, technology, and facilities, the ESP does not need a separate CMMC assessment. |
 
-Your on-premises infrastructure connecting to any CSP or ESP is within the CMMC Assessment Scope and will be assessed regardless of the provider's own compliance status.
+Your on-premises infrastructure that connects to a CSP or ESP is within the CMMC assessment scope. Assessors evaluate it regardless of the provider's own compliance status.

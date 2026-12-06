@@ -22,23 +22,24 @@ This solution creates IAM roles to control and isolate permissions, following th
 
  `CostOptimizerAdminRole`
 + Read permissions to an Amazon DynamoDB table where spoke accounts are registered
-+ Assume role permissions to `WorkspacesManagementRole` in spoke accounts
-+ Read only permissions to AWS Directory Service
++ Read and write permissions to the Amazon DynamoDB usage and user session tables
++ Assume role permissions to the `Workspaces-Admin-Spoke-<region>` role in spoke accounts
 + Write permissions to Amazon CloudWatch Logs
-+ Write permissions to Amazon S3
++ Read permissions to Amazon CloudWatch metrics, and write permissions to the solution’s custom metrics
++ Read and write permissions to the solution’s Amazon S3 report bucket
 + Read and write permissions to WorkSpaces
 
  `SolutionHelperRole`
-+ Permisison to invoke an AWS Lambda function to generate a universally unique identifier (UUID) for solution metrics
++ Permission to invoke an AWS Lambda function to generate a universally unique identifier (UUID) for solution metrics
 
 ## Spoke template
 <a name="spoke-template"></a>
 
- `WorkSpacesManagementRole`
-+ Read only permissions to AWS Directory Service
-+ Write permissions to Amazon CloudWatch Logs
-+ Write permissions to Amazon S3
-+ Read/write permissions to WorkSpaces
+ `WorkSpacesManagementRole` (`Workspaces-Admin-Spoke-<region>`)
++ Read and write permissions to WorkSpaces
++ Read permissions to Amazon CloudWatch metrics
+
+The hub account’s Amazon ECS task role is the only principal that can assume this role.
 
  `AccountRegistrationProviderRole`
 + Invoke Lambda function to register spoke account with hub account stack

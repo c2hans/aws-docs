@@ -49,6 +49,7 @@ This property is required when `FirewallType` is `IGW_FIREWALL`. Don't specify i
 
 `RemediationEnabled`  <a name="cfn-networksecuritymanager-policy-policyconfiguration-remediationenabled"></a>
 Specifies whether AWS Network Security Manager automatically remediates noncompliant resources. Default: `false`.
+For AWS Network Firewall automatic Internet firewall policies, this member is required, and the only supported value is `true`.
 *Required*: No
 *Type*: Boolean
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

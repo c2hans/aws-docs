@@ -32,7 +32,7 @@ AWS Well-Architected does not allow you to edit the `AWSServiceRoleForWellArchit
 ## Deleting a service-linked role for AWS WA Tool organization sharing and resource discovery
 <a name="using-service-linked-roles-tool-org-sharing-deleting"></a>
 
-If you no longer need to share resources with your entire organization or OUs, we recommend that you disable resource sharing and delete the `AWSServiceRoleForWellArchitected` service-linked role. You must first disable resource sharing with AWS Organizations before you can delete the service-linked role. For information about disabling resource sharing, see [Activate resource sharing within AWS Organizations](sharing.md#getting-started-sharing-orgs).
+If you no longer need to share resources with your entire organization or OUs, you should disable resource sharing and delete the `AWSServiceRoleForWellArchitected` service-linked role. You must first disable resource sharing with AWS Organizations before you can delete the service-linked role. For information about disabling resource sharing, see [Activate resource sharing within AWS Organizations](sharing.md#getting-started-sharing-orgs).
 
 If you also use Discovery support, turn off **Activate Discovery support** in the AWS WA Tool console before you delete the service-linked role. For more information, see [Activating support in AWS WA Tool for other AWS services](activate-integrations.md).
 

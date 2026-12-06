@@ -19,7 +19,7 @@ Required: Yes
 Name of the algorithm your private CA uses to sign certificate requests.
 This parameter should not be confused with the `SigningAlgorithm` parameter of the `IssueCertificate` API action, which is used to sign certificates when they are issued.
 Type: String
-Valid Values: `SHA256WITHECDSA | SHA384WITHECDSA | SHA512WITHECDSA | SHA256WITHRSA | SHA384WITHRSA | SHA512WITHRSA | SM3WITHSM2 | ML_DSA_44 | ML_DSA_65 | ML_DSA_87`
+Valid Values: `SHA256WITHECDSA | SHA384WITHECDSA | SHA512WITHECDSA | SHA256WITHRSA | SHA384WITHRSA | SHA512WITHRSA | SHA256WITHRSA_PSS | SHA384WITHRSA_PSS | SHA512WITHRSA_PSS | SM3WITHSM2 | ML_DSA_44 | ML_DSA_65 | ML_DSA_87`
 Required: Yes
 
  ** Subject **   <a name="privateca-Type-CertificateAuthorityConfiguration-Subject"></a>

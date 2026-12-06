@@ -12,7 +12,7 @@ A request parameter of [GetProvisionedLimit](API_GetProvisionedLimit.md) and [Up
 <a name="API_LimitDefinitionType_Contents"></a>
 
  ** Attributes **   <a name="CognitoUserPools-Type-LimitDefinitionType-Attributes"></a>
-The attributes that identify the specific limit. For API rate limits, specify the `Category` key with a value like `UserAuthentication` or `UserCreation`.
+The attributes that identify the specific limit. For API rate limits, specify the `Category` key with a value like `UserAuthentication`, `UserFederation`, or `UserCreation`.
 Type: String to string map
 Key Length Constraints: Minimum length of 0. Maximum length of 131072.
 Value Length Constraints: Minimum length of 0. Maximum length of 131072.

@@ -60,6 +60,21 @@ The test reached its safety duration. In Native mode, your script decides when t
 
 Check whether your Locust script sets `processes`. The solution counts requests only when Locust runs as a single process, so a script that spawns worker processes under-reports its results. Remove the `processes` setting and scale the load with the task count instead, because each task already runs a full copy of the script. For more information, refer to [Locust tests](design-considerations.md#locust-script-support).
 
+ **Issue: Saving a k6 test scenario fails with `K6_BINARY_NOT_FOUND` **
++ Resolution:
+
+The scenario names a custom k6 binary that is not in the `frameworks/k6/` folder of the scenarios bucket. Check the name, which is case-sensitive, and confirm that the file is directly in `frameworks/k6/`, not in a subfolder. For more information, refer to [Custom k6 binaries](design-considerations.md#k6-custom-binaries).
+
+ **Issue: Saving a k6 test scenario fails with `K6_BINARY_INVALID`, or a test run fails at startup with `not a Linux ELF executable` or `built for arm64 but DLT runs on linux/amd64` **
++ Resolution:
+
+The custom k6 binary is not a Linux executable built for x86-64. Upload the k6 binary itself, not a .zip or .tar archive, and rebuild it with `GOOS=linux GOARCH=amd64`. Run `file k6` to confirm that the output includes `ELF 64-bit LSB executable, x86-64`.
+
+ **Issue: A test run of a k6 scenario that uses a custom k6 binary fails at startup while running `k6 version` **
++ Resolution:
+
+The file has a Linux x86-64 header but does not run as k6, or does not answer `k6 version` within 5 seconds. For example, it is a different program, or it depends on system libraries that the container does not provide. Rebuild the binary with `CGO_ENABLED=0`, or build it in an Amazon Linux 2023 container.
+
 ### ALB \+ ECS Fargate deployment issues
 <a name="alb-ecs-troubleshooting"></a>
 

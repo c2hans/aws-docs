@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/vpc/index.html
 title: 'Amazon Virtual Private Cloud Documentation'
 canonical_url: https://docs.aws.amazon.com/vpc/
 source: aws-documentation
-generated_on: 2026-12-02
+generated_on: 2026-12-04
 ---
 
 # Amazon Virtual Private Cloud Documentation
@@ -47,6 +47,7 @@ AWS Network Manager allows you to manage and monitor your AWS network environmen
 
 - [AWS Global Networks for Transit Gateways User Guide](/network-manager/latest/tgwnm): Create, manage, and visualize global networks for transit gateways across AWS accounts, Regions, and on premises.
 - [AWS Cloud WAN](/network-manager/latest/cloudwan/): Create, visualize, and manage a core network within an AWS global network.
+- [Amazon VPC SSE connect User Guide](/network-manager/latest/sse-connect/): Create and manage connectivity between your Security Service Edge (SSE) provider and AWS networks built on AWS Transit Gateway or AWS Cloud WAN.
 - [AWS Ops Agent for networking](/network-manager/latest/ops-agent-networking/): Use the Networking specialist in AWS Ops Agent to troubleshoot connectivity with automated root-cause reasoning, strengthen security with prioritized firewall findings and remediation, and improve resiliency by closing monitoring gaps.
 - [AWS Global Networks for Transit Gateways API Reference](/networkmanager/latest/APIReference/): Get syntax and examples for the API actions. AWS Cloud WAN and AWS Global Networks for Transit Gateways use the same namespace.
 - [Reachability Analyzer Guide](/vpc/latest/reachability/): Analyze and debug network reachability between resources in your VPCs.

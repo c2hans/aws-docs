@@ -4,6 +4,9 @@ source_url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/regist
 
 # Record visibility configuration evaluation
 
+**Public preview**
+Entitlement-based discovery is in public preview. Features and APIs may change before general availability.
+
 When a caller discovers records in a registry that has a record visibility configuration, AWS Agent Registry authorizes the request first and then evaluates the configuration. This page explains when a statement matches, which statements decide whether a record is visible, and what the caller receives when a record is hidden.
 
 ## Record visibility configurations within authorization

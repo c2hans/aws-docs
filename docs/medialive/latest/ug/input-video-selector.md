@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/medialive/latest/ug/input-video-selector.html
 ---
 
-# Input settings—Video selector
+# Video selector input settings
 
 This section lets you identify the video to extract from the input, and lets you enable the optional color space feature.
 

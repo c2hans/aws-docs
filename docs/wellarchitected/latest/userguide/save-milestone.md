@@ -18,4 +18,4 @@ The name must be between 3 and 100 characters. At least three characters must no
 
 After a milestone is saved, you can't change the workload data that was captured in that milestone.
 
-For more information, see [Milestones](milestones.md).
+For more information about milestones, see [Milestones](milestones.md).

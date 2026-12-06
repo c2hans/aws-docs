@@ -75,7 +75,7 @@ Typical SOP phases include:
 1. Documentation (record changes for compliance and audit)
 
 **Important**
-Remediation SOPs are generated using AWS generative AI capabilities and may contain errors or incomplete information. Recommendations might contain information related to security, a nuanced topic. You are responsible for evaluating the recommendation in your specific context and implementing appropriate oversight and safeguards. Review all steps before executing in production. For more information about AWS Responsible AI practices, see [https://aws.amazon.com/ai/responsible-ai/policy/](https://aws.amazon.com/ai/responsible-ai/policy/).
+Remediation SOPs are generated using AWS generative AI capabilities and may contain errors or incomplete information. Recommendations might contain information related to security, a nuanced topic. You are responsible for evaluating the recommendation in your specific context and implementing appropriate oversight and safeguards. Review all steps before executing in production. For more information about AWS Responsible AI practices, see the [AWS Responsible AI Policy](https://aws.amazon.com/ai/responsible-ai/policy/).
 
 ## Downloading the complete SOP
 <a name="optimization-download-sop"></a>

@@ -24,7 +24,6 @@ Schema metadata is available only for RDS for Oracle. The requirements in this s
 + **Status**: A DB instance is eligible once creation finishes and remains eligible until deletion starts. A DB instance in a terminal state, such as a storage failure or one of the incompatible or insufficient states, is not eligible.
 + **Database engine**: Every RDS for Oracle engine (`oracle-*`) is eligible. For Amazon RDS for PostgreSQL, Amazon RDS for MySQL, Amazon RDS for MariaDB, Amazon RDS for SQL Server, Amazon RDS for Db2, and Amazon RDS Custom, Amazon RDS prepares resource metadata only.
 + **Engine major version**: RDS for Oracle versions 19 and 21 are eligible.
-+ **Operating system**: A DB instance that runs Oracle Linux 7 is not eligible.
 + **Read replicas**: Amazon RDS collects schema metadata from the source DB instance rather than from its read replicas. The source DB instance is eligible when it meets the other requirements in this list.
 + **Multi-tenant architecture**: A CDB that uses the single-tenant configuration is eligible. This configuration is the default for new DB instances on Oracle Database 19c and higher. The multi-tenant configuration of the CDB architecture is not eligible.
 

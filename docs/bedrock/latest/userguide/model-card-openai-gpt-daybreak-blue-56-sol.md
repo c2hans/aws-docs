@@ -146,7 +146,7 @@ Use the following model IDs and endpoint URLs to access this model programmatica
 | bedrock-runtime | openai.gpt-daybreak-blue-5.6-sol | Not supported | us.openai.gpt-daybreak-blue-5.6-sol | global.openai.gpt-daybreak-blue-5.6-sol |
 | bedrock-mantle | openai.gpt-daybreak-blue-5.6-sol | https://bedrock-mantle.{region}.api.aws/openai/v1 | Not supported | Not supported |
 
-*For example, if region is us-east-2 (Ohio), then the bedrock-mantle endpoint URL will be "https://bedrock-mantle.us-east-2.api.aws/openai/v1". On `bedrock-runtime`, the base URL is "https://bedrock-runtime.{region}.amazonaws.com/openai/v1" and requests must name the geographic cross-Region inference ID `us.openai.gpt-daybreak-blue-5.6-sol` as the model.*
+*For example, if region is us-east-2 (Ohio), then the bedrock-mantle endpoint URL will be "https://bedrock-mantle.us-east-2.api.aws/openai/v1". On `bedrock-runtime`, the base URL is "https://bedrock-runtime.{region}.amazonaws.com/openai/v1" and requests must name a cross-Region inference ID as the model: `us.openai.gpt-daybreak-blue-5.6-sol` or `global.openai.gpt-daybreak-blue-5.6-sol`.*
 
 ## Service Tiers
 <a name="model-card-openai-gpt-daybreak-blue-56-sol-tiers"></a>

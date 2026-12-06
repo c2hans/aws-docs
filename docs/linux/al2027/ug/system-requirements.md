@@ -12,6 +12,7 @@ This section describes the system requirements for using AL2027.
 **Topics**
 + [CPU requirements for running AL2027](#system-requirements-cpu)
 + [Memory (RAM) requirements for running AL2027](#system-requirements-memory)
++ [Requirements for running AL2027 in containers](#system-requirements-containers)
 
 ## CPU requirements for running AL2027
 <a name="system-requirements-cpu"></a>
@@ -68,3 +69,8 @@ AL2027 images have not been tested on systems with less than 512 MB RAM. Running
 For instances with less than 800 MB of RAM, AL2027 enables `zram` based swap by default. For containerized workloads, this means that some workloads might run fine on AL2027 instances with this amount of memory, but fail when run in a container restricted to this amount of memory usage.
 
 Examples of Amazon EC2 instance types with less than 800 MB memory include `t4g.nano`, `t3a.nano`, and `t3.nano`. Enabling `zram` means fewer out of memory scenarios for these instance types, because AL2027 will on-demand compress and decompress memory pages. This enables workloads that would otherwise require an instance type with more memory, at the expense of CPU usage needed to do the compression.
+
+## Requirements for running AL2027 in containers
+<a name="system-requirements-containers"></a>
+
+To run AL2027 containers, your host kernel must be version 5.6 or higher. AL2027 includes applications that use system calls introduced in kernel version 5.6. If you run these applications on a host with an earlier kernel, the system calls are unavailable, and the operations fail. As an example, current versions of `tar` use the `openat2` system call to extract archives. On a host kernel earlier than version 5.6, `tar` extraction fails.

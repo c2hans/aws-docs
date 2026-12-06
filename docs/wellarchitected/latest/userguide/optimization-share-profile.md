@@ -30,7 +30,7 @@ You manage profile access from the **Profile Access** tab on the profile details
 
 1. Choose **Copy link** and send the URL to the account owners.
 
-To share with an organization or OU, edit the policy directly. See [Sharing with an organization or OU](#optimization-share-profile-org-ou).
+To share with an organization or OU, edit the policy directly. For more information, see [Sharing with an organization or OU](#optimization-share-profile-org-ou).
 
 **To share by editing the policy**
 
@@ -107,7 +107,7 @@ For the IAM permissions you need to call these operations, see [IAM permissions]
 1. Send the profile URL to the account owners.
 
 **Note**
-`put-agent-profile-policy` replaces the whole policy. To add or remove one account, run `get-agent-profile-policy`, edit the policy, and then run `put-agent-profile-policy` with the updated policy. If the policy breaks a rule, the call fails with `ValidationException`. See [Troubleshooting profile sharing](#optimization-share-profile-troubleshooting).
+`put-agent-profile-policy` replaces the whole policy. To add or remove one account, run `get-agent-profile-policy`, edit the policy, and then run `put-agent-profile-policy` with the updated policy. If the policy breaks a rule, the call fails with `ValidationException`. For more information, see [Troubleshooting profile sharing](#optimization-share-profile-troubleshooting).
 
 ## Profile sharing reference
 <a name="optimization-share-profile-reference"></a>
@@ -126,6 +126,8 @@ A profile's resource-based policy has the following characteristics.
 
 The console's access levels are presets. Each one writes a fixed set of actions into the policy. With **JSON view**, the API, or the AWS CLI, you can grant any combination of the actions in [Actions you can grant](#optimization-share-profile-actions).
 
+The following table describes each access level preset.
+
 | Preset | On a profile, grants |
 | --- | --- |
 | **Read only** | View the profile, goals, application context, recommendations, and recommendation generations. |
@@ -142,21 +144,21 @@ You can grant any of the following actions in a profile policy. The columns show
 | --- | --- | --- |
 | `GetAgentProfile` | Yes | Yes |
 | `GetAgentGoal`, `ListAgentGoals` | Yes | Yes |
-| `CreateAgentGoal`, `UpdateAgentGoal`, `DeleteAgentGoal` | — | Yes |
+| `CreateAgentGoal`, `UpdateAgentGoal`, `DeleteAgentGoal` | No | Yes |
 | `GetAgentContext`, `ListAgentContexts` | Yes | Yes |
-| `CreateAgentContext`, `UpdateAgentContext`, `DeleteAgentContext` | — | Yes |
+| `CreateAgentContext`, `UpdateAgentContext`, `DeleteAgentContext` | No | Yes |
 | `ListAgentRecommendations` | Yes | Yes |
 | `GetAgentRecommendationGeneration`, `ListAgentRecommendationGenerations` | Yes | Yes |
 | `GetAgentRecommendation`, `ListAgentRecommendationItems` | Yes | Yes |
-| `UpdateAgentRecommendationStatus`, `PutAgentRecommendationFeedback` | — | Yes |
-| `PutAgentRecommendationPolicy`, `GetAgentRecommendationPolicy`, `DeleteAgentRecommendationPolicy` | — | Yes |
+| `UpdateAgentRecommendationStatus`, `PutAgentRecommendationFeedback` | No | Yes |
+| `PutAgentRecommendationPolicy`, `GetAgentRecommendationPolicy`, `DeleteAgentRecommendationPolicy` | No | Yes |
 
 You can't grant the following actions in a profile policy: `UpdateAgentProfile`, `UpdateAgentOrganizationalProfile`, `DeleteAgentProfile`, `StartAgentRecommendationGeneration`, and the profile policy operations (`PutAgentProfilePolicy`, `GetAgentProfilePolicy`, and `DeleteAgentProfilePolicy`).
 
 ### Sharing rules and behavior
 <a name="optimization-share-profile-rules"></a>
 + **Who you can share with:** AWS accounts, an organization in AWS Organizations, or an organizational unit (OU). Every principal in a shared account that has the required IAM permissions gets access. You can't share with an individual IAM user or role.
-+ **Sharing with an organization or OU:** The console's share dialogs accept account IDs only. To share with an organization or OU, write the policy yourself in **JSON view**, with the API, or with the AWS CLI. See [Sharing with an organization or OU](#optimization-share-profile-org-ou).
++ **Sharing with an organization or OU:** The console's share dialogs accept account IDs only. To share with an organization or OU, write the policy yourself in **JSON view**, with the API, or with the AWS CLI. For more information, see [Sharing with an organization or OU](#optimization-share-profile-org-ou).
 + **Invitations:** None. Access takes effect immediately and doesn't expire.
 + **Finding shared resources:** Shared resources don't appear in the recipient's lists. Recipients open them from the URL that the owner sends.
 + **Owner account:** A policy affects only other accounts. Access within the owner account doesn't change.

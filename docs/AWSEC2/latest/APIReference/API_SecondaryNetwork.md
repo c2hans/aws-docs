@@ -9,8 +9,23 @@ Describes a secondary network.
 ## Contents
 <a name="API_SecondaryNetwork_Contents"></a>
 
+ ** availabilityZone **
+The Availability Zone of the secondary network. This value is returned only for `virtual-edge` secondary networks.
+Type: String
+Required: No
+
+ ** availabilityZoneId **
+The ID of the Availability Zone of the secondary network. This value is returned only for `virtual-edge` secondary networks.
+Type: String
+Required: No
+
+ ** defaultNativeVlan **
+The default native VLAN ID for the secondary network. This value is returned only for `virtual-edge` secondary networks.
+Type: Integer
+Required: No
+
  ** Ipv4CidrBlockAssociationSet.N **
-Information about the IPv4 CIDR blocks associated with the secondary network.
+Information about the IPv4 CIDR blocks associated with the secondary network. This value is returned only for `rdma` secondary networks.
 Type: Array of [SecondaryNetworkIpv4CidrBlockAssociation](API_SecondaryNetworkIpv4CidrBlockAssociation.md) objects
 Required: No
 
@@ -48,7 +63,13 @@ Required: No
  ** type **
 The type of the secondary network.
 Type: String
-Valid Values: `rdma`
+Valid Values: `rdma | virtual-edge`
+Required: No
+
+ ** vlanMode **
+The VLAN mode of the secondary network. This value is returned only for `virtual-edge` secondary networks.
+Type: String
+Valid Values: `access`
 Required: No
 
 ## See Also

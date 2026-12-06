@@ -179,7 +179,7 @@ The `Get-DDBStream` and `Get-DDBStreamList` cmdlets have been moved from the Dyn
 ## Logging of sensitive information
 <a name="migrating-v5-logging"></a>
 
-Logging behavior has been changed so that potentially sensitive information is less likely to be included in cmdlet output, especially in CI/CD situations. For more information and instructions about how to revert to V4 behavior, see [Logging of sensitive information](additional-security-considerations.md#add-sec-cons-sensitive-logs).
+Sensitive values are now hidden when PowerShell displays cmdlet output. The values that cmdlets return are not changed. For more information, see [Logging of sensitive information](additional-security-considerations.md#add-sec-cons-sensitive-logs).
 
 ## Credential and profile resolution
 <a name="migrating-v5-profile-cred-res"></a>

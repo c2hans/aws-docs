@@ -50,6 +50,11 @@ Send data to an HTTPS endpoint.
 Type: [HttpAction](API_HttpAction.md) object
 Required: No
 
+ ** influxDB **   <a name="iot-Type-Action-influxDB"></a>
+Write data to an InfluxDB database.
+Type: [InfluxDBAction](API_InfluxDBAction.md) object
+Required: No
+
  ** iotAnalytics **   <a name="iot-Type-Action-iotAnalytics"></a>
 Sends message data to an AWS IoT Analytics channel.
 Type: [IotAnalyticsAction](API_IotAnalyticsAction.md) object

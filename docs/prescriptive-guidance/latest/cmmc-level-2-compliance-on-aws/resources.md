@@ -3,7 +3,6 @@ source_url: https://docs.aws.amazon.com/prescriptive-guidance/latest/cmmc-level-
 ---
 
 # Resources
-<a name="resources"></a>
 
 ## AWS services and tools
 <a name="services-and-tools"></a>
@@ -26,4 +25,4 @@ source_url: https://docs.aws.amazon.com/prescriptive-guidance/latest/cmmc-level-
 + [NIST SP 800-171 Rev. 3](https://csrc.nist.gov/publications/detail/sp/800-171/rev-3/final)
 + [DoD SPRS Portal](https://www.sprs.csd.disa.mil/)
 
-For further questions please contact CMMConAWS@amazon.com.
+If you have further questions, contact CMMConAWS@amazon.com.

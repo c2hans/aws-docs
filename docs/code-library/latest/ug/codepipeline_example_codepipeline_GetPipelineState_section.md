@@ -304,7 +304,7 @@ For Build:
         Created =
         RevisionChangeId =
         RevisionId =
-      EntityUrl = http://54.174.131.1EX/job/MyJenkinsDemo
+      EntityUrl = http://203.0.113.1/job/MyJenkinsDemo
       LatestExecution:
         ErrorDetails:
           Code = TimeoutError
@@ -352,13 +352,13 @@ For TestStage:
         Created =
         RevisionChangeId =
         RevisionId =
-      EntityUrl = http://54.174.131.1EX/job/MyJenkinsDemo
+      EntityUrl = http://203.0.113.1/job/MyJenkinsDemo
       LatestExecution:
         ErrorDetails:
           Code =
           Message =
         ExternalExecutionId = 5
-        ExternalExecutionUrl = http://54.174.131.1EX/job/MyJenkinsDemo/5
+        ExternalExecutionUrl = http://203.0.113.1/job/MyJenkinsDemo/5
         LastStatusChange = 07/08/2015 22:09:03
         PercentComplete = 0
         Status = Succeeded

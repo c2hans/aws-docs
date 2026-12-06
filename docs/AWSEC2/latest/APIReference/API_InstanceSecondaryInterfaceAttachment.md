@@ -30,6 +30,11 @@ The device index of the secondary interface.
 Type: Integer
 Required: No
 
+ ** enaQueueCount **
+The number of ENA queues for the secondary interface. This value is returned only for secondary interfaces in `virtual-edge` secondary networks.
+Type: Integer
+Required: No
+
  ** networkCardIndex **
 The index of the network card.
 Type: Integer

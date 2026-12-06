@@ -33,7 +33,7 @@ Delegated administrators can take the following actions in an organizational pro
 +  Use Resource Policies to provide another account with permissions to edit the profile (goals and configuration)
 
 **Note**
- Delegated administrators can not create organizational profiles themselves. For more detail, see [Organizational profile prerequisites](optimization-getting-started.md#optimization-prerequisites-orgs).
+ Delegated administrators can't create organizational profiles themselves. For more information, see [Organizational profile prerequisites](optimization-getting-started.md#optimization-prerequisites-orgs).
 
 **To register a delegated administrator**
 

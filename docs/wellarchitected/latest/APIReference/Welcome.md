@@ -8,11 +8,11 @@ This is the * AWS Well-Architected API Reference*. AWS Well-Architected helps yo
 
 To view API actions organized by service, see [API actions](https://docs.aws.amazon.com/wellarchitected/latest/userguide/wa-api-actions.html).
 
- ** AWS Well-Architected Agent (preview)**
+ **Well-Architected optimization (integrated with AWS Ops Agent)**
 
-Describes the API operations for managing optimization profiles, goals, application context, and recommendations in the AWS Well-Architected Agent. Through this API, you can create and configure agent profiles that define the scope of your AWS environment to analyze, set optimization goals across cost, security, performance, and resilience pillars, start recommendation generation, retrieve prioritized recommendations with ready-to-deploy remediation scripts, and provide feedback to improve future recommendations.
+Describes the API operations for managing optimization profiles, goals, application context, and recommendations in Well-Architected optimization. Through this API, you can create and configure optimization profiles that define the scope of your AWS environment to analyze, set optimization goals across cost, security, performance, and resilience pillars, start recommendation generation, retrieve prioritized recommendations with ready-to-deploy remediation scripts, and provide feedback to improve future recommendations.
 
-For more information, see [What is AWS Well-Architected Agent (preview)?](https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent.html)
+For more information, see [What is Well-Architected optimization?](https://docs.aws.amazon.com/wellarchitected/latest/userguide/agent.html)
 
  ** AWS Well-Architected Tool **
 
@@ -20,4 +20,4 @@ Describes the API operations for creating and managing workloads, conducting len
 
 For more information, see [What is AWS Well-Architected Tool?](https://docs.aws.amazon.com/wellarchitected/latest/userguide/tool.html)
 
-This document was last published on December 2, 2026.
+This document was last published on December 4, 2026.

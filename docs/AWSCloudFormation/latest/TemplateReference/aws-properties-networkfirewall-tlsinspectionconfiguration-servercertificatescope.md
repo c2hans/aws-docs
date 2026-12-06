@@ -18,6 +18,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
+  "[DeploymentMode](#cfn-networkfirewall-tlsinspectionconfiguration-servercertificatescope-deploymentmode)" : {{String}},
   "[DestinationPorts](#cfn-networkfirewall-tlsinspectionconfiguration-servercertificatescope-destinationports)" : {{[ PortRange, ... ]}},
   "[Destinations](#cfn-networkfirewall-tlsinspectionconfiguration-servercertificatescope-destinations)" : {{[ Address, ... ]}},
   "[Protocols](#cfn-networkfirewall-tlsinspectionconfiguration-servercertificatescope-protocols)" : {{[ Integer, ... ]}},
@@ -30,6 +31,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-networkfirewall-tlsinspectionconfiguration-servercertificatescope-syntax.yaml"></a>
 
 ```yaml
+  [DeploymentMode](#cfn-networkfirewall-tlsinspectionconfiguration-servercertificatescope-deploymentmode): {{String}}
   [DestinationPorts](#cfn-networkfirewall-tlsinspectionconfiguration-servercertificatescope-destinationports): {{
     - PortRange}}
   [Destinations](#cfn-networkfirewall-tlsinspectionconfiguration-servercertificatescope-destinations): {{
@@ -44,6 +46,16 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ## Properties
 <a name="aws-properties-networkfirewall-tlsinspectionconfiguration-servercertificatescope-properties"></a>
+
+`DeploymentMode`  <a name="cfn-networkfirewall-tlsinspectionconfiguration-servercertificatescope-deploymentmode"></a>
+The type of firewall that this scope applies to. If you don't specify a value, the scope applies to both types, the same as `ALL`. Valid values are the following:
++ `ALL` - The scope applies to both transparent firewalls and proxy mode firewalls.
++ `TRANSPARENT_FIREWALL_ONLY` - The scope applies only to transparent firewalls.
++ `EXPLICIT_PROXY_ONLY` - The scope applies only to proxy mode firewalls.
+*Required*: No
+*Type*: String
+*Allowed values*: `TRANSPARENT_FIREWALL_ONLY | EXPLICIT_PROXY_ONLY | ALL`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `DestinationPorts`  <a name="cfn-networkfirewall-tlsinspectionconfiguration-servercertificatescope-destinationports"></a>
 The destination ports to decrypt for inspection, in Transmission Control Protocol (TCP) format. If not specified, this matches with any destination port.

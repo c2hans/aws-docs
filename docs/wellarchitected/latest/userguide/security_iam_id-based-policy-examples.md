@@ -30,21 +30,21 @@ For more information about best practices in IAM, see [Security best practices i
 ## Using the AWS Well-Architected console
 <a name="security_iam_id-based-policy-examples-console"></a>
 
-To access the AWS Well-Architected console, you must have a minimum set of permissions. These permissions must allow you to list and view details about AWS Well-Architected resources in your AWS account, including workloads, lenses, and optimization profiles. If you create an identity-based policy that is more restrictive than the minimum required permissions, the console won't function as intended for entities (users or roles) with that policy.
+To access the AWS Well-Architected console, you must have a minimum set of permissions. These permissions must allow you to list and view details about AWS Well-Architected resources in your AWS account, including workloads, lenses, and optimization profiles. If you create an identity-based policy that is more restrictive than the minimum required permissions, the console won't function as intended for the affected users or roles.
 
-To ensure that those entities can still use the AWS Well-Architected console, also attach the following AWS managed policy to the entities:
+If you want those users and roles to keep using the AWS Well-Architected console, also attach the following AWS managed policy to them:
 
 ```
 WellArchitectedConsoleReadOnlyAccess
 ```
 
-To allow the ability to create, change, and delete workloads and manage optimization profiles, attach the following AWS managed policy to the entities:
+If you want those users and roles to create, change, and delete workloads and manage optimization profiles, attach the following AWS managed policy to them:
 
 ```
 WellArchitectedConsoleFullAccess
 ```
 
-For more information, see [Adding Permissions to a User](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html#users_change_permissions-add-console) in the *IAM User Guide*.
+For more information about adding permissions to a user, see [Adding Permissions to a User](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_users_change-permissions.html#users_change_permissions-add-console) in the *IAM User Guide*.
 
 You don't need to allow minimum console permissions for users that are making calls only to the AWS CLI or the AWS API. Instead, allow access to only the actions that match the API operation that you're trying to perform.
 

@@ -28,7 +28,7 @@ The request accepts the following data in JSON format.
 The AWS account ID for the resource group owner.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^\d{12}$`
+Pattern: `\d{12}`
 Required: No
 
  ** [MaxResults](#API_ListApplications_RequestSyntax) **   <a name="appinsights-ListApplications-request-MaxResults"></a>
@@ -92,7 +92,7 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** InternalServerException **
 The server encountered an internal error and is unable to complete the request.
-HTTP Status Code: 400
+HTTP Status Code: 500
 
  ** ValidationException **
 The parameter is not valid.

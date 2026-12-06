@@ -87,7 +87,7 @@ Required: Yes
 The KMS key identifier of the export task.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
-Pattern: `arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
+Pattern: `arn:aws[^:]*:kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
 Required: Yes
 
  ** [parquetType](#API_StartExportTask_RequestSyntax) **   <a name="neptunegraph-StartExportTask-request-parquetType"></a>
@@ -107,7 +107,7 @@ Tags to be applied to the export task.
 Type: String to string map
 Map Entries: Minimum number of 0 items. Maximum number of 50 items.
 Key Length Constraints: Minimum length of 1. Maximum length of 128.
-Key Pattern: `(?!aws:)[a-zA-Z+-=._:/]+`
+Key Pattern: `[a-zA-Z+-=._:/]+`
 Value Length Constraints: Minimum length of 0. Maximum length of 256.
 Required: No
 
@@ -185,7 +185,7 @@ Pattern: `g-[a-z0-9]{10}`
 The KMS key identifier of the export task.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
-Pattern: `arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
+Pattern: `arn:aws[^:]*:kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
 
  ** [parquetType](#API_StartExportTask_ResponseSyntax) **   <a name="neptunegraph-StartExportTask-response-parquetType"></a>
 The parquet type of the export task.

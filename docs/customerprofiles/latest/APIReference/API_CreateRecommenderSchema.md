@@ -55,7 +55,7 @@ The request accepts the following data in JSON format.
 A map of dataset type to column definitions that specifies which data columns to include in the schema. The `_webAnalytics` and `_catalogItem` keys are supported.
 Type: String to array of [RecommenderSchemaField](API_connect-customer-profiles_RecommenderSchemaField.md) objects map
 Map Entries: Maximum number of 2 items.
-Array Members: Minimum number of 1 item. Maximum number of 9 items.
+Array Members: Minimum number of 1 item. Maximum number of 100 items.
 Required: Yes
 
  ** [Tags](#API_connect-customer-profiles_CreateRecommenderSchema_RequestSyntax) **   <a name="connect-connect-customer-profiles_CreateRecommenderSchema-request-Tags"></a>
@@ -109,7 +109,7 @@ Type: Timestamp
 A map of dataset type to column definitions included in the schema.
 Type: String to array of [RecommenderSchemaField](API_connect-customer-profiles_RecommenderSchemaField.md) objects map
 Map Entries: Maximum number of 2 items.
-Array Members: Minimum number of 1 item. Maximum number of 9 items.
+Array Members: Minimum number of 1 item. Maximum number of 100 items.
 
  ** [RecommenderSchemaArn](#API_connect-customer-profiles_CreateRecommenderSchema_ResponseSyntax) **   <a name="connect-connect-customer-profiles_CreateRecommenderSchema-response-RecommenderSchemaArn"></a>
 The Amazon Resource Name (ARN) of the recommender schema.

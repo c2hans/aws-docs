@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/https-singlei
 
 For Java SE container types, you enable HTTPS with an .ebextensions [configuration file](ebextensions.md), and an nginx configuration file that configures the nginx server to use HTTPS.
 
-All AL2023/AL2 platforms support a uniform proxy configuration feature. For more information about configuring the proxy server on your platform versions running AL2023/AL2, see [Reverse proxy configuration](platforms-linux-extend.proxy.md).
+All AL2023 platforms support a uniform proxy configuration feature. For more information about configuring the proxy server on your platform versions running AL2023, see [Reverse proxy configuration](platforms-linux-extend.proxy.md).
 
 Add the following snippet to your configuration file, replacing the certificate and private key placeholders as instructed, and save it in the `.ebextensions` directory. The configuration file performs the following tasks:
 + The `files` key creates the following files on the instance:
@@ -31,7 +31,7 @@ Creates the private key file on the instance. Replace {{private key contents}} w
 
 **Example .ebextensions/https-instance.config**
 
-```
+```yaml
 files:
   /etc/pki/tls/certs/server.crt:
     content: |
@@ -53,7 +53,7 @@ Place the following in a file with the `.conf` extension in the `.ebextensions/n
 
 **Example .ebextensions/nginx/conf.d/https.conf**
 
-```
+```nginx
 # HTTPS server
 
 server {

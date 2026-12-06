@@ -2,6 +2,6 @@
 source_url: https://docs.aws.amazon.com/medialive/latest/ug/input-mediaconnect-router.html
 ---
 
-# Channel input—MediaConnect Router input
+# MediaConnect Router channel input
 
 To verify that the input is set up and ready to use, look at the **state ** section. It should say detached if it's available to be used on a channel.

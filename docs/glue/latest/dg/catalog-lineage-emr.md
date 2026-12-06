@@ -248,6 +248,7 @@ Input facet on each input dataset, scoped to that dataset alone. Derived after S
 
 ## Considerations and limitations
 <a name="catalog-lineage-emr-considerations-and-limitations"></a>
++ **Region availability** – Lineage capture from Amazon EMR is available only in the following AWS Regions: US East (N. Virginia), US West (N. California), and US West (Oregon).
 + **Amazon EMR on EKS operators.** Jobs that you submit with a Kubernetes operator, such as the Spark operator, don't publish lineage automatically. These jobs bypass the Amazon EMR control plane that adds the lineage configuration, so you must set the Spark properties explicitly.
 + **Fine-grained access control.** Jobs that use fine-grained access control can send lineage only with the `amazon_glue_api` transport. Other OpenLineage transports aren't supported. In FGAC mode, the system driver sends the lineage events.
 + **OpenLineage facets in FGAC mode.** Not all facets can be generated in system space because of security restrictions; namely, `spark_unknown`, `debug`, `spark.logicalPlan`, `spark.exception`, and `errorMessage`.

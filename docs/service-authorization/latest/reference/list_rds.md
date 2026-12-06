@@ -885,6 +885,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   AddDBClusterToDBClusterGroup  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:AddDBClusterToDBClusterGroup](#list_rds-action-AddDBClusterToDBClusterGroup)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   AddRoleToDBCluster  **
   - **SDK client:** rds
   - **IAM action:**  [rds:AddRoleToDBCluster](#list_rds-action-AddRoleToDBCluster)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -981,6 +988,11 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [rds:CreateGlobalCluster](#list_rds-action-CreateGlobalCluster)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** rds.amazonaws.com / **Access level:** Write
 
+- **   CreateBranch  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:AddTagsToResource](#list_rds-action-AddTagsToResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [rds:CreateBranch](#list_rds-action-CreateBranch)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+
 - **   CreateCustomDBEngineVersion  **
   - **SDK client:** rds
   - **IAM action:**  [rds:AddTagsToResource](#list_rds-action-AddTagsToResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
@@ -1005,6 +1017,17 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **SDK client:** rds
   - **IAM action:**  [rds:AddTagsToResource](#list_rds-action-AddTagsToResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [rds:CreateDBClusterEndpoint](#list_rds-action-CreateDBClusterEndpoint)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+
+- **   CreateDBClusterGroup  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:AddTagsToResource](#list_rds-action-AddTagsToResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [rds:CreateDBClusterGroup](#list_rds-action-CreateDBClusterGroup)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [rds:CreateDBClusterGroupAutomatedBackup](#list_rds-action-CreateDBClusterGroupAutomatedBackup)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+
+- **   CreateDBClusterGroupSnapshot  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:AddTagsToResource](#list_rds-action-AddTagsToResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [rds:CreateDBClusterGroupSnapshot](#list_rds-action-CreateDBClusterGroupSnapshot)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   CreateDBClusterParameterGroup  **
   - **SDK client:** rds
@@ -1066,6 +1089,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [rds:AddTagsToResource](#list_rds-action-AddTagsToResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [rds:CreateDBSubnetGroup](#list_rds-action-CreateDBSubnetGroup)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
+- **   CreateDataGroup  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:AddTagsToDataGroup](#list_rds-action-AddTagsToDataGroup)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [rds:AddTagsToResource](#list_rds-action-AddTagsToResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [rds:CreateDataGroup](#list_rds-action-CreateDataGroup)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+
 - **   CreateEventSubscription  **
   - **SDK client:** rds
   - **IAM action:**  [rds:AddTagsToResource](#list_rds-action-AddTagsToResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
@@ -1102,6 +1131,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [rds:PromoteReadReplicaDBCluster](#list_rds-action-PromoteReadReplicaDBCluster)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [rds:RemoveFromGlobalCluster](#list_rds-action-RemoveFromGlobalCluster)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
+- **   DeleteBranch  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:DeleteBranch](#list_rds-action-DeleteBranch)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   DeleteCustomDBEngineVersion  **
   - **SDK client:** rds
   - **IAM action:**  [rds:DeleteCustomDBEngineVersion](#list_rds-action-DeleteCustomDBEngineVersion)
@@ -1126,6 +1162,25 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   DeleteDBClusterEndpoint  **
   - **SDK client:** rds
   - **IAM action:**  [rds:DeleteDBClusterEndpoint](#list_rds-action-DeleteDBClusterEndpoint)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   DeleteDBClusterGroup  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:DeleteDBClusterGroup](#list_rds-action-DeleteDBClusterGroup)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [rds:DeleteDBClusterGroupAutomatedBackup](#list_rds-action-DeleteDBClusterGroupAutomatedBackup)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+
+- **   DeleteDBClusterGroupAutomatedBackup  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:DeleteDBClusterGroupAutomatedBackup](#list_rds-action-DeleteDBClusterGroupAutomatedBackup)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   DeleteDBClusterGroupSnapshot  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:DeleteDBClusterGroupSnapshot](#list_rds-action-DeleteDBClusterGroupSnapshot)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** Write
@@ -1207,6 +1262,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   DeleteDataGroup  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:DeleteDataGroup](#list_rds-action-DeleteDataGroup)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   DeleteEventSubscription  **
   - **SDK client:** rds
   - **IAM action:**  [rds:DeleteEventSubscription](#list_rds-action-DeleteEventSubscription)
@@ -1262,6 +1324,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** List
 
+- **   DescribeBranches  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:DescribeBranches](#list_rds-action-DescribeBranches)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
 - **   DescribeCertificates  **
   - **SDK client:** rds
   - **IAM action:**  [rds:DescribeCertificates](#list_rds-action-DescribeCertificates)
@@ -1297,6 +1366,34 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** List
 
+- **   DescribeDBClusterGroupAutomatedBackupMembers  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:DescribeDBClusterGroupAutomatedBackupMembers](#list_rds-action-DescribeDBClusterGroupAutomatedBackupMembers)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
+- **   DescribeDBClusterGroupAutomatedBackups  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:DescribeDBClusterGroupAutomatedBackups](#list_rds-action-DescribeDBClusterGroupAutomatedBackups)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
+- **   DescribeDBClusterGroupSnapshots  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:DescribeDBClusterGroupSnapshots](#list_rds-action-DescribeDBClusterGroupSnapshots)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
+- **   DescribeDBClusterGroups  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:DescribeDBClusterGroups](#list_rds-action-DescribeDBClusterGroups)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
 - **   DescribeDBClusterParameterGroups  **
   - **SDK client:** rds
   - **IAM action:**  [rds:DescribeDBClusterParameterGroups](#list_rds-action-DescribeDBClusterParameterGroups)
@@ -1314,6 +1411,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   DescribeDBClusterSnapshotAttributes  **
   - **SDK client:** rds
   - **IAM action:**  [rds:DescribeDBClusterSnapshotAttributes](#list_rds-action-DescribeDBClusterSnapshotAttributes)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
+- **   DescribeDBClusterSnapshotDataGroups  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:DescribeDBClusterSnapshotDataGroups](#list_rds-action-DescribeDBClusterSnapshotDataGroups)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** List
@@ -1454,6 +1558,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   DescribeDBSubnetGroups  **
   - **SDK client:** rds
   - **IAM action:**  [rds:DescribeDBSubnetGroups](#list_rds-action-DescribeDBSubnetGroups)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
+- **   DescribeDataGroupRestoreWindows  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:DescribeDataGroupRestoreWindows](#list_rds-action-DescribeDataGroupRestoreWindows)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
+- **   DescribeDataGroups  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:DescribeDataGroups](#list_rds-action-DescribeDataGroups)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** List
@@ -1669,6 +1787,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   ModifyDBClusterGroup  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:ModifyDBClusterGroup](#list_rds-action-ModifyDBClusterGroup)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   ModifyDBClusterParameterGroup  **
   - **SDK client:** rds
   - **IAM action:**  [rds:ModifyDBClusterParameterGroup](#list_rds-action-ModifyDBClusterParameterGroup)
@@ -1751,6 +1876,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   ModifyDataGroup  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:ModifyDataGroup](#list_rds-action-ModifyDataGroup)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   ModifyEventSubscription  **
   - **SDK client:** rds
   - **IAM action:**  [rds:ModifyEventSubscription](#list_rds-action-ModifyEventSubscription)
@@ -1780,6 +1912,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   ModifyTenantDatabase  **
   - **SDK client:** rds
   - **IAM action:**  [rds:ModifyTenantDatabase](#list_rds-action-ModifyTenantDatabase)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   MoveDataGroup  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:MoveDataGroup](#list_rds-action-MoveDataGroup)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** Write
@@ -1823,6 +1962,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   RegisterDBProxyTargets  **
   - **SDK client:** rds
   - **IAM action:**  [rds:RegisterDBProxyTargets](#list_rds-action-RegisterDBProxyTargets)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   RemoveDBClusterFromDBClusterGroup  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:RemoveDBClusterFromDBClusterGroup](#list_rds-action-RemoveDBClusterFromDBClusterGroup)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** Write
@@ -1890,6 +2036,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [rds:RestoreDBClusterFromSnapshot](#list_rds-action-RestoreDBClusterFromSnapshot)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** rds.amazonaws.com / **Access level:** Write
 
+- **   RestoreDBClusterGroupToPointInTime  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:AddTagsToResource](#list_rds-action-AddTagsToResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [rds:CreateDBClusterGroupAutomatedBackup](#list_rds-action-CreateDBClusterGroupAutomatedBackup)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [rds:RestoreDBClusterGroupToPointInTime](#list_rds-action-RestoreDBClusterGroupToPointInTime)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [rds:RestoreDBClusterToPointInTime](#list_rds-action-RestoreDBClusterToPointInTime)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+
 - **   RestoreDBClusterToPointInTime  **
   - **SDK client:** rds
   - **IAM action:**  [rds:AddRoleToDBCluster](#list_rds-action-AddRoleToDBCluster)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -1920,6 +2073,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [rds:CreateTenantDatabase](#list_rds-action-CreateTenantDatabase)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [rds:RestoreDBInstanceToPointInTime](#list_rds-action-RestoreDBInstanceToPointInTime)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** rds-preview.amazonaws.com, rds.amazonaws.com / **Access level:** Write
+
+- **   ResyncIntegration  **
+  - **SDK client:** rds
+  - **IAM action:**  [rds:ResyncIntegration](#list_rds-action-ResyncIntegration)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
 
 - **   RevokeDBSecurityGroupIngress  **
   - **SDK client:** rds
@@ -2014,6 +2174,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 You can specify the following actions in the `Action` element of an IAM policy statement. For each action, the table lists the resource types and condition keys supported by that action. Use policies to grant permissions to perform an operation in AWS. When you use an action in a policy, you usually allow or deny access to the API operation or CLI command with the same name. However, in some cases, a single action controls access to more than one operation. Alternatively, some operations require several different actions.
 
+- **   [AddDBClusterToDBClusterGroup](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_AddDBClusterToDBClusterGroup.html)  **
+  - **Description:** Grants permission to add an Aurora DB cluster to a DB cluster group
+  - **Resource types (\*required):** [cluster\*](#list_rds-resource-cluster) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)
+  - **Resource types (\*required):** [cluster-group\*](#list_rds-resource-cluster-group) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [AddRoleToDBCluster](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_AddRoleToDBCluster.html)  **
   - **Description:** Grants permission to associate an Identity and Access Management (IAM) role from an Aurora DB cluster
   - **Resource types (\*required):** [cluster\*](#list_rds-resource-cluster)
@@ -2035,12 +2201,17 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [AddTagsToResource](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_AddTagsToResource.html)  **
   - **Description:** Grants permission to add metadata tags to an Amazon RDS resource
   - **Resource types (\*required):** [auto-backup](#list_rds-resource-auto-backup) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:TagsFromRequest](#list_rds-rds_TagsFromRequest)
+  - **Resource types (\*required):** [branch](#list_rds-resource-branch) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:TagsFromRequest](#list_rds-rds_TagsFromRequest)
   - **Resource types (\*required):** [cev](#list_rds-resource-cev) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:TagsFromRequest](#list_rds-rds_TagsFromRequest)
   - **Resource types (\*required):** [cluster](#list_rds-resource-cluster) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:TagsFromRequest](#list_rds-rds_TagsFromRequest)
   - **Resource types (\*required):** [cluster-auto-backup](#list_rds-resource-cluster-auto-backup) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:TagsFromRequest](#list_rds-rds_TagsFromRequest)
   - **Resource types (\*required):** [cluster-endpoint](#list_rds-resource-cluster-endpoint) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:TagsFromRequest](#list_rds-rds_TagsFromRequest)
+  - **Resource types (\*required):** [cluster-group](#list_rds-resource-cluster-group) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:TagsFromRequest](#list_rds-rds_TagsFromRequest)
+  - **Resource types (\*required):** [cluster-group-auto-backup](#list_rds-resource-cluster-group-auto-backup) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:TagsFromRequest](#list_rds-rds_TagsFromRequest)
+  - **Resource types (\*required):** [cluster-group-snapshot](#list_rds-resource-cluster-group-snapshot) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:TagsFromRequest](#list_rds-rds_TagsFromRequest)
   - **Resource types (\*required):** [cluster-pg](#list_rds-resource-cluster-pg) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:cluster-pg-tag/${TagKey}](#list_rds-rds_cluster-pg-tag___TagKey_)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:TagsFromRequest](#list_rds-rds_TagsFromRequest)
   - **Resource types (\*required):** [cluster-snapshot](#list_rds-resource-cluster-snapshot) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:cluster-snapshot-tag/${TagKey}](#list_rds-rds_cluster-snapshot-tag___TagKey_)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:TagsFromRequest](#list_rds-rds_TagsFromRequest)
+  - **Resource types (\*required):** [data-group](#list_rds-resource-data-group) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:TagsFromRequest](#list_rds-rds_TagsFromRequest)
   - **Resource types (\*required):** [db](#list_rds-resource-db) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:DatabaseEngine](#list_rds-rds_DatabaseEngine)<br />[rds:DatabaseName](#list_rds-rds_DatabaseName)<br />[rds:db-tag/${TagKey}](#list_rds-rds_db-tag___TagKey_)<br />[rds:MultiAz](#list_rds-rds_MultiAz)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:StorageEncrypted](#list_rds-rds_StorageEncrypted)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:TagsFromRequest](#list_rds-rds_TagsFromRequest)<br />[rds:Vpc](#list_rds-rds_Vpc)
   - **Resource types (\*required):** [db-capacity-reservation](#list_rds-resource-db-capacity-reservation) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:TagsFromRequest](#list_rds-rds_TagsFromRequest)
   - **Resource types (\*required):** [deployment](#list_rds-resource-deployment) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:TagsFromRequest](#list_rds-rds_TagsFromRequest)
@@ -2130,6 +2301,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [pg](#list_rds-resource-pg) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:cluster-pg-tag/${TagKey}](#list_rds-rds_cluster-pg-tag___TagKey_)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:DatabaseEngine](#list_rds-rds_DatabaseEngine)<br />[rds:DatabaseName](#list_rds-rds_DatabaseName)<br />[rds:db-tag/${TagKey}](#list_rds-rds_db-tag___TagKey_)<br />[rds:MultiAz](#list_rds-rds_MultiAz)<br />[rds:pg-tag/${TagKey}](#list_rds-rds_pg-tag___TagKey_)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:StorageEncrypted](#list_rds-rds_StorageEncrypted)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:Vpc](#list_rds-rds_Vpc)
   - **Access level:** Write
 
+- **   [CreateBranch](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateBranch.html)  **
+  - **Description:** Grants permission to create an Aurora branch from a DB cluster or from another branch
+  - **Resource types (\*required):** [branch\*](#list_rds-resource-branch) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
+  - **Resource types (\*required):** [cluster\*](#list_rds-resource-cluster) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
+  - **Access level:** Write
+
 - **   [CreateCustomDBEngineVersion](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateCustomDBEngineVersion.html)  **
   - **Description:** Grants permission to create a custom engine version
   - **Resource types (\*required):** [cev\*](#list_rds-resource-cev)
@@ -2156,6 +2333,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to create a new custom endpoint and associates it with an Amazon Aurora DB cluster or Amazon DocumentDB cluster
   - **Resource types (\*required):** [cluster\*](#list_rds-resource-cluster) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)<br />[rds:EndpointType](#list_rds-rds_EndpointType)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
   - **Resource types (\*required):** [cluster-endpoint\*](#list_rds-resource-cluster-endpoint) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:EndpointType](#list_rds-rds_EndpointType)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
+  - **Access level:** Write
+
+- **   [CreateDBClusterGroup](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBClusterGroup.html)  **
+  - **Description:** Grants permission to create a DB cluster group
+  - **Resource types (\*required):** [cluster-group\*](#list_rds-resource-cluster-group)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:BackupRetentionPeriod](#list_rds-rds_BackupRetentionPeriod)<br />[rds:DeletionProtection](#list_rds-rds_DeletionProtection)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
+  - **Access level:** Write
+
+- **   [CreateDBClusterGroupSnapshot](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBClusterGroupSnapshot.html)  **
+  - **Description:** Grants permission to create a snapshot of a DB cluster group
+  - **Resource types (\*required):** [cluster-group\*](#list_rds-resource-cluster-group) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
+  - **Resource types (\*required):** [cluster-group-snapshot\*](#list_rds-resource-cluster-group-snapshot) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
   - **Access level:** Write
 
 - **   [CreateDBClusterParameterGroup](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDBClusterParameterGroup.html)  **
@@ -2233,6 +2422,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:subgrp-tag/${TagKey}](#list_rds-rds_subgrp-tag___TagKey_)
   - **Access level:** Write
 
+- **   [CreateDataGroup](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateDataGroup.html)  **
+  - **Description:** Grants permission to create a data group in a DB cluster
+  - **Resource types (\*required):** [cluster\*](#list_rds-resource-cluster)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
+  - **Access level:** Write
+
 - **   [CreateEventSubscription](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_CreateEventSubscription.html)  **
   - **Description:** Grants permission to create an RDS event notification subscription
   - **Resource types (\*required):** [es\*](#list_rds-resource-es)
@@ -2270,6 +2465,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [DeleteBranch](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteBranch.html)  **
+  - **Description:** Grants permission to delete an Aurora branch
+  - **Resource types (\*required):** [branch\*](#list_rds-resource-branch) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [cluster\*](#list_rds-resource-cluster) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)
+  - **Access level:** Write
+
 - **   [DeleteCustomDBEngineVersion](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteCustomDBEngineVersion.html)  **
   - **Description:** Grants permission to delete an existing custom engine version
   - **Resource types (\*required):** [cev\*](#list_rds-resource-cev)
@@ -2291,6 +2492,24 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [DeleteDBClusterEndpoint](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteDBClusterEndpoint.html)  **
   - **Description:** Grants permission to delete a custom endpoint and removes it from an Amazon Aurora DB cluster or Amazon DocumentDB cluster
   - **Resource types (\*required):** [cluster-endpoint\*](#list_rds-resource-cluster-endpoint)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteDBClusterGroup](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteDBClusterGroup.html)  **
+  - **Description:** Grants permission to delete a DB cluster group
+  - **Resource types (\*required):** [cluster-group\*](#list_rds-resource-cluster-group)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteDBClusterGroupAutomatedBackup](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteDBClusterGroupAutomatedBackup.html)  **
+  - **Description:** Grants permission to delete the automated backup of a DB cluster group
+  - **Resource types (\*required):** [cluster-group-auto-backup\*](#list_rds-resource-cluster-group-auto-backup)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteDBClusterGroupSnapshot](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteDBClusterGroupSnapshot.html)  **
+  - **Description:** Grants permission to delete a DB cluster group snapshot
+  - **Resource types (\*required):** [cluster-group-snapshot\*](#list_rds-resource-cluster-group-snapshot)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -2360,6 +2579,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:subgrp-tag/${TagKey}](#list_rds-rds_subgrp-tag___TagKey_)
   - **Access level:** Write
 
+- **   [DeleteDataGroup](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteDataGroup.html)  **
+  - **Description:** Grants permission to delete a data group
+  - **Resource types (\*required):** [cluster\*](#list_rds-resource-cluster)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)
+  - **Access level:** Write
+
 - **   [DeleteEventSubscription](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DeleteEventSubscription.html)  **
   - **Description:** Grants permission to delete an RDS event notification subscription
   - **Resource types (\*required):** [es\*](#list_rds-resource-es)
@@ -2410,6 +2635,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
+- **   [DescribeBranches](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeBranches.html)  **
+  - **Description:** Grants permission to return information about Aurora branches
+  - **Resource types (\*required):** [branch](#list_rds-resource-branch) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [cluster](#list_rds-resource-cluster) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)
+  - **Access level:** List
+
 - **   [DescribeCertificates](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeCertificates.html)  **
   - **Description:** Grants permission to list the set of CA certificates provided by Amazon RDS for this AWS account
   - **Resource types (\*required):**
@@ -2440,6 +2671,30 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [cluster-endpoint](#list_rds-resource-cluster-endpoint) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
+- **   [DescribeDBClusterGroupAutomatedBackupMembers](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBClusterGroupAutomatedBackupMembers.html)  **
+  - **Description:** Grants permission to return information about the member DB cluster automated backups of DB cluster group automated backups
+  - **Resource types (\*required):** [cluster-group-auto-backup](#list_rds-resource-cluster-group-auto-backup)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
+- **   [DescribeDBClusterGroupAutomatedBackups](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBClusterGroupAutomatedBackups.html)  **
+  - **Description:** Grants permission to return information about automated backups for current and deleted DB cluster groups
+  - **Resource types (\*required):** [cluster-group-auto-backup](#list_rds-resource-cluster-group-auto-backup)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
+- **   [DescribeDBClusterGroupSnapshots](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBClusterGroupSnapshots.html)  **
+  - **Description:** Grants permission to return information about DB cluster group snapshots
+  - **Resource types (\*required):** [cluster-group](#list_rds-resource-cluster-group) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [cluster-group-snapshot](#list_rds-resource-cluster-group-snapshot) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
+- **   [DescribeDBClusterGroups](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBClusterGroups.html)  **
+  - **Description:** Grants permission to return information about DB cluster groups
+  - **Resource types (\*required):** [cluster-group](#list_rds-resource-cluster-group)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
 - **   [DescribeDBClusterParameterGroups](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBClusterParameterGroups.html)  **
   - **Description:** Grants permission to return a list of DBClusterParameterGroup descriptions
   - **Resource types (\*required):** [cluster-pg](#list_rds-resource-cluster-pg)
@@ -2454,6 +2709,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [DescribeDBClusterSnapshotAttributes](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBClusterSnapshotAttributes.html)  **
   - **Description:** Grants permission to return a list of DB cluster snapshot attribute names and values for a manual DB cluster snapshot
+  - **Resource types (\*required):** [cluster-snapshot\*](#list_rds-resource-cluster-snapshot)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-snapshot-tag/${TagKey}](#list_rds-rds_cluster-snapshot-tag___TagKey_)
+  - **Access level:** List
+
+- **   [DescribeDBClusterSnapshotDataGroups](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDBClusterSnapshotDataGroups.html)  **
+  - **Description:** Grants permission to list the data groups contained in a DB cluster snapshot
   - **Resource types (\*required):** [cluster-snapshot\*](#list_rds-resource-cluster-snapshot)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-snapshot-tag/${TagKey}](#list_rds-rds_cluster-snapshot-tag___TagKey_)
   - **Access level:** List
@@ -2577,6 +2838,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to return a list of DBSubnetGroup descriptions
   - **Resource types (\*required):** [subgrp](#list_rds-resource-subgrp)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:subgrp-tag/${TagKey}](#list_rds-rds_subgrp-tag___TagKey_)
+  - **Access level:** List
+
+- **   [DescribeDataGroupRestoreWindows](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDataGroupRestoreWindows.html)  **
+  - **Description:** Grants permission to list restore windows for a data group
+  - **Resource types (\*required):** [cluster](#list_rds-resource-cluster) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)
+  - **Resource types (\*required):** [cluster-auto-backup](#list_rds-resource-cluster-auto-backup) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
+- **   [DescribeDataGroups](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeDataGroups.html)  **
+  - **Description:** Grants permission to list data groups
+  - **Resource types (\*required):** [cluster\*](#list_rds-resource-cluster)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)
   - **Access level:** List
 
 - **   [DescribeEngineDefaultClusterParameters](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_DescribeEngineDefaultClusterParameters.html)  **
@@ -2721,12 +2994,17 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [ListTagsForResource](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ListTagsForResource.html)  **
   - **Description:** Grants permission to list all tags on an Amazon RDS resource
   - **Resource types (\*required):** [auto-backup](#list_rds-resource-auto-backup) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [branch](#list_rds-resource-branch) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [cev](#list_rds-resource-cev) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [cluster](#list_rds-resource-cluster) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)
   - **Resource types (\*required):** [cluster-auto-backup](#list_rds-resource-cluster-auto-backup) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [cluster-endpoint](#list_rds-resource-cluster-endpoint) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [cluster-group](#list_rds-resource-cluster-group) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [cluster-group-auto-backup](#list_rds-resource-cluster-group-auto-backup) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [cluster-group-snapshot](#list_rds-resource-cluster-group-snapshot) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [cluster-pg](#list_rds-resource-cluster-pg) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-pg-tag/${TagKey}](#list_rds-rds_cluster-pg-tag___TagKey_)
   - **Resource types (\*required):** [cluster-snapshot](#list_rds-resource-cluster-snapshot) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-snapshot-tag/${TagKey}](#list_rds-rds_cluster-snapshot-tag___TagKey_)
+  - **Resource types (\*required):** [data-group](#list_rds-resource-data-group) / **Condition keys:**
   - **Resource types (\*required):** [db](#list_rds-resource-db) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:DatabaseEngine](#list_rds-rds_DatabaseEngine)<br />[rds:DatabaseName](#list_rds-rds_DatabaseName)<br />[rds:db-tag/${TagKey}](#list_rds-rds_db-tag___TagKey_)<br />[rds:MultiAz](#list_rds-rds_MultiAz)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:StorageEncrypted](#list_rds-rds_StorageEncrypted)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:Vpc](#list_rds-rds_Vpc)
   - **Resource types (\*required):** [db-capacity-reservation](#list_rds-resource-db-capacity-reservation) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [es](#list_rds-resource-es) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:es-tag/${TagKey}](#list_rds-rds_es-tag___TagKey_)
@@ -2789,6 +3067,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to modify the properties of an endpoint in an Amazon Aurora DB cluster or Amazon DocumentDB cluster
   - **Resource types (\*required):** [cluster-endpoint\*](#list_rds-resource-cluster-endpoint)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [ModifyDBClusterGroup](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyDBClusterGroup.html)  **
+  - **Description:** Grants permission to modify the settings of a DB cluster group
+  - **Resource types (\*required):** [cluster-group\*](#list_rds-resource-cluster-group)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:BackupRetentionPeriod](#list_rds-rds_BackupRetentionPeriod)<br />[rds:DeletionProtection](#list_rds-rds_DeletionProtection)<br />[rds:EngineVersion](#list_rds-rds_EngineVersion)
   - **Access level:** Write
 
 - **   [ModifyDBClusterParameterGroup](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyDBClusterParameterGroup.html)  **
@@ -2867,6 +3151,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:subgrp-tag/${TagKey}](#list_rds-rds_subgrp-tag___TagKey_)
   - **Access level:** Write
 
+- **   [ModifyDataGroup](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyDataGroup.html)  **
+  - **Description:** Grants permission to modify a data group
+  - **Resource types (\*required):** [cluster\*](#list_rds-resource-cluster)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)
+  - **Access level:** Write
+
 - **   [ModifyEventSubscription](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ModifyEventSubscription.html)  **
   - **Description:** Grants permission to modify an existing RDS event notification subscription
   - **Resource types (\*required):** [es\*](#list_rds-resource-es)
@@ -2895,6 +3185,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to modify a tenant database
   - **Resource types (\*required):** [db\*](#list_rds-resource-db) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:DatabaseEngine](#list_rds-rds_DatabaseEngine)<br />[rds:DatabaseName](#list_rds-rds_DatabaseName)<br />[rds:db-tag/${TagKey}](#list_rds-rds_db-tag___TagKey_)<br />[rds:ManageMasterUserPassword](#list_rds-rds_ManageMasterUserPassword)<br />[rds:MultiAz](#list_rds-rds_MultiAz)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:StorageEncrypted](#list_rds-rds_StorageEncrypted)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:TenantDatabaseName](#list_rds-rds_TenantDatabaseName)<br />[rds:Vpc](#list_rds-rds_Vpc)
   - **Resource types (\*required):** [tenant-database\*](#list_rds-resource-tenant-database) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:ManageMasterUserPassword](#list_rds-rds_ManageMasterUserPassword)<br />[rds:TenantDatabaseName](#list_rds-rds_TenantDatabaseName)
+  - **Access level:** Write
+
+- **   [MoveDataGroup](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_MoveDataGroup.html)  **
+  - **Description:** Grants permission to move a data group to another DB cluster
+  - **Resource types (\*required):** [cluster\*](#list_rds-resource-cluster)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)
   - **Access level:** Write
 
 - **   [PromoteReadReplica](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_PromoteReadReplica.html)  **
@@ -2939,6 +3235,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [target-group\*](#list_rds-resource-target-group) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [RemoveDBClusterFromDBClusterGroup](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RemoveDBClusterFromDBClusterGroup.html)  **
+  - **Description:** Grants permission to remove an Aurora DB cluster from a DB cluster group
+  - **Resource types (\*required):** [cluster\*](#list_rds-resource-cluster) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)
+  - **Resource types (\*required):** [cluster-group\*](#list_rds-resource-cluster-group) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [RemoveFromGlobalCluster](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RemoveFromGlobalCluster.html)  **
   - **Description:** Grants permission to detach an Aurora secondary cluster from an Aurora global database cluster or DocumentDB global cluster
   - **Resource types (\*required):** [cluster\*](#list_rds-resource-cluster) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)
@@ -2966,12 +3268,17 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [RemoveTagsFromResource](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RemoveTagsFromResource.html)  **
   - **Description:** Grants permission to remove metadata tags from an Amazon RDS resource
   - **Resource types (\*required):** [auto-backup](#list_rds-resource-auto-backup) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
+  - **Resource types (\*required):** [branch](#list_rds-resource-branch) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
   - **Resource types (\*required):** [cev](#list_rds-resource-cev) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
   - **Resource types (\*required):** [cluster](#list_rds-resource-cluster) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
   - **Resource types (\*required):** [cluster-auto-backup](#list_rds-resource-cluster-auto-backup) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
   - **Resource types (\*required):** [cluster-endpoint](#list_rds-resource-cluster-endpoint) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
+  - **Resource types (\*required):** [cluster-group](#list_rds-resource-cluster-group) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
+  - **Resource types (\*required):** [cluster-group-auto-backup](#list_rds-resource-cluster-group-auto-backup) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
+  - **Resource types (\*required):** [cluster-group-snapshot](#list_rds-resource-cluster-group-snapshot) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
   - **Resource types (\*required):** [cluster-pg](#list_rds-resource-cluster-pg) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:cluster-pg-tag/${TagKey}](#list_rds-rds_cluster-pg-tag___TagKey_)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
   - **Resource types (\*required):** [cluster-snapshot](#list_rds-resource-cluster-snapshot) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:cluster-snapshot-tag/${TagKey}](#list_rds-rds_cluster-snapshot-tag___TagKey_)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
+  - **Resource types (\*required):** [data-group](#list_rds-resource-data-group) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
   - **Resource types (\*required):** [db](#list_rds-resource-db) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:DatabaseEngine](#list_rds-rds_DatabaseEngine)<br />[rds:DatabaseName](#list_rds-rds_DatabaseName)<br />[rds:db-tag/${TagKey}](#list_rds-rds_db-tag___TagKey_)<br />[rds:MultiAz](#list_rds-rds_MultiAz)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:StorageEncrypted](#list_rds-rds_StorageEncrypted)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:Vpc](#list_rds-rds_Vpc)
   - **Resource types (\*required):** [db-capacity-reservation](#list_rds-resource-db-capacity-reservation) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
   - **Resource types (\*required):** [deployment](#list_rds-resource-deployment) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
@@ -3015,6 +3322,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [RestoreDBClusterFromSnapshot](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RestoreDBClusterFromSnapshot.html)  **
   - **Description:** Grants permission to create a new DB cluster from a DB cluster snapshot
   - **Resource types (\*required):** [cluster\*](#list_rds-resource-cluster) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:VpcNetworkingEnabled](#list_rds-rds_VpcNetworkingEnabled)
+  - **Resource types (\*required):** [cluster-group-snapshot](#list_rds-resource-cluster-group-snapshot) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:VpcNetworkingEnabled](#list_rds-rds_VpcNetworkingEnabled)
   - **Resource types (\*required):** [cluster-pg\*](#list_rds-resource-cluster-pg) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:cluster-pg-tag/${TagKey}](#list_rds-rds_cluster-pg-tag___TagKey_)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:VpcNetworkingEnabled](#list_rds-rds_VpcNetworkingEnabled)
   - **Resource types (\*required):** [cluster-snapshot](#list_rds-resource-cluster-snapshot) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:cluster-snapshot-tag/${TagKey}](#list_rds-rds_cluster-snapshot-tag___TagKey_)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:VpcNetworkingEnabled](#list_rds-rds_VpcNetworkingEnabled)
   - **Resource types (\*required):** [og\*](#list_rds-resource-og) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:og-tag/${TagKey}](#list_rds-rds_og-tag___TagKey_)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:VpcNetworkingEnabled](#list_rds-rds_VpcNetworkingEnabled)
@@ -3022,10 +3330,23 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [subgrp\*](#list_rds-resource-subgrp) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:subgrp-tag/${TagKey}](#list_rds-rds_subgrp-tag___TagKey_)<br />[rds:VpcNetworkingEnabled](#list_rds-rds_VpcNetworkingEnabled)
   - **Access level:** Write
 
+- **   [RestoreDBClusterGroupFromSnapshot](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RestoreDBClusterGroupFromSnapshot.html)  **
+  - **Description:** Grants permission to create a DB cluster group from a DB cluster group snapshot
+  - **Resource types (\*required):** [cluster-group\*](#list_rds-resource-cluster-group) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:DeletionProtection](#list_rds-rds_DeletionProtection)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
+  - **Resource types (\*required):** [cluster-group-snapshot\*](#list_rds-resource-cluster-group-snapshot) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:DeletionProtection](#list_rds-rds_DeletionProtection)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
+  - **Access level:** Write
+
+- **   [RestoreDBClusterGroupToPointInTime](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RestoreDBClusterGroupToPointInTime.html)  **
+  - **Description:** Grants permission to restore a DB cluster group to a point in time
+  - **Resource types (\*required):** [cluster-group\*](#list_rds-resource-cluster-group) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:DeletionProtection](#list_rds-rds_DeletionProtection)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
+  - **Resource types (\*required):** [cluster-group-auto-backup\*](#list_rds-resource-cluster-group-auto-backup) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:DeletionProtection](#list_rds-rds_DeletionProtection)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
+  - **Access level:** Write
+
 - **   [RestoreDBClusterToPointInTime](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RestoreDBClusterToPointInTime.html)  **
   - **Description:** Grants permission to restore a DB cluster to an arbitrary point in time
   - **Resource types (\*required):** [cluster\*](#list_rds-resource-cluster) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:VpcNetworkingEnabled](#list_rds-rds_VpcNetworkingEnabled)
   - **Resource types (\*required):** [cluster-auto-backup](#list_rds-resource-cluster-auto-backup) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:VpcNetworkingEnabled](#list_rds-rds_VpcNetworkingEnabled)
+  - **Resource types (\*required):** [cluster-group-auto-backup](#list_rds-resource-cluster-group-auto-backup) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:VpcNetworkingEnabled](#list_rds-rds_VpcNetworkingEnabled)
   - **Resource types (\*required):** [cluster-pg\*](#list_rds-resource-cluster-pg) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:cluster-pg-tag/${TagKey}](#list_rds-rds_cluster-pg-tag___TagKey_)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:VpcNetworkingEnabled](#list_rds-rds_VpcNetworkingEnabled)
   - **Resource types (\*required):** [og\*](#list_rds-resource-og) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:og-tag/${TagKey}](#list_rds-rds_og-tag___TagKey_)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:VpcNetworkingEnabled](#list_rds-rds_VpcNetworkingEnabled)
   - **Resource types (\*required):** [subgrp\*](#list_rds-resource-subgrp) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:subgrp-tag/${TagKey}](#list_rds-rds_subgrp-tag___TagKey_)<br />[rds:VpcNetworkingEnabled](#list_rds-rds_VpcNetworkingEnabled)
@@ -3060,6 +3381,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [og\*](#list_rds-resource-og) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:BackupTarget](#list_rds-rds_BackupTarget)<br />[rds:ManageMasterUserPassword](#list_rds-rds_ManageMasterUserPassword)<br />[rds:og-tag/${TagKey}](#list_rds-rds_og-tag___TagKey_)<br />[rds:PubliclyAccessible](#list_rds-rds_PubliclyAccessible)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
   - **Resource types (\*required):** [pg\*](#list_rds-resource-pg) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:BackupTarget](#list_rds-rds_BackupTarget)<br />[rds:ManageMasterUserPassword](#list_rds-rds_ManageMasterUserPassword)<br />[rds:pg-tag/${TagKey}](#list_rds-rds_pg-tag___TagKey_)<br />[rds:PubliclyAccessible](#list_rds-rds_PubliclyAccessible)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)
   - **Resource types (\*required):** [subgrp\*](#list_rds-resource-subgrp) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_rds-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_rds-aws_TagKeys)<br />[rds:BackupTarget](#list_rds-rds_BackupTarget)<br />[rds:ManageMasterUserPassword](#list_rds-rds_ManageMasterUserPassword)<br />[rds:PubliclyAccessible](#list_rds-rds_PubliclyAccessible)<br />[rds:req-tag/${TagKey}](#list_rds-rds_req-tag___TagKey_)<br />[rds:subgrp-tag/${TagKey}](#list_rds-rds_subgrp-tag___TagKey_)
+  - **Access level:** Write
+
+- **   [ResyncIntegration](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_ResyncIntegration.html)  **
+  - **Description:** Grants permission to resynchronize the data in an integration
+  - **Resource types (\*required):** [integration\*](#list_rds-resource-integration)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [RevokeDBSecurityGroupIngress](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_RevokeDBSecurityGroupIngress.html)  **
@@ -3146,9 +3473,21 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 The following actions are defined by Amazon RDS but are not directly invocable through any API operation. They can only be used in IAM policy statements to grant or deny permissions.
 
+- **   [AddTagsToDataGroup](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-data-groups.html)  **
+  - **Description:** Grants permission to add tags to a data group
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** Tagging, Write
+
 - **   [CopyCustomDBEngineVersion](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonrds.html)  **
   - **Description:** Grants permission to copy a custom engine version
   - **Resource types (\*required):** [cev\*](#list_rds-resource-cev)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [CreateDBClusterGroupAutomatedBackup](https://docs.aws.amazon.com/service-authorization/latest/reference/list_amazonrds.html)  **
+  - **Description:** Grants permission to create the automated backup of a DB cluster group when the DB cluster group is created or restored
+  - **Resource types (\*required):** [cluster-group-auto-backup\*](#list_rds-resource-cluster-group-auto-backup)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -3207,6 +3546,12 @@ The following actions are defined by Amazon RDS but are not directly invocable t
   - **Condition keys:**
   - **Access level:** Write
 
+- **   [RemoveTagsFromDataGroup](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-data-groups.html)  **
+  - **Description:** Grants permission to remove tags from a data group
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** Tagging, Write
+
 ## Resource types defined by Amazon RDS
 <a name="list_rds-resources-for-iam-policies"></a>
 
@@ -3215,12 +3560,17 @@ The following resource types are defined by this service and can be used in the 
 | Resource types | ARN | Condition keys |
 | --- | --- | --- |
 |  [auto-backup](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_WorkingWithAutomatedBackups.html)  | arn:${Partition}:rds:${Region}:${Account}:auto-backup:${DbInstanceAutomatedBackupId} | [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_) |
+|  [branch](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-branching.html)  | arn:${Partition}:rds:${Region}:${Account}:branch:${DbClusterResourceId}/${BranchResourceId} | [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_) |
 |  [cev](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/custom-cev.html)  | arn:${Partition}:rds:${Region}:${Account}:cev:${Engine}/${EngineVersion}/${CustomDbEngineVersionId} | [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_) |
 |  [cluster](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Aurora.html)  | arn:${Partition}:rds:${Region}:${Account}:cluster:${DbClusterInstanceName} | [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-tag/${TagKey}](#list_rds-rds_cluster-tag___TagKey_) |
 |  [cluster-auto-backup](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html)  | arn:${Partition}:rds:${Region}:${Account}:cluster-auto-backup:${DbClusterAutomatedBackupId} | [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_) |
 |  [cluster-endpoint](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Overview.Endpoints.html)  | arn:${Partition}:rds:${Region}:${Account}:cluster-endpoint:${DbClusterEndpoint} | [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_) |
+|  [cluster-group](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Aurora.html)  | arn:${Partition}:rds:${Region}:${Account}:cluster-group:${DbClusterGroupResourceId} | [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_) |
+|  [cluster-group-auto-backup](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Aurora.html)  | arn:${Partition}:rds:${Region}:${Account}:cluster-group-auto-backup:${DbClusterGroupAutomatedBackupId} | [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_) |
+|  [cluster-group-snapshot](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_Aurora.html)  | arn:${Partition}:rds:${Region}:${Account}:cluster-group-snapshot:${DbClusterGroupSnapshotResourceId} | [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_) |
 |  [cluster-pg](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/USER_WorkingWithParamGroups.html)  | arn:${Partition}:rds:${Region}:${Account}:cluster-pg:${ClusterParameterGroupName} | [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-pg-tag/${TagKey}](#list_rds-rds_cluster-pg-tag___TagKey_) |
 |  [cluster-snapshot](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.Managing.Backups.html)  | arn:${Partition}:rds:${Region}:${Account}:cluster-snapshot:${ClusterSnapshotName} | [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:cluster-snapshot-tag/${TagKey}](#list_rds-rds_cluster-snapshot-tag___TagKey_) |
+|  [data-group](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-data-groups.html)  | arn:${Partition}:rds:${Region}:${Account}:data-group:${DataGroupId} |   |
 |  [db](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Overview.DBInstance.html)  | arn:${Partition}:rds:${Region}:${Account}:db:${DbInstanceName} | [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_)<br />[rds:DatabaseClass](#list_rds-rds_DatabaseClass)<br />[rds:DatabaseEngine](#list_rds-rds_DatabaseEngine)<br />[rds:DatabaseName](#list_rds-rds_DatabaseName)<br />[rds:MultiAz](#list_rds-rds_MultiAz)<br />[rds:Piops](#list_rds-rds_Piops)<br />[rds:StorageEncrypted](#list_rds-rds_StorageEncrypted)<br />[rds:StorageSize](#list_rds-rds_StorageSize)<br />[rds:Vpc](#list_rds-rds_Vpc)<br />[rds:db-tag/${TagKey}](#list_rds-rds_db-tag___TagKey_) |
 |  [db-capacity-reservation](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/capacity-reservations.html)  | arn:${Partition}:rds:${Region}:${Account}:db-capacity-reservation:${DBCapacityReservationIdentifier} | [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_) |
 |  [deployment](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/blue-green-deployments.html)  | arn:${Partition}:rds:${Region}:${Account}:deployment:${BlueGreenDeploymentIdentifier} | [aws:ResourceTag/${TagKey}](#list_rds-aws_ResourceTag___TagKey_) |
@@ -3250,12 +3600,15 @@ Amazon RDS defines the following condition keys that can be used in the `Conditi
 |   [aws:RequestTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-requesttag)  | Filters access by the set of tag key-value pairs in the request | String |
 |   [aws:ResourceTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-resourcetag)  | Filters access by the set of tag key-value pairs attached to the resource | String |
 |   [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_condition-keys.html#condition-keys-tagkeys)  | Filters access by the set of tag keys in the request | ArrayOfString |
+|   [rds:BackupRetentionPeriod](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions)  | Filters access by the number of days for which automated backups of the DB cluster group are retained. Evaluates to the BackupRetentionPeriod request parameter when it is specified. When it isn't specified, evaluates to 7 for CreateDBClusterGroup and to the current retention period of the DB cluster group for ModifyDBClusterGroup | Numeric |
 |   [rds:BackupTarget](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions)  | Filters access by the type of backup target. One of: region, outposts | String |
 |   [rds:CopyOptionGroup](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions)  | Filters access by the value that specifies whether the CopyDBSnapshot action requires copying the DB option group | Bool |
 |   [rds:DatabaseClass](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions)  | Filters access by the type of DB instance class | String |
 |   [rds:DatabaseEngine](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions)  | Filters access by the database engine. For possible values refer to the engine parameter in CreateDBInstance API | String |
 |   [rds:DatabaseName](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions)  | Filters access by the user-defined name of the database on the DB instance | String |
+|   [rds:DeletionProtection](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions)  | Filters access by whether deletion protection is enabled on the DB cluster group. Evaluates to the DeletionProtection request parameter when it is specified. When it isn't specified, evaluates to false for create and restore requests and to the current setting of the DB cluster group for ModifyDBClusterGroup | Bool |
 |   [rds:EndpointType](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions)  | Filters access by the type of the endpoint. One of: READER, WRITER, CUSTOM | String |
+|   [rds:EngineVersion](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions)  | Filters access by the target engine version specified in the EngineVersion request parameter of ModifyDBClusterGroup. The key isn't present when EngineVersion isn't specified | String |
 |   [rds:ManageMasterUserPassword](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions)  | Filters access by the value that specifies whether RDS manages master user password in AWS Secrets Manager for the DB instance or cluster | Bool |
 |   [rds:MultiAz](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions)  | Filters access by the value that specifies whether the DB instance runs in multiple Availability Zones. To indicate that the DB instance is using Multi-AZ, specify true | Bool |
 |   [rds:Piops](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/security_iam_service-with-iam.html#UsingWithRDS.IAM.Conditions)  | Filters access by the value that contains the number of Provisioned IOPS (PIOPS) that the instance supports. To indicate a DB instance that does not have PIOPS enabled, specify 0 | Numeric |

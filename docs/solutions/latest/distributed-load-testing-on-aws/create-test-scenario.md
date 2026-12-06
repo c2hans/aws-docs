@@ -94,6 +94,10 @@ For JMeter, you can include custom plugins in a `/plugins` folder within your .z
 
 For Locust, a test script inside a .zip archive must be named `locustfile.py`. To install third-party Python packages into the container at run time, include a `requirements.txt` file in the archive, and optionally a `packages` subdirectory of wheel files to install them without internet access. For more information, refer to [Locust tests](design-considerations.md#locust-script-support).
 
+ **Custom k6 binary (k6 scenarios)**
+
+For k6, you can run the scenario with a custom k6 binary instead of the standard k6 release, for example a binary with your own extensions or a different k6 version. Open the **Custom k6 binary** section below the script upload and select a binary from the list. The list shows the binaries uploaded to the `frameworks/k6/` folder of the scenarios bucket. Binaries that are not Linux x86-64 executables appear as unavailable, with the reason. Choose the refresh button after you upload a new binary. To go back to the standard k6 release, select **Standard k6 (default)**. For how to build and upload a binary, refer to [Custom k6 binaries](design-considerations.md#k6-custom-binaries).
+
 **Important**
 In Standard mode, the solution controls the load and overrides what your script declares. Your test script (JMeter, k6, or Locust) can define concurrency (virtual users), transaction rates (TPS), ramp-up times, and other load parameters. The solution applies the values you specify in the Traffic Shape screen instead. That configuration controls the task count, concurrency (virtual users per task), ramp-up duration, and hold duration for the test execution.
 In Native mode, your script controls the load and the solution passes no load parameters to the framework. For the difference between the two modes, refer to [Traffic shape modes](#traffic-shape-modes).

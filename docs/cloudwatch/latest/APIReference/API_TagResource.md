@@ -34,7 +34,7 @@ The request accepts the following data in JSON format.
 The Amazon Resource Name (ARN) of the application that you want to add one or more tags to.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1011.
-Pattern: `^arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*$`
+Pattern: `arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*`
 Required: Yes
 
  ** [Tags](#API_TagResource_RequestSyntax) **   <a name="appinsights-TagResource-request-Tags"></a>
@@ -55,7 +55,7 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** ResourceNotFoundException **
 The resource does not exist in the customer account.
-HTTP Status Code: 400
+HTTP Status Code: 404
 
  ** TooManyTagsException **
 The number of the provided tags is beyond the limit, or the number of total tags you are trying to attach to the specified resource exceeds the limit.

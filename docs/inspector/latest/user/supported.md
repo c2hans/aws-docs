@@ -522,6 +522,7 @@ Deep inspection is not supported for Bottlerocket operating systems.
   + nodejs18.x
   + nodejs20.x
   + nodejs22.x
+  + nodejs24.x
 + Python
   + python3.7
   + python3.8

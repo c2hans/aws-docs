@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::NetworkFirewall::Firewall ProxySettings
 
-The proxy settings of a proxy mode firewall: the ports and protocols on which the firewall's proxy listens for traffic, and optionally your own domain name and certificate.
+The proxy settings of a proxy mode firewall: the ports and protocols on which the firewall's proxy listens for traffic.
 
 ## Syntax
 <a name="aws-properties-networkfirewall-firewall-proxysettings-syntax"></a>

@@ -77,7 +77,7 @@ This parameter should not be confused with the `SigningAlgorithm` parameter used
 The specified signing algorithm family (RSA or ECDSA) must match the algorithm family of the CA's secret key.
 *Required*: Yes
 *Type*: String
-*Allowed values*: `SHA256WITHECDSA | SHA384WITHECDSA | SHA512WITHECDSA | SHA256WITHRSA | SHA384WITHRSA | SHA512WITHRSA | SM3WITHSM2 | ML_DSA_44 | ML_DSA_65 | ML_DSA_87`
+*Allowed values*: `SHA256WITHECDSA | SHA384WITHECDSA | SHA512WITHECDSA | SHA256WITHRSA | SHA384WITHRSA | SHA512WITHRSA | SHA256WITHRSA_PSS | SHA384WITHRSA_PSS | SHA512WITHRSA_PSS | SM3WITHSM2 | ML_DSA_44 | ML_DSA_65 | ML_DSA_87`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `TemplateArn`  <a name="cfn-acmpca-certificate-templatearn"></a>

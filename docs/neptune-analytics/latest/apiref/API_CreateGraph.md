@@ -6,6 +6,10 @@ source_url: https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_Crea
 
 Creates a new Neptune Analytics graph.
 
+Neptune Analytics supports two types of graphs, selected using `computeConfiguration`:
++  *Provisioned graphs* use dedicated compute that is always available. Use provisioned graphs for workloads that require higher memory or predictable latency.
++  *Graph sessions* use ephemeral compute that is bootstrapped when a query is sent to the graph. The compute is automatically stopped after a few minutes with no traffic. The next query sent to the graph bootstraps the compute again, so queries that bootstrap the compute are subject to cold start latency.
+
 ## Request Syntax
 <a name="API_CreateGraph_RequestSyntax"></a>
 
@@ -14,6 +18,7 @@ POST /graphs HTTP/1.1
 Content-type: application/json
 
 {
+   "computeConfiguration": { ... },
    "deletionProtection": {{boolean}},
    "graphName": "{{string}}",
    "kmsKeyIdentifier": "{{string}}",
@@ -39,6 +44,12 @@ The request does not use any URI parameters.
 
 The request accepts the following data in JSON format.
 
+ ** [computeConfiguration](#API_CreateGraph_RequestSyntax) **   <a name="neptunegraph-CreateGraph-request-computeConfiguration"></a>
+The compute configuration for the new graph. Specify `provisionedGraph` to create a provisioned graph with dedicated, always-available compute, or `graphSession` to create a graph session that uses ephemeral compute bootstrapped on demand when a query is sent, and is subject to cold start latency.
+Type: [ComputeConfiguration](API_ComputeConfiguration.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
+Required: Yes
+
  ** [deletionProtection](#API_CreateGraph_RequestSyntax) **   <a name="neptunegraph-CreateGraph-request-deletionProtection"></a>
 Indicates whether or not to enable deletion protection on the graph. The graph can’t be deleted when deletion protection is enabled. (`true` or `false`).
 Type: Boolean
@@ -56,14 +67,15 @@ Required: Yes
 Specifies a KMS key to use to encrypt data in the new graph.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
-Pattern: `arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
+Pattern: `arn:aws[^:]*:kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
 Required: No
 
  ** [provisionedMemory](#API_CreateGraph_RequestSyntax) **   <a name="neptunegraph-CreateGraph-request-provisionedMemory"></a>
 The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Min = 16
+This field is deprecated. We recommend using `computeConfiguration` instead.
 Type: Integer
-Valid Range: Minimum value of 16. Maximum value of 24576.
-Required: Yes
+Valid Range: Minimum value of 1. Maximum value of 24576.
+Required: No
 
  ** [publicConnectivity](#API_CreateGraph_RequestSyntax) **   <a name="neptunegraph-CreateGraph-request-publicConnectivity"></a>
 Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated. (`true` to enable, or `false` to disable.
@@ -82,7 +94,7 @@ Adds metadata tags to the new graph. These tags can also be used with cost alloc
 Type: String to string map
 Map Entries: Minimum number of 0 items. Maximum number of 50 items.
 Key Length Constraints: Minimum length of 1. Maximum length of 128.
-Key Pattern: `(?!aws:)[a-zA-Z+-=._:/]+`
+Key Pattern: `[a-zA-Z+-=._:/]+`
 Value Length Constraints: Minimum length of 0. Maximum length of 256.
 Required: No
 
@@ -101,6 +113,7 @@ Content-type: application/json
 {
    "arn": "string",
    "buildNumber": "string",
+   "computeConfiguration": { ... },
    "createTime": number,
    "deletionProtection": boolean,
    "endpoint": "string",
@@ -134,6 +147,11 @@ Type: String
 The build number of the graph software.
 Type: String
 
+ ** [computeConfiguration](#API_CreateGraph_ResponseSyntax) **   <a name="neptunegraph-CreateGraph-response-computeConfiguration"></a>
+The compute configuration of the graph: either a provisioned graph or a graph session.
+Type: [ComputeConfiguration](API_ComputeConfiguration.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
+
  ** [createTime](#API_CreateGraph_ResponseSyntax) **   <a name="neptunegraph-CreateGraph-response-createTime"></a>
 The time when the graph was created.
 Type: Timestamp
@@ -155,7 +173,7 @@ Pattern: `g-[a-z0-9]{10}`
 Specifies the KMS key used to encrypt data in the new graph.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
-Pattern: `arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
+Pattern: `arn:aws[^:]*:kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
 
  ** [name](#API_CreateGraph_ResponseSyntax) **   <a name="neptunegraph-CreateGraph-response-name"></a>
 The graph name. For example: `my-graph-1`.
@@ -167,8 +185,9 @@ Pattern: `(?!g-)[a-z][a-z0-9]*(-[a-z0-9]+)*`
  ** [provisionedMemory](#API_CreateGraph_ResponseSyntax) **   <a name="neptunegraph-CreateGraph-response-provisionedMemory"></a>
 The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
 Min = 16
+This field is deprecated. For backward compatibility, it returns `memory` for a `provisionedGraph` and `minMemory` for a `graphSession`. Use `computeConfiguration` instead.
 Type: Integer
-Valid Range: Minimum value of 16. Maximum value of 24576.
+Valid Range: Minimum value of 1. Maximum value of 24576.
 
  ** [publicConnectivity](#API_CreateGraph_ResponseSyntax) **   <a name="neptunegraph-CreateGraph-response-publicConnectivity"></a>
 Specifies whether or not the graph can be reachable over the internet. All access to graphs is IAM authenticated.
@@ -220,6 +239,8 @@ HTTP Status Code: 500
 
  ** ServiceQuotaExceededException **
 A service quota was exceeded.
+ ** message **
+A message describing the problem.
  ** quotaCode **
 Service quota code of the resource for which quota was exceeded.
  ** resourceId **

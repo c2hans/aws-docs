@@ -1,0 +1,11 @@
+---
+source_url: https://docs.aws.amazon.com/solutions/latest/secure-ai-foundations/use-cases.html
+---
+
+# Use cases
++ Centralized Data Platforms - Deploy and manage centralized data lakes and warehouses from a single account
++ Distributed Data Mesh - Create autonomous data mesh nodes for individual business units while maintaining unified governance
++ Hub and Spoke Architecture - Implement hybrid models with centralized enterprise data assets and distributed business unit autonomy
++ Analytics and ML Platforms - Build platforms supporting analytics, data science, and AI/ML workloads
++ Generative AI Application Development - Deploy secure agentic applications using Bedrock AgentCore Runtime with minimal configuration
++ Custom Data Architectures - Adapt and extend the framework to implement custom data platform architectures

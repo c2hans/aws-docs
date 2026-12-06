@@ -30,7 +30,7 @@ You manage recommendation access from the recommendation detail page, under **Ac
 
 1. Choose **Copy link** and send the URL to the account owners.
 
-To share with an organization or OU, edit the policy directly. See [Sharing with an organization or OU](#optimization-share-rec-org-ou).
+To share with an organization or OU, edit the policy directly. For more information, see [Sharing with an organization or OU](#optimization-share-rec-org-ou).
 
 **To share by editing the policy**
 
@@ -44,7 +44,7 @@ To share with an organization or OU, edit the policy directly. See [Sharing with
 
 To view who has access, open the **Recommendation shared with** page. **List view** shows each account and its access level. **JSON view** shows the policy.
 
-To remove access for some accounts, on the **Recommendation shared with** page, select the accounts, choose **Un-share recommendation**, and confirm. The accounts keep any access they have through a profile share. See [How the two policies combine](#optimization-share-rec-combine).
+To remove access for some accounts, on the **Recommendation shared with** page, select the accounts, choose **Un-share recommendation**, and confirm. The accounts keep any access they have through a profile share. For more information, see [How the two policies combine](#optimization-share-rec-combine).
 
 To remove access for all accounts, on the **Recommendation shared with** page choose **JSON view**, then **Edit policy**, clear the editor, and choose **Remove all access**.
 
@@ -98,7 +98,7 @@ For the IAM permissions you need to call these operations, see [IAM permissions]
 1. Send the recommendation URL to the account owners.
 
 **Note**
-`put-agent-recommendation-policy` replaces the whole policy. To add or remove one account, run `get-agent-recommendation-policy`, edit the policy, and then run `put-agent-recommendation-policy` with the updated policy. If the policy breaks a rule, the call fails with `ValidationException`. See [Troubleshooting recommendation sharing](#optimization-share-rec-troubleshooting).
+`put-agent-recommendation-policy` replaces the whole policy. To add or remove one account, run `get-agent-recommendation-policy`, edit the policy, and then run `put-agent-recommendation-policy` with the updated policy. If the policy breaks a rule, the call fails with `ValidationException`. For more information, see [Troubleshooting recommendation sharing](#optimization-share-rec-troubleshooting).
 
 ## Recommendation sharing reference
 <a name="optimization-share-rec-reference"></a>
@@ -109,12 +109,14 @@ A recommendation's resource-based policy has the following characteristics.
 + **Re-sharing:** A recommendation policy can't grant re-sharing. Only the profile policy can grant it.
 + **`Resource` in the policy:** Exactly 1 entry, the recommendation ARN (`arn:aws:wellarchitected:{{REGION}}:{{OWNER_ACCOUNT_ID}}:agent-recommendation/{{RECOMMENDATION_ID}}`).
 + **Limits:** Up to 100 accounts per share in the console, and a maximum policy size of 50 KB.
-+ **Removing an account:** The account loses access from the recommendation policy, but keeps any access from a profile share. See [How the two policies combine](#optimization-share-rec-combine).
++ **Removing an account:** The account loses access from the recommendation policy, but keeps any access from a profile share. For more information, see [How the two policies combine](#optimization-share-rec-combine).
 
 ### Console access level presets
 <a name="optimization-share-rec-presets"></a>
 
 The console's access levels are presets. Each one writes a fixed set of actions into the policy. With **JSON view**, the API, or the AWS CLI, you can grant any combination of the actions in [Actions you can grant](#optimization-share-rec-actions).
+
+The following table describes each access level preset.
 
 | Preset | On a recommendation, grants |
 | --- | --- |
@@ -132,8 +134,8 @@ A recommendation policy can grant only the following four actions. The columns s
 | --- | --- | --- |
 | `GetAgentRecommendation` | Yes | Yes |
 | `ListAgentRecommendationItems` | Yes | Yes |
-| `UpdateAgentRecommendationStatus` | — | Yes |
-| `PutAgentRecommendationFeedback` | — | Yes |
+| `UpdateAgentRecommendationStatus` | No | Yes |
+| `PutAgentRecommendationFeedback` | No | Yes |
 
 A recommendation policy can't grant any other action, including the recommendation policy operations (`PutAgentRecommendationPolicy`, `GetAgentRecommendationPolicy`, and `DeleteAgentRecommendationPolicy`). Only the profile policy can grant those.
 
@@ -141,6 +143,8 @@ A recommendation policy can't grant any other action, including the recommendati
 <a name="optimization-share-rec-combine"></a>
 
 For a recommendation, WA optimization checks both the recommendation policy and the profile policy. Either one can grant access.
+
+The following table shows the resulting access for each combination.
 
 | Recommendation policy grants the account | Profile policy grants the account | Access |
 | --- | --- | --- |
@@ -153,7 +157,7 @@ The exception is `PutAgentRecommendationPolicy`, `GetAgentRecommendationPolicy`,
 ### Sharing rules and behavior
 <a name="optimization-share-rec-rules"></a>
 + **Who you can share with:** AWS accounts, an organization in AWS Organizations, or an organizational unit (OU). Every principal in a shared account that has the required IAM permissions gets access. You can't share with an individual IAM user or role.
-+ **Sharing with an organization or OU:** The console's share dialogs accept account IDs only. To share with an organization or OU, write the policy yourself in **JSON view**, with the API, or with the AWS CLI. See [Sharing with an organization or OU](#optimization-share-rec-org-ou).
++ **Sharing with an organization or OU:** The console's share dialogs accept account IDs only. To share with an organization or OU, write the policy yourself in **JSON view**, with the API, or with the AWS CLI. For more information, see [Sharing with an organization or OU](#optimization-share-rec-org-ou).
 + **Invitations:** None. Access takes effect immediately and doesn't expire.
 + **Finding shared resources:** Shared resources don't appear in the recipient's lists. Recipients open them from the URL that the owner sends.
 + **Owner account:** A policy affects only other accounts. Access within the owner account doesn't change.

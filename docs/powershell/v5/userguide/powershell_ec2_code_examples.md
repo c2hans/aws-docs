@@ -779,7 +779,7 @@ Get-EC2Address -Region eu-west-1 -Filter @{Name="instance-id";Values="i-0c12d3f4
 ```
 PrivateIpAddress PublicIp
 ---------------- --------
-10.0.0.99        63.36.5.227
+10.0.0.99        203.0.113.10
 ```
 **Example 7: This example retrieves all the Elastic IPs with its allocation id, association id and instance ids**
 
@@ -791,12 +791,12 @@ Get-EC2Address -Region eu-west-1 | Select-Object InstanceId, AssociationId, Allo
 ```
 InstanceId          AssociationId              AllocationId               PublicIp
 ----------          -------------              ------------               --------
-                                               eipalloc-012e3b456789e1fad 17.212.120.178
-i-0c123dfd3415bac67 eipassoc-0e123456bb7890bdb eipalloc-01cd23ebf45f7890c 17.212.124.77
-                                               eipalloc-012345678eeabcfad 17.212.225.7
-i-0123d405c67e89a0c eipassoc-0c123b456783966ba eipalloc-0123cdd456a8f7892 37.216.52.173
+                                               eipalloc-012e3b456789e1fad 203.0.113.11
+i-0c123dfd3415bac67 eipassoc-0e123456bb7890bdb eipalloc-01cd23ebf45f7890c 203.0.113.12
+                                               eipalloc-012345678eeabcfad 203.0.113.13
+i-0123d405c67e89a0c eipassoc-0c123b456783966ba eipalloc-0123cdd456a8f7892 203.0.113.14
 i-0f1bf2f34c5678d09 eipassoc-0e12934568a952d96 eipalloc-0e1c23e4d5e6789e4 37.218.222.278
-i-012e3cb4df567e8aa eipassoc-0d1b2fa4d67d03810 eipalloc-0123f456f78a01b58 37.210.82.27
+i-012e3cb4df567e8aa eipassoc-0d1b2fa4d67d03810 eipalloc-0123f456f78a01b58 203.0.113.15
 i-0123bcf4b567890e1 eipassoc-01d2345f678903fb1 eipalloc-0e1db23cfef5c45c7 37.215.222.270
 ```
 **Example 8: This example fetches list of EC2 IP addresses matching tag key 'Category' with value 'Prod'**
@@ -817,7 +817,7 @@ NetworkBorderGroup      : eu-west-1
 NetworkInterfaceId      : eni-0123f41d5a60d5f40
 NetworkInterfaceOwnerId : 123456789012
 PrivateIpAddress        : 192.168.1.84
-PublicIp                : 34.250.81.29
+PublicIp                : 203.0.113.16
 PublicIpv4Pool          : amazon
 Tags                    : {Category, Name}
 ```
@@ -1456,14 +1456,14 @@ GroupNames    : {}
 Groups        : {}
 Instances     : {}
 OwnerId       : 123456789012
-RequesterId   : 226008221399
+RequesterId   : 111122223333
 ReservationId : r-c5df370c
 
 GroupNames    : {}
 Groups        : {}
 Instances     : {}
 OwnerId       : 123456789012
-RequesterId   : 854251627541
+RequesterId   : 123456789012
 ReservationId : r-63e65bab
 ...
 ```
@@ -3131,11 +3131,11 @@ $ug.UserId = "123456789012"
 
 Grant-EC2SecurityGroupIngress -GroupId sg-12345678 -IpPermission @( @{ IpProtocol="tcp"; FromPort="8081"; ToPort="8081"; UserIdGroupPairs=$ug } )
 ```
-**Example 6: This example adds the CIDR 5.5.5.5/32 to the Ingress rules of security Group sg-1234abcd for TCP port 22 traffic with a description.**
+**Example 6: This example adds the CIDR 203.0.113.5/32 to the Ingress rules of security Group sg-1234abcd for TCP port 22 traffic with a description.**
 
 ```powershell
 $IpRange = New-Object -TypeName Amazon.EC2.Model.IpRange
-$IpRange.CidrIp = "5.5.5.5/32"
+$IpRange.CidrIp = "203.0.113.5/32"
 $IpRange.Description = "SSH from Office"
 $IpPermission = New-Object Amazon.EC2.Model.IpPermission
 $IpPermission.IpProtocol = "tcp"
@@ -3996,7 +3996,7 @@ The following code example shows how to use `New-EC2VpnConnectionRoute`.
 **Example 1: This example creates the specified static route for the specified VPN connection.**
 
 ```powershell
-New-EC2VpnConnectionRoute -VpnConnectionId vpn-12345678 -DestinationCidrBlock 11.12.0.0/16
+New-EC2VpnConnectionRoute -VpnConnectionId vpn-12345678 -DestinationCidrBlock 10.12.0.0/16
 ```
 +  For API details, see [CreateVpnConnectionRoute](https://docs.aws.amazon.com/powershell/v5/reference) in *AWS Tools for PowerShell Cmdlet Reference (V5)*.
 
@@ -4625,7 +4625,7 @@ The following code example shows how to use `Remove-EC2VpnConnectionRoute`.
 **Example 1: This example removes the specified static route from the specified VPN connection. You are prompted for confirmation before the operation proceeds, unless you also specify the Force parameter.**
 
 ```powershell
-Remove-EC2VpnConnectionRoute -VpnConnectionId vpn-12345678 -DestinationCidrBlock 11.12.0.0/16
+Remove-EC2VpnConnectionRoute -VpnConnectionId vpn-12345678 -DestinationCidrBlock 10.12.0.0/16
 ```
 **Output:**
 

@@ -10,13 +10,17 @@ Lists import tasks.
 <a name="API_ListImportTasks_RequestSyntax"></a>
 
 ```
-GET /importtasks?maxResults={{maxResults}}&nextToken={{nextToken}} HTTP/1.1
+GET /importtasks?graphIdentifier={{graphIdentifier}}&maxResults={{maxResults}}&nextToken={{nextToken}} HTTP/1.1
 ```
 
 ## URI Request Parameters
 <a name="API_ListImportTasks_RequestParameters"></a>
 
 The request uses the following URI parameters.
+
+ ** [graphIdentifier](#API_ListImportTasks_RequestSyntax) **   <a name="neptunegraph-ListImportTasks-request-uri-graphIdentifier"></a>
+The unique identifier of the Neptune Analytics graph. When provided, the service returns only import tasks associated with this graph. If not specified, the service returns all import tasks.
+Pattern: `g-[a-z0-9]{10}`
 
  ** [maxResults](#API_ListImportTasks_RequestSyntax) **   <a name="neptunegraph-ListImportTasks-request-uri-maxResults"></a>
 The total number of records to return in the command's output.

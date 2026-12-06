@@ -31,7 +31,7 @@ Required: Yes
 The KMS key identifier of the export task.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
-Pattern: `arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
+Pattern: `arn:aws[^:]*:kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
 Required: Yes
 
  ** roleArn **   <a name="neptunegraph-Type-ExportTaskSummary-roleArn"></a>

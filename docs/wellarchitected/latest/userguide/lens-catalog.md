@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/lens-ca
 
 # Lens Catalog for AWS WA Tool
 
- The **Lens Catalog** is a collection of official, AWS lenses created for AWS Well-Architected Tool that offer up-to-date technology and industry-focused best practices. These lenses are available to all users and do not require any additional installation to use.
+ The **Lens Catalog** is a collection of official, AWS lenses created for AWS Well-Architected Tool that offer up-to-date technology and industry-focused best practices. These lenses are available to all users and don't require any additional installation to use.
 
  The following table describes all AWS official lenses currently available in the Lens Catalog.
 

@@ -43,7 +43,7 @@ Properties:
 <a name="aws-resource-ec2-secondarynetwork-properties"></a>
 
 `Ipv4CidrBlock`  <a name="cfn-ec2-secondarynetwork-ipv4cidrblock"></a>
-Describes an IPv4 CIDR block.
+The IPv4 CIDR block that the entry matches.
 *Required*: Yes
 *Type*: String
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
@@ -74,7 +74,7 @@ The tags assigned to the secondary network.
 <a name="aws-resource-ec2-secondarynetwork-return-values-fn--getatt-fn--getatt"></a>
 
 `Ipv4CidrBlockAssociations`  <a name="Ipv4CidrBlockAssociations-fn::getatt"></a>
-Information about the IPv4 CIDR blocks associated with the secondary network.
+Information about the IPv4 CIDR blocks associated with the secondary network. This value is returned only for `rdma` secondary networks.
 
 `OwnerId`  <a name="OwnerId-fn::getatt"></a>
 The ID of the AWS account that owns the secondary network.

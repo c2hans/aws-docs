@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/medialive/latest/ug/input-audio-selectors.html
 ---
 
-# Input settings—Audio selectors
+# Audio selector input settings
 
 If you want to extract audio from the input, this section is required. You create one or more audio selectors to identify the audio asset to extract. Typically, you identify different languages from the input, but you could also extract different audio codecs (such as AAC and Dolby).
 

@@ -35,8 +35,8 @@ The request accepts the following data in JSON format.
  ** [Actions](#API_CreatePermission_RequestSyntax) **   <a name="privateca-CreatePermission-request-Actions"></a>
 The actions that the specified AWS service principal can use. These include `IssueCertificate`, `GetCertificate`, and `ListPermissions`.
 Type: Array of strings
-Array Members: Minimum number of 1 item. Maximum number of 3 items.
-Valid Values: `IssueCertificate | GetCertificate | ListPermissions`
+Array Members: Minimum number of 1 item. Maximum number of 4 items.
+Valid Values: `IssueCertificate | GetCertificate | ListPermissions | CreateCertificateAuthorityAssociation | DescribeCertificateAuthority | GetCertificateAuthorityCertificate | DeleteCertificateAuthorityAssociation`
 Required: Yes
 
  ** [CertificateAuthorityArn](#API_CreatePermission_RequestSyntax) **   <a name="privateca-CreatePermission-request-CertificateAuthorityArn"></a>
@@ -73,6 +73,10 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** InvalidArnException **
 The requested Amazon Resource Name (ARN) does not refer to an existing resource.
+HTTP Status Code: 400
+
+ ** InvalidRequestException **
+The request action cannot be performed or is prohibited.
 HTTP Status Code: 400
 
  ** InvalidStateException **

@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/medialive/latest/ug/input-cdi.html
 ---
 
-# Channel input—CDI VPC push input
+# CDI VPC push channel input
 
 To verify that the input is set up correctly, look at the **Input destinations** section. It shows the two locations on MediaLive that the upstream system will push the source to when the channel is running. These locations were automatically generated when you created the input:
 + If the channel is set up as a standard channel, two locations are generated.

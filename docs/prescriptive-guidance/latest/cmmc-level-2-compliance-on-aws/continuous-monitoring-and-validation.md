@@ -3,9 +3,8 @@ source_url: https://docs.aws.amazon.com/prescriptive-guidance/latest/cmmc-level-
 ---
 
 # Continuous monitoring and validation
-<a name="continuous-monitoring-and-validation"></a>
 
-Achieving CMMC Level 2 certification is not the finish line. Certification is valid for three years, but the DoD expects you to maintain your security posture continuously. You must submit an annual affirmation of continued conformance to SPRS. Compliance drift between assessments can result in findings during spot checks or contract performance reviews.
+Achieving CMMC Level 2 certification doesn't end your compliance responsibilities. Certification is valid for three years, but the DoD expects you to maintain your security posture continuously. You must submit an annual affirmation of continued conformance to SPRS. Compliance drift between assessments can result in findings during spot checks or contract performance reviews.
 
 ## Monitoring framework
 <a name="monitoring-framework"></a>
@@ -14,18 +13,18 @@ Achieving CMMC Level 2 certification is not the finish line. Certification is va
 |
 | Monitoring activity | Frequency | AWS service | Action on finding |
 | --- |--- |--- |--- |
-| Compliance posture | Continuous | Security Hub \+ AWS Config conformance pack | Automated alerts via Amazon SNS for score drops. Weekly summary to CISO. |
-| Vulnerability scanning | Continuous | Amazon Inspector | Critical findings trigger Amazon SNS notification. SLA: Critical 48hrs, High 7 days. |
+| Compliance posture | Continuous | Security Hub \+ AWS Config conformance pack | Send automated alerts through Amazon SNS when scores drop. Send a weekly summary to the chief information security officer (CISO). |
+| Vulnerability scanning | Continuous | Amazon Inspector | Critical findings trigger an Amazon SNS notification. Resolve critical findings within 48 hours and high-severity findings within 7 days. |
 | Threat detection | Continuous | GuardDuty | High-severity findings trigger EventBridge and Lambda automated response. |
 | Configuration drift | On change | AWS Config | Non-compliant changes trigger remediation or Amazon SNS alert. |
-| Access review | Monthly | IAM Access Analyzer \+ credential reports | Unused credentials disabled. Over-permissive policies remediated. |
-| Patch compliance | Weekly | Systems Manager Patch Manager | Non-compliant instances flagged. Patching windows enforced. |
-| SPRS score | Weekly | Athena \+ Security Hub | Score drops below threshold trigger immediate investigation. |
+| Access review | Monthly | IAM Access Analyzer \+ credential reports | Disable unused credentials. Remediate over-permissive policies. |
+| Patch compliance | Weekly | Systems Manager Patch Manager | Flag non-compliant instances. Enforce patching windows. |
+| Supplier Performance Risk System (SPRS) score | Weekly | Athena \+ Security Hub | A score that drops below the threshold triggers an immediate investigation. |
 
 ## Proactive security controls
 <a name="proactive-security-controls"></a>
 
-In addition to continuous monitoring, you should have proactive security controls in place to help prevent unauthorized modification of segmentation and security controls. Design the preventive and detective controls so that in case of a deviation, respective stakeholders are notified immediately, and remediation steps can be taken. As your security posture matures, you should automate most responses so that deviations can be remediated without human intervention on a near real-time basis.
+In addition to continuous monitoring, implement proactive security controls to help prevent unauthorized modification of segmentation and security controls. Design preventive and detective controls that notify the relevant stakeholders immediately when a deviation occurs, so that they can take remediation steps. As your security posture matures, automate most responses to remediate deviations in near real time without human intervention.
 
 These are ways you can monitor your CUI boundary:
 + Periodically validate security group rules against the planned CUI scope

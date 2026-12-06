@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/assurance/latest/userguide/evidence-impo
 
 # Evidence import with sample connectors in AWS Assurance
 
-For AWS Assurance, AWS provides sample connectors that automate compliance evidence import from third-party tools. With sample connectors, you can import evidence from tools that your team already uses. You can link a Jira issue for an access review or a Confluence page with a security policy to a control.
+For AWS Assurance, AWS provides sample connectors that automate compliance evidence import from GitHub and SharePoint. For example, you can link a GitHub repository or a SharePoint document with a security policy to a control.
 
 When you add a link to a document in a comment on a control, the connector fetches the document. The connector adds the document to the control as evidence, and then starts an assessment of that control. Each import or refresh starts an assessment of the linked controls, which counts toward your usage. For more information, see [Pricing](what-is-service.md#what-is-pricing).
 
@@ -18,7 +18,6 @@ Sample connectors are example code that you deploy and run in your own AWS accou
 + [How the sample connectors keep evidence current](#evidence-import-connectors-how)
 + [Refreshing evidence on request](#evidence-import-connectors-refresh)
 + [Credentials for each connector](#evidence-import-connectors-credentials)
-+ [Adding a connector for another tool](#evidence-import-connectors-custom)
 + [For more information](#evidence-import-connectors-more)
 
 ## Prerequisites
@@ -35,11 +34,7 @@ The following table lists the sample connectors and the evidence that each one i
 
 | Connector | Links that you can add | Evidence that AWS Assurance receives |
 | --- | --- | --- |
-| Confluence | Pages, including up to 25 child pages for each link | A PDF of each page, with its attachments |
 | GitHub | Repositories and organizations | Branch protection rules, Dependabot alerts, the `CODEOWNERS` file, and the organization’s two-factor authentication setting |
-| Google Drive | Docs, Sheets, Slides, Drawings, files, and the files in a folder | Exported or downloaded files |
-| HCP Terraform and Terraform Enterprise | Workspaces and organizations | Workspace settings, policy results, run history, and policy sets |
-| Jira | Issues | A PDF of each issue, with its attachments |
 | SharePoint | Documents and folders in SharePoint Online libraries | Downloaded files |
 
 The GitHub and SharePoint sample connectors work differently from the GitHub and SharePoint connections that you create in AWS Assurance. For built-in connections, see [Connecting GitHub and SharePoint in AWS Assurance](third-party-connections.md).
@@ -93,16 +88,8 @@ Each connector reads its source with a credential that you store in AWS Secrets 
 
 | Connector | Credential | Additional setup |
 | --- | --- | --- |
-| Confluence and Jira | An Atlassian API token for an account that can view each linked page and issue | None |
 | GitHub | A fine-grained token with read access to the linked repositories | None |
-| Google Drive | A JavaScript Object Notation (JSON) key for a Google Cloud service account | Share the folders that contain evidence with the service account, with view access |
-| HCP Terraform | A team token for a team with the Read role on the linked workspaces | None |
 | SharePoint | A Microsoft Entra ID app registration with the `Sites.Selected` permission | A SharePoint administrator grants the app read access to each site that contains evidence |
-
-## Adding a connector for another tool
-<a name="evidence-import-connectors-custom"></a>
-
-The sample connectors are written in Python. To import evidence from a tool that isn’t listed, write a connector in your own Python package. Then register the connector as an `assurance.connectors` entry point. Your connector can’t replace a connector that the sample code provides.
 
 ## For more information
 <a name="evidence-import-connectors-more"></a>

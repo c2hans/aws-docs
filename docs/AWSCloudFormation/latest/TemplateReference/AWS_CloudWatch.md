@@ -18,6 +18,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 + [AWS::CloudWatch::Domain](aws-resource-cloudwatch-domain.md)
 + [AWS::CloudWatch::DomainAccessGrantForOrganization](aws-resource-cloudwatch-domainaccessgrantfororganization.md)
 + [AWS::CloudWatch::DomainForOrganization](aws-resource-cloudwatch-domainfororganization.md)
++ [AWS::CloudWatch::Experiment](aws-resource-cloudwatch-experiment.md)
 + [AWS::CloudWatch::InsightRule](aws-resource-cloudwatch-insightrule.md)
 + [AWS::CloudWatch::Integration](aws-resource-cloudwatch-integration.md)
 + [AWS::CloudWatch::LogAlarm](aws-resource-cloudwatch-logalarm.md)

@@ -4,6 +4,9 @@ source_url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/regist
 
 # Security considerations for record visibility configurations
 
+**Public preview**
+Entitlement-based discovery is in public preview. Features and APIs may change before general availability.
+
  AWS Agent Registry evaluates a record visibility configuration exactly as you write it. Whether the result protects your records depends on who can set the attributes that the configuration compares. Treat every attribute that a configuration tests as an entitlement, and control who can write it. This topic describes who controls each attribute, how to restrict those controls, and which read paths a record visibility configuration doesn’t filter.
 
 ## Who controls each attribute

@@ -119,6 +119,7 @@ You cannot use the ACM **ListCertificateAuthorities** action to retrieve the ARN
    "CertificateAuthorityArn": "{{string}}",
    "Csr": {{blob}},
    "IdempotencyToken": "{{string}}",
+   "ReturnValues": "{{string}}",
    "SigningAlgorithm": "{{string}}",
    "TemplateArn": "{{string}}",
    "Validity": {
@@ -170,12 +171,18 @@ Length Constraints: Minimum length of 1. Maximum length of 36.
 Pattern: `[\u0009\u000A\u000D\u0020-\u00FF]*`
 Required: No
 
+ ** [ReturnValues](#API_IssueCertificate_RequestSyntax) **   <a name="privateca-IssueCertificate-request-ReturnValues"></a>
+Specifies what the response contains. With `ARN`, the default, the response contains only the ARN of the issued certificate. With `CERTIFICATE`, the response also contains the issued certificate and its certificate chain. To use `CERTIFICATE`, you must have the `acm-pca:GetCertificate` permission on the private CA.
+Type: String
+Valid Values: `ARN | CERTIFICATE`
+Required: No
+
  ** [SigningAlgorithm](#API_IssueCertificate_RequestSyntax) **   <a name="privateca-IssueCertificate-request-SigningAlgorithm"></a>
 The name of the algorithm that will be used to sign the certificate to be issued.
 This parameter should not be confused with the `SigningAlgorithm` parameter used to sign a CSR in the `CreateCertificateAuthority` action.
 The specified signing algorithm family (RSA or ECDSA) must match the algorithm family of the CA's secret key.
 Type: String
-Valid Values: `SHA256WITHECDSA | SHA384WITHECDSA | SHA512WITHECDSA | SHA256WITHRSA | SHA384WITHRSA | SHA512WITHRSA | SM3WITHSM2 | ML_DSA_44 | ML_DSA_65 | ML_DSA_87`
+Valid Values: `SHA256WITHECDSA | SHA384WITHECDSA | SHA512WITHECDSA | SHA256WITHRSA | SHA384WITHRSA | SHA512WITHRSA | SHA256WITHRSA_PSS | SHA384WITHRSA_PSS | SHA512WITHRSA_PSS | SM3WITHSM2 | ML_DSA_44 | ML_DSA_65 | ML_DSA_87`
 Required: Yes
 
  ** [TemplateArn](#API_IssueCertificate_RequestSyntax) **   <a name="privateca-IssueCertificate-request-TemplateArn"></a>
@@ -208,7 +215,9 @@ Required: No
 
 ```
 {
-   "CertificateArn": "string"
+   "Certificate": "string",
+   "CertificateArn": "string",
+   "CertificateChain": "string"
 }
 ```
 
@@ -219,6 +228,10 @@ If the action is successful, the service sends back an HTTP 200 response.
 
 The following data is returned in JSON format by the service.
 
+ ** [Certificate](#API_IssueCertificate_ResponseSyntax) **   <a name="privateca-IssueCertificate-response-Certificate"></a>
+The base64 PEM-encoded issued certificate. This field is present only when the `ReturnValues` parameter is `CERTIFICATE`.
+Type: String
+
  ** [CertificateArn](#API_IssueCertificate_ResponseSyntax) **   <a name="privateca-IssueCertificate-response-CertificateArn"></a>
 The Amazon Resource Name (ARN) of the issued certificate and the certificate serial number. This is of the form:
  `arn:aws:acm-pca:region:account:certificate-authority/12345678-1234-1234-1234-123456789012/certificate/286535153982981100925020015808220737245 `
@@ -226,10 +239,20 @@ Type: String
 Length Constraints: Minimum length of 5. Maximum length of 200.
 Pattern: `arn:[\w+=/,.@-]+:acm-pca:[\w+=/,.@-]*:[0-9]*:[\w+=,.@-]+(/[\w+=,.@-]+)*`
 
+ ** [CertificateChain](#API_IssueCertificate_ResponseSyntax) **   <a name="privateca-IssueCertificate-response-CertificateChain"></a>
+The base64 PEM-encoded certificate chain that chains up to the root CA certificate. This field is present only when the `ReturnValues` parameter is `CERTIFICATE`.
+Type: String
+
 ## Errors
 <a name="API_IssueCertificate_Errors"></a>
 
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
+
+ ** ConflictException **
+The request was rejected because it conflicts with the current state of the specified resource.
+ ** resourceId **
+The identifier of the resource involved in the conflict.
+HTTP Status Code: 400
 
  ** InvalidArgsException **
 One or more of the specified arguments was not valid.
@@ -249,6 +272,14 @@ HTTP Status Code: 400
 
  ** MalformedCSRException **
 The certificate signing request is invalid.
+HTTP Status Code: 400
+
+ ** RequestFailedException **
+The request has failed for an unspecified reason.
+HTTP Status Code: 400
+
+ ** RequestInProgressException **
+Your request is already in progress.
 HTTP Status Code: 400
 
  ** ResourceNotFoundException **

@@ -16,9 +16,9 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/improvi
 +  Prioritize improvements
 +  Implement and track improvements
 
- The following cycle shows the main steps included in the *improvement* phase of the WAFR.
+ The following cycle shows the main steps included in the *improvement* phase of the WAFR, which form a continuous loop: identify risks, understand risks, determine prescriptive solutions, prioritize improvements, and implement and track improvements, then repeat.
 
-![Improvement cycle](https://docs.aws.amazon.com/wellarchitected/latest/userguide/images/improvement_cycle.png)
+![Circular five-stage improvement cycle from identifying risks through implementing and tracking improvements.](https://docs.aws.amazon.com/wellarchitected/latest/userguide/images/improvement_cycle.png)
 
 ## Timeline after the WAFR
 <a name="timeline-after-the-wafr"></a>

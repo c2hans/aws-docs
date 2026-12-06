@@ -7,7 +7,7 @@ source_url: https://docs.aws.amazon.com/solutions/latest/distributed-load-testin
 The Distributed Load Testing solution exposes a set of MCP tools that enable AI agents to interact with test scenarios and results. These tools provide high-level, abstracted capabilities that align with how AI agents process information, allowing them to focus on analysis and insights rather than detailed API contracts.
 
 The MCP Server supports two access modes, controlled by the `MCPServerAccessMode` AWS CloudFormation parameter:
-+  **ReadOnly** (default) — Only read tools are registered. Agents see 7 tools via `tools/list`. No mutating operations are available.
++  **ReadOnly** (default) — Only read tools are registered. Agents see 8 tools via `tools/list`. No mutating operations are available.
 +  **ReadWrite** — Both read and write tools are registered. Agents see all tools (read \+ write) via `tools/list` and can create tests, trigger runs, manage schedules, and upload scripts.
 
 The access mode is set at deployment time. To change the access mode after initial deployment, perform a CloudFormation stack update with the new `MCPServerAccessMode` parameter value. The change takes effect when the stack update completes — no other manual steps are required.
@@ -55,6 +55,8 @@ None
 The `get_scenario_details` tool retrieves the test configuration and most recent test run for a single test scenario.
 
 The response reports the scenario’s traffic shape mode. A `nativeRunMode` object indicates Native mode, and its absence indicates Standard mode. For a Native scenario, the `concurrency`, `rampUp`, and `holdFor` fields do not reflect the load the run generated. The load comes from the script instead. For more information, refer to [Traffic shape modes](design-considerations.md#traffic-shape-modes-architecture).
+
+For a k6 scenario, the response includes `k6Binary` when the scenario runs a custom k6 binary.
 
 #### Endpoint
 <a name="get-scenario-details-tool-endpoint"></a>
@@ -273,6 +275,29 @@ The `get_test_run_artifacts` tool retrieves Amazon S3 bucket information for acc
 |  `testRunPath`  | Path prefix for current artifact storage (version 4.0\+) |
 |  `testScenarioPath`  | Path prefix for legacy artifact storage (pre-version 4.0) |
 
+### list\_k6\_binaries
+<a name="list-k6-binaries-tool"></a>
+
+#### Description
+<a name="list-k6-binaries-tool-description"></a>
+
+The `list_k6_binaries` tool lists the custom k6 binaries uploaded to the `frameworks/k6/` folder of the scenarios bucket. A k6 scenario can name one of them in `custom_k6_binary`. The tool cannot upload binaries.
+
+#### Endpoint
+<a name="list-k6-binaries-tool-endpoint"></a>
+
+ `GET /frameworks/k6`
+
+#### Parameters
+<a name="list-k6-binaries-tool-parameters"></a>
+
+None
+
+#### Response
+<a name="list-k6-binaries-tool-response"></a>
+
+The same fields as [GET /frameworks/k6](distributed-load-testing-api.md#get-frameworks-k6). Choose a binary whose `usable` value is `true`.
+
 ## Write tools
 <a name="write-tools"></a>
 
@@ -362,6 +387,12 @@ Native mode differs from Standard mode as follows:
 + A request that sets `concurrency` with `native_run_mode` returns success.
 + The load the test generates is the load your script declares.
 + Total load per Region is your script’s load multiplied by `task_count`.
+ `custom_k6_binary`
++ The name of a custom k6 binary in the `frameworks/k6/` folder of the scenarios bucket, to run instead of the standard k6 release. Only k6 scenarios accept it. Use `list_k6_binaries` to find a usable binary. For more information, refer to [Custom k6 binaries](design-considerations.md#k6-custom-binaries).
+
+  Type: String
+
+  Required: No
 
 #### Response
 <a name="create-test-tool-response"></a>
@@ -379,6 +410,8 @@ Native mode differs from Standard mode as follows:
 <a name="update-test-tool-description"></a>
 
 The `update_test` tool updates an existing test scenario’s configuration. This is a full replace — the entire test configuration must be provided, not just changed fields. The test must not be currently running.
+
+Because the update is a full replace, a k6 scenario keeps its custom k6 binary only if you pass `custom_k6_binary` again. Take the current value from `k6Binary` in the `get_scenario_details` response. Omitting it switches the scenario to the standard k6 release.
 
 #### Parameters
 <a name="update-test-tool-parameters"></a>
@@ -425,7 +458,7 @@ The `delete_test` tool permanently deletes a test scenario and all associated da
 #### Description
 <a name="start-run-tool-description"></a>
 
-The `start_run` tool starts execution of a test scenario. The MCP Server fetches the test’s stored configuration and triggers execution. Returns immediately with status `queued`. Use `get_latest_test_run` to poll for completion.
+The `start_run` tool starts execution of a test scenario. The MCP Server fetches the scenario’s stored configuration and triggers execution, including the scenario’s custom k6 binary, if it has one. Returns immediately with status `queued`. Use `get_latest_test_run` to poll for completion.
 
 #### Parameters
 <a name="start-run-tool-parameters"></a>
@@ -667,7 +700,7 @@ The `get_workflow_guides` tool returns step-by-step workflow recipes for common 
 <a name="get-workflow-guides-tool-parameters"></a>
 
  `workflow`
-+ The workflow to retrieve guidance for. One of: `run_and_monitor`, `baseline_comparison`, `schedule_test`, `create_and_run`, `update_and_run`.
++ The workflow to retrieve guidance for. One of: `run_and_monitor`, `baseline_comparison`, `schedule_test`, `create_and_run`, `create_custom_k6_and_run`, `update_and_run`.
 
   Type: String
 
@@ -743,6 +776,23 @@ Create a new test from scratch and immediately execute it.
 
 1. Report results
 
+#### create\_custom\_k6\_and\_run
+<a name="workflow-create-custom-k6-and-run"></a>
+
+Create a k6 test scenario that runs a custom k6 binary and immediately execute it.
+
+1. Find a usable custom k6 binary using `list_k6_binaries`. If the binary you need is missing, ask the user to upload it to `frameworks/k6/`
+
+1. Upload the k6 script using `upload_test_script`
+
+1. Create the scenario using `create_test` with `custom_k6_binary` set
+
+1. Start the test run using `start_run` with the returned `test_id`
+
+1. Poll for completion using `get_latest_test_run` (recommended interval: 30 seconds)
+
+1. Report results
+
 #### update\_and\_run
 <a name="workflow-update-and-run"></a>
 
@@ -752,7 +802,7 @@ Modify an existing test’s configuration and immediately re-execute it.
 
 1. Upload new script if changing the script using `upload_test_script`
 
-1. Update the test configuration using `update_test` (full replace — include all fields)
+1. Update the test configuration using `update_test` (full replace — include all fields, including `custom_k6_binary` for a k6 scenario that runs a custom k6 binary)
 
 1. Start the test run using `start_run`
 

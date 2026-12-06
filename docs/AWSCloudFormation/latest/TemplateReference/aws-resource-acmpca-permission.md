@@ -57,7 +57,7 @@ The private CA actions that can be performed by the designated AWS service. Supp
 *Required*: Yes
 *Type*: Array of String
 *Minimum*: `1`
-*Maximum*: `3`
+*Maximum*: `4`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `CertificateAuthorityArn`  <a name="cfn-acmpca-permission-certificateauthorityarn"></a>

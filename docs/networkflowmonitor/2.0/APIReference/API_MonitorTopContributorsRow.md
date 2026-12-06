@@ -9,6 +9,11 @@ A set of information for a top contributor network flow in a monitor. In a monit
 ## Contents
 <a name="API_MonitorTopContributorsRow_Contents"></a>
 
+ ** additionalFlowInfo **   <a name="networkflowmonitor-Type-MonitorTopContributorsRow-additionalFlowInfo"></a>
+Additional information about the network flow, such as the network that the remote address belongs to and the location of the client.
+Type: [AdditionalFlowInfo](API_AdditionalFlowInfo.md) object
+Required: No
+
  ** destinationCategory **   <a name="networkflowmonitor-Type-MonitorTopContributorsRow-destinationCategory"></a>
 The destination category for a top contributors row. Destination categories can be one of the following:
 +  `INTRA_AZ`: Top contributor network flows within a single Availability Zone
@@ -18,7 +23,7 @@ The destination category for a top contributors row. Destination categories can 
 +  `AWS_SERVICES`: Top contributor network flows to or from AWS services
 +  `UNCLASSIFIED`: Top contributor network flows that do not have a bucket classification
 Type: String
-Valid Values: `INTRA_AZ | INTER_AZ | INTER_VPC | UNCLASSIFIED | AMAZON_S3 | AMAZON_DYNAMODB | INTER_REGION`
+Valid Values: `INTRA_AZ | INTER_AZ | INTER_VPC | UNCLASSIFIED | AMAZON_S3 | AMAZON_DYNAMODB | INTER_REGION | INTERNET | AWS_SERVICE | LOCAL_ZONE | TRANSIT_GATEWAY`
 Required: No
 
  ** dnatIp **   <a name="networkflowmonitor-Type-MonitorTopContributorsRow-dnatIp"></a>

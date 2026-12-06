@@ -47,5 +47,5 @@ The type of the grantee to which access has been granted. It can be one of the f
 + `DIRECTORY_GROUP` - Your corporate directory group. You can use this option if you have added your corporate identity directory to IAM Identity Center and associated the IAM Identity Center instance with your S3 Access Grants instance.
 *Required*: Yes
 *Type*: String
-*Allowed values*: `IAM | DIRECTORY_USER | DIRECTORY_GROUP`
+*Allowed values*: `IAM | DIRECTORY_USER | DIRECTORY_GROUP | ATTRIBUTE`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

@@ -11,6 +11,7 @@ Configuration settings that control a policy's behavior.
 
  ** remediationEnabled **   <a name="networksecuritymanager-Type-PolicyConfiguration-remediationEnabled"></a>
 Specifies whether AWS Network Security Manager automatically remediates noncompliant resources. Default: `false`.
+For AWS Network Firewall automatic Internet firewall policies, this member is required, and the only supported value is `true`.
 Type: Boolean
 Required: Yes
 

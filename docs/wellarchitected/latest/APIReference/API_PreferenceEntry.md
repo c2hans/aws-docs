@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_
 
 # PreferenceEntry
 
-A single Well-Architected Agent preference and its current state.
+A single Well-Architected optimization preference and its current state.
 
 ## Contents
 <a name="API_PreferenceEntry_Contents"></a>

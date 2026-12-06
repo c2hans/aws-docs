@@ -21,6 +21,7 @@ To cancel a Data as a Service (DaaS) subscription, see [Canceling a DaaS subscri
 + [Canceling a container subscription](#cancel-container-subscription)
 + [Canceling your machine learning subscription](#cancel-machine-learning-subscription)
 + [Canceling your SaaS subscription](#cancel-saas-subscription)
++ [Managing Amazon Bedrock model access](#cancel-bedrock-model-access)
 + [Canceling an RTB Fabric module, ECR Public, or SSE Connect subscription](#cancel-new-product-types-subscription)
 + [Canceling an Express Checkout subscription](#cancel-express-checkout-subscription)
 
@@ -135,6 +136,11 @@ The process for canceling your SaaS subscription varies depending on the type of
 1. Choose **Continue** to get to the ordering page.
 
 1. Choose the **Modify renewal** tab, then choose **Cancel renewal**.
+
+## Managing Amazon Bedrock model access
+<a name="cancel-bedrock-model-access"></a>
+
+For information about canceling or blocking access to third-party foundation models in Amazon Bedrock, see [Request access to models](https://docs.aws.amazon.com/bedrock/latest/userguide/model-access.html) in the *Amazon Bedrock User Guide*.
 
 ## Canceling an RTB Fabric module, ECR Public, or SSE Connect subscription
 <a name="cancel-new-product-types-subscription"></a>

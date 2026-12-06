@@ -7,6 +7,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 # Amazon Redshift Serverless
 
 **Resource types**
++ [AWS::RedshiftServerless::ExpressConfiguration](aws-resource-redshiftserverless-expressconfiguration.md)
 + [AWS::RedshiftServerless::Namespace](aws-resource-redshiftserverless-namespace.md)
 + [AWS::RedshiftServerless::Snapshot](aws-resource-redshiftserverless-snapshot.md)
 + [AWS::RedshiftServerless::Workgroup](aws-resource-redshiftserverless-workgroup.md)

@@ -27,7 +27,7 @@ Required: No
  ** destinationTransitGatewayAttachmentType **
 The type of the destination transit gateway attachment. Note that the `tgw-peering` resource type has been deprecated. To configure metering policies for Connect, use the transport attachment type.
 Type: String
-Valid Values: `vpc | vpn | vpn-concentrator | direct-connect-gateway | connect | peering | tgw-peering | client-vpn`
+Valid Values: `vpc | vpn | vpn-concentrator | direct-connect-gateway | connect | peering | tgw-peering | client-vpn | sse-connect`
 Required: No
 
  ** protocol **
@@ -53,7 +53,7 @@ Required: No
  ** sourceTransitGatewayAttachmentType **
 The type of the source transit gateway attachment. Note that the `tgw-peering` resource type has been deprecated. To configure metering policies for Connect, use the transport attachment type.
 Type: String
-Valid Values: `vpc | vpn | vpn-concentrator | direct-connect-gateway | connect | peering | tgw-peering | client-vpn`
+Valid Values: `vpc | vpn | vpn-concentrator | direct-connect-gateway | connect | peering | tgw-peering | client-vpn | sse-connect`
 Required: No
 
 ## See Also

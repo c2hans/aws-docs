@@ -25,7 +25,7 @@ Required: Yes
 The diversity cap target. Either an integer literal (for example, `"25"`) or a placeholder expression of the form `$name` whose value is supplied at inference time through `GetProfileRecommendations`.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 64.
-Pattern: `(\d+|\$[a-z_]+)`
+Pattern: `(\d+|\$[A-Za-z0-9_]+)`
 Required: Yes
 
 ## See Also

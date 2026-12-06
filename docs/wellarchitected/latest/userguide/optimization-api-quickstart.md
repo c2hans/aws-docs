@@ -7,7 +7,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/optimiz
 You can set up WA optimization entirely through the AWS CLI or SDK instead of the console. This quickstart walks through creating a profile, adding a goal, adding application context, and verifying eligibility.
 
 **Note**
-Before using the API, create the execution role and access roles as described in [Configure service access](optimization-getting-started.md#optimization-permissions-integrations) and [(Optional) Create access roles in your workload accounts](optimization-getting-started.md#optimization-access-roles). The API does not create IAM roles for you.
+Before using the API, create the execution role and access roles. For more information, see [Configure service access](optimization-getting-started.md#optimization-permissions-integrations) and [(Optional) Create access roles in your workload accounts](optimization-getting-started.md#optimization-access-roles). The API does not create IAM roles for you.
 
 ## (Optional) API quickstart using the AWS MCP Server
 <a name="optimization-api-mcp"></a>
@@ -87,6 +87,6 @@ Check that your profile is valid and eligible for recommendation generation.
 
 1. If `eligibleForScheduledGeneration` is `true`, your profile is properly configured. Scheduled recommendations will begin generating within 48 hours.
 
-1. If `eligibleForScheduledGeneration` is `false`, check the `fieldErrors` map for specific issues. See [Troubleshooting Well-Architected optimization](optimization-troubleshooting.md) for common resolutions.
+1. If `eligibleForScheduledGeneration` is `false`, check the `fieldErrors` map for specific issues. For common resolutions, see [Troubleshooting Well-Architected optimization](optimization-troubleshooting.md).
 
 For the complete API reference, see the [AWS Well-Architected API Reference](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/Welcome.html).

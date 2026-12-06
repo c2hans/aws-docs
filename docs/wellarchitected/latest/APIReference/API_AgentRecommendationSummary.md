@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_
 
 # AgentRecommendationSummary
 
-Summary of an agent optimization recommendation returned by list operations.
+Summary of an optimization recommendation returned by list operations.
 
 ## Contents
 <a name="API_AgentRecommendationSummary_Contents"></a>

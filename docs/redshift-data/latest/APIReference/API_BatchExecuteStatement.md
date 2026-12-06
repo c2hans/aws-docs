@@ -10,6 +10,7 @@ Runs one or more SQL statements, which can be data manipulation language (DML) o
   + When connecting to a serverless workgroup, specify the workgroup name and database name. The database user name is derived from the IAM identity. For example, `arn:iam::123456789012:user:foo` has the database user name `IAM:foo`. Also, permission to call the `redshift-serverless:GetCredentials` operation is required.
   + When connecting to a cluster as an IAM identity, specify the cluster identifier and the database name. The database user name is derived from the IAM identity. For example, `arn:iam::123456789012:user:foo` has the database user name `IAM:foo`. Also, permission to call the `redshift:GetClusterCredentialsWithIAM` operation is required.
   + When connecting to a cluster as a database user, specify the cluster identifier, the database name, and the database user name. Also, permission to call the `redshift:GetClusterCredentials` operation is required.
++ Express configuration - to run SQL on Amazon Redshift Serverless with express configuration, omit `ClusterIdentifier` and `WorkgroupName`, or set `WorkgroupName` to `express-default`. The Data API signs in with your IAM identity. Also, permission to call the `redshift-serverless:GetCredentials` operation is required. `SecretArn` isn't supported. Omit `Database` to use `dev`, or specify `dev` or an external database in the format `database@catalog`.
 
 For more information about the Amazon Redshift Data API and AWS CLI usage examples, see [Using the Amazon Redshift Data API](https://docs.aws.amazon.com/redshift/latest/mgmt/data-api.html) in the *Amazon Redshift Management Guide*.
 
@@ -71,7 +72,7 @@ Pattern: `[a-z][a-z0-9]*(-[a-z0-9]+)*`
 Required: No
 
  ** [Database](#API_BatchExecuteStatement_RequestSyntax) **   <a name="redshiftdata-BatchExecuteStatement-request-Database"></a>
-The name of the database. This parameter is required when authenticating using either AWS Secrets Manager or temporary credentials.
+The name of the database. This parameter is required when authenticating using either AWS Secrets Manager or temporary credentials. When connecting to Amazon Redshift Serverless with express configuration, this parameter is optional and defaults to `dev`; you can also specify `dev` or an external database in the format `database@catalog`.
 Type: String
 Required: No
 

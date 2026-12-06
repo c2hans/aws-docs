@@ -116,7 +116,7 @@ When you enable rolling deployments, set the `BatchSize` and `BatchSizeType` opt
 
 **Example .ebextensions/rolling-updates.config**
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:command:
     DeploymentPolicy: Rolling
@@ -128,7 +128,7 @@ To deploy to five instances in each batch, regardless of the number of instances
 
 **Example .ebextensions/rolling-additionalbatch.config**
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:command:
     DeploymentPolicy: RollingWithAdditionalBatch
@@ -140,7 +140,7 @@ To perform an immutable update for each deployment with a health check threshold
 
 **Example .ebextensions/immutable-ignorehealth.config**
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:command:
     DeploymentPolicy: Immutable
@@ -153,7 +153,7 @@ To perform traffic-splitting deployments, forwarding 15 percent of client traffi
 
 **Example .ebextensions/traffic-splitting.config**
 
-```
+```yaml
 option_settings:
   aws:elasticbeanstalk:command:
     DeploymentPolicy: TrafficSplitting

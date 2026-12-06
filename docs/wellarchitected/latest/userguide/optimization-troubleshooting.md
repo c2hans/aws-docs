@@ -12,7 +12,7 @@ This section provides solutions to common issues you may encounter when setting 
 **Possible causes and solutions:**
 + **Missing application context:** At least one application context is required per profile. Navigate to **Profile Details**, choose the **Application context** tab, and add an application.
 + **No pillars selected:** Your profile must have at least one optimization pillar. Edit the profile and select one or more pillars.
-+ **Access role trust policy not configured:** The access roles in your workload accounts must trust the execution role. Complete [(Optional) Create access roles in your workload accounts](optimization-getting-started.md#optimization-access-roles) and confirm the execution role ARN format is correct.
++ **Access role trust policy not configured:** The access roles in your workload accounts must trust the execution role. Confirm that the execution role ARN format is correct. For more information, see [(Optional) Create access roles in your workload accounts](optimization-getting-started.md#optimization-access-roles).
 + **Execution role does not exist or lacks permissions:** Verify the execution role ARN in your profile details page exists in IAM and has a permissions policy allowing `sts:AssumeRole` on your access roles.
 + **No accounts configured:** Your aggregation configuration must include at least one account. Edit the profile and add accounts to monitor.
 
@@ -46,7 +46,7 @@ To identify the specific issue, call `GetAgentProfile` and check the `fieldError
 <a name="optimization-ts-quota-exceeded"></a>
 
 **Possible causes and solutions:**
-+ **Maximum profiles reached:** You have reached the maximum number of optimization profiles for your support plan tier. See [Well-Architected optimization quotas and limits](optimization-quotas.md) for tier-specific limits. Delete an unused profile or upgrade your support plan tier.
++ **Maximum profiles reached:** You have reached the maximum number of optimization profiles for your support plan tier. For tier-specific limits, see [Well-Architected optimization quotas and limits](optimization-quotas.md). Delete an unused profile or upgrade your support plan tier.
 
 ## Access denied for a member account in an organization
 <a name="optimization-ts-scp"></a>
@@ -54,7 +54,7 @@ To identify the specific issue, call `GetAgentProfile` and check the `fieldError
 If you have the correct IAM permissions but a service control policy (SCP) in AWS Organizations blocks WA optimization, the symptom depends on which actions the SCP omits. You might be unable to create a WA optimization profile, receive an access-denied error, or see empty applications when WA optimization generates recommendations.
 
 **Possible causes and solutions:**
-+ **SCP does not allow the WA optimization actions:** SCPs set the maximum available permissions for member accounts and do not grant access on their own. An SCP must allow the `wellarchitected:*` actions at every level between the member account and the organization root. Without these actions, you cannot create an optimization profile. From the management account, update the applicable SCP to allow the `wellarchitected:*` namespace.
++ **SCP does not allow the WA optimization actions:** SCPs set the maximum available permissions for member accounts and don't grant access on their own. An SCP must allow the `wellarchitected:*` actions at every level between the member account and the organization root. Without these actions, you cannot create an optimization profile. From the management account, update the applicable SCP to allow the `wellarchitected:*` namespace.
 + **SCP does not allow the resource-scanning actions:** The access roles use the [`WellArchitectedAgentResourceScanning`](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/WellArchitectedAgentResourceScanning.html) managed policy so that WA optimization can view your resources. An SCP must allow those actions at every level between the member account and the organization root. If the SCP blocks them, you can create a profile, but recommendation generation returns empty applications because WA optimization cannot view your resources. From the management account, update the applicable SCP to allow those actions.
 + **You cannot edit the SCP:** You manage SCPs from the organization management account. If your account is a member account, contact your management-account administrator to update the policy.
 + **AWS Control Tower Region-deny control:** If your organization uses AWS Control Tower, you might need to add the `wellarchitected:*` actions as an exception to the Region-deny control. Repairing drift in AWS Control Tower can remove manual SCP edits.

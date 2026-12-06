@@ -113,7 +113,7 @@ Pattern: `g-[a-z0-9]{10}`
 The KMS key identifier of the export task.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
-Pattern: `arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
+Pattern: `arn:aws[^:]*:kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
 
  ** [parquetType](#API_GetExportTask_ResponseSyntax) **   <a name="neptunegraph-GetExportTask-response-parquetType"></a>
 The parquet type of the export task.

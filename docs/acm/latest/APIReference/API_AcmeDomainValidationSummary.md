@@ -52,7 +52,7 @@ Required: No
  ** PrevalidationType **   <a name="ACM-Type-AcmeDomainValidationSummary-PrevalidationType"></a>
 The type of prevalidation used.
 Type: String
-Valid Values: `DNS_PREVALIDATION`
+Valid Values: `DNS_PREVALIDATION | DNS`
 Required: No
 
  ** Status **   <a name="ACM-Type-AcmeDomainValidationSummary-Status"></a>

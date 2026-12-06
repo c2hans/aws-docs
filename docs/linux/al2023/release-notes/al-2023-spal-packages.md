@@ -10,7 +10,7 @@ SPAL packages are not covered by AWS Support Plans.
 SPAL packages are provided as-is from upstream EPEL9.
 SPAL packages will not receive AWS CVE security tracking.
 SPAL packages receive security patches and bug fixes exclusively from upstream EPEL9 when available.
-For more information, see [Semi-Permanent Additional Libraries (SPAL)](https://docs.aws.amazon.com/linux/al2023/ug/spal.html) in the AL2023 User Guide.
+For more information, see [Supplementary Packages for Amazon Linux (SPAL)](https://docs.aws.amazon.com/linux/al2023/ug/spal.html) in the AL2023 User Guide.
 
 **Note**
 SPAL also ships a debuginfo repository that contains both debuginfo and debugsource packages. For details, see [Installing SPAL debuginfo packages](https://docs.aws.amazon.com/linux/al2023/ug/configure-spal-repository.html#configure-spal-debuginfo-pkgs).

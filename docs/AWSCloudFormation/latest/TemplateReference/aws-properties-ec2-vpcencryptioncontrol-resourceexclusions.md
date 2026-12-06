@@ -18,8 +18,10 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
+  "[ApiGatewayV2](#cfn-ec2-vpcencryptioncontrol-resourceexclusions-apigatewayv2)" : {{VpcEncryptionControlExclusion}},
   "[EgressOnlyInternetGateway](#cfn-ec2-vpcencryptioncontrol-resourceexclusions-egressonlyinternetgateway)" : {{VpcEncryptionControlExclusion}},
   "[ElasticFileSystem](#cfn-ec2-vpcencryptioncontrol-resourceexclusions-elasticfilesystem)" : {{VpcEncryptionControlExclusion}},
+  "[GlobalAccelerator](#cfn-ec2-vpcencryptioncontrol-resourceexclusions-globalaccelerator)" : {{VpcEncryptionControlExclusion}},
   "[InternetGateway](#cfn-ec2-vpcencryptioncontrol-resourceexclusions-internetgateway)" : {{VpcEncryptionControlExclusion}},
   "[Lambda](#cfn-ec2-vpcencryptioncontrol-resourceexclusions-lambda)" : {{VpcEncryptionControlExclusion}},
   "[NatGateway](#cfn-ec2-vpcencryptioncontrol-resourceexclusions-natgateway)" : {{VpcEncryptionControlExclusion}},
@@ -33,9 +35,13 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-ec2-vpcencryptioncontrol-resourceexclusions-syntax.yaml"></a>
 
 ```yaml
+  [ApiGatewayV2](#cfn-ec2-vpcencryptioncontrol-resourceexclusions-apigatewayv2): {{
+    VpcEncryptionControlExclusion}}
   [EgressOnlyInternetGateway](#cfn-ec2-vpcencryptioncontrol-resourceexclusions-egressonlyinternetgateway): {{
     VpcEncryptionControlExclusion}}
   [ElasticFileSystem](#cfn-ec2-vpcencryptioncontrol-resourceexclusions-elasticfilesystem): {{
+    VpcEncryptionControlExclusion}}
+  [GlobalAccelerator](#cfn-ec2-vpcencryptioncontrol-resourceexclusions-globalaccelerator): {{
     VpcEncryptionControlExclusion}}
   [InternetGateway](#cfn-ec2-vpcencryptioncontrol-resourceexclusions-internetgateway): {{
     VpcEncryptionControlExclusion}}
@@ -54,6 +60,12 @@ To declare this entity in your CloudFormation template, use the following syntax
 ## Properties
 <a name="aws-properties-ec2-vpcencryptioncontrol-resourceexclusions-properties"></a>
 
+`ApiGatewayV2`  <a name="cfn-ec2-vpcencryptioncontrol-resourceexclusions-apigatewayv2"></a>
+Property description not available.
+*Required*: No
+*Type*: [VpcEncryptionControlExclusion](aws-properties-ec2-vpcencryptioncontrol-vpcencryptioncontrolexclusion.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
 `EgressOnlyInternetGateway`  <a name="cfn-ec2-vpcencryptioncontrol-resourceexclusions-egressonlyinternetgateway"></a>
 Specifies whether to exclude egress-only internet gateway traffic from encryption enforcement.
 *Required*: No
@@ -66,6 +78,12 @@ Specifies whether to exclude Elastic File System traffic from encryption enforce
 *Required*: No
 *Type*: [VpcEncryptionControlExclusion](aws-properties-ec2-vpcencryptioncontrol-vpcencryptioncontrolexclusion.md)
 *Allowed values*: `enable | disable`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`GlobalAccelerator`  <a name="cfn-ec2-vpcencryptioncontrol-resourceexclusions-globalaccelerator"></a>
+Property description not available.
+*Required*: No
+*Type*: [VpcEncryptionControlExclusion](aws-properties-ec2-vpcencryptioncontrol-vpcencryptioncontrolexclusion.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `InternetGateway`  <a name="cfn-ec2-vpcencryptioncontrol-resourceexclusions-internetgateway"></a>

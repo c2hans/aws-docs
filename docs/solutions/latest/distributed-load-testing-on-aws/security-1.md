@@ -149,6 +149,8 @@ The **Simple HTTP Endpoint** test type does not accept a test archive and theref
 
 k6 is released under the [AGPL-3.0 license](https://github.com/grafana/k6/blob/master/LICENSE.md). The web console displays a license acknowledgment message when you create a new k6 test. No known security vulnerabilities were identified in the bundled version of k6 at the time of this solution’s release. The solution does not monitor k6 for new vulnerabilities on an ongoing basis; you are responsible for evaluating k6 against your security requirements throughout its use.
 
+A k6 test scenario can run a custom k6 binary that you upload to the `frameworks/k6/` folder of the scenarios bucket. The solution runs a custom k6 binary as provided. It checks that the file is a Linux x86-64 executable that answers `k6 version`, but it cannot check what the binary does. You are responsible for the contents of every custom k6 binary. Anyone who can write to `frameworks/k6/` can change the k6 binary that a scenario runs, so limit write access to the scenarios bucket to people you trust to provide test tooling. For more information, refer to [Custom k6 binaries](design-considerations.md#k6-custom-binaries).
+
 ### Locust
 <a name="locust-security"></a>
 

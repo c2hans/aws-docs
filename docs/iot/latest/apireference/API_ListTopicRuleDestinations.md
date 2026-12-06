@@ -47,6 +47,13 @@ Content-type: application/json
          "httpUrlSummary": {
             "confirmationUrl": "string"
          },
+         "influxDBSummary": {
+            "endpoint": "string",
+            "influxDBVersion": "string",
+            "secretId": "string",
+            "secretKey": "string",
+            "secretType": "string"
+         },
          "lastUpdatedAt": number,
          "status": "string",
          "statusReason": "string",

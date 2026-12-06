@@ -24,6 +24,11 @@ Information about the IPv4 CIDR blocks associated with the secondary subnet.
 Type: Array of [SecondarySubnetIpv4CidrBlockAssociation](API_SecondarySubnetIpv4CidrBlockAssociation.md) objects
 Required: No
 
+ ** Ipv6CidrBlockAssociationSet.N **
+Information about the IPv6 CIDR blocks associated with the secondary subnet. This value is returned only for secondary subnets in `virtual-edge` secondary networks.
+Type: Array of [SecondarySubnetIpv6CidrBlockAssociation](API_SecondarySubnetIpv6CidrBlockAssociation.md) objects
+Required: No
+
  ** ownerId **
 The ID of the AWS account that owns the secondary subnet.
 Type: String
@@ -37,7 +42,7 @@ Required: No
  ** secondaryNetworkType **
 The type of the secondary network.
 Type: String
-Valid Values: `rdma`
+Valid Values: `rdma | virtual-edge`
 Required: No
 
  ** secondarySubnetArn **

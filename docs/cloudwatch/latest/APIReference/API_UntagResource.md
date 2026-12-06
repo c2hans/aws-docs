@@ -27,7 +27,7 @@ The request accepts the following data in JSON format.
 The Amazon Resource Name (ARN) of the application that you want to remove one or more tags from.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1011.
-Pattern: `^arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*$`
+Pattern: `arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*`
 Required: Yes
 
  ** [TagKeys](#API_UntagResource_RequestSyntax) **   <a name="appinsights-UntagResource-request-TagKeys"></a>
@@ -36,7 +36,7 @@ To remove more than one tag from the application, append the `TagKeys` parameter
 Type: Array of strings
 Array Members: Minimum number of 0 items. Maximum number of 200 items.
 Length Constraints: Minimum length of 1. Maximum length of 128.
-Pattern: `^([\p{L}\p{Z}\p{N}_.:/=+\-@]*)$`
+Pattern: `([\p{L}\p{Z}\p{N}_.:/=+\-@]*)`
 Required: Yes
 
 ## Response Elements
@@ -51,7 +51,7 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** ResourceNotFoundException **
 The resource does not exist in the customer account.
-HTTP Status Code: 400
+HTTP Status Code: 404
 
  ** ValidationException **
 The parameter is not valid.

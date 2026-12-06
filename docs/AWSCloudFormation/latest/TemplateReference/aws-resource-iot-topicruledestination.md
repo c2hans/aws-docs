@@ -53,7 +53,7 @@ Properties of the HTTP URL.
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `InfluxDBProperties`  <a name="cfn-iot-topicruledestination-influxdbproperties"></a>
-Property description not available.
+The properties of an InfluxDB topic rule destination, as returned by `CreateTopicRuleDestination` and `GetTopicRuleDestination`.
 *Required*: No
 *Type*: [InfluxDBDestinationProperties](aws-properties-iot-topicruledestination-influxdbdestinationproperties.md)
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)

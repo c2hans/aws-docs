@@ -28,7 +28,7 @@ The three supported testing frameworks are provisioned at different points in th
 Provisioning works the same way in both traffic shape modes. The Native mode images obtain each framework at the same point in the lifecycle as the Standard mode image does. The network and deployment requirements below therefore apply to both.
 
 **Note**
-k6 requires outbound network access to the Grafana k6 release at test runtime. Restricted egress will cause k6 tests to fail at the download step.
+k6 requires outbound network access to the Grafana k6 release at test runtime. Restricted egress will cause k6 tests to fail at the download step. A scenario that uses a custom k6 binary downloads it from your scenarios bucket instead and does not contact the Grafana k6 release. For more information, refer to [Custom k6 binaries](design-considerations.md#k6-custom-binaries).
 
 ## Testing infrastructure
 <a name="testing-infrastructure"></a>

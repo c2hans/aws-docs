@@ -39,7 +39,7 @@ Follow these guidelines when defining application context:
      + **Services:** Which services your application uses. Selecting a service automatically selects all of its associated resources.
 **Note**
  When adding or updating a service in an application context, use the CloudFormation canonical service name. For example, for `AWS::DynamoDB::Table CloudFormation`, the service name is `DynamoDB`.
-     + **Resources:** Additional resources your application uses outside of the ones auto-included by the service dropdown. Some resource types are not supported. For more information, see [Unsupported resource types](optimization-quotas.md#optimization-unsupported-resources).
+     + **Resources:** Additional resources your application uses outside of the ones auto-included by the service dropdown. Some resource types aren't supported. For more information, see [Unsupported resource types](optimization-quotas.md#optimization-unsupported-resources).
      + **Industry:** What industry your application serves.
      + **Type:** The type of application.
      + **Criticality:** How critical this application is to your organization.

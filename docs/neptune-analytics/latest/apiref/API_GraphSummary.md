@@ -14,6 +14,12 @@ The ARN associated with the graph.
 Type: String
 Required: Yes
 
+ ** computeConfiguration **   <a name="neptunegraph-Type-GraphSummary-computeConfiguration"></a>
+The compute configuration of the graph: either a provisioned graph or a graph session.
+Type: [ComputeConfiguration](API_ComputeConfiguration.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
+Required: Yes
+
  ** id **   <a name="neptunegraph-Type-GraphSummary-id"></a>
 The unique identifier of the graph.
 Type: String
@@ -44,8 +50,9 @@ Required: No
 
  ** provisionedMemory **   <a name="neptunegraph-Type-GraphSummary-provisionedMemory"></a>
 The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.
+This field is deprecated. For backward compatibility, it returns `memory` for a `provisionedGraph` and `minMemory` for a `graphSession`. Use `computeConfiguration` instead.
 Type: Integer
-Valid Range: Minimum value of 16. Maximum value of 24576.
+Valid Range: Minimum value of 1. Maximum value of 24576.
 Required: No
 
  ** publicConnectivity **   <a name="neptunegraph-Type-GraphSummary-publicConnectivity"></a>

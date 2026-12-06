@@ -24,6 +24,11 @@ The ID of the Availability Zone of the secondary interface.
 Type: String
 Required: No
 
+ ** Ipv6AddressSet.N **
+The IPv6 addresses associated with the secondary interface. This value is returned only for secondary interfaces in `virtual-edge` secondary networks. A secondary interface in an IPv6 secondary subnet has only IPv6 addresses.
+Type: Array of [SecondaryInterfaceIpv6Address](API_SecondaryInterfaceIpv6Address.md) objects
+Required: No
+
  ** macAddress **
 The MAC address of the secondary interface.
 Type: String
@@ -63,7 +68,7 @@ Required: No
  ** secondaryNetworkType **
 The type of the secondary network.
 Type: String
-Valid Values: `rdma`
+Valid Values: `rdma | virtual-edge`
 Required: No
 
  ** secondarySubnetId **
@@ -85,6 +90,12 @@ Required: No
  ** TagSet.N **
 The tags assigned to the secondary interface.
 Type: Array of [Tag](API_Tag.md) objects
+Required: No
+
+ ** vlanMode **
+The VLAN mode of the secondary interface. This value is returned only for secondary interfaces in `virtual-edge` secondary networks.
+Type: String
+Valid Values: `access`
 Required: No
 
 ## See Also

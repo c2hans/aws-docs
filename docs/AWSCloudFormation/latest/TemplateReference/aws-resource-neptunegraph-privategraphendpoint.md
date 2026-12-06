@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::NeptuneGraph::PrivateGraphEndpoint
 
-Create a private graph endpoint to allow private access from to the graph from within a VPC. You can attach security groups to the private graph endpoint.
+Create a private graph endpoint to allow private access to the graph from within a VPC. You can attach security groups to the private graph endpoint.
 
 **Note**
 VPC endpoint charges apply.
@@ -55,7 +55,7 @@ The unique identifier of the Neptune Analytics graph.
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `SecurityGroupIds`  <a name="cfn-neptunegraph-privategraphendpoint-securitygroupids"></a>
-Security groups to be attached to the private graph endpoint..
+Security groups to be attached to the private graph endpoint.
 *Required*: No
 *Type*: Array of String
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)

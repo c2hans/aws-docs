@@ -70,9 +70,13 @@ source_url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CreateFireh
           "Statement": [{
               "Effect": "Allow",
               "Action": [
+                  "s3:AbortMultipartUpload",
+                  "s3:GetBucketLocation",
+                  "s3:GetObject",
+                  "s3:ListBucket",
+                  "s3:ListBucketMultipartUploads",
                   "s3:PutObject",
-                  "s3:PutObjectAcl",
-                  "s3:ListBucket"
+                  "s3:PutObjectAcl"
               ],
               "Resource": [
                   "arn:aws:s3:::amzn-s3-demo-bucket",

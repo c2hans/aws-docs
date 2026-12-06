@@ -12,7 +12,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/lenses-
 
 1. Select the desired custom lens and choose **Edit**.
 
-1. If you do not have an updated JSON file ready, choose **Download file** to download a copy of the current custom lens. Edit the downloaded JSON file with your favorite text editor and make your desired changes.
+1. If you don't have an updated JSON file ready, choose **Download file** to download a copy of the current custom lens. Edit the downloaded JSON file with your favorite text editor and make your desired changes.
 
 1. Choose **Choose file** to select your updated JSON file and choose **Submit & Preview** to preview the custom lens, or **Submit** to submit the custom lens without previewing.
 

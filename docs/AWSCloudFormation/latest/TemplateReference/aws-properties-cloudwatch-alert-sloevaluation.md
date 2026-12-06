@@ -40,7 +40,6 @@ To declare this entity in your CloudFormation template, use the following syntax
 The time between evaluations, in seconds. Valid values: 60, 120, 300, 600, 900, 1800, 3600.
 *Required*: Yes
 *Type*: Integer
-*Allowed values*: `60 | 120 | 300 | 600 | 900 | 1800 | 3600`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `PendingDurationSeconds`  <a name="cfn-cloudwatch-alert-sloevaluation-pendingdurationseconds"></a>

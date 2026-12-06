@@ -28,7 +28,7 @@ Required: Yes
 Tag keys for the tags to be removed.
 Array Members: Minimum number of 0 items. Maximum number of 50 items.
 Length Constraints: Minimum length of 1. Maximum length of 128.
-Pattern: `(?!aws:)[a-zA-Z+-=._:/]+`
+Pattern: `[a-zA-Z+-=._:/]+`
 Required: Yes
 
 ## Request Body

@@ -31,6 +31,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   AddCandidate  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:AddCandidate](#list_sagemaker-action-AddCandidate)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   AddInferenceGateway  **
   - **SDK client:** sagemaker
   - **IAM action:**  [sagemaker:AddInferenceGateway](#list_sagemaker-action-AddInferenceGateway)
@@ -359,6 +366,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [sagemaker:CreateModelExplainabilityJobDefinition](#list_sagemaker-action-CreateModelExplainabilityJobDefinition)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** sagemaker.amazonaws.com / **Access level:** Write
 
+- **   CreateModelMonitorConfig  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:AddTags](#list_sagemaker-action-AddTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [sagemaker:CreateModelMonitorConfig](#list_sagemaker-action-CreateModelMonitorConfig)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** sagemaker.amazonaws.com / **Access level:** Write
+
 - **   CreateModelPackage  **
   - **SDK client:** sagemaker
   - **IAM action:**  [sagemaker:AddTags](#list_sagemaker-action-AddTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
@@ -581,6 +594,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   DeleteCandidate  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:DeleteCandidate](#list_sagemaker-action-DeleteCandidate)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   DeleteCluster  **
   - **SDK client:** sagemaker
   - **IAM action:**  [sagemaker:DeleteCluster](#list_sagemaker-action-DeleteCluster)
@@ -770,6 +790,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   DeleteLeaderboard  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:DeleteLeaderboard](#list_sagemaker-action-DeleteLeaderboard)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   DeleteMlflowApp  **
   - **SDK client:** sagemaker
   - **IAM action:**  [sagemaker:DeleteMlflowApp](#list_sagemaker-action-DeleteMlflowApp)
@@ -808,6 +835,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   DeleteModelExplainabilityJobDefinition  **
   - **SDK client:** sagemaker
   - **IAM action:**  [sagemaker:DeleteModelExplainabilityJobDefinition](#list_sagemaker-action-DeleteModelExplainabilityJobDefinition)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   DeleteModelMonitorConfig  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:DeleteModelMonitorConfig](#list_sagemaker-action-DeleteModelMonitorConfig)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** Write
@@ -1547,6 +1581,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   GetCandidate  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:GetCandidate](#list_sagemaker-action-GetCandidate)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
+
 - **   GetCapacityReservationUsage  **
   - **SDK client:** sagemaker
   - **IAM action:**  [sagemaker:GetCapacityReservationUsage](#list_sagemaker-action-GetCapacityReservationUsage)
@@ -1561,9 +1602,30 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Read
 
+- **   GetLeaderboard  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:GetLeaderboard](#list_sagemaker-action-GetLeaderboard)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
+
 - **   GetLineageGroupPolicy  **
   - **SDK client:** sagemaker
   - **IAM action:**  [sagemaker:GetLineageGroupPolicy](#list_sagemaker-action-GetLineageGroupPolicy)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
+
+- **   GetModelMonitorConfig  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:GetModelMonitorConfig](#list_sagemaker-action-GetModelMonitorConfig)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
+
+- **   GetModelMonitorExecution  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:GetModelMonitorExecution](#list_sagemaker-action-GetModelMonitorExecution)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** Read
@@ -1675,6 +1737,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   ListAutoMLJobs  **
   - **SDK client:** sagemaker
   - **IAM action:**  [sagemaker:ListAutoMLJobs](#list_sagemaker-action-ListAutoMLJobs)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
+- **   ListCandidates  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:ListCandidates](#list_sagemaker-action-ListCandidates)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** List
@@ -1938,6 +2007,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** List
 
+- **   ListLeaderboards  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:ListLeaderboards](#list_sagemaker-action-ListLeaderboards)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
 - **   ListLineageGroups  **
   - **SDK client:** sagemaker
   - **IAM action:**  [sagemaker:ListLineageGroups](#list_sagemaker-action-ListLineageGroups)
@@ -1997,6 +2073,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   ListModelMetadata  **
   - **SDK client:** sagemaker
   - **IAM action:**  [sagemaker:ListModelMetadata](#list_sagemaker-action-ListModelMetadata)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
+- **   ListModelMonitorConfigs  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:ListModelMonitorConfigs](#list_sagemaker-action-ListModelMonitorConfigs)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
+- **   ListModelMonitorExecutions  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:ListModelMonitorExecutions](#list_sagemaker-action-ListModelMonitorExecutions)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** List
@@ -2250,6 +2340,8 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **SDK client:** sagemaker
   - **IAM action:**  [sagemaker:BatchAddClusterNodes](#list_sagemaker-action-BatchAddClusterNodes)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [sagemaker:BatchDeleteClusterNodes](#list_sagemaker-action-BatchDeleteClusterNodes)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [sagemaker:MoveClusterNodesFrom](#list_sagemaker-action-MoveClusterNodesFrom)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [sagemaker:MoveClusterNodesTo](#list_sagemaker-action-MoveClusterNodesTo)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   PutEndpointPolicy  **
   - **SDK client:** sagemaker
@@ -2694,6 +2786,11 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   UpdateModelMonitorConfig  **
+  - **SDK client:** sagemaker
+  - **IAM action:**  [sagemaker:UpdateModelMonitorConfig](#list_sagemaker-action-UpdateModelMonitorConfig)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** sagemaker.amazonaws.com / **Access level:** Write
+
 - **   UpdateModelPackage  **
   - **SDK client:** sagemaker
   - **IAM action:**  [sagemaker:UpdateModelPackage](#list_sagemaker-action-UpdateModelPackage)
@@ -2986,6 +3083,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [experiment-trial-component\*](#list_sagemaker-resource-experiment-trial-component) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [AddCandidate](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AddCandidate.html)  **
+  - **Description:** Grants permission to add a candidate and its evaluation results to a leaderboard
+  - **Resource types (\*required):** [leaderboard\*](#list_sagemaker-resource-leaderboard)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [AddInferenceGateway](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_AddInferenceGateway.html)  **
   - **Description:** Grants permission to add a HyperPod inference gateway as a member of a global inference gateway
   - **Resource types (\*required):** [global-inference-gateway\*](#list_sagemaker-resource-global-inference-gateway)
@@ -3034,12 +3137,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [inference-router](#list_sagemaker-resource-inference-router) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)<br />[sagemaker:TaggingAction](#list_sagemaker-sagemaker_TaggingAction)
   - **Resource types (\*required):** [job](#list_sagemaker-resource-job) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)<br />[sagemaker:TaggingAction](#list_sagemaker-sagemaker_TaggingAction)
   - **Resource types (\*required):** [labeling-job](#list_sagemaker-resource-labeling-job) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)<br />[sagemaker:TaggingAction](#list_sagemaker-sagemaker_TaggingAction)
+  - **Resource types (\*required):** [leaderboard](#list_sagemaker-resource-leaderboard) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)<br />[sagemaker:TaggingAction](#list_sagemaker-sagemaker_TaggingAction)
   - **Resource types (\*required):** [mlflow-app](#list_sagemaker-resource-mlflow-app) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)<br />[sagemaker:TaggingAction](#list_sagemaker-sagemaker_TaggingAction)
   - **Resource types (\*required):** [mlflow-tracking-server](#list_sagemaker-resource-mlflow-tracking-server) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:TaggingAction](#list_sagemaker-sagemaker_TaggingAction)
   - **Resource types (\*required):** [model](#list_sagemaker-resource-model) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)<br />[sagemaker:TaggingAction](#list_sagemaker-sagemaker_TaggingAction)
   - **Resource types (\*required):** [model-bias-job-definition](#list_sagemaker-resource-model-bias-job-definition) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)<br />[sagemaker:TaggingAction](#list_sagemaker-sagemaker_TaggingAction)
   - **Resource types (\*required):** [model-card](#list_sagemaker-resource-model-card) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)<br />[sagemaker:TaggingAction](#list_sagemaker-sagemaker_TaggingAction)
   - **Resource types (\*required):** [model-explainability-job-definition](#list_sagemaker-resource-model-explainability-job-definition) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)<br />[sagemaker:TaggingAction](#list_sagemaker-sagemaker_TaggingAction)
+  - **Resource types (\*required):** [model-monitor-config](#list_sagemaker-resource-model-monitor-config) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)<br />[sagemaker:TaggingAction](#list_sagemaker-sagemaker_TaggingAction)
   - **Resource types (\*required):** [model-package](#list_sagemaker-resource-model-package) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:CurrentCustomerMetadataProperties/${MetadataKey}](#list_sagemaker-sagemaker_CurrentCustomerMetadataProperties___MetadataKey_)<br />[sagemaker:CurrentModelLifeCycleStage](#list_sagemaker-sagemaker_CurrentModelLifeCycleStage)<br />[sagemaker:CurrentModelLifeCycleStageStatus](#list_sagemaker-sagemaker_CurrentModelLifeCycleStageStatus)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)<br />[sagemaker:TaggingAction](#list_sagemaker-sagemaker_TaggingAction)
   - **Resource types (\*required):** [model-package-group](#list_sagemaker-resource-model-package-group) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)<br />[sagemaker:TaggingAction](#list_sagemaker-sagemaker_TaggingAction)
   - **Resource types (\*required):** [model-quality-job-definition](#list_sagemaker-resource-model-quality-job-definition) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)<br />[sagemaker:TaggingAction](#list_sagemaker-sagemaker_TaggingAction)
@@ -3405,6 +3510,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:OutputKmsKeyArn](#list_sagemaker-sagemaker_OutputKmsKeyArn)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)<br />[sagemaker:VolumeKmsKeyArn](#list_sagemaker-sagemaker_VolumeKmsKeyArn)<br />[sagemaker:WorkteamArn](#list_sagemaker-sagemaker_WorkteamArn)<br />[sagemaker:WorkteamType](#list_sagemaker-sagemaker_WorkteamType)
   - **Access level:** Write
 
+- **   [CreateLeaderboard](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateLeaderboard.html)  **
+  - **Description:** Grants permission to create a leaderboard
+  - **Resource types (\*required):** [leaderboard\*](#list_sagemaker-resource-leaderboard)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [CreateLineageGroupPolicy](https://docs.aws.amazon.com/sagemaker/latest/APIReference/Welcome.html)  **
   - **Description:** Grants permission to create a lineage group policy
   - **Resource types (\*required):**
@@ -3451,6 +3562,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to create a model explainability job definition
   - **Resource types (\*required):** [model-explainability-job-definition\*](#list_sagemaker-resource-model-explainability-job-definition)
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:InstanceTypes](#list_sagemaker-sagemaker_InstanceTypes)<br />[sagemaker:InterContainerTrafficEncryption](#list_sagemaker-sagemaker_InterContainerTrafficEncryption)<br />[sagemaker:MaxRuntimeInSeconds](#list_sagemaker-sagemaker_MaxRuntimeInSeconds)<br />[sagemaker:NetworkIsolation](#list_sagemaker-sagemaker_NetworkIsolation)<br />[sagemaker:OutputKmsKeyArn](#list_sagemaker-sagemaker_OutputKmsKeyArn)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)<br />[sagemaker:VolumeKmsKeyArn](#list_sagemaker-sagemaker_VolumeKmsKeyArn)<br />[sagemaker:VpcSecurityGroupIds](#list_sagemaker-sagemaker_VpcSecurityGroupIds)<br />[sagemaker:VpcSubnets](#list_sagemaker-sagemaker_VpcSubnets)
+  - **Access level:** Write
+
+- **   [CreateModelMonitorConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateModelMonitorConfig.html)  **
+  - **Description:** Grants permission to create an online model monitoring configuration
+  - **Resource types (\*required):** [model-monitor-config\*](#list_sagemaker-resource-model-monitor-config)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_sagemaker-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [CreateModelPackage](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateModelPackage.html)  **
@@ -3673,6 +3790,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [experiment-trial-component\*](#list_sagemaker-resource-experiment-trial-component) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [DeleteCandidate](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteCandidate.html)  **
+  - **Description:** Grants permission to delete a candidate from a leaderboard
+  - **Resource types (\*required):** [leaderboard\*](#list_sagemaker-resource-leaderboard)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [DeleteCluster](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteCluster.html)  **
   - **Description:** Grants permission to delete a SageMaker HyperPod cluster
   - **Resource types (\*required):** [cluster\*](#list_sagemaker-resource-cluster)
@@ -3859,6 +3982,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [DeleteLeaderboard](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteLeaderboard.html)  **
+  - **Description:** Grants permission to delete a leaderboard
+  - **Resource types (\*required):** [leaderboard\*](#list_sagemaker-resource-leaderboard)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [DeleteLineageGroupPolicy](https://docs.aws.amazon.com/sagemaker/latest/APIReference/Welcome.html)  **
   - **Description:** Grants permission to delete a lineage group policy
   - **Resource types (\*required):**
@@ -3898,6 +4027,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [DeleteModelExplainabilityJobDefinition](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteModelExplainabilityJobDefinition.html)  **
   - **Description:** Grants permission to delete the model explainability job definition created using the CreateModelExplainabilityJobDefinition API
   - **Resource types (\*required):** [model-explainability-job-definition\*](#list_sagemaker-resource-model-explainability-job-definition)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteModelMonitorConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteModelMonitorConfig.html)  **
+  - **Description:** Grants permission to delete an online model monitoring configuration
+  - **Resource types (\*required):** [model-monitor-config\*](#list_sagemaker-resource-model-monitor-config)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -4033,12 +4168,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [inference-router](#list_sagemaker-resource-inference-router) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [job](#list_sagemaker-resource-job) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [labeling-job](#list_sagemaker-resource-labeling-job) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [leaderboard](#list_sagemaker-resource-leaderboard) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [mlflow-app](#list_sagemaker-resource-mlflow-app) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [mlflow-tracking-server](#list_sagemaker-resource-mlflow-tracking-server) / **Condition keys:** [aws:TagKeys](#list_sagemaker-aws_TagKeys)
   - **Resource types (\*required):** [model](#list_sagemaker-resource-model) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [model-bias-job-definition](#list_sagemaker-resource-model-bias-job-definition) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [model-card](#list_sagemaker-resource-model-card) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [model-explainability-job-definition](#list_sagemaker-resource-model-explainability-job-definition) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [model-monitor-config](#list_sagemaker-resource-model-monitor-config) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [model-package](#list_sagemaker-resource-model-package) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:CurrentCustomerMetadataProperties/${MetadataKey}](#list_sagemaker-sagemaker_CurrentCustomerMetadataProperties___MetadataKey_)<br />[sagemaker:CurrentModelLifeCycleStage](#list_sagemaker-sagemaker_CurrentModelLifeCycleStage)<br />[sagemaker:CurrentModelLifeCycleStageStatus](#list_sagemaker-sagemaker_CurrentModelLifeCycleStageStatus)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [model-package-group](#list_sagemaker-resource-model-package-group) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [model-quality-job-definition](#list_sagemaker-resource-model-quality-job-definition) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_sagemaker-aws_TagKeys)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
@@ -4656,6 +4793,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**
   - **Access level:** Write
 
+- **   [GetCandidate](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetCandidate.html)  **
+  - **Description:** Grants permission to return information about a candidate on a leaderboard
+  - **Resource types (\*required):** [leaderboard\*](#list_sagemaker-resource-leaderboard)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [GetCapacityReservationUsage](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetCapacityReservationUsage.html)  **
   - **Description:** Grants permission to return the in-use instance counts of a specified capacity reservation
   - **Resource types (\*required):** [sm-capacity-reservation\*](#list_sagemaker-resource-sm-capacity-reservation)
@@ -4686,10 +4829,28 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Access level:** Read
 
+- **   [GetLeaderboard](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetLeaderboard.html)  **
+  - **Description:** Grants permission to return information about a leaderboard
+  - **Resource types (\*required):** [leaderboard\*](#list_sagemaker-resource-leaderboard)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [GetLineageGroupPolicy](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetLineageGroupPolicy.html)  **
   - **Description:** Grants permission to retreive a lineage group policy
   - **Resource types (\*required):**
   - **Condition keys:**
+  - **Access level:** Read
+
+- **   [GetModelMonitorConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetModelMonitorConfig.html)  **
+  - **Description:** Grants permission to return information about an online model monitoring configuration
+  - **Resource types (\*required):** [model-monitor-config\*](#list_sagemaker-resource-model-monitor-config)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetModelMonitorExecution](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetModelMonitorExecution.html)  **
+  - **Description:** Grants permission to return information about an execution of an online model monitoring configuration
+  - **Resource types (\*required):** [model-monitor-config\*](#list_sagemaker-resource-model-monitor-config)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [GetModelPackageGroupPolicy](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetModelPackageGroupPolicy.html)  **
@@ -4846,6 +5007,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to list AutoML jobs
   - **Resource types (\*required):**
   - **Condition keys:**
+  - **Access level:** List
+
+- **   [ListCandidates](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListCandidates.html)  **
+  - **Description:** Grants permission to list the candidates on a leaderboard
+  - **Resource types (\*required):** [leaderboard\*](#list_sagemaker-resource-leaderboard)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListCandidatesForAutoMLJob](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListCandidatesForAutoMLJob.html)  **
@@ -5100,6 +5267,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Access level:** List
 
+- **   [ListLeaderboards](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListLeaderboards.html)  **
+  - **Description:** Grants permission to list the leaderboards in the account
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** List
+
 - **   [ListLineageGroups](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListLineageGroups.html)  **
   - **Description:** Grants permission to list lineage groups
   - **Resource types (\*required):**
@@ -5152,6 +5325,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to list model metadata for inference recommendations jobs
   - **Resource types (\*required):**
   - **Condition keys:**
+  - **Access level:** List
+
+- **   [ListModelMonitorConfigs](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListModelMonitorConfigs.html)  **
+  - **Description:** Grants permission to list online model monitoring configurations
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** List
+
+- **   [ListModelMonitorExecutions](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListModelMonitorExecutions.html)  **
+  - **Description:** Grants permission to list the executions of an online model monitoring configuration
+  - **Resource types (\*required):** [model-monitor-config\*](#list_sagemaker-resource-model-monitor-config)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Access level:** List
 
 - **   [ListModelPackageGroups](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ListModelPackageGroups.html)  **
@@ -5346,12 +5531,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [inference-router](#list_sagemaker-resource-inference-router) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [job](#list_sagemaker-resource-job) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [labeling-job](#list_sagemaker-resource-labeling-job) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [leaderboard](#list_sagemaker-resource-leaderboard) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [mlflow-app](#list_sagemaker-resource-mlflow-app) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [mlflow-tracking-server](#list_sagemaker-resource-mlflow-tracking-server) / **Condition keys:**
   - **Resource types (\*required):** [model](#list_sagemaker-resource-model) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [model-bias-job-definition](#list_sagemaker-resource-model-bias-job-definition) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [model-card](#list_sagemaker-resource-model-card) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [model-explainability-job-definition](#list_sagemaker-resource-model-explainability-job-definition) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [model-monitor-config](#list_sagemaker-resource-model-monitor-config) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [model-package](#list_sagemaker-resource-model-package) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:CurrentCustomerMetadataProperties/${MetadataKey}](#list_sagemaker-sagemaker_CurrentCustomerMetadataProperties___MetadataKey_)<br />[sagemaker:CurrentModelLifeCycleStage](#list_sagemaker-sagemaker_CurrentModelLifeCycleStage)<br />[sagemaker:CurrentModelLifeCycleStageStatus](#list_sagemaker-sagemaker_CurrentModelLifeCycleStageStatus)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [model-package-group](#list_sagemaker-resource-model-package-group) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Resource types (\*required):** [model-quality-job-definition](#list_sagemaker-resource-model-quality-job-definition) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
@@ -5922,6 +6109,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [UpdateModelMonitorConfig](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateModelMonitorConfig.html)  **
+  - **Description:** Grants permission to update an online model monitoring configuration
+  - **Resource types (\*required):** [model-monitor-config\*](#list_sagemaker-resource-model-monitor-config)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [UpdateModelPackage](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_UpdateModelPackage.html)  **
   - **Description:** Grants permission to update a ModelPackage
   - **Resource types (\*required):** [model-package\*](#list_sagemaker-resource-model-package)
@@ -6047,6 +6240,12 @@ The following actions are defined by Amazon SageMaker but are not directly invoc
   - **Condition keys:** [sagemaker:BearerTokenType](#list_sagemaker-sagemaker_BearerTokenType)
   - **Access level:** Read
 
+- **   [CreateConversation](https://docs.aws.amazon.com/sagemaker/latest/dg/)  **
+  - **Description:** Grants permission to create an agent conversation
+  - **Resource types (\*required):** [user-profile\*](#list_sagemaker-resource-user-profile)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:AgentType](#list_sagemaker-sagemaker_AgentType)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [CreateReservedCapacity](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_CreateReservedCapacity.html)  **
   - **Description:** Grants permission to create a reserved capacity
   - **Resource types (\*required):** [reserved-capacity\*](#list_sagemaker-resource-reserved-capacity)
@@ -6057,6 +6256,12 @@ The following actions are defined by Amazon SageMaker but are not directly invoc
   - **Description:** Grants permission to create a shared model in a SageMaker Studio application
   - **Resource types (\*required):** [shared-model\*](#list_sagemaker-resource-shared-model)
   - **Condition keys:**
+  - **Access level:** Write
+
+- **   [DeleteConversation](https://docs.aws.amazon.com/sagemaker/latest/dg/)  **
+  - **Description:** Grants permission to delete an agent conversation
+  - **Resource types (\*required):** [user-profile\*](#list_sagemaker-resource-user-profile)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:AgentType](#list_sagemaker-sagemaker_AgentType)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DeleteResourcePolicy](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_DeleteResourcePolicy.html)  **
@@ -6077,11 +6282,35 @@ The following actions are defined by Amazon SageMaker but are not directly invoc
   - **Condition keys:**
   - **Access level:** Read
 
+- **   [GetAgentSession](https://docs.aws.amazon.com/sagemaker/latest/dg/)  **
+  - **Description:** Grants permission to return information about an agent session
+  - **Resource types (\*required):** [user-profile\*](#list_sagemaker-resource-user-profile)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:AgentType](#list_sagemaker-sagemaker_AgentType)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetConversation](https://docs.aws.amazon.com/sagemaker/latest/dg/)  **
+  - **Description:** Grants permission to return information about an agent conversation
+  - **Resource types (\*required):** [user-profile\*](#list_sagemaker-resource-user-profile)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:AgentType](#list_sagemaker-sagemaker_AgentType)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Read
+
 - **   [GetResourcePolicy](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_GetResourcePolicy.html)  **
   - **Description:** Grants AWS Resource Access Manager permission to retrieve a resource policy on a SageMaker resource that supports cross-account sharing
   - **Resource types (\*required):**
   - **Condition keys:**
   - **Access level:** Read
+
+- **   [InvokeAgent](https://docs.aws.amazon.com/sagemaker/latest/dg/)  **
+  - **Description:** Grants permission to invoke an agent
+  - **Resource types (\*required):** [user-profile\*](#list_sagemaker-resource-user-profile)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:AgentType](#list_sagemaker-sagemaker_AgentType)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [ListConversations](https://docs.aws.amazon.com/sagemaker/latest/dg/)  **
+  - **Description:** Grants permission to list agent conversations
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** List
 
 - **   [ListSharedModelEvents](https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-collaborate-permissions.html)  **
   - **Description:** Grants permission to list shared model events
@@ -6101,6 +6330,18 @@ The following actions are defined by Amazon SageMaker but are not directly invoc
   - **Condition keys:**
   - **Access level:** List
 
+- **   [MoveClusterNodesFrom](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_MoveClusterNodes.html)  **
+  - **Description:** Grants permission to move nodes out of a SageMaker HyperPod cluster
+  - **Resource types (\*required):** [cluster\*](#list_sagemaker-resource-cluster)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [MoveClusterNodesTo](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_MoveClusterNodes.html)  **
+  - **Description:** Grants permission to move nodes into a SageMaker HyperPod cluster
+  - **Resource types (\*required):** [cluster\*](#list_sagemaker-resource-cluster)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [PutResourcePolicy](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_PutResourcePolicy.html)  **
   - **Description:** Grants AWS Resource Access Manager permission to create a resource policy on a SageMaker resource that supports cross-account sharing
   - **Resource types (\*required):**
@@ -6113,10 +6354,34 @@ The following actions are defined by Amazon SageMaker but are not directly invoc
   - **Condition keys:**
   - **Access level:** Write
 
+- **   [SendTurnAction](https://docs.aws.amazon.com/sagemaker/latest/dg/)  **
+  - **Description:** Grants permission to send an action to an agent
+  - **Resource types (\*required):** [user-profile\*](#list_sagemaker-resource-user-profile)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:AgentType](#list_sagemaker-sagemaker_AgentType)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [StartAgentSession](https://docs.aws.amazon.com/sagemaker/latest/dg/)  **
+  - **Description:** Grants permission to start an agent session
+  - **Resource types (\*required):** [user-profile\*](#list_sagemaker-resource-user-profile)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:AgentType](#list_sagemaker-sagemaker_AgentType)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateAgentSession](https://docs.aws.amazon.com/sagemaker/latest/dg/)  **
+  - **Description:** Grants permission to update an agent session
+  - **Resource types (\*required):** [user-profile\*](#list_sagemaker-resource-user-profile)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:AgentType](#list_sagemaker-sagemaker_AgentType)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [UpdateClusterInference](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-hyperpod-inference.html)  **
   - **Description:** Grants permission to update the inference operator for a SageMaker HyperPod cluster
   - **Resource types (\*required):** [cluster\*](#list_sagemaker-resource-cluster)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [UpdateConversation](https://docs.aws.amazon.com/sagemaker/latest/dg/)  **
+  - **Description:** Grants permission to update an agent conversation
+  - **Resource types (\*required):** [user-profile\*](#list_sagemaker-resource-user-profile)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:AgentType](#list_sagemaker-sagemaker_AgentType)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [UpdateSharedModel](https://docs.aws.amazon.com/sagemaker/latest/dg/canvas-collaborate-permissions.html)  **
@@ -6175,6 +6440,7 @@ The following resource types are defined by this service and can be used in the 
 |  [inference-router](https://docs.aws.amazon.com/sagemaker/latest/dg/API_InferenceRouterSummary.html)  | arn:${Partition}:sagemaker:${Region}:${Account}:inference-router/${InferenceRouterName} | [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_) |
 |  [job](https://docs.aws.amazon.com/sagemaker/latest/dg/how-it-works-training.html)  | arn:${Partition}:sagemaker:${Region}:${Account}:job/${JobCategory}/${JobName} | [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_) |
 |  [labeling-job](https://docs.aws.amazon.com/sagemaker/latest/dg/sms.html)  | arn:${Partition}:sagemaker:${Region}:${Account}:labeling-job/${LabelingJobName} | [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_) |
+|  [leaderboard](https://docs.aws.amazon.com/sagemaker/latest/dg/sagemaker-customer-leaderboard.html)  | arn:${Partition}:sagemaker:${Region}:${Account}:leaderboard/${LeaderboardName} | [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_) |
 |  [lineage-group](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_LineageGroupSummary.html)  | arn:${Partition}:sagemaker:${Region}:${Account}:lineage-group/${LineageGroupName} | [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_) |
 |  [mlflow-app](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_MlflowApp.html)  | arn:${Partition}:sagemaker:${Region}:${Account}:mlflow-app/${MLflowAppId} | [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_) |
 |  [mlflow-tracking-server](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_MlflowTrackingServer.html)  | arn:${Partition}:sagemaker:${Region}:${Account}:mlflow-tracking-server/${MlflowTrackingServerName} |   |
@@ -6183,6 +6449,7 @@ The following resource types are defined by this service and can be used in the 
 |  [model-card](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ModelCard.html)  | arn:${Partition}:sagemaker:${Region}:${Account}:model-card/${ModelCardName} | [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_) |
 |  [model-card-export-job](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ModelCardExportJob.html)  | arn:${Partition}:sagemaker:${Region}:${Account}:model-card/${ModelCardName}/export-job/${ExportJobName} | [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_) |
 |  [model-explainability-job-definition](https://docs.aws.amazon.com/sagemaker/latest/dg/clarify-model-explainability.html)  | arn:${Partition}:sagemaker:${Region}:${Account}:model-explainability-job-definition/${ModelExplainabilityJobDefinitionName} | [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_) |
+|  [model-monitor-config](https://docs.aws.amazon.com/sagemaker/latest/dg/agentic-studio-monitoring.html)  | arn:${Partition}:sagemaker:${Region}:${Account}:model-monitor-config/${ModelMonitorConfigName} | [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_) |
 |  [model-package](https://docs.aws.amazon.com/sagemaker/latest/APIReference/API_ModelPackage.html)  | arn:${Partition}:sagemaker:${Region}:${Account}:model-package/${ModelPackageName} | [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:CurrentCustomerMetadataProperties/${MetadataKey}](#list_sagemaker-sagemaker_CurrentCustomerMetadataProperties___MetadataKey_)<br />[sagemaker:CurrentModelLifeCycleStage](#list_sagemaker-sagemaker_CurrentModelLifeCycleStage)<br />[sagemaker:CurrentModelLifeCycleStageStatus](#list_sagemaker-sagemaker_CurrentModelLifeCycleStageStatus)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_) |
 |  [model-package-group](https://docs.aws.amazon.com/sagemaker/latest/dg/model-registry-model-group.html)  | arn:${Partition}:sagemaker:${Region}:${Account}:model-package-group/${ModelPackageGroupName} | [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_) |
 |  [model-quality-job-definition](https://docs.aws.amazon.com/sagemaker/latest/dg/model-monitor-model-quality.html)  | arn:${Partition}:sagemaker:${Region}:${Account}:model-quality-job-definition/${ModelQualityJobDefinitionName} | [aws:ResourceTag/${TagKey}](#list_sagemaker-aws_ResourceTag___TagKey_)<br />[sagemaker:ResourceTag/${TagKey}](#list_sagemaker-sagemaker_ResourceTag___TagKey_) |
@@ -6222,6 +6489,7 @@ Amazon SageMaker defines the following condition keys that can be used in the `C
 |   [aws:ResourceTag/${TagKey}](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazonsagemaker.html#amazonsagemaker-policy-keys)  | Filters access by a tag key and value pair | String |
 |   [aws:TagKeys](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazonsagemaker.html#amazonsagemaker-policy-keys)  | Filters access by the list of all the tag key names associated with the resource in the request | ArrayOfString |
 |   [sagemaker:AcceleratorTypes](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazonsagemaker.html#amazonsagemaker-policy-keys)  | Filters access by the list of all accelerator types associated with the resource in the request | ArrayOfString |
+|   [sagemaker:AgentType](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazonsagemaker.html#amazonsagemaker-policy-keys)  | Filters access by the agent type associated with the request | String |
 |   [sagemaker:AppNetworkAccessType](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazonsagemaker.html#amazonsagemaker-policy-keys)  | Filters access by the app network access type associated with the resource in the request | String |
 |   [sagemaker:AuthMode](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazonsagemaker.html#amazonsagemaker-policy-keys)  | Filters access by the authentication mode specified in the request | String |
 |   [sagemaker:BearerTokenType](https://docs.aws.amazon.com/IAM/latest/UserGuide/list_amazonsagemaker.html#amazonsagemaker-policy-keys)  | Filters access by the type of bearer token used in the request | String |

@@ -54,6 +54,17 @@ Content-type: application/json
    "nextToken": "string",
    "topContributors": [
       {
+         "additionalFlowInfo": {
+            "clientLocation": {
+               "city": "string",
+               "country": "string",
+               "subdivision": "string"
+            },
+            "network": {
+               "asName": "string",
+               "asNumber": number
+            }
+         },
          "destinationCategory": "string",
          "dnatIp": "string",
          "kubernetesMetadata": {

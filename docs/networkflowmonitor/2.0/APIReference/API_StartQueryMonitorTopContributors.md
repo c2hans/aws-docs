@@ -52,7 +52,7 @@ The category that you want to query top contributors for, for a specific monitor
 +  `AMAZON_DYNAMODB`: Top contributor network flows to or from Amazon Dynamo DB
 +  `UNCLASSIFIED`: Top contributor network flows that do not have a bucket classification
 Type: String
-Valid Values: `INTRA_AZ | INTER_AZ | INTER_VPC | UNCLASSIFIED | AMAZON_S3 | AMAZON_DYNAMODB | INTER_REGION`
+Valid Values: `INTRA_AZ | INTER_AZ | INTER_VPC | UNCLASSIFIED | AMAZON_S3 | AMAZON_DYNAMODB | INTER_REGION | INTERNET | AWS_SERVICE | LOCAL_ZONE | TRANSIT_GATEWAY`
 Required: Yes
 
  ** [endTime](#API_StartQueryMonitorTopContributors_RequestSyntax) **   <a name="networkflowmonitor-StartQueryMonitorTopContributors-request-endTime"></a>

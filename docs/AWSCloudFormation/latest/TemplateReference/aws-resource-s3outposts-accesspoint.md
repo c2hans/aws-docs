@@ -134,7 +134,7 @@ To create an access point, you must already have an S3 on Outposts bucket ARN. T
                 },
                 "Policy": {
                     "Version":"2012-10-17",
-                    "ID":"AccessPointPolicy",
+                    "Id":"AccessPointPolicy",
                     "Statement":[{
                         "Sid":"st1",
                         "Effect":"Allow",
@@ -187,14 +187,14 @@ Resources:
         VpcID: vpc-12345
       Policy:
         Version: '2012-10-17		 	 	 '
-        ID: AccessPointPolicy
+        Id: AccessPointPolicy
         Statement:
         - Sid: st1
           Effect: Allow
           Principal:
             AWS: arn:aws:iam::123456789012:root
           Action: s3-outposts:*
-          Resource: arn:aws:s3-outposts:us-east-1:1234567890:outpost/op-01ac5d28a6a232904/accesspoint/ExampleAccessPoint
+          Resource: arn:aws:s3-outposts:us-east-1:123456789012:outpost/op-01ac5d28a6a232904/accesspoint/ExampleAccessPoint
 Outputs:
   ExampleS3OutpostsBucketARN:
     Description: The ARN of ExampleS3OutpostsBucket

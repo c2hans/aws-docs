@@ -155,7 +155,7 @@ An IAM administrator configures this setting. It applies to everything that sign
 
 1. Configure trusted identity propagation. For detailed steps, see [Configure TIP for a SAML provider](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_saml.html) in the *IAM User Guide*.
 
-1. For **Subject**, choose the SAML assertion attribute from Step 4 whose value is stable and unique to each user.
+1. For **Subject**, choose the SAML assertion attribute from Step 4 whose value is stable and unique to each user. Use the same value that you use as the Subject for AWS Quick on desktop, so each user has the same Subject on both.
 
 1. For **Subject type**, choose **user**. Quick supports user subjects only.
 
@@ -182,14 +182,15 @@ After you configure trusted identity propagation, you can write IAM policies tha
 
 ## Considerations for trusted identity propagation
 <a name="external-identity-providers-tip-considerations"></a>
-+ **Session length.** The user's identity lasts as long as the user's Quick session. Sessions that use the Quick web sign-in, on the web or on desktop, last up to 12 hours.
++ **Session length.** The user's identity lasts as long as the user's Quick session. Sessions that use the Quick web sign-in, on the web or on desktop, last up to 12 hours. On desktop with **Configure Identity Provider**, Quick refreshes the user's token while the desktop session is active, up to a maximum of 30 days. For more information, see [Session limits](desktop-enterprise-advanced-idp.md#desktop-enterprise-session-limits) in [Using a dedicated identity provider configuration (advanced)](desktop-enterprise-advanced-idp.md).
 + **Disabling a user.** If you disable a user in your identity provider, Quick keeps presenting that user's identity until their session ends. To cut off access sooner, remove the user from Quick, or write an IAM policy that denies requests with that user's `aws:OriginIdentity/Subject`. For more information, see [Control TIP for IAM federation with IAM policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_policies.html) in the *IAM User Guide*.
 
 ## Troubleshooting trusted identity propagation
 <a name="external-identity-providers-tip-troubleshooting"></a>
-+ **Users can't sign in after you turn on trusted identity propagation.** The Subject attribute is missing from the SAML assertion, so sign-in fails with `InvalidIdentityToken`, or a VPC endpoint policy for AWS STS doesn't allow both `sts:SetContext` and `sts:AssumeRoleWithSAML`. Add the attribute in your identity provider, or allow both actions in the VPC endpoint policy.
++ **Users can't sign in after you turn on trusted identity propagation.** The Subject attribute is missing from the SAML assertion or OIDC token, so sign-in fails with `InvalidIdentityToken`, or a VPC endpoint policy for AWS STS doesn't allow `sts:SetContext` together with `sts:AssumeRoleWithSAML` (web) or `sts:AssumeRoleWithWebIdentity` (desktop). Add the attribute in your identity provider, or allow these actions in the VPC endpoint policy.
 + **Users sign in, but the AWS service sees only the role.** Trusted identity propagation isn't configured on the IAM identity provider, or isn't turned on for the data source or knowledge base. Complete Step 6.
 + **All users appear as the same user.** The Subject attribute has the same value for every user. Choose an attribute whose value is unique to each user.
++ **A policy works on the web but not on desktop.** The desktop connector uses **Configure Identity Provider**, so web and desktop sign in through different identity providers and each user has a different `Issuer` on each. The policy lists only one. Include both issuers in the policy.
 + **A SAML-based policy stops working.** Your identity provider rotated its signing key, which changed the `Issuer` value. Add the new signing-key hash to the policy.
 + **A query fails with a sign-in or permissions error.** The user's identity is missing, expired, or not allowed. Sign in again.
 

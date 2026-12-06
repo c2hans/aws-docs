@@ -40,6 +40,8 @@ Content-type: application/json
 
 {
    "AllowProfileCreation": boolean,
+   "DefaultMaxProfileObjectCount": number,
+   "DefaultMaxProfileObjectCountEffectiveAfter": number,
    "Fields": {
       "string" : {
          "ContentType": "string",
@@ -58,6 +60,7 @@ Content-type: application/json
    "SourceLastUpdatedTimestampFormat": "string",
    "SourceName": "string",
    "SourceObject": "string",
+   "StoreOnly": boolean,
    "TemplateId": "string"
 }
 ```
@@ -72,6 +75,15 @@ The following data is returned in JSON format by the service.
  ** [AllowProfileCreation](#API_connect-customer-profiles_GetProfileObjectTypeTemplate_ResponseSyntax) **   <a name="connect-connect-customer-profiles_GetProfileObjectTypeTemplate-response-AllowProfileCreation"></a>
 Indicates whether a profile should be created when data is received if one doesn’t exist for an object of this type. The default is `FALSE`. If the AllowProfileCreation flag is set to `FALSE`, then the service tries to fetch a standard profile and associate this object with the profile. If it is set to `TRUE`, and if no match is found, then the service creates a new standard profile.
 Type: Boolean
+
+ ** [DefaultMaxProfileObjectCount](#API_connect-customer-profiles_GetProfileObjectTypeTemplate_ResponseSyntax) **   <a name="connect-connect-customer-profiles_GetProfileObjectTypeTemplate-response-DefaultMaxProfileObjectCount"></a>
+The default maximum number of objects of this object type that can be stored per profile. This default applies when you don't set `MaxProfileObjectCount` on an object type created from this template. If this value isn't present, no default limit applies.
+Type: Integer
+Valid Range: Minimum value of 0.
+
+ ** [DefaultMaxProfileObjectCountEffectiveAfter](#API_connect-customer-profiles_GetProfileObjectTypeTemplate_ResponseSyntax) **   <a name="connect-connect-customer-profiles_GetProfileObjectTypeTemplate-response-DefaultMaxProfileObjectCountEffectiveAfter"></a>
+The timestamp after which `DefaultMaxProfileObjectCount` takes effect. The default limit applies only to domains created after this time.
+Type: Timestamp
 
  ** [Fields](#API_connect-customer-profiles_GetProfileObjectTypeTemplate_ResponseSyntax) **   <a name="connect-connect-customer-profiles_GetProfileObjectTypeTemplate-response-Fields"></a>
 A map of the name and ObjectType field.
@@ -101,6 +113,10 @@ The source of the object template.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 64.
 Pattern: `^[a-zA-Z0-9_-]+$`
+
+ ** [StoreOnly](#API_connect-customer-profiles_GetProfileObjectTypeTemplate_ResponseSyntax) **   <a name="connect-connect-customer-profiles_GetProfileObjectTypeTemplate-response-StoreOnly"></a>
+Indicates whether the template is store-only. Objects of an object type created from a store-only template are ingested and stored, but the object type can't be used by calculated attributes or event triggers.
+Type: Boolean
 
  ** [TemplateId](#API_connect-customer-profiles_GetProfileObjectTypeTemplate_ResponseSyntax) **   <a name="connect-connect-customer-profiles_GetProfileObjectTypeTemplate-response-TemplateId"></a>
 A unique identifier for the object template.

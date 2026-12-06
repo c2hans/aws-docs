@@ -66,6 +66,18 @@ HTTP Status Code: 500
  Value is the type of resource that was not found.
 HTTP Status Code: 400
 
+ ** ServiceQuotaExceededException **
+ You've reached the limit of resources you can create, or exceeded the size of an individual resource.
+ ** quotaCode **
+ The container for the `quotaCode`.
+ ** resourceId **
+ The ID of the resource.
+ ** resourceType **
+ The type of AWS resource.
+ ** serviceCode **
+ The container for the `serviceCode`.
+HTTP Status Code: 400
+
  ** ThrottlingException **
 The request was denied due to request throttling.
 HTTP Status Code: 400

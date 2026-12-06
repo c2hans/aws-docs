@@ -33,11 +33,11 @@ The request accepts the following data in JSON format.
 The AWS account ID for the resource group owner.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^\d{12}$`
+Pattern: `\d{12}`
 Required: No
 
  ** [ComponentName](#API_ListProblems_RequestSyntax) **   <a name="appinsights-ListProblems-request-ComponentName"></a>
- The name of the component.
+The name of the component.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1011.
 Pattern: `(?:^[\d\w\-_\.+]*$)|(?:^arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*$)`
@@ -123,7 +123,7 @@ The following data is returned in JSON format by the service.
 The AWS account ID for the resource group owner.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^\d{12}$`
+Pattern: `\d{12}`
 
  ** [NextToken](#API_ListProblems_ResponseSyntax) **   <a name="appinsights-ListProblems-response-NextToken"></a>
 The token used to retrieve the next page of results. This value is `null` when there are no more results to return.
@@ -136,7 +136,7 @@ The list of problems.
 Type: Array of [Problem](API_Problem.md) objects
 
  ** [ResourceGroupName](#API_ListProblems_ResponseSyntax) **   <a name="appinsights-ListProblems-response-ResourceGroupName"></a>
- The name of the resource group.
+The name of the resource group.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
 Pattern: `[a-zA-Z0-9\.\-_]*`
@@ -148,11 +148,11 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** InternalServerException **
 The server encountered an internal error and is unable to complete the request.
-HTTP Status Code: 400
+HTTP Status Code: 500
 
  ** ResourceNotFoundException **
 The resource does not exist in the customer account.
-HTTP Status Code: 400
+HTTP Status Code: 404
 
  ** ValidationException **
 The parameter is not valid.

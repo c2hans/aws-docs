@@ -7,7 +7,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/optimiz
 Well-Architected optimization (WA optimization) is an AI-powered cloud optimization service that continuously analyzes your AWS environment and delivers personalized, prioritized recommendations across cost, security, performance, and resilience. The service generates recommendations at three levels (resource, application, and architecture) with ready-to-deploy automation scripts so you can act immediately.
 
 **Important**
-Application-level recommendations are a new recommendation format currently in beta. We are actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it.
+Application-level recommendations are a new recommendation format currently in beta. AWS is actively seeking customer feedback to improve their quality and relevance. As with any AI-generated content, please thoroughly review each recommendation before taking any action based on it.
 
 To set up WA optimization and generate your first recommendations, see [Getting started with Well-Architected optimization](optimization-getting-started.md).
 
@@ -20,7 +20,7 @@ WA optimization is intended for both business leadership and technical teams. By
 + **Goal-aligned prioritization:** Recommendations are ranked against the business goals you define. For more information, see [Goals and optimization pillars](optimization-concepts.md#optimization-concept-goals).
 + **Cross-pillar impacts:** Every recommendation shows how acting on the recommendation provides positive impact on the other pillars, alongside an impact category.
 +  **Trade-off analysis:** Each recommendation describes trade-offs that occur from implementing the recommendation, including pillar, risk level, and mitigation strategy.
-+ **Scale:** A single optimization profile can analyze up to 1000 AWS accounts and scan resources in all commercial AWS Regions. For limits, see [Well-Architected optimization quotas and limits](optimization-quotas.md).
++ **Scale:** A single optimization profile can analyze up to 1000 AWS accounts and scan resources in all AWS Regions. For limits, see [Well-Architected optimization quotas and limits](optimization-quotas.md).
 + **Builds on existing AWS optimization services:** WA optimization ingests findings from services such as AWS Trusted Advisor and adds personalization, goal-aligned prioritization, and automation-ready remediation. This reduces manual triage of optimization findings. For more information, see [Related services](optimization-related-services.md).
 
 ## How it works
@@ -52,4 +52,4 @@ WA optimization analyzes your infrastructure across cost optimization, security,
 **Note**
  All eligible support plans receive an initial WA optimization basic profile, which is an automatically generated profile based on your existing AWS account with no configuration steps required. This profile is created when you choose **Get started with Well-Architected optimization** from the dashboard in AWS Well-Architected Tool, AWS Support Console, or AWS Trusted Advisor. For more detail, see [Basic profiles](optimization-basic-profile.md).
 
-**Region availability:** WA optimization profiles are hosted in US East (N. Virginia), US East (Ohio), or US West (Oregon). From these hosting Regions, WA optimization scans resources in all commercial AWS Regions. See [Well-Architected optimization quotas and limits](optimization-quotas.md).
+**Region availability:** You can host WA optimization profiles in 16 AWS Regions. For the list of supported hosting AWS Regions, see [Well-Architected optimization](https://docs.aws.amazon.com/devopsagent/latest/userguide/specialists-well-architected-optimization.html) in the *AWS Ops Agent User Guide*. Profiles scan resources across all AWS Regions. For more detail, see [Well-Architected optimization quotas and limits](optimization-quotas.md).

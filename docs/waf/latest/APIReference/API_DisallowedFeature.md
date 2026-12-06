@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/waf/latest/APIReference/API_DisallowedFe
 
 # DisallowedFeature
 
-A AWS WAF feature that is not supported by the CloudFront pricing plan associated with the web ACL.
+A AWS WAF feature that is not supported by the CloudFront or Amplify pricing plan associated with the web ACL.
 
 ## Contents
 <a name="API_DisallowedFeature_Contents"></a>
@@ -17,7 +17,7 @@ Pattern: `^[\w\-]+$`
 Required: No
 
  ** RequiredPricingPlan **   <a name="WAF-Type-DisallowedFeature-RequiredPricingPlan"></a>
-The name of the CloudFront pricing plan required to use the AWS WAF feature.
+The name of the CloudFront or Amplify pricing plan required to use the AWS WAF feature.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 64.
 Pattern: `^[\w\-]+$`

@@ -1,0 +1,7 @@
+---
+source_url: https://docs.aws.amazon.com/solutions/latest/secure-ai-foundations/revisions.html
+---
+
+# Revisions
+
+Refer to the [release notes](https://github.com/aws/modern-data-architecture-accelerator/releases/) in the GitHub repository.

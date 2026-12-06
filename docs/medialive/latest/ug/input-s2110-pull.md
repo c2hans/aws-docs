@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/medialive/latest/ug/input-s2110-pull.html
 ---
 
-# Channel input—SMPTE 2110 input
+# SMPTE 2110 channel input
 
 To verify that the input is set up correctly, look at the **SMPTE 2110 Receiver Group** section. It shows information from the SDP files that you specified when you created the input. For example:
 + **Video SDP: http://172.18.8.19/curling\_video.sdp, Media index: 2**

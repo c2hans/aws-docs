@@ -24,19 +24,20 @@ To declare this entity in your CloudFormation template, use the following syntax
   "Properties" : {
       "[AvailabilityZoneChangeProtection](#cfn-networkfirewall-firewall-availabilityzonechangeprotection)" : {{Boolean}},
       "[AvailabilityZoneMappings](#cfn-networkfirewall-firewall-availabilityzonemappings)" : {{[ AvailabilityZoneMapping, ... ]}},
+      "[DeleteAssociatedNatGateways](#cfn-networkfirewall-firewall-deleteassociatednatgateways)" : {{Boolean}},
       "[DeleteProtection](#cfn-networkfirewall-firewall-deleteprotection)" : {{Boolean}},
       "[Description](#cfn-networkfirewall-firewall-description)" : {{String}},
       "[EnabledAnalysisTypes](#cfn-networkfirewall-firewall-enabledanalysistypes)" : {{[ String, ... ]}},
       "[FirewallName](#cfn-networkfirewall-firewall-firewallname)" : {{String}},
       "[FirewallPolicyArn](#cfn-networkfirewall-firewall-firewallpolicyarn)" : {{String}},
       "[FirewallPolicyChangeProtection](#cfn-networkfirewall-firewall-firewallpolicychangeprotection)" : {{Boolean}},
-      "[NatGatewayMappings](#cfn-networkfirewall-firewall-natgatewaymappings)" : {{[ NatGatewayMapping, ... ]}},
-      "[NoSourcePreservation](#cfn-networkfirewall-firewall-nosourcepreservation)" : {{Boolean}},
+      "[NatGatewayCreateMappings](#cfn-networkfirewall-firewall-natgatewaycreatemappings)" : {{[ NatGatewayCreateMapping, ... ]}},
       "[ProxySettings](#cfn-networkfirewall-firewall-proxysettings)" : {{ProxySettings}},
       "[SubnetChangeProtection](#cfn-networkfirewall-firewall-subnetchangeprotection)" : {{Boolean}},
       "[SubnetMappings](#cfn-networkfirewall-firewall-subnetmappings)" : {{[ SubnetMapping, ... ]}},
       "[Tags](#cfn-networkfirewall-firewall-tags)" : {{[ Tag, ... ]}},
       "[TransitGatewayId](#cfn-networkfirewall-firewall-transitgatewayid)" : {{String}},
+      "[TransparentFilteringNatScope](#cfn-networkfirewall-firewall-transparentfilteringnatscope)" : {{String}},
       "[VpcEndpoint](#cfn-networkfirewall-firewall-vpcendpoint)" : {{VpcEndpoint}},
       "[VpcId](#cfn-networkfirewall-firewall-vpcid)" : {{String}}
     }
@@ -52,6 +53,7 @@ Properties:
   [AvailabilityZoneChangeProtection](#cfn-networkfirewall-firewall-availabilityzonechangeprotection): {{Boolean}}
   [AvailabilityZoneMappings](#cfn-networkfirewall-firewall-availabilityzonemappings): {{
     - AvailabilityZoneMapping}}
+  [DeleteAssociatedNatGateways](#cfn-networkfirewall-firewall-deleteassociatednatgateways): {{Boolean}}
   [DeleteProtection](#cfn-networkfirewall-firewall-deleteprotection): {{Boolean}}
   [Description](#cfn-networkfirewall-firewall-description): {{String}}
   [EnabledAnalysisTypes](#cfn-networkfirewall-firewall-enabledanalysistypes): {{
@@ -59,9 +61,8 @@ Properties:
   [FirewallName](#cfn-networkfirewall-firewall-firewallname): {{String}}
   [FirewallPolicyArn](#cfn-networkfirewall-firewall-firewallpolicyarn): {{String}}
   [FirewallPolicyChangeProtection](#cfn-networkfirewall-firewall-firewallpolicychangeprotection): {{Boolean}}
-  [NatGatewayMappings](#cfn-networkfirewall-firewall-natgatewaymappings): {{
-    - NatGatewayMapping}}
-  [NoSourcePreservation](#cfn-networkfirewall-firewall-nosourcepreservation): {{Boolean}}
+  [NatGatewayCreateMappings](#cfn-networkfirewall-firewall-natgatewaycreatemappings): {{
+    - NatGatewayCreateMapping}}
   [ProxySettings](#cfn-networkfirewall-firewall-proxysettings): {{
     ProxySettings}}
   [SubnetChangeProtection](#cfn-networkfirewall-firewall-subnetchangeprotection): {{Boolean}}
@@ -70,6 +71,7 @@ Properties:
   [Tags](#cfn-networkfirewall-firewall-tags): {{
     - Tag}}
   [TransitGatewayId](#cfn-networkfirewall-firewall-transitgatewayid): {{String}}
+  [TransparentFilteringNatScope](#cfn-networkfirewall-firewall-transparentfilteringnatscope): {{String}}
   [VpcEndpoint](#cfn-networkfirewall-firewall-vpcendpoint): {{
     VpcEndpoint}}
   [VpcId](#cfn-networkfirewall-firewall-vpcid): {{String}}
@@ -88,6 +90,13 @@ A setting indicating whether the firewall is protected against changes to its Av
 The Availability Zones where the firewall endpoints are created for a transit gateway-attached firewall. Each mapping specifies an Availability Zone where the firewall processes traffic.
 *Required*: No
 *Type*: Array of [AvailabilityZoneMapping](aws-properties-networkfirewall-firewall-availabilityzonemapping.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`DeleteAssociatedNatGateways`  <a name="cfn-networkfirewall-firewall-deleteassociatednatgateways"></a>
+Specifies whether deleting a proxy mode firewall also deletes the NAT gateways that Network Firewall created for it. The default is `true`.
+Set this to `false` to keep the NAT gateways. They keep working as regular NAT gateways, and you must delete them separately. Network Firewall doesn't release Elastic IP addresses, and doesn't delete NAT gateways that it didn't create. This setting has no effect on a firewall that isn't a proxy mode firewall. Network Firewall doesn't return this property.
+*Required*: No
+*Type*: Boolean
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `DeleteProtection`  <a name="cfn-networkfirewall-firewall-deleteprotection"></a>
@@ -135,20 +144,17 @@ A setting indicating whether the firewall is protected against a change to the f
 *Type*: Boolean
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
-`NatGatewayMappings`  <a name="cfn-networkfirewall-firewall-natgatewaymappings"></a>
-Property description not available.
+`NatGatewayCreateMappings`  <a name="cfn-networkfirewall-firewall-natgatewaycreatemappings"></a>
+The NAT gateways for Network Firewall to create for a proxy mode firewall, one for each Availability Zone that the firewall serves. Each entry must be in an Availability Zone that has an endpoint subnet in `VpcEndpoint`.
+To add an Availability Zone to the firewall, add an entry here together with an endpoint subnet in `VpcEndpoint`. Network Firewall doesn't return this property.
 *Required*: No
-*Type*: Array of [NatGatewayMapping](aws-properties-networkfirewall-firewall-natgatewaymapping.md)
-*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
-
-`NoSourcePreservation`  <a name="cfn-networkfirewall-firewall-nosourcepreservation"></a>
-Property description not available.
-*Required*: No
-*Type*: Boolean
-*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+*Type*: Array of [NatGatewayCreateMapping](aws-properties-networkfirewall-firewall-natgatewaycreatemapping.md)
+*Minimum*: `1`
+*Maximum*: `20`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `ProxySettings`  <a name="cfn-networkfirewall-firewall-proxysettings"></a>
-The proxy settings of a proxy mode firewall: its listeners and, if you specified them, your own `CertificateArn` and `DomainName`.
+The listeners of a proxy mode firewall's proxy.
 *Required*: No
 *Type*: [ProxySettings](aws-properties-networkfirewall-firewall-proxysettings.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
@@ -182,11 +188,21 @@ The unique identifier of the transit gateway associated with this firewall. This
 *Maximum*: `128`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
+`TransparentFilteringNatScope`  <a name="cfn-networkfirewall-firewall-transparentfilteringnatscope"></a>
+How a proxy mode firewall handles traffic that isn't sent to its proxy, after inspecting it. Valid values are the following:
++ `NAT_ALL` - Sends the traffic out through the firewall's NAT gateway, which translates its source address. This is the default.
++ `NAT_NONE` - Returns the traffic to the firewall endpoint without address translation.
+You can't change this setting after you create the firewall.
+*Required*: No
+*Type*: String
+*Allowed values*: `NAT_ALL | NAT_NONE`
+*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
 `VpcEndpoint`  <a name="cfn-networkfirewall-firewall-vpcendpoint"></a>
-The VPC and subnets for the endpoints of a proxy mode firewall.
+The VPC and subnets for the endpoints of a proxy mode firewall. To create a proxy mode firewall, specify this and `NatGatewayCreateMappings` instead of `VpcId` and `SubnetMappings`.
 *Required*: No
 *Type*: [VpcEndpoint](aws-properties-networkfirewall-firewall-vpcendpoint.md)
-*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `VpcId`  <a name="cfn-networkfirewall-firewall-vpcid"></a>
 The unique identifier of the VPC where the firewall is in use. You can't change the VPC of a firewall after you create the firewall.

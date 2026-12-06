@@ -26,7 +26,7 @@ aws elasticbeanstalk create-environment \
 --region us-east-1 \
 --application-name my-app \
 --environment-name my-env \
---solution-stack-name "64bit Amazon Linux 2023 v6.5.0 applrunning Node.js 22" \
+--solution-stack-name "64bit Amazon Linux 2023 v6.5.0 running Node.js 22" \
 --option-settings \
 Namespace=aws:elasticbeanstalk:environment,OptionName=EnvironmentType,Value=SingleInstance \
 Namespace=aws:autoscaling:launchconfiguration,OptionName=IamInstanceProfile,Value=aws-elasticbeanstalk-ec2-role \
@@ -269,7 +269,7 @@ aws elasticbeanstalk create-environment \
 --region us-east-1 \
 --application-name my-app \
 --environment-name my-env \
---solution-stack-name "64bit Amazon Linux 2 v3.4.7 running Docker" \
+--solution-stack-name "64bit Amazon Linux 2023 v4.14.0 running Docker" \
 --option-settings \
 Namespace=aws:autoscaling:launchconfiguration,OptionName=IamInstanceProfile,Value=aws-elasticbeanstalk-ec2-role \
 Namespace=aws:ec2:instances,OptionName=InstanceTypes,Value=t4g.small
@@ -284,7 +284,7 @@ aws elasticbeanstalk create-environment \
 --region us-east-1 \
 --application-name my-app \
 --environment-name my-env \
---solution-stack-name "64bit Amazon Linux 2 v3.4.7 running Docker" \
+--solution-stack-name "64bit Amazon Linux 2023 v4.14.0 running Docker" \
 --option-settings file://options.json
 ```
 
@@ -315,7 +315,7 @@ aws elasticbeanstalk update-environment \
 --region us-east-1 \
 --application-name my-app \
 --environment-name my-env \
---solution-stack-name "64bit Amazon Linux 2 v3.4.7 running Docker" \
+--solution-stack-name "64bit Amazon Linux 2023 v4.14.0 running Docker" \
 --option-settings \
 Namespace=aws:autoscaling:launchconfiguration,OptionName=IamInstanceProfile,Value=aws-elasticbeanstalk-ec2-role \
 Namespace=aws:ec2:instances,OptionName=InstanceTypes,Value=t4g.small,t4g.micro
@@ -330,7 +330,7 @@ aws elasticbeanstalk update-environment \
 --region us-east-1 \
 --application-name my-app \
 --environment-name my-env \
---solution-stack-name "64bit Amazon Linux 2 v3.4.7 running Docker" \
+--solution-stack-name "64bit Amazon Linux 2023 v4.14.0 running Docker" \
 --option-settings file://options.json
 ```
 
@@ -361,7 +361,7 @@ aws elasticbeanstalk create-environment \
 --region us-east-1 \
 --application-name my-app \
 --environment-name my-env \
---solution-stack-name "64bit Amazon Linux 2 v3.4.7 running Docker" \
+--solution-stack-name "64bit Amazon Linux 2023 v4.14.0 running Docker" \
 --option-settings \
 Namespace=aws:autoscaling:launchconfiguration,OptionName=IamInstanceProfile,Value=aws-elasticbeanstalk-ec2-role
 ```
@@ -375,7 +375,7 @@ aws elasticbeanstalk create-environment \
 --region us-east-1 \
 --application-name my-app \
 --environment-name my-env \
---solution-stack-name "64bit Amazon Linux 2 v3.4.7 running Docker" \
+--solution-stack-name "64bit Amazon Linux 2023 v4.14.0 running Docker" \
 --option-settings file://options.json
 ```
 

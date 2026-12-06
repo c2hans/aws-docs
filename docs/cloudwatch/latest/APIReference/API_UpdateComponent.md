@@ -29,14 +29,14 @@ The request accepts the following data in JSON format.
 The name of the component.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 128.
-Pattern: `^[\d\w\-_\.+]*$`
+Pattern: `[\d\w\-_\.+]*`
 Required: Yes
 
  ** [NewComponentName](#API_UpdateComponent_RequestSyntax) **   <a name="appinsights-UpdateComponent-request-NewComponentName"></a>
 The new name of the component.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 128.
-Pattern: `^[\d\w\-_\.+]*$`
+Pattern: `[\d\w\-_\.+]*`
 Required: No
 
  ** [ResourceGroupName](#API_UpdateComponent_RequestSyntax) **   <a name="appinsights-UpdateComponent-request-ResourceGroupName"></a>
@@ -50,7 +50,7 @@ Required: Yes
 The list of resource ARNs that belong to the component.
 Type: Array of strings
 Length Constraints: Minimum length of 1. Maximum length of 1011.
-Pattern: `^arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*$`
+Pattern: `arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*`
 Required: No
 
 ## Response Elements
@@ -65,7 +65,7 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** InternalServerException **
 The server encountered an internal error and is unable to complete the request.
-HTTP Status Code: 400
+HTTP Status Code: 500
 
  ** ResourceInUseException **
 The resource is already created or in use.
@@ -73,7 +73,7 @@ HTTP Status Code: 400
 
  ** ResourceNotFoundException **
 The resource does not exist in the customer account.
-HTTP Status Code: 400
+HTTP Status Code: 404
 
  ** ValidationException **
 The parameter is not valid.

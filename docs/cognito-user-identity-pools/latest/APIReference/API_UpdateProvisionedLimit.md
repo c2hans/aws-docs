@@ -8,7 +8,7 @@ Sets the provisioned limit for a specific API category. The value must be betwee
 
 For more information about adjustable API rate limits, see [Managing provisioned limits](https://docs.aws.amazon.com/cognito/latest/developerguide/quotas.html#provisioned-quotas).
 
-Managed login user pools don't support adjustments to the `UserAuthentication` or `UserFederation` categories. To increase these limits, submit a Service Quotas increase request.
+If you use managed login user pools, submit an AWS Support case and receive Amazon Cognito approval before you adjust the `UserAuthentication` or `UserFederation` categories. Without approval, adjustments succeed but don't apply to managed login.
 
 **Note**
 Amazon Cognito evaluates AWS Identity and Access Management (IAM) policies in requests for this API operation. For this operation, you must use IAM credentials to authorize requests, and you must grant yourself the corresponding IAM permission in a policy.

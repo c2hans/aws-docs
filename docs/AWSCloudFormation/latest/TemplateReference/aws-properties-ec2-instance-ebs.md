@@ -28,6 +28,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   "[Iops](#cfn-ec2-instance-ebs-iops)" : {{Integer}},
   "[KmsKeyId](#cfn-ec2-instance-ebs-kmskeyid)" : {{String}},
   "[SnapshotId](#cfn-ec2-instance-ebs-snapshotid)" : {{String}},
+  "[Throughput](#cfn-ec2-instance-ebs-throughput)" : {{Integer}},
   "[VolumeSize](#cfn-ec2-instance-ebs-volumesize)" : {{Integer}},
   "[VolumeType](#cfn-ec2-instance-ebs-volumetype)" : {{String}}
 }
@@ -42,6 +43,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   [Iops](#cfn-ec2-instance-ebs-iops): {{Integer}}
   [KmsKeyId](#cfn-ec2-instance-ebs-kmskeyid): {{String}}
   [SnapshotId](#cfn-ec2-instance-ebs-snapshotid): {{String}}
+  [Throughput](#cfn-ec2-instance-ebs-throughput): {{Integer}}
   [VolumeSize](#cfn-ec2-instance-ebs-volumesize): {{Integer}}
   [VolumeType](#cfn-ec2-instance-ebs-volumetype): {{String}}
 ```
@@ -94,6 +96,12 @@ If you specify both `SnapshotId` and `VolumeSize`, `VolumeSize` must be equal or
 After the instance is running, modifying this parameter results in instance [ replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement).
 *Required*: Conditional
 *Type*: String
+*Update requires*: [Some interruptions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-some-interrupt)
+
+`Throughput`  <a name="cfn-ec2-instance-ebs-throughput"></a>
+Property description not available.
+*Required*: No
+*Type*: Integer
 *Update requires*: [Some interruptions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-some-interrupt)
 
 `VolumeSize`  <a name="cfn-ec2-instance-ebs-volumesize"></a>

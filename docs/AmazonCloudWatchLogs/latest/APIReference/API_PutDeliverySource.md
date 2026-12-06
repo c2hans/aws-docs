@@ -61,9 +61,11 @@ Defines the type of log that the source is sending.
 + For Amazon Bedrock AgentCore Tools, the valid values are `APPLICATION_LOGS`, `USAGE_LOGS`, and `TRACES`.
 + For Amazon Bedrock Agents, the valid values are `APPLICATION_LOGS` and `EVENT_LOGS`.
 + For Amazon Bedrock Knowledge Bases, the valid values are `APPLICATION_LOGS` and `TRACES`.
++ For Claude Managed Agents for Amazon Bedrock, the valid value is `TRACES`.
 + For CloudFront, the valid value is `ACCESS_LOGS`.
 + For query execution logs from CloudWatch Logs Insights, the valid value is `INSIGHTS_QUERY_LOGS`.
 + For Amazon CodeWhisperer, the valid value is `EVENT_LOGS`.
++ For AWS Config, the valid value is `AWS_CONFIG_CONFIGURATION_ITEM_LOGS`.
 + For DevOps Agent, the valid value is `APPLICATION_LOGS`.
 + For Amazon EKS Auto Mode, the valid values are `AUTO_MODE_BLOCK_STORAGE_LOGS`, `AUTO_MODE_COMPUTE_LOGS`, `AUTO_MODE_IPAM_LOGS`, and `AUTO_MODE_LOAD_BALANCING_LOGS`.
 + For Amazon EKS Capability Logs, the valid values are `EKS_CAPABILITY_ACK_LOGS`, `EKS_CAPABILITY_ARGOCD_APPLICATION_LOGS`, `EKS_CAPABILITY_ARGOCD_APPLICATIONSET_LOGS`, `EKS_CAPABILITY_ARGOCD_COMMITSERVER_LOGS`, `EKS_CAPABILITY_ARGOCD_REPOSERVER_LOGS`, `EKS_CAPABILITY_ARGOCD_SERVER_LOGS`, and `EKS_CAPABILITY_KRO_LOGS`.
@@ -90,6 +92,7 @@ Defines the type of log that the source is sending.
 + For AWS Shield Advanced, the valid value is `FLOW_LOGS`.
 + For Amazon VPC Route Server, the valid value is `EVENT_LOGS`.
 + For Amazon WorkMail, the valid values are `ACCESS_CONTROL_LOGS`, `AUTHENTICATION_LOGS`, `WORKMAIL_AVAILABILITY_PROVIDER_LOGS`, `WORKMAIL_MAILBOX_ACCESS_LOGS`, and `WORKMAIL_PERSONAL_ACCESS_TOKEN_LOGS`.
++ For Amazon WorkSpaces, the valid value is `AGENTIC_WS_USAGE_LOGS`.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 255.
 Pattern: `[\w]*`

@@ -65,7 +65,7 @@ Required: No
  ** [targets](#API_CreateScope_RequestSyntax) **   <a name="networkflowmonitor-CreateScope-request-targets"></a>
 The targets to define the scope to be monitored. A target is an array of targetResources, which are currently Region-account pairs, defined by targetResource constructs.
 Type: Array of [TargetResource](API_TargetResource.md) objects
-Array Members: Minimum number of 1 item. Maximum number of 100 items.
+Array Members: Minimum number of 1 item. Maximum number of 1000 items.
 Required: Yes
 
 ## Response Syntax

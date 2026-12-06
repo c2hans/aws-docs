@@ -200,7 +200,7 @@ KmsKeyId             : arn:aws:kms:eu-west-1:123456789012:key/f1af23c4-5b67-1bde
 Lifecycle            : CREATING
 LustreConfiguration  :
 NetworkInterfaceIds  : {}
-OwnerId              : 933303704102
+OwnerId              : 123456789012
 ResourceARN          : arn:aws:fsx:eu-west-1:123456789012:file-system/fs-012ff34e56789120
 StorageCapacity      : 300
 SubnetIds            : {subnet-fa1ae23c}
@@ -276,7 +276,7 @@ Remove-FSXResourceTag -ResourceARN $FSX.ResourceARN -TagKey Users
 ```
 Confirm
 Are you sure you want to perform this action?
-Performing the operation "Remove-FSXResourceTag (UntagResource)" on target "arn:aws:fsx:eu-west-1:933303704102:file-system/fs-07cd45bc6bdf2674a".
+Performing the operation "Remove-FSXResourceTag (UntagResource)" on target "arn:aws:fsx:eu-west-1:123456789012:file-system/fs-07cd45bc6bdf2674a".
 [Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "Y"): Y
 ```
 +  For API details, see [UntagResource](https://docs.aws.amazon.com/powershell/v5/reference) in *AWS Tools for PowerShell Cmdlet Reference (V5)*.
@@ -306,8 +306,8 @@ KmsKeyId             : arn:aws:kms:eu-west-1:123456789012:key/f1af23c4-1b23-1bde
 Lifecycle            : AVAILABLE
 LustreConfiguration  :
 NetworkInterfaceIds  : {eni-01cd23bc4bdf5678a}
-OwnerId              : 933303704102
-ResourceARN          : arn:aws:fsx:eu-west-1:933303704102:file-system/fs-07cd45bc6bdf2674a
+OwnerId              : 123456789012
+ResourceARN          : arn:aws:fsx:eu-west-1:123456789012:file-system/fs-07cd45bc6bdf2674a
 StorageCapacity      : 300
 SubnetIds            : {subnet-1d234567}
 Tags                 : {FSx-Service}

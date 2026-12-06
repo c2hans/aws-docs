@@ -14,6 +14,7 @@ POST /snapshots/{{snapshotIdentifier}}/restore HTTP/1.1
 Content-type: application/json
 
 {
+   "computeConfiguration": { ... },
    "deletionProtection": {{boolean}},
    "graphName": "{{string}}",
    "provisionedMemory": {{number}},
@@ -40,6 +41,12 @@ Required: Yes
 
 The request accepts the following data in JSON format.
 
+ ** [computeConfiguration](#API_RestoreGraphFromSnapshot_RequestSyntax) **   <a name="neptunegraph-RestoreGraphFromSnapshot-request-computeConfiguration"></a>
+The compute configuration for the restored graph. A snapshot can be restored into either a provisioned graph or a graph session, regardless of the compute type of the source graph. A snapshot taken from a provisioned graph can be restored into a graph session as long as the data in the snapshot fits within the graph session.
+Type: [ComputeConfiguration](API_ComputeConfiguration.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
+Required: Yes
+
  ** [deletionProtection](#API_RestoreGraphFromSnapshot_RequestSyntax) **   <a name="neptunegraph-RestoreGraphFromSnapshot-request-deletionProtection"></a>
 A value that indicates whether the graph has deletion protection enabled. The graph can't be deleted when deletion protection is enabled.
 Type: Boolean
@@ -56,8 +63,9 @@ Required: Yes
  ** [provisionedMemory](#API_RestoreGraphFromSnapshot_RequestSyntax) **   <a name="neptunegraph-RestoreGraphFromSnapshot-request-provisionedMemory"></a>
 The provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph.
 Min = 16
+This field is deprecated. We recommend using `computeConfiguration` instead.
 Type: Integer
-Valid Range: Minimum value of 16. Maximum value of 24576.
+Valid Range: Minimum value of 1. Maximum value of 24576.
 Required: No
 
  ** [publicConnectivity](#API_RestoreGraphFromSnapshot_RequestSyntax) **   <a name="neptunegraph-RestoreGraphFromSnapshot-request-publicConnectivity"></a>
@@ -77,7 +85,7 @@ Adds metadata tags to the snapshot. These tags can also be used with cost alloca
 Type: String to string map
 Map Entries: Minimum number of 0 items. Maximum number of 50 items.
 Key Length Constraints: Minimum length of 1. Maximum length of 128.
-Key Pattern: `(?!aws:)[a-zA-Z+-=._:/]+`
+Key Pattern: `[a-zA-Z+-=._:/]+`
 Value Length Constraints: Minimum length of 0. Maximum length of 256.
 Required: No
 
@@ -91,6 +99,7 @@ Content-type: application/json
 {
    "arn": "string",
    "buildNumber": "string",
+   "computeConfiguration": { ... },
    "createTime": number,
    "deletionProtection": boolean,
    "endpoint": "string",
@@ -124,6 +133,11 @@ Type: String
 The build number of the graph.
 Type: String
 
+ ** [computeConfiguration](#API_RestoreGraphFromSnapshot_ResponseSyntax) **   <a name="neptunegraph-RestoreGraphFromSnapshot-response-computeConfiguration"></a>
+The compute configuration of the graph: either a provisioned graph or a graph session.
+Type: [ComputeConfiguration](API_ComputeConfiguration.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
+
  ** [createTime](#API_RestoreGraphFromSnapshot_ResponseSyntax) **   <a name="neptunegraph-RestoreGraphFromSnapshot-response-createTime"></a>
 The time at which the graph was created.
 Type: Timestamp
@@ -145,7 +159,7 @@ Pattern: `g-[a-z0-9]{10}`
 The ID of the KMS key used to encrypt and decrypt graph data.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
-Pattern: `arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
+Pattern: `arn:aws[^:]*:kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
 
  ** [name](#API_RestoreGraphFromSnapshot_ResponseSyntax) **   <a name="neptunegraph-RestoreGraphFromSnapshot-response-name"></a>
 The name of the graph.
@@ -155,8 +169,9 @@ Pattern: `(?!g-)[a-z][a-z0-9]*(-[a-z0-9]+)*`
 
  ** [provisionedMemory](#API_RestoreGraphFromSnapshot_ResponseSyntax) **   <a name="neptunegraph-RestoreGraphFromSnapshot-response-provisionedMemory"></a>
 The number of memory-optimized Neptune Capacity Units (m-NCUs) allocated to the graph.
+This field is deprecated. For backward compatibility, it returns `memory` for a `provisionedGraph` and `minMemory` for a `graphSession`. Use `computeConfiguration` instead.
 Type: Integer
-Valid Range: Minimum value of 16. Maximum value of 24576.
+Valid Range: Minimum value of 1. Maximum value of 24576.
 
  ** [publicConnectivity](#API_RestoreGraphFromSnapshot_ResponseSyntax) **   <a name="neptunegraph-RestoreGraphFromSnapshot-response-publicConnectivity"></a>
 If `true`, the graph has a public endpoint, otherwise not.
@@ -182,7 +197,7 @@ The reason that the graph has this status.
 Type: String
 
  ** [vectorSearchConfiguration](#API_RestoreGraphFromSnapshot_ResponseSyntax) **   <a name="neptunegraph-RestoreGraphFromSnapshot-response-vectorSearchConfiguration"></a>
-Specifies the number of dimensions for vector embeddings loaded into the graph. Max = 65535
+The vector-search configuration for the graph, which specifies the vector dimension to use in the vector index, if any.
 Type: [VectorSearchConfiguration](API_VectorSearchConfiguration.md) object
 
 ## Errors
@@ -212,6 +227,8 @@ HTTP Status Code: 404
 
  ** ServiceQuotaExceededException **
 A service quota was exceeded.
+ ** message **
+A message describing the problem.
  ** quotaCode **
 Service quota code of the resource for which quota was exceeded.
  ** resourceId **

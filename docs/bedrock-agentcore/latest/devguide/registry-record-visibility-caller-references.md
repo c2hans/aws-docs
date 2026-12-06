@@ -4,6 +4,9 @@ source_url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/regist
 
 # Caller-value references
 
+**Public preview**
+Entitlement-based discovery is in public preview. Features and APIs may change before general availability.
+
 Use a caller-value reference to compare a record’s metadata field with the caller’s own value. As a result, one statement can serve every department or group. You write a reference as `{"ref": "<caller field>"}` in place of a literal operand. A reference is a typed comparison, not text substitution.
 
 The following field test compares each record’s `department` label with the caller’s `department` principal tag.

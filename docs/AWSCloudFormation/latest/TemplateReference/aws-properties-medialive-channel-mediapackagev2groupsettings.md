@@ -74,9 +74,9 @@ Mapping of up to 4 caption channels to caption languages. Each mapping maps a ca
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `CaptionLanguageSetting`  <a name="cfn-medialive-channel-mediapackagev2groupsettings-captionlanguagesetting"></a>
-Applies only to 608 Embedded output captions. Controls the CLOSED-CAPTIONS signaling that AWS Elemental MediaPackage V2 writes into the HLS manifest it delivers. Valid values:
-+ `AUTO` – The default. If `captionLanguageMappings` is non-empty, the HLS manifest includes a CLOSED-CAPTIONS line for each mapped caption channel. If `captionLanguageMappings` is empty, the manifest omits the CLOSED-CAPTIONS line.
-+ `NONE` – The HLS manifest carries CLOSED-CAPTIONS=NONE on each EXT-X-STREAM-INF tag. This signals to players that the stream has no closed captions, so players stop offering a CC track. You cannot combine `NONE` with a non-empty `captionLanguageMappings`.
+Applies only to 608 Embedded output captions. Controls the CLOSED-CAPTIONS signaling that MediaPackage V2 writes into the HLS manifest it delivers. Valid values:
++ `AUTO` – The default. If CaptionLanguageMappings is non-empty, the HLS manifest includes a CLOSED-CAPTIONS line for each mapped caption channel. If CaptionLanguageMappings is empty, the manifest omits the CLOSED-CAPTIONS line.
++ `NONE` – The HLS manifest carries CLOSED-CAPTIONS=NONE on each EXT-X-STREAM-INF tag. This signals to players that the stream has no closed captions, so players stop offering a CC track. You cannot combine `NONE` with a non-empty CaptionLanguageMappings.
 *Required*: No
 *Type*: String
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

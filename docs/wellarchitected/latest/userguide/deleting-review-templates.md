@@ -16,4 +16,4 @@ You may also select the name of the template and choose **Delete** from the revi
 
 1. Choose **Delete**.
 
-You cannot create a new workload from a review template that has been deleted. If you have shared a review template that you deleted with other IAM users, accounts, or organizations, they will not be able to create workloads from it.
+You cannot create a new workload from a review template that has been deleted. If you have shared a review template that you deleted with other IAM users, accounts, or organizations, they won't be able to create workloads from it.

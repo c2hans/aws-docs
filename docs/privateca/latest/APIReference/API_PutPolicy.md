@@ -70,6 +70,10 @@ HTTP Status Code: 400
 The resource policy is invalid or is missing a required statement. For general information about IAM policy and statement structure, see [Overview of JSON Policies](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies.html#access_policies-json).
 HTTP Status Code: 400
 
+ ** InvalidRequestException **
+The request action cannot be performed or is prohibited.
+HTTP Status Code: 400
+
  ** InvalidStateException **
 The state of the private CA does not allow this action to occur.
 HTTP Status Code: 400

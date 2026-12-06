@@ -1,0 +1,48 @@
+---
+source_url: https://docs.aws.amazon.com/iot/latest/apireference/API_InfluxDBDestinationSummary.html
+---
+
+# InfluxDBDestinationSummary
+
+A summary of an InfluxDB topic rule destination, as returned by `ListTopicRuleDestinations`. For the full set of destination properties, see `InfluxDBDestinationProperties`.
+
+## Contents
+<a name="API_InfluxDBDestinationSummary_Contents"></a>
+
+ ** endpoint **   <a name="iot-Type-InfluxDBDestinationSummary-endpoint"></a>
+The URL of the InfluxDB instance that the destination writes to.
+Type: String
+Length Constraints: Maximum length of 2000.
+Required: No
+
+ ** influxDBVersion **   <a name="iot-Type-InfluxDBDestinationSummary-influxDBVersion"></a>
+The major version of the InfluxDB instance. Valid values are `V2` and `V3`.
+Type: String
+Valid Values: `V2 | V3`
+Required: No
+
+ ** secretId **   <a name="iot-Type-InfluxDBDestinationSummary-secretId"></a>
+The ARN or name of the AWS Secrets Manager secret that contains the InfluxDB API token.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 512.
+Required: No
+
+ ** secretKey **   <a name="iot-Type-InfluxDBDestinationSummary-secretKey"></a>
+The key that is read from the secret value when the secret contains a JSON object.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 128.
+Required: No
+
+ ** secretType **   <a name="iot-Type-InfluxDBDestinationSummary-secretType"></a>
+The type of the secret that contains the InfluxDB API token. Valid values are `SecretString` and `SecretBinary`.
+Type: String
+Valid Values: `SecretString | SecretBinary`
+Required: No
+
+## See Also
+<a name="API_InfluxDBDestinationSummary_SeeAlso"></a>
+
+For more information about using this API in one of the language-specific AWS SDKs, see the following:
++  [AWS SDK for C\+\+](https://docs.aws.amazon.com/goto/SdkForCpp/iot-2015-05-28/InfluxDBDestinationSummary)
++  [AWS SDK for Java V2](https://docs.aws.amazon.com/goto/SdkForJavaV2/iot-2015-05-28/InfluxDBDestinationSummary)
++  [AWS SDK for Ruby V3](https://docs.aws.amazon.com/goto/SdkForRubyV3/iot-2015-05-28/InfluxDBDestinationSummary)

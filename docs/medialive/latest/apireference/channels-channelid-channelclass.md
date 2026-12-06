@@ -1317,6 +1317,8 @@ source_url: https://docs.aws.amazon.com/medialive/latest/apireference/channels-c
                 },
                 "dolbyVision81Settings": {
                 },
+                "dolbyVision84Settings": {
+                },
                 "hdr10Settings": {
                   "maxCll": integer,
                   "maxFall": integer
@@ -3054,6 +3056,11 @@ Dolby EProgram Selection
 
 Dolby Vision81 Settings
 
+### DolbyVision84Settings
+<a name="channels-channelid-channelclass-model-dolbyvision84settings"></a>
+
+Settings for Dolby Vision Profile 8.4, the HLG-based variant of Dolby Vision Profile 8. Dolby Vision 8.4 has two signaling forms, which you choose with `alternativeTransferFunction` in `H265Settings`. `INSERT` selects the form that is backward compatible with SDR decoders and displays that support Rec. 2020. `OMIT`, the default, signals HLG directly. Dolby recommends `INSERT` for DVB broadcast and DVB-DASH, and `OMIT` for ARIB, ATSC, mobile, OTT, and Apple HLS.
+
 ### DvbDashAccessibility
 <a name="channels-channelid-channelclass-model-dvbdashaccessibility"></a>
 
@@ -4051,6 +4058,7 @@ H265 Color Space Settings
 | --- |--- |--- |--- |
 | colorSpacePassthroughSettings | [ColorSpacePassthroughSettings](#channels-channelid-channelclass-model-colorspacepassthroughsettings) | False |  |
 | dolbyVision81Settings | [DolbyVision81Settings](#channels-channelid-channelclass-model-dolbyvision81settings) | False |  |
+| dolbyVision84Settings | [DolbyVision84Settings](#channels-channelid-channelclass-model-dolbyvision84settings) | False |  |
 | hdr10Settings | [Hdr10Settings](#channels-channelid-channelclass-model-hdr10settings) | False |  |
 | hlg2020Settings | [Hlg2020Settings](#channels-channelid-channelclass-model-hlg2020settings) | False |  |
 | rec601Settings | [Rec601Settings](#channels-channelid-channelclass-model-rec601settings) | False |  |
@@ -4173,7 +4181,7 @@ H265 Settings
 | --- |--- |--- |--- |
 | adaptiveQuantization | [H265AdaptiveQuantization](#channels-channelid-channelclass-model-h265adaptivequantization) | False | Adaptive quantization. Allows intra-frame quantizers to vary to improve visual quality. |
 | afdSignaling | [AfdSignaling](#channels-channelid-channelclass-model-afdsignaling) | False | Indicates that AFD values will be written into the output stream. If afdSignaling is "auto", the system will try to preserve the input AFD value (in cases where multiple AFD values are valid). If set to "fixed", the AFD value will be the value configured in the fixedAfd parameter. |
-| alternativeTransferFunction | [H265AlternativeTransferFunction](#channels-channelid-channelclass-model-h265alternativetransferfunction) | False | Whether or not EML should insert an Alternative Transfer Function SEI message to support backwards compatibility with non-HDR decoders and displays. |
+| alternativeTransferFunction | [H265AlternativeTransferFunction](#channels-channelid-channelclass-model-h265alternativetransferfunction) | False | Controls whether MediaLive signals HLG video in a form that is backward compatible with SDR decoders and displays. Applies only when the video that MediaLive encodes is HLG. That includes the HLG 2020 and Dolby Vision 8.4 color spaces, and color space passthrough of an HLG source. MediaLive ignores this field for other video. Valid values:+ `INSERT` – MediaLive sets `transfer_characteristics` in the VUI to 14 (BT.2020 10-bit). It also inserts an alternative transfer characteristics SEI message that carries HLG as the preferred transfer function (`preferred_transfer_characteristics` 18). Your video then plays as HLG on decoders that support this message, and as SDR with Rec. 2020 colors on other decoders. Use `INSERT` when your delivery specification calls for this form, such as DVB broadcast and DVB-DASH.<br />+ `OMIT` – The default. MediaLive sets `transfer_characteristics` in the VUI to 18 (HLG) and doesn't insert the SEI message.<br />For Dolby Vision 8.4, this field also sets `chroma_sample_loc_type` in the VUI to the value that Dolby recommends for each form: 2 with `OMIT`, and 0 with `INSERT`. |
 | bitrate | integer<br />Minimum: 100000<br />Maximum: 40000000 | False | Average bitrate in bits/second. Required when the rate control mode is VBR or CBR. Not used for QVBR. In an MS Smooth output group, each output must have a unique value when its bitrate is rounded down to the nearest multiple of 1000. |
 | bufSize | integer<br />Minimum: 100000<br />Maximum: 80000000 | False | Size of buffer (HRD buffer model) in bits. |
 | colorMetadata | [H265ColorMetadata](#channels-channelid-channelclass-model-h265colormetadata) | False | Includes colorspace metadata in the output. |

@@ -18,6 +18,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
+  "[Condition](#cfn-connect-evaluationform-evaluationformitemenablementconditionoperand-condition)" : {{EvaluationFormItemEnablementCondition}},
   "[Expression](#cfn-connect-evaluationform-evaluationformitemenablementconditionoperand-expression)" : {{EvaluationFormItemEnablementExpression}}
 }
 ```
@@ -26,12 +27,20 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-connect-evaluationform-evaluationformitemenablementconditionoperand-syntax.yaml"></a>
 
 ```yaml
+  [Condition](#cfn-connect-evaluationform-evaluationformitemenablementconditionoperand-condition): {{
+    EvaluationFormItemEnablementCondition}}
   [Expression](#cfn-connect-evaluationform-evaluationformitemenablementconditionoperand-expression): {{
     EvaluationFormItemEnablementExpression}}
 ```
 
 ## Properties
 <a name="aws-properties-connect-evaluationform-evaluationformitemenablementconditionoperand-properties"></a>
+
+`Condition`  <a name="cfn-connect-evaluationform-evaluationformitemenablementconditionoperand-condition"></a>
+A condition for item enablement.
+*Required*: No
+*Type*: [EvaluationFormItemEnablementCondition](aws-properties-connect-evaluationform-evaluationformitemenablementcondition.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Expression`  <a name="cfn-connect-evaluationform-evaluationformitemenablementconditionoperand-expression"></a>
 An expression of the enablement condition.

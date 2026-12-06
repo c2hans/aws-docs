@@ -28,7 +28,7 @@ Valid Range: Minimum value of 1. Maximum value of 250.
 To retrieve the next set of results, the `nextToken` value from a previous response; otherwise **null** to receive the first set of results.
 
  ** [targetType](#API_ListV2LoggingLevels_RequestSyntax) **   <a name="iot-ListV2LoggingLevels-request-uri-targetType"></a>
-The type of resource for which you are configuring logging. Must be `THING_Group`.
+The type of resource for which you are configuring logging. Must be `DEFAULT`, `THING_GROUP`, `CLIENT_ID`, `SOURCE_IP`, or `PRINCIPAL_ID`.
 Valid Values: `DEFAULT | THING_GROUP | CLIENT_ID | SOURCE_IP | PRINCIPAL_ID`
 
 ## Request Body

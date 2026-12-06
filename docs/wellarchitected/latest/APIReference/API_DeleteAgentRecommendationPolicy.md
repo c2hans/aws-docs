@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_
 
 # DeleteAgentRecommendationPolicy
 
-Removes the resource-based policy from an individual Agent Recommendation. This revokes all cross-account access previously granted by the policy. The recommendation owner or any principal with profile write access on the parent profile can call this operation.
+Removes the resource-based policy from an individual recommendation. This revokes all cross-account access previously granted by the policy. The recommendation owner or any principal with profile write access on the parent profile can call this operation.
 
 ## Request Syntax
 <a name="API_DeleteAgentRecommendationPolicy_RequestSyntax"></a>
@@ -19,7 +19,7 @@ DELETE /api/v1/agent-recommendations/{{recommendationArn}}/policy HTTP/1.1
 The request uses the following URI parameters.
 
  ** [recommendationArn](#API_DeleteAgentRecommendationPolicy_RequestSyntax) **   <a name="wellarchitected-DeleteAgentRecommendationPolicy-request-uri-recommendationArn"></a>
-The ARN of the Agent Recommendation whose policy to delete.
+The ARN of the recommendation whose policy to delete.
 Length Constraints: Minimum length of 0. Maximum length of 2048.
 Pattern: `arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\d{12}:agent-recommendation/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`
 Required: Yes

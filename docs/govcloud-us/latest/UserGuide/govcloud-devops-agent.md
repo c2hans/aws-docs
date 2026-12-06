@@ -36,6 +36,7 @@ When you connect a third-party provider, remote MCP server, or remote agent to a
 + Signing in to the AWS DevOps Agent web app with AWS IAM Identity Center or with an external identity provider (for example, Okta or Microsoft Entra ID) is not available. To sign in to the web app, use the IAM authentication link from the AWS GovCloud (US) console.
 + Persistent cross-session memory for the chat assistant is not available.
 + Private connections to third-party or self-hosted tool providers over AWS PrivateLink are not available. Connections to third-party providers use public endpoints.
++ Connecting Microsoft Azure, Azure DevOps, Slack, and Microsoft Teams to an Agent Space is not available. Requests to register these providers return a validation error.
 +  AWS CloudTrail data events for AWS DevOps Agent are not available. CloudTrail management events are available.
 
 ## Documentation

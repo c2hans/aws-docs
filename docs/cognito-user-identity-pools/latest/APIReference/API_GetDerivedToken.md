@@ -40,7 +40,7 @@ For information about the parameters that are common to all actions, see [Common
 The request accepts the following data in JSON format.
 
  ** [ActorToken](#API_GetDerivedToken_RequestSyntax) **   <a name="CognitoUserPools-GetDerivedToken-request-ActorToken"></a>
-A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an `ActorToken`, the token that Amazon Cognito issues carries an `act` claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf.
+A token that identifies the intermediary service that is exchanging the token on behalf of the user. When you provide an `ActorToken`, the token that Amazon Cognito issues carries an `act` claim that identifies the intermediary, so that downstream services can distinguish a user acting directly from an intermediary acting on the user's behalf. This token is subject to the same user pool restriction as `SubjectToken`.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 131072.
 Pattern: `[A-Za-z0-9-_+/=.]+`
@@ -110,7 +110,7 @@ Pattern: `[\x21\x23-\x5B\x5D-\x7E]+`
 Required: No
 
  ** [SubjectToken](#API_GetDerivedToken_RequestSyntax) **   <a name="CognitoUserPools-GetDerivedToken-request-SubjectToken"></a>
-The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made.
+The token that you want to exchange for a new token. This is the credential that represents the identity of the party on behalf of whom the request is being made. If you use a Amazon Cognito token, use one that belongs to the user pool of the app client that you use to make the request.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 131072.
 Pattern: `[A-Za-z0-9-_+/=.]+`

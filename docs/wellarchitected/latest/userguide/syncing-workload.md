@@ -10,7 +10,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/syncing
 
 **To manually sync a workload**
 
-1.  When you are ready to sync your workload to Jira, select **Workloads** in the left navigation pane. Then, select the workload you want to sync.
+1.  Choose **Workloads** in the left navigation pane, then select the workload you want to sync.
 
 1.  In the workload overview, choose **Sync with Jira**.
 

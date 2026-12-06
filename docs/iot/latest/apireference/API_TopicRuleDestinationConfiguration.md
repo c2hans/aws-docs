@@ -14,6 +14,11 @@ Configuration of the HTTP URL.
 Type: [HttpUrlDestinationConfiguration](API_HttpUrlDestinationConfiguration.md) object
 Required: No
 
+ ** influxDBConfiguration **   <a name="iot-Type-TopicRuleDestinationConfiguration-influxDBConfiguration"></a>
+The configuration of an InfluxDB topic rule destination, which you specify when you call `CreateTopicRuleDestination`.
+Type: [InfluxDBDestinationConfiguration](API_InfluxDBDestinationConfiguration.md) object
+Required: No
+
  ** vpcConfiguration **   <a name="iot-Type-TopicRuleDestinationConfiguration-vpcConfiguration"></a>
 Configuration of the virtual private cloud (VPC) connection.
 Type: [VpcDestinationConfiguration](API_VpcDestinationConfiguration.md) object

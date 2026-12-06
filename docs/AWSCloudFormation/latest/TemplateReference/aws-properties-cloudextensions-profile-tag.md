@@ -1,0 +1,51 @@
+---
+source_url: https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-cloudextensions-profile-tag.html
+---
+
+This is the new *CloudFormation Template Reference Guide*. Please update your bookmarks and links. For help getting started with CloudFormation, see the [AWS CloudFormation User Guide](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/Welcome.html).
+
+# AWS::CloudExtensions::Profile Tag
+
+A key-value pair to associate with the profile.
+
+## Syntax
+<a name="aws-properties-cloudextensions-profile-tag-syntax"></a>
+
+To declare this entity in your CloudFormation template, use the following syntax:
+
+### JSON
+<a name="aws-properties-cloudextensions-profile-tag-syntax.json"></a>
+
+```json
+{
+  "[Key](#cfn-cloudextensions-profile-tag-key)" : {{String}},
+  "[Value](#cfn-cloudextensions-profile-tag-value)" : {{String}}
+}
+```
+
+### YAML
+<a name="aws-properties-cloudextensions-profile-tag-syntax.yaml"></a>
+
+```yaml
+  [Key](#cfn-cloudextensions-profile-tag-key): {{String}}
+  [Value](#cfn-cloudextensions-profile-tag-value): {{String}}
+```
+
+## Properties
+<a name="aws-properties-cloudextensions-profile-tag-properties"></a>
+
+`Key`  <a name="cfn-cloudextensions-profile-tag-key"></a>
+The key of the tag.
+*Required*: Yes
+*Type*: String
+*Minimum*: `1`
+*Maximum*: `128`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`Value`  <a name="cfn-cloudextensions-profile-tag-value"></a>
+The value of the tag.
+*Required*: Yes
+*Type*: String
+*Minimum*: `0`
+*Maximum*: `256`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

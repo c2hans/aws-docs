@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_
 
 # GetAgentRecommendationPolicy
 
-Retrieves the resource-based policy attached to an individual Agent Recommendation. The recommendation owner or any principal with profile write access on the parent profile can call this operation.
+Retrieves the resource-based policy attached to an individual recommendation. The recommendation owner or any principal with profile write access on the parent profile can call this operation.
 
 ## Request Syntax
 <a name="API_GetAgentRecommendationPolicy_RequestSyntax"></a>
@@ -19,7 +19,7 @@ GET /api/v1/agent-recommendations/{{recommendationArn}}/policy HTTP/1.1
 The request uses the following URI parameters.
 
  ** [recommendationArn](#API_GetAgentRecommendationPolicy_RequestSyntax) **   <a name="wellarchitected-GetAgentRecommendationPolicy-request-uri-recommendationArn"></a>
-The ARN of the Agent Recommendation whose policy to retrieve.
+The ARN of the recommendation whose policy to retrieve.
 Length Constraints: Minimum length of 0. Maximum length of 2048.
 Pattern: `arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\d{12}:agent-recommendation/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`
 Required: Yes
@@ -56,7 +56,7 @@ Length Constraints: Minimum length of 1. Maximum length of 51200.
 Pattern: `[\u0009\u000A\u000D\u0020-\u00FF]+`
 
  ** [recommendationArn](#API_GetAgentRecommendationPolicy_ResponseSyntax) **   <a name="wellarchitected-GetAgentRecommendationPolicy-response-recommendationArn"></a>
-The ARN of the Agent Recommendation.
+The ARN of the recommendation.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 2048.
 Pattern: `arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\d{12}:agent-recommendation/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}`

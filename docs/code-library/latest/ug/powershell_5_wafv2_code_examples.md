@@ -32,7 +32,7 @@ New-WAF2WebACL -Name "waf-test" -Scope REGIONAL -Region eu-west-1 -VisibilityCon
 **Output:**
 
 ```
-ARN         : arn:aws:wafv2:eu-west-1:139480602983:regional/webacl/waf-test/19460b3f-db14-4b9a-8e23-a417e1eb007f
+ARN         : arn:aws:wafv2:eu-west-1:123456789012:regional/webacl/waf-test/19460b3f-db14-4b9a-8e23-a417e1eb007f
 Description : Test
 Id          : 19460b3f-db14-4b9a-8e23-a417e1eb007f
 LockToken   : 5a0cd5eb-d911-4341-b313-b429e6d6b6ab

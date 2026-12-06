@@ -47,23 +47,6 @@ Search is always served from the Amazon Bedrock web index. The `external_web_acc
 
 Amazon Bedrock supports Web Search for OpenAI GPT-5.4 and later frontier models and for Amazon Ergo-1.0 in the commercial US Regions, through the Responses API. The OpenAI GPT models support Web Search on both the `bedrock-mantle` and `bedrock-runtime` endpoints. Amazon Ergo-1.0 supports Web Search on the `bedrock-runtime` endpoint through cross-Region inference. In AWS GovCloud (US), it is supported on `openai.gpt-5.6-terra`, `openai.gpt-5.6-luna`, and `openai.gpt-5.4`. Examples in this guide use `openai.gpt-5.6-terra`. For Web Search pricing, refer to the [Amazon Bedrock pricing page](https://aws.amazon.com/bedrock/pricing/).
 
-The following models support Web Search:
-+ [GPT-6.2 Astra](model-card-openai-gpt-6-2-astra.md)
-+ [GPT-6.2 Sol](model-card-openai-gpt-6-2-sol.md)
-+ [GPT-6 Astra](model-card-openai-gpt-6-astra.md)
-+ [GPT-6.1 Sol](model-card-openai-gpt-6-1-sol.md)
-+ [GPT-6.1 Terra](model-card-openai-gpt-6-1-terra.md)
-+ [GPT-6 Sol](model-card-openai-gpt-6-sol.md)
-+ [GPT-6 Luna](model-card-openai-gpt-6-luna.md)
-+ [GPT-5.6 Sol](model-card-openai-gpt-56-sol.md)
-+ [GPT-5.6 Terra](model-card-openai-gpt-56-terra.md)
-+ [GPT-5.6 Luna](model-card-openai-gpt-56-luna.md)
-+ [Daybreak Red: GPT-5.6 Cyber](model-card-openai-gpt-56-cyber.md)
-+ [Daybreak Blue: GPT-5.6 Sol](model-card-openai-gpt-daybreak-blue-56-sol.md)
-+ [GPT-5.5](model-card-openai-gpt-55.md)
-+ [GPT-5.4](model-card-openai-gpt-54.md)
-+ Amazon Ergo-1.0 (`amazon.ergo-1.0`)
-
 For the differences between the two endpoints, see [Using the Responses API on the bedrock-runtime endpoint](inference-responses-api.md#bedrock-mantle-responses-runtime).
 
 ### Regional availability

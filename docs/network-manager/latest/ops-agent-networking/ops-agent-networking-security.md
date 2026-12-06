@@ -114,7 +114,7 @@ To prevent it, the trust policy of the Agent Space (monitor) role pins the `aws:
 ## Compliance validation
 <a name="ops-agent-networking-security-compliance"></a>
 
-To learn whether an AWS service is within the scope of specific compliance programs, see [AWS services in scope by compliance program](https://docs.aws.amazon.com/compliance/services-in-scope/) and choose the compliance program that you are interested in. For general information, see [AWS compliance programs](https://aws.amazon.com/compliance/programs/).
+To learn whether an AWS service is within the scope of specific compliance programs, see [AWS services in scope by compliance program](https://aws.amazon.com/compliance/services-in-scope/) and choose the compliance program that you are interested in. For general information, see [AWS compliance programs](https://aws.amazon.com/compliance/programs/).
 
 You can download third-party audit reports using AWS Artifact. For more information, see [Downloading reports in AWS Artifact](https://docs.aws.amazon.com/artifact/latest/ug/what-is-aws-artifact.html).
 
@@ -132,7 +132,7 @@ For more information about AWS Regions and Availability Zones, see [AWS global i
 
 As a managed service, AWS Ops Agent for networking is protected by AWS global network security. For information about AWS security services and how AWS protects infrastructure, see [AWS Cloud Security](https://aws.amazon.com/security/). To design your AWS environment using the best practices for infrastructure security, see [Infrastructure protection](https://docs.aws.amazon.com/wellarchitected/latest/security-pillar/infrastructure-protection.html) in the *Security Pillar AWS Well-Architected Framework*.
 
-You use AWS published API calls to access AWS Ops Agent for networking through the network. Clients must support Transport Layer Security (TLS). Requests must be signed using an access key ID and a secret access key that is associated with an IAM principal, or you can use the [AWS Security Token Service](https://aws.amazon.com/sts/) to generate temporary security credentials to sign requests.
+You use AWS published API calls to access AWS Ops Agent for networking through the network. Clients must support Transport Layer Security (TLS). Requests must be signed using an access key ID and a secret access key that is associated with an IAM principal, or you can use the [AWS Security Token Service](https://docs.aws.amazon.com/STS/latest/APIReference/welcome.html) to generate temporary security credentials to sign requests.
 
 ## Incident response
 <a name="ops-agent-networking-security-incident-response"></a>

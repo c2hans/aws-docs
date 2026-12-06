@@ -74,6 +74,24 @@ Content-type: application/json
       ]
    },
    "EventTriggerName": "string",
+   "IntentFilterDefinition": {
+      "Groups": [
+         {
+            "Conditions": [
+               {
+                  "ComparisonOperator": "string",
+                  "Intent": {
+                     "IntentDomain": "string",
+                     "Type": "string"
+                  },
+                  "Values": [ "string" ]
+               }
+            ],
+            "LogicalOperator": "string"
+         }
+      ],
+      "LogicalOperator": "string"
+   },
    "LastUpdatedAt": number,
    "ObjectTypeName": "string",
    "SegmentFilter": "string",
@@ -113,6 +131,10 @@ The unique name of the event trigger.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 64.
 Pattern: `^[a-zA-Z0-9_-]+$`
+
+ ** [IntentFilterDefinition](#API_connect-customer-profiles_GetEventTrigger_ResponseSyntax) **   <a name="connect-connect-customer-profiles_GetEventTrigger-response-IntentFilterDefinition"></a>
+The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.
+Type: [IntentFilterDefinition](API_connect-customer-profiles_IntentFilterDefinition.md) object
 
  ** [LastUpdatedAt](#API_connect-customer-profiles_GetEventTrigger_ResponseSyntax) **   <a name="connect-connect-customer-profiles_GetEventTrigger-response-LastUpdatedAt"></a>
 The timestamp of when the event trigger was most recently updated.

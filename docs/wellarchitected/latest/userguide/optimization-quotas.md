@@ -28,8 +28,8 @@ WA optimization access and entitlements depend on your AWS Support plan tier.
 | Maximum accounts per profile | 1000 | System limit on the number of AWS accounts a single profile can analyze. For detail on tier-specific entitlements, see [Access and entitlements](#optimization-access). |
 | Maximum resources scanned per account | 20,000 | System limit for high confidence detection of an account's underlying resources. |
 | Goals per profile | 10 | Maximum active business goals per profile. |
-| Profile hosting Regions | All commercial | Profiles can be hosted in any commercial AWS Region. |
-| Scannable Regions | All commercial | WA optimization can scan resources in any commercial AWS Region. |
+| Profile hosting Regions | 16 | Profiles can be hosted in one of 16 supported AWS Regions. For the list, see [Well-Architected optimization](https://docs.aws.amazon.com/devopsagent/latest/userguide/specialists-well-architected-optimization.html) in the *AWS Ops Agent User Guide*. |
+| Scannable Regions | All | WA optimization can scan resources in any AWS Region. |
 | Recommendations per generation run | 30 | Maximum recommendations produced per scheduled or manual generation run. There is no limit on total stored recommendations. Future runs can add new recommendations. |
 | Architecture reviews per day | 5 | Maximum architecture review generations per day, per profile. Reviews can be run consecutively without cooldown while quota remains. |
 | Scheduled recommendation generation cooldown | 14 days (2 weeks) | Minimum time between scheduled recommendation generation runs for the same profile. |

@@ -24,6 +24,11 @@ Information about the HTTP URL.
 Type: [HttpUrlDestinationSummary](API_HttpUrlDestinationSummary.md) object
 Required: No
 
+ ** influxDBSummary **   <a name="iot-Type-TopicRuleDestinationSummary-influxDBSummary"></a>
+A summary of an InfluxDB topic rule destination, as returned by `ListTopicRuleDestinations`.
+Type: [InfluxDBDestinationSummary](API_InfluxDBDestinationSummary.md) object
+Required: No
+
  ** lastUpdatedAt **   <a name="iot-Type-TopicRuleDestinationSummary-lastUpdatedAt"></a>
 The date and time when the topic rule destination was last updated.
 Type: Timestamp

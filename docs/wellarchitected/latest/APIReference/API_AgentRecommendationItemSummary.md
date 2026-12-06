@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_
 
 # AgentRecommendationItemSummary
 
-Summary of an agent recommendation item, representing an AWS resource or recommendation affected by the optimization recommendation.
+Summary of a recommendation item, representing an AWS resource or recommendation affected by the optimization recommendation.
 
 ## Contents
 <a name="API_AgentRecommendationItemSummary_Contents"></a>

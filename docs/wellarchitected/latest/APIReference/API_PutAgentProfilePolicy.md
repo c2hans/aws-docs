@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_
 
 # PutAgentProfilePolicy
 
-Attaches or replaces a resource-based policy on an Agent Profile. The policy controls cross-account access to the profile and its child resources such as recommendations, goals, and contexts. Only the profile owner can call this operation. The policy must be valid IAM JSON with Allow-only statements and no negation condition operators.
+Attaches or replaces a resource-based policy on an optimization profile. The policy controls cross-account access to the profile and its child resources such as recommendations, goals, and contexts. Only the profile owner can call this operation. The policy must be valid IAM JSON with Allow-only statements and no negation condition operators.
 
 ## Request Syntax
 <a name="API_PutAgentProfilePolicy_RequestSyntax"></a>
@@ -24,7 +24,7 @@ Content-type: application/json
 The request uses the following URI parameters.
 
  ** [profileArn](#API_PutAgentProfilePolicy_RequestSyntax) **   <a name="wellarchitected-PutAgentProfilePolicy-request-uri-profileArn"></a>
-The ARN of the Agent Profile to attach the policy to.
+The ARN of the optimization profile to attach the policy to.
 Length Constraints: Minimum length of 0. Maximum length of 2048.
 Pattern: `arn:aws([a-z0-9-]+)?:wellarchitected:[a-z0-9-]{6,64}:\d{12}:agent-profile/([a-zA-Z0-9_-]+)`
 Required: Yes

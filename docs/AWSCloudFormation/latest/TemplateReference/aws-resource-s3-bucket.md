@@ -34,6 +34,7 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[BucketNamePrefix](#cfn-s3-bucket-bucketnameprefix)" : {{String}},
       "[BucketNamespace](#cfn-s3-bucket-bucketnamespace)" : {{String}},
       "[CorsConfiguration](#cfn-s3-bucket-corsconfiguration)" : {{CorsConfiguration}},
+      "[DefaultStorageClass](#cfn-s3-bucket-defaultstorageclass)" : {{String}},
       "[IntelligentTieringConfigurations](#cfn-s3-bucket-intelligenttieringconfigurations)" : {{[ IntelligentTieringConfiguration, ... ]}},
       "[InventoryConfigurations](#cfn-s3-bucket-inventoryconfigurations)" : {{[ InventoryConfiguration, ... ]}},
       "[LifecycleConfiguration](#cfn-s3-bucket-lifecycleconfiguration)" : {{LifecycleConfiguration}},
@@ -73,6 +74,7 @@ Properties:
   [BucketNamespace](#cfn-s3-bucket-bucketnamespace): {{String}}
   [CorsConfiguration](#cfn-s3-bucket-corsconfiguration): {{
     CorsConfiguration}}
+  [DefaultStorageClass](#cfn-s3-bucket-defaultstorageclass): {{String}}
   [IntelligentTieringConfigurations](#cfn-s3-bucket-intelligenttieringconfigurations): {{
     - IntelligentTieringConfiguration}}
   [InventoryConfigurations](#cfn-s3-bucket-inventoryconfigurations): {{
@@ -168,6 +170,13 @@ Property description not available.
 Describes the cross-origin access configuration for objects in an Amazon S3 bucket. For more information, see [Enabling Cross-Origin Resource Sharing](https://docs.aws.amazon.com/AmazonS3/latest/dev/cors.html) in the *Amazon S3 User Guide*.
 *Required*: No
 *Type*: [CorsConfiguration](aws-properties-s3-bucket-corsconfiguration.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`DefaultStorageClass`  <a name="cfn-s3-bucket-defaultstorageclass"></a>
+Property description not available.
+*Required*: No
+*Type*: String
+*Allowed values*: `STANDARD | INTELLIGENT_TIERING`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `IntelligentTieringConfigurations`  <a name="cfn-s3-bucket-intelligenttieringconfigurations"></a>

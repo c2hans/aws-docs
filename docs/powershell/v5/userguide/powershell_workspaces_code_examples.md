@@ -265,7 +265,7 @@ Description     : This bundle is custom
 ImageId         : wsi-235aeqges
 LastUpdatedTime : 12/26/2019 06:44:07
 Name            : CustomBundleTest
-Owner           : 233816212345
+Owner           : 123456789012
 RootStorage     : Amazon.WorkSpaces.Model.RootStorage
 UserStorage     : Amazon.WorkSpaces.Model.UserStorage
 ```

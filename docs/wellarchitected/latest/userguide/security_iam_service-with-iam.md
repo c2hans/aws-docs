@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/securit
 
 Before you use IAM to manage access to AWS Well-Architected, learn what IAM features are available to use with AWS Well-Architected.
 
-**IAM features you can use with AWS Well-Architected**
+The following table shows the IAM features you can use with AWS Well-Architected.
 
 | IAM feature | AWS Well-Architected Tool | Well-Architected optimization |
 | --- | --- | --- |
@@ -141,18 +141,18 @@ Temporary credentials provide short-term access to AWS resources and are automat
 
  Forward access sessions (FAS) use the permissions of the principal calling an AWS service, combined with the requesting AWS service to make requests to downstream services. For policy details when making FAS requests, see [Forward access sessions](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_forward_access_sessions.html).
 
-Well-Architected optimization does not use forward access sessions. During resource discovery and recommendation generation, it makes downstream calls under IAM roles rather than a forwarded customer session: where you supply an execution role, WA optimization assumes that execution role and then a per-account access role from it; for an organizational profile with no execution role, it assumes the `` service-linked role in the member account. The downstream calls carry the permissions of those roles. For the full role model, see [Well-Architected optimization access model](security-iam-optimization.md).
+Well-Architected optimization does not use forward access sessions. During resource discovery and recommendation generation, it makes downstream calls under IAM roles rather than a forwarded customer session: where you supply an execution role, WA optimization assumes that execution role and then a per-account access role from it; for an organizational profile with no execution role, it assumes the `` service-linked role in the member account. The downstream calls carry the permissions of those roles. For more information about the full role model, see [Well-Architected optimization access model](security-iam-optimization.md).
 
 ## Service roles for AWS Well-Architected
 <a name="security_iam_service-with-iam-roles-service"></a>
 
  A service role is an [IAM role](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) that a service assumes to perform actions on your behalf. An IAM administrator can create, modify, and delete a service role from within IAM. For more information, see [Create a role to delegate permissions to an AWS service](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-service.html) in the *IAM User Guide*.
 
-The AWS Well-Architected Tool does not use service roles. Well-Architected optimization uses a customer-managed execution role that you pass to the service when you create an optimization profile. WA optimization assumes this execution role to orchestrate cross-account resource discovery, and a pass-role check during profile creation validates that the caller has permission to pass the role to the service. For details about the execution role, the pass-role model, and the cross-account role chain, see [Well-Architected optimization access model](security-iam-optimization.md).
+The AWS Well-Architected Tool does not use service roles. Well-Architected optimization uses a customer-managed execution role that you pass to the service when you create an optimization profile. WA optimization assumes this execution role to orchestrate cross-account resource discovery, and a pass-role check during profile creation validates that the caller has permission to pass the role to the service. For more information about the execution role, the pass-role model, and the cross-account role chain, see [Well-Architected optimization access model](security-iam-optimization.md).
 
 ## Service-linked roles for AWS Well-Architected
 <a name="security_iam_service-with-iam-roles-service-linked"></a>
 
  A service-linked role is a type of service role that is linked to an AWS service. The service can assume the role to perform an action on your behalf. Service-linked roles appear in your AWS account and are owned by the service. An IAM administrator can view, but not edit the permissions for service-linked roles.
 
-AWS Well-Architected uses service-linked roles for both services under the brand. The AWS Well-Architected Tool uses the `AWSServiceRoleForWellArchitected` service-linked role for organization sharing, and Well-Architected optimization uses two service-linked roles: the `` role for resource scanning and the `` role for AWS Organizations access. For details about creating or managing these service-linked roles, see [Using service-linked roles for AWS Well-Architected](using-service-linked-roles.md).
+AWS Well-Architected uses service-linked roles for both services under the brand. The AWS Well-Architected Tool uses the `AWSServiceRoleForWellArchitected` service-linked role for organization sharing, and Well-Architected optimization uses two service-linked roles: the `` role for resource scanning and the `` role for AWS Organizations access. For more information about creating or managing these service-linked roles, see [Using service-linked roles for AWS Well-Architected](using-service-linked-roles.md).

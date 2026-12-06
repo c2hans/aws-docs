@@ -11,6 +11,8 @@ After creating a test scenario, you can run it immediately or schedule it to run
 
 The Scenario Details tab displays key information about your test. The task status table shows real-time information for every Region.
 
+For a k6 scenario, the **k6 Binary** field shows the custom k6 binary that the scenario runs, or **Standard k6**. Choose the binary name to open the file in the Amazon S3 console.
+
  **Task status table**
 
 The Task Status table shows real-time information for each Region:

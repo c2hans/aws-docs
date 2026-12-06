@@ -7,7 +7,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/optimiz
 After you create an optimization profile, you can manage it from the WA optimization console in **Optimization profiles**. You can update goals, pillars, accounts, and application context at any time. If you have multiple profiles, you can switch between them to view profile-scoped recommendations and reviews.
 
 **Note**
-This section describes how to manage existing optimization profiles. If you have not created an optimization profile yet, see [Step 1: Enter profile details](optimization-getting-started.md#optimization-create-profile) in the **Getting started** section for instructions.
+This section describes how to manage existing optimization profiles. If you haven't created an optimization profile yet, see [Step 1: Enter profile details](optimization-getting-started.md#optimization-create-profile) in the **Getting started** section for instructions.
 
 You can also manage profiles programmatically using the AWS CLI or SDK. For the complete list of operations, see the [AWS Well-Architected API Reference](https://docs.aws.amazon.com/wellarchitected/latest/APIReference/Welcome.html).
 

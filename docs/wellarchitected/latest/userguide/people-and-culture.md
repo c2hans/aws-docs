@@ -14,14 +14,18 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/people-
 
  This often results in gathering an unachievable list of backlog items. The STO helps you avoid this outcome, as they own the WAFR and are invested in the process.
 
-![Single-threaded owner](https://docs.aws.amazon.com/wellarchitected/latest/userguide/images/STO.png)
+ At its simplest, a workload team can be represented by a single person, the single-threaded owner.
+
+![A workload team represented by a single person labeled Single Threaded Owner.](https://docs.aws.amazon.com/wellarchitected/latest/userguide/images/STO.png)
 
 ## Required stakeholders
 <a name="required-stakeholders"></a>
 
  The STO can't answer all the questions. Many people and teams are involved in either architecting, developing, securing, or operating a workload. Depending on the organization and size of the workload, the number of stakeholders and teams involved will vary.
 
-![Team structure diagram showing single threaded owner above suggested WAFR participants](https://docs.aws.amazon.com/wellarchitected/latest/userguide/images/WorkloadTeam.png)
+ The following diagram shows a workload team in which the single-threaded owner is supported by an architect, developer, security engineer, operations, CFO, and DevOps roles.
+
+![Workload team diagram with a Single Threaded Owner and supporting team members.](https://docs.aws.amazon.com/wellarchitected/latest/userguide/images/WorkloadTeam.png)
 
  Consider the following questions regarding stakeholders:
 
@@ -36,7 +40,9 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/people-
 
  The Well-Architected Framework consists of [six pillars](https://docs.aws.amazon.com/wellarchitected/latest/framework/the-pillars-of-the-framework.html). While defining an STO is crucial, it's as important to gather support from pillar-specific sponsors or champions to accelerate and increase the value of the WAFR process.
 
-![Team structure diagram showing single threaded owner above six pillar specific champions](https://docs.aws.amazon.com/wellarchitected/latest/userguide/images/Champions.png)
+ The following diagram shows a workload team in which the single-threaded owner is supported by six pillar champions, one each for Operations, Security, Reliability, Performance, Finance, and Sustainability.
+
+![Workload team diagram with a Single Threaded Owner above six pillar champions.](https://docs.aws.amazon.com/wellarchitected/latest/userguide/images/Champions.png)
 
  Define pillar sponsors or champions who can:
 +  Attend specific parts of the WAFR to provide information or guidance

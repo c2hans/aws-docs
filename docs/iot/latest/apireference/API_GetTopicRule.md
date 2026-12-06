@@ -116,6 +116,23 @@ Content-type: application/json
                ],
                "url": "string"
             },
+            "influxDB": {
+               "batchConfig": {
+                  "batchAcrossTopics": boolean,
+                  "maxBatchOpenMs": number,
+                  "maxBatchSize": number,
+                  "maxBatchSizeBytes": number
+               },
+               "databaseName": "string",
+               "destinationArn": "string",
+               "organization": "string",
+               "roleArn": "string",
+               "tableName": "string",
+               "tags": {
+                  "string" : "string"
+               },
+               "timestampUnit": "string"
+            },
             "iotAnalytics": {
                "batchMode": boolean,
                "channelArn": "string",
@@ -332,6 +349,23 @@ Content-type: application/json
                }
             ],
             "url": "string"
+         },
+         "influxDB": {
+            "batchConfig": {
+               "batchAcrossTopics": boolean,
+               "maxBatchOpenMs": number,
+               "maxBatchSize": number,
+               "maxBatchSizeBytes": number
+            },
+            "databaseName": "string",
+            "destinationArn": "string",
+            "organization": "string",
+            "roleArn": "string",
+            "tableName": "string",
+            "tags": {
+               "string" : "string"
+            },
+            "timestampUnit": "string"
          },
          "iotAnalytics": {
             "batchMode": boolean,

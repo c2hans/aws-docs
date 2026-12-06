@@ -18,6 +18,6 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/impleme
 ## Timeline
 <a name="timeline"></a>
 
- The timeline for these steps varies per organization, as every organization is different and has unique challenges. However, following successful WAFRs performed with many customers at AWS, we recommend this phase to take between 90 and 180 days.
+ The timeline for these steps varies per organization, as every organization is different and has unique challenges. However, following successful WAFRs performed with many customers at AWS, this phase should take between 90 and 180 days.
 
  If your list of HRIs and MRIs takes longer, re-prioritize them and come up with a shorter list so that you can start practicing the process to get some improvement. Then, repeat with your remaining items.

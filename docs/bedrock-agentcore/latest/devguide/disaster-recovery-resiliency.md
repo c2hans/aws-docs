@@ -12,8 +12,8 @@ If your agents serve regulated industries or mission-critical workflows, you mig
 + [What AgentCore manages and what you own](#managed-vs-customer-owned)
 + [The architecture: warm standby](#architecture-warm-standby)
 + [Replicating AgentCore Memory across Regions](disaster-recovery-memory.md)
-+ [Operating disaster recovery: detection, response, and recovery](disaster-recovery-operate.md)
-+ [Validating disaster recovery: checklist, go-live ramp, and failback](disaster-recovery-validate.md)
++ [Operating disaster recovery for your AgentCore agent](disaster-recovery-operate.md)
++ [Validating disaster recovery checklist, go-live ramp, and failback](disaster-recovery-validate.md)
 
 ## What AgentCore manages and what you own
 <a name="managed-vs-customer-owned"></a>

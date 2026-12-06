@@ -18,16 +18,20 @@ Required: No
 
  **Filter.N**
 The filters. The following are the possible values:
-+  `ipv4-cidr-block-association.association-id` - The association ID for an IPv4 CIDR block associated with the secondary network.
-+  `ipv4-cidr-block-association.cidr-block` - An IPv4 CIDR block associated with the secondary network.
-+  `ipv4-cidr-block-association.state` - The state of an IPv4 CIDR block associated with the secondary network.
-+  `owner-id` - The ID of the AWS account that owns the secondary network.
-+  `secondary-network-id` - The ID of the secondary network.
-+  `secondary-network-arn` - The ARN of the secondary network.
-+  `state` - The state of the secondary network (`create-in-progress` \| `create-complete` \| `create-failed` \| `delete-in-progress` \| `delete-complete` \| `delete-failed`).
++  `availability-zone` – The Availability Zone of the secondary network.
++  `availability-zone-id` – The ID of the Availability Zone of the secondary network.
++  `default-native-vlan` – The default native VLAN ID of the secondary network.
++  `ipv4-cidr-block-association.association-id` – The association ID for an IPv4 CIDR block associated with the secondary network.
++  `ipv4-cidr-block-association.cidr-block` – An IPv4 CIDR block associated with the secondary network.
++  `ipv4-cidr-block-association.state` – The state of an IPv4 CIDR block associated with the secondary network.
++  `owner-id` – The ID of the AWS account that owns the secondary network.
++  `secondary-network-id` – The ID of the secondary network.
++  `secondary-network-arn` – The ARN of the secondary network.
++  `state` – The state of the secondary network (`create-in-progress` \| `create-complete` \| `create-failed` \| `delete-in-progress` \| `delete-complete` \| `delete-failed`).
 +  `tag`:<key> - The key/value combination of a tag assigned to the resource. Use the tag key in the filter name and the tag value as the filter value. For example, to find all resources that have a tag with the key `Owner` and the value `TeamA`, specify `tag:Owner` for the filter name and `TeamA` for the filter value.
-+  `tag-key` - The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
-+  `type` - The type of the secondary network (`rdma`).
++  `tag-key` – The key of a tag assigned to the resource. Use this filter to find all resources assigned a tag with a specific key, regardless of the tag value.
++  `type` – The type of the secondary network (`rdma` \| `virtual-edge`).
++  `vlan-mode` – The VLAN mode of the secondary network (`access`).
 Type: Array of [Filter](API_Filter.md) objects
 Required: No
 
@@ -72,7 +76,7 @@ For information about the errors that are common to all actions, see [Common Err
 ## Examples
 <a name="API_DescribeSecondaryNetworks_Examples"></a>
 
-### Example 1
+### Example 1 – Describe specific secondary networks
 <a name="API_DescribeSecondaryNetworks_Example_1"></a>
 
 This example describes the specified secondary networks.
@@ -81,32 +85,32 @@ This example describes the specified secondary networks.
 <a name="API_DescribeSecondaryNetworks_Example_1_Request"></a>
 
 ```
-https://ec2.amazonaws.com/?Action=DescribeSecondaryNetworks
-   &SecondaryNetworkId.1=sn-0123456789abcdef0
-   &SecondaryNetworkId.2=sn-0987654321fedcba0
+https://ec2.us-east-2.amazonaws.com/?Action=DescribeSecondaryNetworks
+   &SecondaryNetworkId.1=sn-1234567890abcdef0
+   &SecondaryNetworkId.2=sn-1234567890abcdef1
    &AUTHPARAMS
 ```
 
 #### Sample Response
 <a name="API_DescribeSecondaryNetworks_Example_1_Response"></a>
 
-```
+```xml
 <DescribeSecondaryNetworksResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
    <requestId>59dbff89-35bd-4eac-99ed-be587EXAMPLE</requestId>
    <secondaryNetworkSet>
       <item>
-         <secondaryNetworkId>sn-0123456789abcdef0</secondaryNetworkId>
-         <secondaryNetworkArn>arn:aws:ec2:us-east-2:123456789012:secondary-network/sn-0123456789abcdef0</secondaryNetworkArn>
-         <ownerId>123456789012</ownerId>
+         <secondaryNetworkId>sn-1234567890abcdef0</secondaryNetworkId>
+         <secondaryNetworkArn>arn:aws:ec2:us-east-2:111122223333:secondary-network/sn-1234567890abcdef0</secondaryNetworkArn>
+         <ownerId>111122223333</ownerId>
          <type>rdma</type>
          <state>create-complete</state>
-         <ipv4CidrBlockAssociations>
+         <ipv4CidrBlockAssociationSet>
             <item>
-               <associationId>sn-cidr-assoc-56789901234abcdef0</associationId>
+               <associationId>sn-cidr-assoc-1234567890abcdef01</associationId>
                <cidrBlock>10.0.0.0/16</cidrBlock>
                <state>associated</state>
             </item>
-         </ipv4CidrBlockAssociations>
+         </ipv4CidrBlockAssociationSet>
          <tagSet>
             <item>
                <key>Name</key>
@@ -115,18 +119,18 @@ https://ec2.amazonaws.com/?Action=DescribeSecondaryNetworks
          </tagSet>
       </item>
       <item>
-         <secondaryNetworkId>sn-0987654321fedcba0</secondaryNetworkId>
-         <secondaryNetworkArn>arn:aws:ec2:us-east-2:123456789012:secondary-network/sn-0987654321fedcba0</secondaryNetworkArn>
-         <ownerId>123456789012</ownerId>
+         <secondaryNetworkId>sn-1234567890abcdef1</secondaryNetworkId>
+         <secondaryNetworkArn>arn:aws:ec2:us-east-2:111122223333:secondary-network/sn-1234567890abcdef1</secondaryNetworkArn>
+         <ownerId>111122223333</ownerId>
          <type>rdma</type>
          <state>create-complete</state>
-         <ipv4CidrBlockAssociations>
+         <ipv4CidrBlockAssociationSet>
             <item>
-               <associationId>sn-cidr-assoc-09876543210fedcba0</associationId>
+               <associationId>sn-cidr-assoc-1234567890abcdef02</associationId>
                <cidrBlock>10.1.0.0/16</cidrBlock>
                <state>associated</state>
             </item>
-         </ipv4CidrBlockAssociations>
+         </ipv4CidrBlockAssociationSet>
          <tagSet>
             <item>
                <key>Name</key>
@@ -138,7 +142,7 @@ https://ec2.amazonaws.com/?Action=DescribeSecondaryNetworks
 </DescribeSecondaryNetworksResponse>
 ```
 
-### Example 2
+### Example 2 – Describe secondary networks using filters
 <a name="API_DescribeSecondaryNetworks_Example_2"></a>
 
 This example uses filters to describe any secondary network you own that has a tag with the key Environment and the value Production and whose state is create-complete.
@@ -147,7 +151,7 @@ This example uses filters to describe any secondary network you own that has a t
 <a name="API_DescribeSecondaryNetworks_Example_2_Request"></a>
 
 ```
-https://ec2.amazonaws.com/?Action=DescribeSecondaryNetworks
+https://ec2.us-east-2.amazonaws.com/?Action=DescribeSecondaryNetworks
    &Filter.1.Name=tag:Environment
    &Filter.1.Value.1=Production
    &Filter.2.Name=state

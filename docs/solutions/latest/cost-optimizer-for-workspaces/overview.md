@@ -16,7 +16,7 @@ Use this navigation table to quickly find answers to these questions:
 
 | If you want to . . . | Read . . . |
 | --- | --- |
-| Know the cost for running this solution<br />The estimated cost for running this solution in the US East (N. Virginia) Region is USD $5.00 per month. |  [Cost](cost.md)  |
+| Know the cost for running this solution<br />The estimated cost for running this solution in the US East (N. Virginia) Region is approximately USD $42.00 per month for 1,000 WorkSpaces. |  [Cost](cost.md)  |
 | Understand the security considerations for this solution |  [Security](security.md)  |
 | Know how to deploy the solution |  [Deploy the solution](deploy-the-solution.md)  |
 | View or download the AWS CloudFormation template included in this solution to automatically deploy the infrastructure resources (the "stack") for this solution |  [AWS CloudFormation templates](templates.md)  |

@@ -10,7 +10,7 @@ Filters narrowing the scope of an Organizational Report. Every member is optiona
 <a name="API_OrganizationalReportFilters_Contents"></a>
 
  ** accountIds **   <a name="wellarchitected-Type-OrganizationalReportFilters-accountIds"></a>
-AWS account IDs to include in the report. Absent or empty means all accounts in the organization are in scope. Each supplied account is validated against AWS Organizations membership. Accounts that do not belong to the caller's organization are excluded and recorded on the report's coverage summary.
+ AWS account IDs to include in the report. Absent or empty means all accounts in the organization are in scope. Each supplied account is validated against AWS Organizations membership. Accounts that do not belong to the caller's organization are excluded and recorded on the report's coverage summary.
 Type: Array of strings
 Array Members: Minimum number of 0 items. Maximum number of 10000 items.
 Pattern: `\d{12}`
@@ -22,7 +22,7 @@ Type: [TimeWindow](API_TimeWindow.md) object
 Required: No
 
  ** organizationalUnitIds **   <a name="wellarchitected-Type-OrganizationalReportFilters-organizationalUnitIds"></a>
-AWS Organizational Unit IDs whose member accounts are included in the report. Absent or empty means no OU-based scoping is applied. Account and OU filters combine as a union.
+ AWS Organizational Unit IDs whose member accounts are included in the report. Absent or empty means no OU-based scoping is applied. Account and OU filters combine as a union.
 Type: Array of strings
 Array Members: Minimum number of 0 items. Maximum number of 10000 items.
 Pattern: `ou-[0-9a-z]{4,32}-[a-z0-9]{8,32}`

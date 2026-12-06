@@ -55,7 +55,7 @@ The list of metadata tags associated with the resource.
 Type: String to string map
 Map Entries: Minimum number of 0 items. Maximum number of 50 items.
 Key Length Constraints: Minimum length of 1. Maximum length of 128.
-Key Pattern: `(?!aws:)[a-zA-Z+-=._:/]+`
+Key Pattern: `[a-zA-Z+-=._:/]+`
 Value Length Constraints: Minimum length of 0. Maximum length of 256.
 
 ## Errors

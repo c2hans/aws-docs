@@ -17,12 +17,12 @@ Pattern: `(?:^[\d\w\-_\.+]*$)|(?:^arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*(
 Required: No
 
  ** ComponentRemarks **   <a name="appinsights-Type-ApplicationComponent-ComponentRemarks"></a>
- If logging is supported for the resource type, indicates whether the component has configured logs to be monitored.
+If logging is supported for the resource type, indicates whether the component has configured logs to be monitored.
 Type: String
 Required: No
 
  ** DetectedWorkload **   <a name="appinsights-Type-ApplicationComponent-DetectedWorkload"></a>
- Workloads detected in the application component.
+Workloads detected in the application component.
 Type: String to string to string map map
 Key Length Constraints: Minimum length of 1. Maximum length of 50.
 Valid Keys: `CUSTOM | DEFAULT | DOT_NET_CORE | DOT_NET_WORKER | DOT_NET_WEB_TIER | DOT_NET_WEB | SQL_SERVER | SQL_SERVER_ALWAYSON_AVAILABILITY_GROUP | MYSQL | POSTGRESQL | JAVA_JMX | ORACLE | SAP_HANA_MULTI_NODE | SAP_HANA_SINGLE_NODE | SAP_HANA_HIGH_AVAILABILITY | SAP_ASE_SINGLE_NODE | SAP_ASE_HIGH_AVAILABILITY | SQL_SERVER_FAILOVER_CLUSTER_INSTANCE | SHAREPOINT | ACTIVE_DIRECTORY | SAP_NETWEAVER_STANDARD | SAP_NETWEAVER_DISTRIBUTED | SAP_NETWEAVER_HIGH_AVAILABILITY`
@@ -34,7 +34,7 @@ Type: Boolean
 Required: No
 
  ** OsType **   <a name="appinsights-Type-ApplicationComponent-OsType"></a>
- The operating system of the component.
+The operating system of the component.
 Type: String
 Valid Values: `WINDOWS | LINUX`
 Required: No

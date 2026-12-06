@@ -4,6 +4,9 @@ source_url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/regist
 
 # Condition operators
 
+**Public preview**
+Entitlement-based discovery is in public preview. Features and APIs may change before general availability.
+
 A field test applies one or more condition operators to one field. This page describes the eight operators that version 1 of the record visibility configuration language supports. For each operator, it lists the fields it applies to and its operand, and shows how it matches present and absent values.
 
 The following field test compares a record’s `department` label with two values.

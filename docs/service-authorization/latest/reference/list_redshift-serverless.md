@@ -51,6 +51,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   CreateRoleAssociation  **
+  - **IAM action:**  [redshift-serverless:CreateRoleAssociation](#list_redshift-serverless-action-CreateRoleAssociation)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   CreateScheduledAction  **
   - **IAM action:**  [redshift-serverless:CreateScheduledAction](#list_redshift-serverless-action-CreateScheduledAction)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [redshift-serverless:CreateSnapshot](#list_redshift-serverless-action-CreateSnapshot)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -100,6 +106,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   DeleteRoleAssociation  **
+  - **IAM action:**  [redshift-serverless:DeleteRoleAssociation](#list_redshift-serverless-action-DeleteRoleAssociation)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   DeleteScheduledAction  **
   - **IAM action:**  [redshift-serverless:DeleteScheduledAction](#list_redshift-serverless-action-DeleteScheduledAction)
   - **Condition key:**
@@ -144,6 +156,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   GetEndpointAccess  **
   - **IAM action:**  [redshift-serverless:GetEndpointAccess](#list_redshift-serverless-action-GetEndpointAccess)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
+
+- **   GetExpressConfiguration  **
+  - **IAM action:**  [redshift-serverless:GetExpressConfiguration](#list_redshift-serverless-action-GetExpressConfiguration)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** Read
@@ -262,6 +280,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** List
 
+- **   ListRoleAssociations  **
+  - **IAM action:**  [redshift-serverless:ListRoleAssociations](#list_redshift-serverless-action-ListRoleAssociations)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
 - **   ListScheduledActions  **
   - **IAM action:**  [redshift-serverless:ListScheduledActions](#list_redshift-serverless-action-ListScheduledActions)
   - **Condition key:**
@@ -364,6 +388,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   UpdateExpressConfiguration  **
+  - **IAM action:**  [redshift-serverless:UpdateExpressConfiguration](#list_redshift-serverless-action-UpdateExpressConfiguration)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   UpdateLakehouseConfiguration  **
   - **IAM action:**  [redshift-serverless:UpdateLakehouseConfiguration](#list_redshift-serverless-action-UpdateLakehouseConfiguration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** redshift-serverless.amazonaws.com / **Access level:** Write
@@ -439,6 +469,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**
   - **Access level:** Write
 
+- **   [CreateRoleAssociation](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_CreateRoleAssociation.html)  **
+  - **Description:** Grants permission to associate an IAM principal with an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration
+  - **Resource types (\*required):** [expressConfiguration\*](#list_redshift-serverless-resource-expressConfiguration)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)<br />[redshift-serverless:roleType](#list_redshift-serverless-redshift-serverless_roleType)
+  - **Access level:** Write
+
 - **   [CreateScheduledAction](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_CreateScheduledAction.html)  **
   - **Description:** Grants permission to create a scheduled action for a specified Amazon Redshift Serverless namespace
   - **Resource types (\*required):** [namespace\*](#list_redshift-serverless-resource-namespace)
@@ -493,6 +529,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**
   - **Access level:** Write
 
+- **   [DeleteRoleAssociation](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_DeleteRoleAssociation.html)  **
+  - **Description:** Grants permission to remove the association between an IAM principal and an Amazon Redshift system-defined role on Amazon Redshift Serverless with express configuration
+  - **Resource types (\*required):** [expressConfiguration\*](#list_redshift-serverless-resource-expressConfiguration)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)<br />[redshift-serverless:roleType](#list_redshift-serverless-redshift-serverless_roleType)
+  - **Access level:** Write
+
 - **   [DeleteScheduledAction](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_DeleteScheduledAction.html)  **
   - **Description:** Grants permission to delete a scheduled action from Amazon Redshift Serverless
   - **Resource types (\*required):**
@@ -525,8 +567,8 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [GetCredentials](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_GetCredentials.html)  **
   - **Description:** Grants permission to get a database user name and temporary password with temporary authorization to log on to Amazon Redshift Serverless
-  - **Resource types (\*required):** [workgroup\*](#list_redshift-serverless-resource-workgroup)
-  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [expressConfiguration](#list_redshift-serverless-resource-expressConfiguration) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [workgroup](#list_redshift-serverless-resource-workgroup) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [GetCustomDomainAssociation](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_GetCustomDomainAssociation.html)  **
@@ -538,6 +580,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [GetEndpointAccess](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_GetEndpointAccess.html)  **
   - **Description:** Grants permission to create an Amazon Redshift Serverless managed VPC endpoint
   - **Resource types (\*required):** [endpointAccess\*](#list_redshift-serverless-resource-endpointAccess)
+  - **Condition keys:**
+  - **Access level:** Read
+
+- **   [GetExpressConfiguration](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_GetExpressConfiguration.html)  **
+  - **Description:** Grants permission to get the configuration of Amazon Redshift Serverless with express configuration
+  - **Resource types (\*required):**
   - **Condition keys:**
   - **Access level:** Read
 
@@ -661,6 +709,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**
   - **Access level:** List
 
+- **   [ListRoleAssociations](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ListRoleAssociations.html)  **
+  - **Description:** Grants permission to list the role associations on Amazon Redshift Serverless with express configuration
+  - **Resource types (\*required):** [expressConfiguration\*](#list_redshift-serverless-resource-expressConfiguration)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)
+  - **Access level:** List
+
 - **   [ListScheduledActions](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ListScheduledActions.html)  **
   - **Description:** Grants permission to list scheduled actions
   - **Resource types (\*required):**
@@ -687,6 +741,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [ListTagsForResource](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_ListTagsForResource.html)  **
   - **Description:** Grants permission to list the tags assigned to a resource
+  - **Resource types (\*required):** [expressConfiguration](#list_redshift-serverless-resource-expressConfiguration) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [namespace](#list_redshift-serverless-resource-namespace) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [workgroup](#list_redshift-serverless-resource-workgroup) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)
   - **Access level:** List
@@ -741,6 +796,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [TagResource](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_TagResource.html)  **
   - **Description:** Grants permission to assign one or more tags to a resource
+  - **Resource types (\*required):** [expressConfiguration](#list_redshift-serverless-resource-expressConfiguration) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_redshift-serverless-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_redshift-serverless-aws_TagKeys)
   - **Resource types (\*required):** [namespace](#list_redshift-serverless-resource-namespace) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_redshift-serverless-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_redshift-serverless-aws_TagKeys)
   - **Resource types (\*required):** [recoveryPoint](#list_redshift-serverless-resource-recoveryPoint) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_redshift-serverless-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_redshift-serverless-aws_TagKeys)
   - **Resource types (\*required):** [snapshot](#list_redshift-serverless-resource-snapshot) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_redshift-serverless-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_redshift-serverless-aws_TagKeys)
@@ -749,6 +805,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [UntagResource](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_UntagResource.html)  **
   - **Description:** Grants permission to remove a tag or set of tags from a resource
+  - **Resource types (\*required):** [expressConfiguration](#list_redshift-serverless-resource-expressConfiguration) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_redshift-serverless-aws_TagKeys)
   - **Resource types (\*required):** [namespace](#list_redshift-serverless-resource-namespace) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_redshift-serverless-aws_TagKeys)
   - **Resource types (\*required):** [recoveryPoint](#list_redshift-serverless-resource-recoveryPoint) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_redshift-serverless-aws_TagKeys)
   - **Resource types (\*required):** [snapshot](#list_redshift-serverless-resource-snapshot) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_redshift-serverless-aws_TagKeys)
@@ -764,6 +821,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 - **   [UpdateEndpointAccess](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_UpdateEndpointAccess.html)  **
   - **Description:** Grants permission to update an Amazon Redshift Serverless managed VPC endpoint
   - **Resource types (\*required):** [endpointAccess\*](#list_redshift-serverless-resource-endpointAccess)
+  - **Condition keys:**
+  - **Access level:** Write
+
+- **   [UpdateExpressConfiguration](https://docs.aws.amazon.com/redshift-serverless/latest/APIReference/API_UpdateExpressConfiguration.html)  **
+  - **Description:** Grants permission to update the configuration of Amazon Redshift Serverless with express configuration
+  - **Resource types (\*required):**
   - **Condition keys:**
   - **Access level:** Write
 
@@ -814,6 +877,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 The following actions are defined by Amazon Redshift Serverless but are not directly invocable through any API operation. They can only be used in IAM policy statements to grant or deny permissions.
 
+- **   [DbConnect](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-express-permissions.html)  **
+  - **Description:** Grants permission to connect to Amazon Redshift Serverless with express configuration through the regional endpoint
+  - **Resource types (\*required):** [expressConfiguration\*](#list_redshift-serverless-resource-expressConfiguration)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [DescribeOneTimeCredit](https://aws.amazon.com/redshift/free-trial/)  **
   - **Description:** Grants permission to see on the Amazon Redshift Serverless console the remaining number of free trial credits and their expiration date
   - **Resource types (\*required):**
@@ -840,6 +909,7 @@ The following resource types are defined by this service and can be used in the 
 | Resource types | ARN | Condition keys |
 | --- | --- | --- |
 |  [endpointAccess](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-connecting.html)  | arn:${Partition}:redshift-serverless:${Region}:${Account}:managedvpcendpoint/${EndpointAccessId} |   |
+|  [expressConfiguration](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-express-configuration.html)  | arn:${Partition}:redshift-serverless:${Region}:${Account}:workgroup/express/express-default | [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_) |
 |  [managed-workgroup](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-managed-workgroup-namespace.html)  | arn:${Partition}:redshift-serverless:${Region}:${Account}:managed-workgroup/${ManagedWorkgroupName} |   |
 |  [namespace](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-workgroup-namespace.html)  | arn:${Partition}:redshift-serverless:${Region}:${Account}:namespace/${NamespaceId} | [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_) |
 |  [recoveryPoint](https://docs.aws.amazon.com/redshift/latest/mgmt/serverless-snapshots-recovery.html)  | arn:${Partition}:redshift-serverless:${Region}:${Account}:recoverypoint/${RecoveryPointId} | [aws:ResourceTag/${TagKey}](#list_redshift-serverless-aws_ResourceTag___TagKey_) |
@@ -860,6 +930,7 @@ Amazon Redshift Serverless defines the following condition keys that can be used
 |   [redshift-serverless:managedWorkgroupName](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-policy-resources.resource-permissions.html)  | Filters access by the managed workgroup identifier | String |
 |   [redshift-serverless:namespaceId](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-policy-resources.resource-permissions.html)  | Filters access by the namespace identifier | String |
 |   [redshift-serverless:recoveryPointId](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-policy-resources.resource-permissions.html)  | Filters access by the recovery point identifier | String |
+|   [redshift-serverless:roleType](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-policy-resources.resource-permissions.html)  | Filters access by the system-defined role in a role association request | String |
 |   [redshift-serverless:snapshotId](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-policy-resources.resource-permissions.html)  | Filters access by the snapshot identifier | String |
 |   [redshift-serverless:tableRestoreRequestId](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-policy-resources.resource-permissions.html)  | Filters access by the table restore request identifier | String |
 |   [redshift-serverless:workgroupId](https://docs.aws.amazon.com/redshift/latest/mgmt/redshift-policy-resources.resource-permissions.html)  | Filters access by the workgroup identifier | String |

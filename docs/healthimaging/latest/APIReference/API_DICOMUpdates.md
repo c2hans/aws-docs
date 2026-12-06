@@ -12,13 +12,13 @@ The object containing `removableAttributes` and `updatableAttributes`.
  ** removableAttributes **   <a name="healthimaging-Type-DICOMUpdates-removableAttributes"></a>
 The DICOM tags to be removed from `ImageSetMetadata`.
 Type: Base64-encoded binary data object
-Length Constraints: Minimum length of 1. Maximum length of 10000.
+Length Constraints: Minimum length of 1. Maximum length of 30000.
 Required: No
 
  ** updatableAttributes **   <a name="healthimaging-Type-DICOMUpdates-updatableAttributes"></a>
 The DICOM tags that need to be updated in `ImageSetMetadata`.
 Type: Base64-encoded binary data object
-Length Constraints: Minimum length of 1. Maximum length of 10000.
+Length Constraints: Minimum length of 1. Maximum length of 30000.
 Required: No
 
 ## See Also

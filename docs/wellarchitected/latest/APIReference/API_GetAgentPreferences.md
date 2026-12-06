@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/APIReference/API_
 
 # GetAgentPreferences
 
-Returns the caller's complete set of Well-Architected Agent preferences with their current states.
+Returns the caller's complete set of Well-Architected optimization preferences with their current states.
 
 ## Request Syntax
 <a name="API_GetAgentPreferences_RequestSyntax"></a>

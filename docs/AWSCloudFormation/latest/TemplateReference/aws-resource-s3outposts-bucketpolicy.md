@@ -107,7 +107,7 @@ To add a bucket policy to a bucket, you must create your Outposts bucket before 
                 },
                 "PolicyDocument": {
                     "Version": "2012-10-17",
-                    "ID": "BucketPolicy",
+                    "Id": "BucketPolicy",
                     "Statement": [
                         {
                             "Sid": "st1",
@@ -169,7 +169,7 @@ Resources:
       Bucket: !Ref ExampleS3OutpostsBucket
       PolicyDocument:
         Version: 2012-10-17
-        ID: BucketPolicy
+        Id: BucketPolicy
         Statement:
           - Sid: st1
             Effect: Allow

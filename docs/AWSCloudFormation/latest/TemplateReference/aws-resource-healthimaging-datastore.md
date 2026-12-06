@@ -60,7 +60,7 @@ The Amazon Resource Name (ARN) assigned to the Key Management Service (KMS) key 
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `Tags`  <a name="cfn-healthimaging-datastore-tags"></a>
-The tags provided when creating a data store.
+Property description not available.
 *Required*: No
 *Type*: Object of String
 *Pattern*: `^.+$`

@@ -49,7 +49,7 @@ The destination category for a top contributors row. Destination categories can 
 +  `AWS_SERVICES`: Top contributor network flows to or from AWS services
 +  `UNCLASSIFIED`: Top contributor network flows that do not have a bucket classification
 Type: String
-Valid Values: `INTRA_AZ | INTER_AZ | INTER_VPC | UNCLASSIFIED | AMAZON_S3 | AMAZON_DYNAMODB | INTER_REGION`
+Valid Values: `INTRA_AZ | INTER_AZ | INTER_VPC | UNCLASSIFIED | AMAZON_S3 | AMAZON_DYNAMODB | INTER_REGION | INTERNET | AWS_SERVICE | LOCAL_ZONE | TRANSIT_GATEWAY`
 Required: Yes
 
  ** [endTime](#API_StartQueryWorkloadInsightsTopContributors_RequestSyntax) **   <a name="networkflowmonitor-StartQueryWorkloadInsightsTopContributors-request-endTime"></a>

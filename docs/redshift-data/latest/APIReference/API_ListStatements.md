@@ -44,7 +44,7 @@ Pattern: `[a-z][a-z0-9]*(-[a-z0-9]+)*`
 Required: No
 
  ** [Database](#API_ListStatements_RequestSyntax) **   <a name="redshiftdata-ListStatements-request-Database"></a>
-The name of the database when listing statements run against a `ClusterIdentifier` or `WorkgroupName`.
+The name of the database when listing statements run against a `ClusterIdentifier` or `WorkgroupName`. When listing statements run against the `express-default` workgroup, omit this parameter to list statements for all databases, or specify `dev` or an external database in the format `database@catalog`.
 Type: String
 Required: No
 

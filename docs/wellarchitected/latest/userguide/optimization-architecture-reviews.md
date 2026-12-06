@@ -12,8 +12,8 @@ Unlike Resource and Application recommendations, WA optimization Architecture ty
 <a name="optimization-review-supported-inputs"></a>
 
 You provide an Amazon S3 URI containing your infrastructure as code (IaC) templates for an architecture review. AWS CDK and Terraform projects are supported. The following input types are accepted:
-+ **.zip file:** A compressed archive of your IaC project files. The .zip file cannot exceed 25 MB.
-+ **Amazon S3 folder:** A folder in Amazon S3 containing your IaC project files. The total folder size cannot exceed 100 MB, and no individual file can exceed 1 MB.
++ **.zip file:** A compressed archive of your IaC project files, up to 25 MB.
++ **Amazon S3 folder:** A folder in Amazon S3 containing your IaC project files, up to 100 MB total, with each file up to 1 MB.
 
 WA optimization validates submitted files and rejects requests that contain malicious content or files that exceed these size limits. Binary and media files are excluded from the review.
 
@@ -44,7 +44,7 @@ WA optimization validates submitted files and rejects requests that contain mali
 ### CLI
 <a name="optimization-conduct-review-cli"></a>
 
-Use the `StartAgentRecommendationGeneration` API to start an architecture review. Only the `ARCHITECTURE` recommendation type is supported for on-demand generation. Resource and application recommendations are generated exclusively through the scheduled refresh cycle and cannot be triggered on demand.
+Use the `StartAgentRecommendationGeneration` API to start an architecture review. Only the `ARCHITECTURE` recommendation type is supported for on-demand generation. Resource and application recommendations are generated exclusively through the scheduled refresh cycle and can't be triggered on demand.
 
 The following parameters control the review request:
 
@@ -97,7 +97,7 @@ aws wellarchitected list-agent-recommendation-generations \
 ## Architecture review limits
 <a name="optimization-review-limits"></a>
 
-Architecture reviews are limited to 5 reviews per day per profile. You can run reviews consecutively while daily quota remains. Architecture reviews are not subject to the weekly scheduled recommendation generation cycle.
+Architecture reviews are limited to 5 reviews per day per profile. You can run reviews consecutively while daily quota remains. Architecture reviews aren't subject to the weekly scheduled recommendation generation cycle.
 
 ## Viewing review results
 <a name="optimization-review-results"></a>

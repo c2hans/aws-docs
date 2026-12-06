@@ -25,7 +25,8 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[EcrRepositoryPrefix](#cfn-ecr-pullthroughcacherule-ecrrepositoryprefix)" : {{String}},
       "[UpstreamRegistry](#cfn-ecr-pullthroughcacherule-upstreamregistry)" : {{String}},
       "[UpstreamRegistryUrl](#cfn-ecr-pullthroughcacherule-upstreamregistryurl)" : {{String}},
-      "[UpstreamRepositoryPrefix](#cfn-ecr-pullthroughcacherule-upstreamrepositoryprefix)" : {{String}}
+      "[UpstreamRepositoryPrefix](#cfn-ecr-pullthroughcacherule-upstreamrepositoryprefix)" : {{String}},
+      "[UpstreamRoleArn](#cfn-ecr-pullthroughcacherule-upstreamrolearn)" : {{String}}
     }
 }
 ```
@@ -42,6 +43,7 @@ Properties:
   [UpstreamRegistry](#cfn-ecr-pullthroughcacherule-upstreamregistry): {{String}}
   [UpstreamRegistryUrl](#cfn-ecr-pullthroughcacherule-upstreamregistryurl): {{String}}
   [UpstreamRepositoryPrefix](#cfn-ecr-pullthroughcacherule-upstreamrepositoryprefix): {{String}}
+  [UpstreamRoleArn](#cfn-ecr-pullthroughcacherule-upstreamrolearn): {{String}}
 ```
 
 ## Properties
@@ -92,6 +94,13 @@ The upstream repository prefix associated with the pull through cache rule.
 *Pattern*: `^([a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*(\/[a-z0-9]+((\.|_|__|-+)[a-z0-9]+)*)*\/?|ROOT)$`
 *Minimum*: `2`
 *Maximum*: `30`
+*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
+`UpstreamRoleArn`  <a name="cfn-ecr-pullthroughcacherule-upstreamrolearn"></a>
+The ARN of the IAM role that Amazon ECR assumes to authenticate to the Amazon ECR Public Premium upstream registry.
+*Required*: No
+*Type*: String
+*Maximum*: `2048`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 ## Examples

@@ -38,4 +38,4 @@ After you've defined a workload in AWS Well-Architected Tool, you can document i
 
 1. Choose **Save and exit** at any time to save your changes and pause documenting your workload.
 
-After you've documented your workload, you can return to the questions to continuing reviewing it at anytime. For more information, see [Reviewing a workload with AWS Well-Architected Framework](continue-workflow-review.md).
+After you've documented your workload, you can return to the questions to continuing reviewing it at anytime. For more information about reviewing a workload, see [Reviewing a workload with AWS Well-Architected Framework](continue-workflow-review.md).

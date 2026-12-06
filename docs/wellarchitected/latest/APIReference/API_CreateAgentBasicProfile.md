@@ -50,7 +50,13 @@ Content-type: application/json
    "createdAt": "string",
    "createdBy": "string",
    "lastModifiedAt": "string",
-   "lastModifiedBy": "string"
+   "lastModifiedBy": "string",
+   "tags": [
+      {
+         "key": "string",
+         "value": "string"
+      }
+   ]
 }
 ```
 
@@ -84,6 +90,10 @@ Type: Timestamp
 The identifier of the user or system that last modified this resource.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 128.
+
+ ** [tags](#API_CreateAgentBasicProfile_ResponseSyntax) **   <a name="wellarchitected-CreateAgentBasicProfile-response-tags"></a>
+The tags associated with the created Basic profile.
+Type: Array of [Tag](API_Tag.md) objects
 
 ## Errors
 <a name="API_CreateAgentBasicProfile_Errors"></a>

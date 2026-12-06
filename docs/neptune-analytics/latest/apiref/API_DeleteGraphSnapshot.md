@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_Dele
 
 # DeleteGraphSnapshot
 
-Deletes the specifed graph snapshot.
+Deletes the specified graph snapshot.
 
 ## Request Syntax
 <a name="API_DeleteGraphSnapshot_RequestSyntax"></a>
@@ -66,7 +66,7 @@ Pattern: `gs-[a-z0-9]{10}`
 The ID of the KMS key used to encrypt and decrypt the snapshot.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
-Pattern: `arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
+Pattern: `arn:aws[^:]*:kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
 
  ** [name](#API_DeleteGraphSnapshot_ResponseSyntax) **   <a name="neptunegraph-DeleteGraphSnapshot-response-name"></a>
 The snapshot name. For example: `my-snapshot-1`.

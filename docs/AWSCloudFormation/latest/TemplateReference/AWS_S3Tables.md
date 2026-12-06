@@ -8,6 +8,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 **Resource types**
 + [AWS::S3Tables::Namespace](aws-resource-s3tables-namespace.md)
++ [AWS::S3Tables::StorageLens](aws-resource-s3tables-storagelens.md)
 + [AWS::S3Tables::Table](aws-resource-s3tables-table.md)
 + [AWS::S3Tables::TableBucket](aws-resource-s3tables-tablebucket.md)
 + [AWS::S3Tables::TableBucketPolicy](aws-resource-s3tables-tablebucketpolicy.md)

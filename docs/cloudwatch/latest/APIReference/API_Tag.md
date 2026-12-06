@@ -18,14 +18,14 @@ Each tag consists of a required *tag key* and an associated *tag value*, both of
 One part of a key-value pair that defines a tag. The maximum length of a tag key is 128 characters. The minimum length is 1 character.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 128.
-Pattern: `^([\p{L}\p{Z}\p{N}_.:/=+\-@]*)$`
+Pattern: `([\p{L}\p{Z}\p{N}_.:/=+\-@]*)`
 Required: Yes
 
  ** Value **   <a name="appinsights-Type-Tag-Value"></a>
 The optional part of a key-value pair that defines a tag. The maximum length of a tag value is 256 characters. The minimum length is 0 characters. If you don't want an application to have a specific tag value, don't specify a value for this parameter.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 256.
-Pattern: `^([\p{L}\p{Z}\p{N}_.:/=+\-@]*)$`
+Pattern: `([\p{L}\p{Z}\p{N}_.:/=+\-@]*)`
 Required: Yes
 
 ## See Also

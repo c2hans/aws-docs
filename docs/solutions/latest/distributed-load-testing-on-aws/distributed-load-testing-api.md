@@ -18,6 +18,9 @@ For more information about `testScenario` and other parameters, refer to [scenar
  **Stack Info**
 +  [GET /stack-info](#get-stack-info)
 
+ **Frameworks**
++  [GET /frameworks/k6](#get-frameworks-k6)
+
  **Scenarios**
 +  [GET /scenarios](#get-scenarios)
 +  [POST /scenarios](#post-scenarios)
@@ -69,6 +72,29 @@ The `GET /stack-info` operation retrieves information about the deployed stack i
 +  `404` - Not found: Stack information not available
 +  `500` - Internal server error
 
+## GET /frameworks/k6
+<a name="get-frameworks-k6"></a>
+
+### Description
+<a name="get-frameworks-k6-description"></a>
+
+The `GET /frameworks/k6` operation lists the custom k6 binaries uploaded to the `frameworks/k6/` folder of the scenarios bucket, sorted by name. It reads the first bytes of each binary to report whether it is a Linux x86-64 executable. It leaves out `README.md`, empty files, files in subfolders, and files whose names don’t meet the naming requirements. For more information, refer to [Custom k6 binaries](design-considerations.md#k6-custom-binaries).
+
+### Response
+<a name="get-frameworks-k6-response"></a>
+
+ **200 - Success**
+
+| Name | Description |
+| --- | --- |
+|  `bucket`  | The name of the scenarios bucket |
+|  `region`  | The AWS Region of the scenarios bucket |
+|  `prefix`  | The folder that holds custom k6 binaries (`frameworks/k6/`) |
+|  `s3ConsoleUrl`  | A link to the folder in the Amazon S3 console |
+|  `binaries`  | The custom k6 binaries, at most the first 10 by name. Each entry has a `name`, `size` (bytes), `lastModified` (ISO 8601 timestamp), `usable` (whether the file is a Linux x86-64 executable), and, when `usable` is `false`, a `reason`  |
+|  `totalCount`  | The number of custom k6 binaries in the folder, including any beyond the first 10 |
+|  `truncated`  | Whether binaries beyond the first 10 were left out of `binaries`  |
+
 ## GET /scenarios
 <a name="get-scenarios"></a>
 
@@ -102,6 +128,7 @@ The `POST /scenarios` operation allows you to create or schedule a test scenario
 |  `testTaskConfigs`  | An object that specifies `concurrency` (the number of parallel runs), `taskCount` (the number of tasks needed to run a test), and `region` for the scenario |
 |  `testScenario`  | The test definition including concurrency, test time, host, and method for the test |
 |  `nativeRunMode`  | An object that selects the traffic shape mode. Omit it to use Standard mode. Include it, with a `maxTestDurationSeconds` safety duration of up to 24 hours, to select Native mode and let the uploaded script control the load. Only script-based tests support Native mode. For more information, refer to [Traffic shape modes](design-considerations.md#traffic-shape-modes-architecture). |
+|  `k6Binary`  | The name of a custom k6 binary in the `frameworks/k6/` folder of the scenarios bucket. Only k6 scenarios accept it. Omit it to run the standard k6 release; omitting it when you update a scenario removes the scenario’s custom k6 binary. The request fails with `K6_BINARY_NOT_FOUND` if the binary doesn’t exist, or with `K6_BINARY_INVALID` if it isn’t a Linux x86-64 executable. For more information, refer to [Custom k6 binaries](design-considerations.md#k6-custom-binaries). |
 |  `testType`  | The test type (for example, `simple`, `jmeter`) |
 |  `fileType`  | The upload file type (for example, `none`, `script`, `zip`) |
 |  `tags`  | An array of strings for categorizing tests. Optional field with a maximum length of 5 (for example, `["blue", "3.0", "critical"]`) |
@@ -194,6 +221,7 @@ The `GET /scenarios/{testId}` operation allows you to retrieve the details of a 
 |  `errorReason`  | An error message generated when an error occurs |
 |  `nextRun`  | The next scheduled run (for example, `2017-04-22 17:18:00`) |
 |  `scheduleRecurrence`  | The recurrence of the test (for example, `daily`, `weekly`, `biweekly`, `monthly`) |
+|  `k6Binary`  | The custom k6 binary that the scenario runs. Absent when the scenario runs the standard k6 release |
 
 ## POST /scenarios/{testId}
 <a name="post-scenarios-testid"></a>

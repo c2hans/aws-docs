@@ -13,7 +13,7 @@ Describes a problem that is detected by correlating observations.
 The AWS account ID for the owner of the resource group affected by the problem.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^\d{12}$`
+Pattern: `\d{12}`
 Required: No
 
  ** AffectedResource **   <a name="appinsights-Type-Problem-AffectedResource"></a>
@@ -29,7 +29,7 @@ Required: No
  ** Feedback **   <a name="appinsights-Type-Problem-Feedback"></a>
 Feedback provided by the user about the problem.
 Type: String to string map
-Map Entries: Maximum number of 10 items.
+Map Entries: Minimum number of 0 items. Maximum number of 10 items.
 Valid Keys: `INSIGHTS_FEEDBACK`
 Valid Values: `NOT_SPECIFIED | USEFUL | NOT_USEFUL`
 Required: No
@@ -47,12 +47,12 @@ Type: String
 Required: No
 
  ** LastRecurrenceTime **   <a name="appinsights-Type-Problem-LastRecurrenceTime"></a>
- The last time that the problem reoccurred after its last resolution.
+The last time that the problem reoccurred after its last resolution.
 Type: Timestamp
 Required: No
 
  ** RecurringCount **   <a name="appinsights-Type-Problem-RecurringCount"></a>
- The number of times that the same problem reoccurred after the first time it was resolved.
+The number of times that the same problem reoccurred after the first time it was resolved.
 Type: Long
 Required: No
 
@@ -76,7 +76,7 @@ Valid Values: `Informative | Low | Medium | High`
 Required: No
 
  ** ShortName **   <a name="appinsights-Type-Problem-ShortName"></a>
- The short name of the problem associated with the SNS notification.
+The short name of the problem associated with the SNS notification.
 Type: String
 Required: No
 

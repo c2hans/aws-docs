@@ -50,13 +50,27 @@ The following table provides detailed information for each HTTP client.
 
 | HTTP client | Sync or async | When to use | Limitation/drawback |
 | --- | --- | --- | --- |
-|  Apache 5.x based HTTP client *(default sync HTTP client)* | Sync | Use it if you prefer low latency over high throughput  | Slower startup time compared to other HTTP clients |
+|  Apache 5.x based HTTP client *(default sync HTTP client)* | Sync | Use it if your application relies on Java system properties for TLS configuration (such as javax.net.ssl.keyStore) | Slower startup time compared to other HTTP clients |
 | URLConnection-based HTTP client | Sync | Use it if you have a hard requirement for limiting third-party dependencies | • Does not support the HTTP PATCH method, required by some APIs like Amazon APIGateway Update operations<br />• Does not support a configurable idle connection timeout. See [Configure the URLConnection-based HTTP client](http-configuration-url.md) for details. |
-| AWS CRT-based sync HTTP client1  | Sync | • Use it if your application is running in AWS Lambda<br />• Use it if you prefer high throughput over low latency<br />• Use it if you prefer sync SDK clients | The following Java system properties are not supported:+  javax.net.ssl.keyStore <br />+  javax.net.ssl.keyStorePassword <br />+   javax.net.ssl.trustStore <br />+  javax.net.ssl.trustStorePassword  |
+| AWS CRT-based sync HTTP client1  | Sync | • Use it if your application is running in AWS Lambda<br />• Use it if you need high throughput<br />• Use it if you prefer sync SDK clients | The following Java system properties are not supported:+  javax.net.ssl.keyStore <br />+  javax.net.ssl.keyStorePassword <br />+   javax.net.ssl.trustStore <br />+  javax.net.ssl.trustStorePassword  |
 |  Netty-based HTTP client *(default async HTTP client)* | Async | • Use it if your application relies on Java system properties for TLS configuration (such as `javax.net.ssl.keyStore`) | Slower startup time compared to other HTTP clients |
-|  AWS CRT-based async HTTP client1  | Async | • Use it if your application is running in AWS Lambda<br />• Use it if you prefer high throughput over low latency• Use it if you prefer async SDK clients | The following Java system properties are not supported:+  javax.net.ssl.keyStore <br />+  javax.net.ssl.keyStorePassword <br />+   javax.net.ssl.trustStore <br />+  javax.net.ssl.trustStorePassword  |
+|  AWS CRT-based async HTTP client1  | Async | • Use it if your application is running in AWS Lambda<br />• Use it if you need high throughput• Use it if you prefer async SDK clients | The following Java system properties are not supported:+  javax.net.ssl.keyStore <br />+  javax.net.ssl.keyStorePassword <br />+   javax.net.ssl.trustStore <br />+  javax.net.ssl.trustStorePassword  |
 
 <sup>1</sup>Because of their added benefits, we recommend that you use the AWS CRT-based HTTP clients if possible.
+
+### Latency and throughput
+<a name="http-clients-recommend-latency"></a>
+
+The preceding table compares HTTP client implementations, not synchronous and asynchronous clients. The AWS CRT-based HTTP client is available as both a synchronous and an asynchronous client.
+
+The HTTP clients differ in the following ways:
++ **Startup time** – The time it takes to create the client and send the first request. In AWS tests on AWS Lambda, the AWS CRT-based async HTTP client started faster than the Netty-based HTTP client.
++ **Request latency** – The time each request takes after the client is running. Most of this time is spent on the network and in the service, so the HTTP client has a small effect on it. In AWS tests, the AWS CRT-based async HTTP client had a lower 90th-percentile (P90) latency than the Netty-based HTTP client.
++ **Throughput** – The number of requests that the client completes each second. In AWS tests, the AWS CRT-based async HTTP client completed more requests each second than the Netty-based HTTP client, for both concurrent and sequential calls.
+
+For more information about these tests, see the following posts on the AWS Developer Tools Blog:
++ [Introducing AWS Common Runtime HTTP Client in the AWS SDK for Java 2.x](https://aws.amazon.com/blogs/developer/introducing-aws-common-runtime-http-client-in-the-aws-sdk-for-java-2-x/)
++ [Announcing availability of the AWS CRT HTTP Client in the AWS SDK for Java 2.x](https://aws.amazon.com/blogs/developer/announcing-availability-of-the-aws-crt-http-client-in-the-aws-sdk-for-java-2-x/)
 
 ## Smart configuration defaults
 <a name="http-config-smart-defaults"></a>

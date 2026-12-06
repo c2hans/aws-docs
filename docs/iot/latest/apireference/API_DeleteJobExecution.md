@@ -26,7 +26,7 @@ Note that once a job execution is deleted, the `executionNumber` may be reused b
 Required: Yes
 
  ** [force](#API_DeleteJobExecution_RequestSyntax) **   <a name="iot-DeleteJobExecution-request-uri-force"></a>
-(Optional) When true, you can delete a job execution which is "IN\_PROGRESS". Otherwise, you can only delete a job execution which is in a terminal state ("SUCCEEDED", "FAILED", "REJECTED", "REMOVED" or "CANCELED") or an exception will occur. The default is false.
+(Optional) When true, you can delete a job execution which is "IN\_PROGRESS". Otherwise, you can only delete a job execution which is "QUEUED" or in a terminal state. The terminal states are "SUCCEEDED", "FAILED", "REJECTED", "REMOVED", "CANCELED", and "TIMED\_OUT". Attempting to delete a job execution in any other state without force returns an InvalidStateTransitionException. The default is false.
 Deleting a job execution which is "IN\_PROGRESS", will cause the device to be unable to access job information or update the job execution status. Use caution and ensure that the device is able to recover to a valid state.
 
  ** [jobId](#API_DeleteJobExecution_RequestSyntax) **   <a name="iot-DeleteJobExecution-request-uri-jobId"></a>

@@ -24,6 +24,11 @@ Properties of the HTTP URL.
 Type: [HttpUrlDestinationProperties](API_HttpUrlDestinationProperties.md) object
 Required: No
 
+ ** influxDBProperties **   <a name="iot-Type-TopicRuleDestination-influxDBProperties"></a>
+The properties of an InfluxDB topic rule destination, as returned by `CreateTopicRuleDestination` and `GetTopicRuleDestination`.
+Type: [InfluxDBDestinationProperties](API_InfluxDBDestinationProperties.md) object
+Required: No
+
  ** lastUpdatedAt **   <a name="iot-Type-TopicRuleDestination-lastUpdatedAt"></a>
 The date and time when the topic rule destination was last updated.
 Type: Timestamp

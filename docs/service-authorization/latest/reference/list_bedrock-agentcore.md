@@ -24,6 +24,13 @@ References:
 
 The following table maps API operations to the IAM actions they authorize. Only condition keys that have static values for the given API and action are listed; for the full set of condition keys supported by each action, see the [Actions table](#list_bedrock-agentcore-actions-as-permissions).
 
+- **   AuthorizePaymentIntent  **
+  - **SDK client:** bedrock-agentcore
+  - **IAM action:**  [bedrock-agentcore:AuthorizePaymentIntent](#list_bedrock-agentcore-action-AuthorizePaymentIntent)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   BatchCreateMemoryRecords  **
   - **SDK client:** bedrock-agentcore
   - **IAM action:**  [bedrock-agentcore:BatchCreateMemoryRecords](#list_bedrock-agentcore-action-BatchCreateMemoryRecords)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -41,6 +48,20 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [bedrock-agentcore:BatchUpdateMemoryRecords](#list_bedrock-agentcore-action-BatchUpdateMemoryRecords)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [bedrock-agentcore:UpdateMemoryRecordExpirySpecification](#list_bedrock-agentcore-action-UpdateMemoryRecordExpirySpecification)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
+- **   CancelPaymentIntent  **
+  - **SDK client:** bedrock-agentcore
+  - **IAM action:**  [bedrock-agentcore:CancelPaymentIntent](#list_bedrock-agentcore-action-CancelPaymentIntent)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   CapturePaymentIntent  **
+  - **SDK client:** bedrock-agentcore
+  - **IAM action:**  [bedrock-agentcore:CapturePaymentIntent](#list_bedrock-agentcore-action-CapturePaymentIntent)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   CompleteResourceTokenAuth  **
   - **SDK client:** bedrock-agentcore
   - **IAM action:**  [bedrock-agentcore:CompleteResourceTokenAuth](#list_bedrock-agentcore-action-CompleteResourceTokenAuth)
@@ -53,6 +74,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [bedrock-agentcore:CreateABTest](#list_bedrock-agentcore-action-CreateABTest)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** bedrock-agentcore.amazonaws.com / **Access level:** Write
 
+- **   CreateBuyerApprovalUrl  **
+  - **SDK client:** bedrock-agentcore
+  - **IAM action:**  [bedrock-agentcore:CreateBuyerApprovalUrl](#list_bedrock-agentcore-action-CreateBuyerApprovalUrl)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   CreateEvent  **
   - **SDK client:** bedrock-agentcore
   - **IAM action:**  [bedrock-agentcore:CreateEvent](#list_bedrock-agentcore-action-CreateEvent)
@@ -63,6 +91,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   CreatePaymentInstrument  **
   - **SDK client:** bedrock-agentcore
   - **IAM action:**  [bedrock-agentcore:CreatePaymentInstrument](#list_bedrock-agentcore-action-CreatePaymentInstrument)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   CreatePaymentIntent  **
+  - **SDK client:** bedrock-agentcore
+  - **IAM action:**  [bedrock-agentcore:CreatePaymentIntent](#list_bedrock-agentcore-action-CreatePaymentIntent)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** Write
@@ -221,6 +256,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Read
 
+- **   GetPaymentIntent  **
+  - **SDK client:** bedrock-agentcore
+  - **IAM action:**  [bedrock-agentcore:GetPaymentIntent](#list_bedrock-agentcore-action-GetPaymentIntent)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
+
 - **   GetPaymentSession  **
   - **SDK client:** bedrock-agentcore
   - **IAM action:**  [bedrock-agentcore:GetPaymentSession](#list_bedrock-agentcore-action-GetPaymentSession)
@@ -280,6 +322,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   IngestData  **
   - **SDK client:** bedrock-agentcore
   - **IAM action:**  [bedrock-agentcore:IngestData](#list_bedrock-agentcore-action-IngestData)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   InitiatePaymentIntent  **
+  - **SDK client:** bedrock-agentcore
+  - **IAM action:**  [bedrock-agentcore:InitiatePaymentIntent](#list_bedrock-agentcore-action-InitiatePaymentIntent)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** Write
@@ -535,6 +584,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [bedrock-agentcore:PassCapacityProvider](#list_bedrock-agentcore-action-PassCapacityProvider)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [bedrock-agentcore:TagResource](#list_bedrock-agentcore-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** bedrock-agentcore.amazonaws.com / **Access level:** Write
+  - **IAM action:**  [iam:PassWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#pass-workload-identity-template)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   CreateAgentRuntimeEndpoint  **
   - **SDK client:** bedrock-agentcore-control
@@ -603,6 +653,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [bedrock-agentcore:SynchronizeGatewayTargets](#list_bedrock-agentcore-action-SynchronizeGatewayTargets)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Permissions management, Write
   - **IAM action:**  [bedrock-agentcore:TagResource](#list_bedrock-agentcore-action-TagResource)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** bedrock-agentcore.amazonaws.com / **Access level:** Write
+  - **IAM action:**  [iam:PassWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#pass-workload-identity-template)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   CreateGatewayRateLimit  **
   - **SDK client:** bedrock-agentcore-control
@@ -1461,6 +1512,13 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   RotatePaymentConnectorCredentials  **
+  - **SDK client:** bedrock-agentcore-control
+  - **IAM action:**  [bedrock-agentcore:RotatePaymentConnectorCredentials](#list_bedrock-agentcore-action-RotatePaymentConnectorCredentials)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   SetTokenVaultCMK  **
   - **SDK client:** bedrock-agentcore-control
   - **IAM action:**  [bedrock-agentcore:SetTokenVaultCMK](#list_bedrock-agentcore-action-SetTokenVaultCMK)
@@ -1515,6 +1573,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [bedrock-agentcore:PassCapacityProvider](#list_bedrock-agentcore-action-PassCapacityProvider)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [bedrock-agentcore:UpdateAgentRuntime](#list_bedrock-agentcore-action-UpdateAgentRuntime)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** bedrock-agentcore.amazonaws.com / **Access level:** Write
+  - **IAM action:**  [iam:PassWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#pass-workload-identity-template)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   UpdateAgentRuntimeEndpoint  **
   - **SDK client:** bedrock-agentcore-control
@@ -1577,6 +1636,7 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [bedrock-agentcore:CreateGateway](#list_bedrock-agentcore-action-CreateGateway)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [bedrock-agentcore:UpdateGateway](#list_bedrock-agentcore-action-UpdateGateway)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [iam:PassRole](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html)  / **Condition key:** iam:PassedToService / **Possible value(s):** bedrock-agentcore.amazonaws.com / **Access level:** Write
+  - **IAM action:**  [iam:PassWorkloadIdentityTemplate](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_workload-identities.html#pass-workload-identity-template)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
 - **   UpdateGatewayRateLimit  **
   - **SDK client:** bedrock-agentcore-control
@@ -1699,6 +1759,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [AuthorizePaymentIntent](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_AuthorizePaymentIntent.html)  **
+  - **Description:** Grants permission to authorize a payment intent with its payment connector
+  - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [BatchCreateMemoryRecords](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_BatchCreateMemoryRecords.html)  **
   - **Description:** Grants permission to create one or more memory records
   - **Resource types (\*required):** [memory\*](#list_bedrock-agentcore-resource-memory)
@@ -1721,6 +1787,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to update one or more memory records
   - **Resource types (\*required):** [memory\*](#list_bedrock-agentcore-resource-memory)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)<br />[bedrock-agentcore:namespace](#list_bedrock-agentcore-bedrock-agentcore_namespace)<br />[bedrock-agentcore:sourceNamespace](#list_bedrock-agentcore-bedrock-agentcore_sourceNamespace)
+  - **Access level:** Write
+
+- **   [CancelPaymentIntent](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CancelPaymentIntent.html)  **
+  - **Description:** Grants permission to cancel a payment intent
+  - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [CapturePaymentIntent](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CapturePaymentIntent.html)  **
+  - **Description:** Grants permission to capture the authorized funds of a payment intent
+  - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [CompleteResourceTokenAuth](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CompleteResourceTokenAuth.html)  **
@@ -1777,6 +1855,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to create a new browser profile
   - **Resource types (\*required):**
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-agentcore-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-agentcore-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateBuyerApprovalUrl](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CreateBuyerApprovalUrl.html)  **
+  - **Description:** Grants permission to create a URL that collects buyer approval of a payment intent
+  - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [CreateCapacityProvider](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreateCapacityProvider.html)  **
@@ -1893,8 +1977,14 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [token-vault\*](#list_bedrock-agentcore-resource-token-vault) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-agentcore-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-agentcore-aws_TagKeys)
   - **Access level:** Write
 
-- **   [CreatePaymentInstrument](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreatePaymentInstrument.html)  **
+- **   [CreatePaymentInstrument](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CreatePaymentInstrument.html)  **
   - **Description:** Grants permission to create a new payment instrument
+  - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [CreatePaymentIntent](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CreatePaymentIntent.html)  **
+  - **Description:** Grants permission to create a payment intent
   - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Write
@@ -1905,7 +1995,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:RequestTag/${TagKey}](#list_bedrock-agentcore-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_bedrock-agentcore-aws_TagKeys)<br />[bedrock-agentcore:DiscoveryUrl](#list_bedrock-agentcore-bedrock-agentcore_DiscoveryUrl)
   - **Access level:** Write
 
-- **   [CreatePaymentSession](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_CreatePaymentSession.html)  **
+- **   [CreatePaymentSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_CreatePaymentSession.html)  **
   - **Description:** Grants permission to create a new payment session
   - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
@@ -2115,7 +2205,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [token-vault\*](#list_bedrock-agentcore-resource-token-vault) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
-- **   [DeletePaymentInstrument](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_DeletePaymentInstrument.html)  **
+- **   [DeletePaymentInstrument](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_DeletePaymentInstrument.html)  **
   - **Description:** Grants permission to delete a payment instrument
   - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
@@ -2127,7 +2217,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
-- **   [DeletePaymentSession](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_DeletePaymentSession.html)  **
+- **   [DeletePaymentSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_DeletePaymentSession.html)  **
   - **Description:** Grants permission to delete a payment session
   - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
@@ -2380,14 +2470,20 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [token-vault\*](#list_bedrock-agentcore-resource-token-vault) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
-- **   [GetPaymentInstrument](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetPaymentInstrument.html)  **
+- **   [GetPaymentInstrument](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetPaymentInstrument.html)  **
   - **Description:** Grants permission to retrieve details of a payment instrument
   - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
-- **   [GetPaymentInstrumentBalance](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetPaymentInstrumentBalance.html)  **
+- **   [GetPaymentInstrumentBalance](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetPaymentInstrumentBalance.html)  **
   - **Description:** Grants permission to retrieve the balance of a payment instrument
+  - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetPaymentIntent](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetPaymentIntent.html)  **
+  - **Description:** Grants permission to retrieve details of a payment intent
   - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Read
@@ -2398,7 +2494,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
-- **   [GetPaymentSession](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetPaymentSession.html)  **
+- **   [GetPaymentSession](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetPaymentSession.html)  **
   - **Description:** Grants permission to retrieve details of a payment session
   - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
@@ -2474,7 +2570,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [workload-identity-directory\*](#list_bedrock-agentcore-resource-workload-identity-directory) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
-- **   [GetResourcePaymentToken](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_GetResourcePaymentToken.html)  **
+- **   [GetResourcePaymentToken](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_GetResourcePaymentToken.html)  **
   - **Description:** Grants permission to retrieve a payment authentication token associated with a Payment Credential Provider
   - **Resource types (\*required):** [paymentcredentialprovider\*](#list_bedrock-agentcore-resource-paymentcredentialprovider) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [token-vault\*](#list_bedrock-agentcore-resource-token-vault) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
@@ -2525,20 +2621,32 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)<br />[bedrock-agentcore:actorId](#list_bedrock-agentcore-bedrock-agentcore_actorId)<br />[bedrock-agentcore:namespaceVariable/${VariableName}](#list_bedrock-agentcore-bedrock-agentcore_namespaceVariable___VariableName_)<br />[bedrock-agentcore:sessionId](#list_bedrock-agentcore-bedrock-agentcore_sessionId)
   - **Access level:** Write
 
+- **   [InitiatePaymentIntent](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InitiatePaymentIntent.html)  **
+  - **Description:** Grants permission to initiate an approved payment intent with its payment connector
+  - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [InvokeAgentRuntime](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InvokeAgentRuntime.html)  **
   - **Description:** Grants permission to invoke an agent runtime endpoint
+  - **Resource types (\*required):** [harness\*](#list_bedrock-agentcore-resource-harness) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [harness-endpoint](#list_bedrock-agentcore-resource-harness-endpoint) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [runtime\*](#list_bedrock-agentcore-resource-runtime) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [runtime-endpoint\*](#list_bedrock-agentcore-resource-runtime-endpoint) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [InvokeAgentRuntimeCommand](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InvokeAgentRuntimeCommand.html)  **
   - **Description:** Grants permission to invoke commands on an agent runtime endpoint
+  - **Resource types (\*required):** [harness\*](#list_bedrock-agentcore-resource-harness) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [harness-endpoint](#list_bedrock-agentcore-resource-harness-endpoint) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [runtime\*](#list_bedrock-agentcore-resource-runtime) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [runtime-endpoint\*](#list_bedrock-agentcore-resource-runtime-endpoint) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [InvokeAgentRuntimeCommandShell](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_InvokeAgentRuntimeCommandShell.html)  **
   - **Description:** Grants permission to invoke a command shell on an agent runtime endpoint over a web socket stream
+  - **Resource types (\*required):** [harness\*](#list_bedrock-agentcore-resource-harness) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [harness-endpoint](#list_bedrock-agentcore-resource-harness-endpoint) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [runtime\*](#list_bedrock-agentcore-resource-runtime) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [runtime-endpoint\*](#list_bedrock-agentcore-resource-runtime-endpoint) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Write
@@ -2813,7 +2921,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [token-vault\*](#list_bedrock-agentcore-resource-token-vault) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** List
 
-- **   [ListPaymentInstruments](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPaymentInstruments.html)  **
+- **   [ListPaymentInstruments](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ListPaymentInstruments.html)  **
   - **Description:** Grants permission to list payment instruments
   - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
@@ -2825,7 +2933,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**
   - **Access level:** List
 
-- **   [ListPaymentSessions](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ListPaymentSessions.html)  **
+- **   [ListPaymentSessions](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ListPaymentSessions.html)  **
   - **Description:** Grants permission to list payment sessions
   - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
@@ -2926,7 +3034,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [workload-identity-directory\*](#list_bedrock-agentcore-resource-workload-identity-directory) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
-- **   [ProcessPayment](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_ProcessPayment.html)  **
+- **   [ProcessPayment](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_ProcessPayment.html)  **
   - **Description:** Grants permission to process a payment transaction
   - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
@@ -2950,6 +3058,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [memory\*](#list_bedrock-agentcore-resource-memory)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)<br />[bedrock-agentcore:namespace](#list_bedrock-agentcore-bedrock-agentcore_namespace)<br />[bedrock-agentcore:namespacePath](#list_bedrock-agentcore-bedrock-agentcore_namespacePath)<br />[bedrock-agentcore:strategyId](#list_bedrock-agentcore-bedrock-agentcore_strategyId)
   - **Access level:** List
+
+- **   [RotatePaymentConnectorCredentials](https://docs.aws.amazon.com/bedrock-agentcore-control/latest/APIReference/API_RotatePaymentConnectorCredentials.html)  **
+  - **Description:** Grants permission to rotate the service-managed credentials of a payment connector
+  - **Resource types (\*required):** [payment-manager\*](#list_bedrock-agentcore-resource-payment-manager)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
 
 - **   [SaveBrowserSessionProfile](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/API_SaveBrowserSessionProfile.html)  **
   - **Description:** Grants permission to save a browser session profile
@@ -3364,11 +3478,23 @@ The following actions are defined by Amazon Bedrock Agentcore but are not direct
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)<br />[bedrock-agentcore:runtimeSessionId](#list_bedrock-agentcore-bedrock-agentcore_runtimeSessionId)
   - **Access level:** Write
 
+- **   [QuarantineAgentRuntime](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to quarantine an agent runtime
+  - **Resource types (\*required):** [runtime\*](#list_bedrock-agentcore-resource-runtime)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [SynchronizeGatewayTargets](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/welcome.html)  **
   - **Description:** Grants permission to enable search on gateways
   - **Resource types (\*required):** [gateway\*](#list_bedrock-agentcore-resource-gateway)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
   - **Access level:** Permissions management, Write
+
+- **   [UnquarantineAgentRuntime](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/welcome.html)  **
+  - **Description:** Grants permission to lift the quarantine of an agent runtime
+  - **Resource types (\*required):** [runtime\*](#list_bedrock-agentcore-resource-runtime)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_bedrock-agentcore-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
 
 - **   [UpdateMemoryRecordExpirySpecification](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/welcome.html)  **
   - **Description:** Grants permission to set or remove the expiry specification of long-term memory records
@@ -3434,7 +3560,7 @@ Amazon Bedrock Agentcore defines the following condition keys that can be used i
 |   [bedrock-agentcore:AllowedResponseHeaders](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/#condition-keys-allowedResponseHeaders)  | Filters access by the metadataConfiguration.allowedResponseHeaders attribute of a gateway target | ArrayOfString |
 |   [bedrock-agentcore:CredentialProviderScope](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/#condition-keys-credentialProviderScope)  | Filters access by the scopes attribute of an OAuth credential provider on a gateway target | ArrayOfString |
 |   [bedrock-agentcore:CredentialProviderType](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/#condition-keys-credentialProviderType)  | Filters access by the credentialProviderConfigurations.credentialProviderType attribute of a gateway target | String |
-|   [bedrock-agentcore:DiscoveryUrl](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/#condition-keys-discoveryUrl)  | Filters access by the authorizerConfiguration.customJWTAuthorizer.discoveryUrl attribute of a Gateway | String |
+|   [bedrock-agentcore:DiscoveryUrl](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/#condition-keys-discoveryUrl)  | Filters access by the authorizerConfiguration.customJWTAuthorizer.discoveryUrl attribute of a Gateway or a Payment Manager | String |
 |   [bedrock-agentcore:GatewayAuthorizerType](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/#condition-keys-gatewayAuthorizerType)  | Filters access by the authorizerType attribute on a Gateway | String |
 |   [bedrock-agentcore:HttpTargetConfigurationType](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/#condition-keys-httpTargetConfigurationType)  | Filters access by the HTTP target configuration type of a gateway target | String |
 |   [bedrock-agentcore:InboundJwtClaim/aud](https://docs.aws.amazon.com/bedrock-agentcore/latest/APIReference/#condition-keys-aud)  | Filters access by the audience claim (aud) in the JWT passed in the request | ArrayOfString |

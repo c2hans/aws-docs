@@ -72,7 +72,7 @@ Type: Array of [LookupAttribute](API_LookupAttribute.md) objects
 Required: No
 
  ** [MaxResults](#API_LookupEvents_RequestSyntax) **   <a name="awscloudtrail-LookupEvents-request-MaxResults"></a>
-The number of events to return. Possible values are 1 through 50. The default is 50.
+The maximum number of events to return. Possible values are 1 through 50. The default is 50.
 Type: Integer
 Valid Range: Minimum value of 1. Maximum value of 50.
 Required: No
@@ -126,7 +126,7 @@ A list of events returned based on the lookup attributes specified and the Cloud
 Type: Array of [Event](API_Event.md) objects
 
  ** [NextToken](#API_LookupEvents_ResponseSyntax) **   <a name="awscloudtrail-LookupEvents-response-NextToken"></a>
-The token to use to get the next page of results after a previous API call. If the token does not appear, there are no more results to return. The token must be passed in with the same parameters as the previous call. For example, if the original call specified an AttributeKey of 'Username' with a value of 'root', the call with NextToken should include those same parameters.
+The token to use to get the next page of results after a previous API call. A response can contain fewer than MaxResults events, or none, and still include a token. Keep calling LookupEvents until no token is returned. If the token does not appear, there are no more results to return. The token must be passed in with the same parameters as the previous call. For example, if the original call specified an AttributeKey of 'Username' with a value of 'root', the call with NextToken should include those same parameters.
 Type: String
 
 ## Errors

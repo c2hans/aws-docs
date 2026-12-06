@@ -55,11 +55,11 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** InternalServerException **
 The server encountered an internal error and is unable to complete the request.
-HTTP Status Code: 400
+HTTP Status Code: 500
 
  ** ResourceNotFoundException **
 The resource does not exist in the customer account.
-HTTP Status Code: 400
+HTTP Status Code: 404
 
  ** ValidationException **
 The parameter is not valid.

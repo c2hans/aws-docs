@@ -6,6 +6,9 @@ source_url: https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_Star
 
 Import data into existing Neptune Analytics graph from Amazon Simple Storage Service (S3). The graph needs to be empty and in the AVAILABLE state.
 
+**Note**
+Graph sessions don't support this API. Use [neptune.load CALL procedure](https://docs.aws.amazon.com/neptune-analytics/latest/userguide/batch-load.html) to load data into the Graph Session instead.
+
 ## Request Syntax
 <a name="API_StartImportTask_RequestSyntax"></a>
 
@@ -51,13 +54,13 @@ Type: Boolean
 Required: No
 
  ** [format](#API_StartImportTask_RequestSyntax) **   <a name="neptunegraph-StartImportTask-request-format"></a>
-Specifies the format of Amazon S3 data to be imported. Valid values are CSV, which identifies the Gremlin CSV format or OPENCYPHER, which identies the openCypher load format.
+Specifies the format of Amazon S3 data to be imported. Valid values are CSV, which identifies the Gremlin CSV format or OPENCYPHER, which identifies the openCypher load format.
 Type: String
 Valid Values: `CSV | OPEN_CYPHER | PARQUET | NTRIPLES`
 Required: No
 
  ** [importOptions](#API_StartImportTask_RequestSyntax) **   <a name="neptunegraph-StartImportTask-request-importOptions"></a>
-Options for how to perform an import.
+Contains options for controlling the import process. For example, if the `failOnError` key is set to `false`, the import skips problem data and attempts to continue (whereas if set to `true`, the default, or if omitted, the import operation halts immediately when an error is encountered.
 Type: [ImportOptions](API_ImportOptions.md) object
  **Note: **This object is a Union. Only one member of this object can be specified or returned.
 Required: No
@@ -106,7 +109,7 @@ If the action is successful, the service sends back an HTTP 201 response.
 The following data is returned in JSON format by the service.
 
  ** [format](#API_StartImportTask_ResponseSyntax) **   <a name="neptunegraph-StartImportTask-response-format"></a>
-Specifies the format of Amazon S3 data to be imported. Valid values are CSV, which identifies the Gremlin CSV format or OPENCYPHER, which identies the openCypher load format.
+Specifies the format of Amazon S3 data to be imported. Valid values are CSV, which identifies the Gremlin CSV format or OPENCYPHER, which identifies the openCypher load format.
 Type: String
 Valid Values: `CSV | OPEN_CYPHER | PARQUET | NTRIPLES`
 
@@ -116,7 +119,7 @@ Type: String
 Pattern: `g-[a-z0-9]{10}`
 
  ** [importOptions](#API_StartImportTask_ResponseSyntax) **   <a name="neptunegraph-StartImportTask-response-importOptions"></a>
-Options for how to perform an import.
+Contains options for controlling the import process. For example, if the `failOnError` key is set to `false`, the import skips problem data and attempts to continue (whereas if set to `true`, the default, or if omitted, the import operation halts immediately when an error is encountered.
 Type: [ImportOptions](API_ImportOptions.md) object
  **Note: **This object is a Union. Only one member of this object can be specified or returned.
 

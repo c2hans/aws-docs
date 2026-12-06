@@ -69,7 +69,7 @@ The following code example shows how to use `Disable-APSUSer`.
 **Example 1: This sample disables an user in USERPOOL**
 
 ```powershell
-Disable-APSUser -AuthenticationType USERPOOL -UserName TestUser@lab.com
+Disable-APSUser -AuthenticationType USERPOOL -UserName TestUser@example.com
 ```
 +  For API details, see [DisableUser](https://docs.aws.amazon.com/powershell/v5/reference) in *AWS Tools for PowerShell Cmdlet Reference (V5)*.
 
@@ -82,7 +82,7 @@ The following code example shows how to use `Enable-APSUser`.
 **Example 1: This sample enables a disabled user in USERPOOL**
 
 ```powershell
-Enable-APSUser -AuthenticationType USERPOOL -UserName TestUser@lab.com
+Enable-APSUser -AuthenticationType USERPOOL -UserName TestUser@example.com
 ```
 +  For API details, see [EnableUser](https://docs.aws.amazon.com/powershell/v5/reference) in *AWS Tools for PowerShell Cmdlet Reference (V5)*.
 
@@ -359,11 +359,11 @@ Get-APSUser -AuthenticationType USERPOOL | Select-Object UserName, Authenticatio
 ```
 UserName                   AuthenticationType Enabled
 --------                   ------------------ -------
-foo1@contoso.com USERPOOL              True
-foo2@contoso.com        USERPOOL              True
-foo3@contoso.com    USERPOOL              True
-foo4@contoso.com   USERPOOL              True
-foo5@contoso.com         USERPOOL              True
+foo1@example.com USERPOOL              True
+foo2@example.com        USERPOOL              True
+foo3@example.com    USERPOOL              True
+foo4@example.com   USERPOOL              True
+foo5@example.com         USERPOOL              True
 ```
 +  For API details, see [DescribeUsers](https://docs.aws.amazon.com/powershell/v5/reference) in *AWS Tools for PowerShell Cmdlet Reference (V5)*.
 
@@ -383,8 +383,8 @@ Get-APSUserStackAssociation -StackName PowershellStack
 ```
 AuthenticationType SendEmailNotification StackName       UserName
 ------------------ --------------------- ---------       --------
-USERPOOL           False                 PowershellStack TestUser1@lab.com
-USERPOOL           False                 PowershellStack TestUser2@lab.com
+USERPOOL           False                 PowershellStack TestUser1@example.com
+USERPOOL           False                 PowershellStack TestUser2@example.com
 ```
 +  For API details, see [DescribeUserStackAssociations](https://docs.aws.amazon.com/powershell/v5/reference) in *AWS Tools for PowerShell Cmdlet Reference (V5)*.
 
@@ -578,12 +578,12 @@ The following code example shows how to use `New-APSUser`.
 **Example 1: This sample creates a user in USERPOOL**
 
 ```powershell
-New-APSUser -UserName Test@lab.com -AuthenticationType USERPOOL -FirstName 'kt' -LastName 'aws' -Select ^UserName
+New-APSUser -UserName Test@example.com -AuthenticationType USERPOOL -FirstName 'kt' -LastName 'aws' -Select ^UserName
 ```
 **Output:**
 
 ```
-Test@lab.com
+Test@example.com
 ```
 +  For API details, see [CreateUser](https://docs.aws.amazon.com/powershell/v5/reference) in *AWS Tools for PowerShell Cmdlet Reference (V5)*.
 
@@ -609,7 +609,7 @@ The following code example shows how to use `Register-APSUserStackBatch`.
 **Example 1: This sample assigns stack to a user in USERPOOL**
 
 ```powershell
-Register-APSUserStackBatch -UserStackAssociation @{AuthenticationType="USERPOOL";SendEmailNotification=$False;StackName="PowershellStack";UserName="TestUser1@lab.com"}
+Register-APSUserStackBatch -UserStackAssociation @{AuthenticationType="USERPOOL";SendEmailNotification=$False;StackName="PowershellStack";UserName="TestUser1@example.com"}
 ```
 +  For API details, see [BatchAssociateUserStack](https://docs.aws.amazon.com/powershell/v5/reference) in *AWS Tools for PowerShell Cmdlet Reference (V5)*.
 
@@ -826,14 +826,14 @@ The following code example shows how to use `Remove-APSUser`.
 **Example 1: This sample deletes a user from USERPOOL**
 
 ```powershell
-Remove-APSUser -UserName TestUser@lab.com -AuthenticationType USERPOOL
+Remove-APSUser -UserName TestUser@example.com -AuthenticationType USERPOOL
 ```
 **Output:**
 
 ```
 Confirm
 Are you sure you want to perform this action?
-Performing the operation "Remove-APSUser (DeleteUser)" on target "TestUser@lab.com".
+Performing the operation "Remove-APSUser (DeleteUser)" on target "TestUser@example.com".
 [Y] Yes  [A] Yes to All  [N] No  [L] No to All  [S] Suspend  [?] Help (default is "Y"): A
 ```
 +  For API details, see [DeleteUser](https://docs.aws.amazon.com/powershell/v5/reference) in *AWS Tools for PowerShell Cmdlet Reference (V5)*.
@@ -969,7 +969,7 @@ The following code example shows how to use `Unregister-APSUserStackBatch`.
 **Example 1: This sample removes an user from an assigned Stack**
 
 ```powershell
-Unregister-APSUserStackBatch -UserStackAssociation @{AuthenticationType="USERPOOL";SendEmailNotification=$False;StackName="PowershellStack";UserName="TestUser1@lab.com"}
+Unregister-APSUserStackBatch -UserStackAssociation @{AuthenticationType="USERPOOL";SendEmailNotification=$False;StackName="PowershellStack";UserName="TestUser1@example.com"}
 ```
 +  For API details, see [BatchDisassociateUserStack](https://docs.aws.amazon.com/powershell/v5/reference) in *AWS Tools for PowerShell Cmdlet Reference (V5)*.
 

@@ -10,68 +10,68 @@ Describes an anomaly or error with the application.
 <a name="API_Observation_Contents"></a>
 
  ** CloudWatchEventDetailType **   <a name="appinsights-Type-Observation-CloudWatchEventDetailType"></a>
- The detail type of the CloudWatch Event-based observation, for example, `EC2 Instance State-change Notification`.
+The detail type of the CloudWatch Event-based observation, for example, `EC2 Instance State-change Notification`.
 Type: String
 Required: No
 
  ** CloudWatchEventId **   <a name="appinsights-Type-Observation-CloudWatchEventId"></a>
- The ID of the CloudWatch Event-based observation related to the detected problem.
+The ID of the CloudWatch Event-based observation related to the detected problem.
 Type: String
 Required: No
 
  ** CloudWatchEventSource **   <a name="appinsights-Type-Observation-CloudWatchEventSource"></a>
- The source of the CloudWatch Event.
+The source of the CloudWatch Event.
 Type: String
 Valid Values: `EC2 | CODE_DEPLOY | HEALTH | RDS`
 Required: No
 
  ** CodeDeployApplication **   <a name="appinsights-Type-Observation-CodeDeployApplication"></a>
- The CodeDeploy application to which the deployment belongs.
+The CodeDeploy application to which the deployment belongs.
 Type: String
 Required: No
 
  ** CodeDeployDeploymentGroup **   <a name="appinsights-Type-Observation-CodeDeployDeploymentGroup"></a>
- The deployment group to which the CodeDeploy deployment belongs.
+The deployment group to which the CodeDeploy deployment belongs.
 Type: String
 Required: No
 
  ** CodeDeployDeploymentId **   <a name="appinsights-Type-Observation-CodeDeployDeploymentId"></a>
- The deployment ID of the CodeDeploy-based observation related to the detected problem.
+The deployment ID of the CodeDeploy-based observation related to the detected problem.
 Type: String
 Required: No
 
  ** CodeDeployInstanceGroupId **   <a name="appinsights-Type-Observation-CodeDeployInstanceGroupId"></a>
- The instance group to which the CodeDeploy instance belongs.
+The instance group to which the CodeDeploy instance belongs.
 Type: String
 Required: No
 
  ** CodeDeployState **   <a name="appinsights-Type-Observation-CodeDeployState"></a>
- The status of the CodeDeploy deployment, for example `SUCCESS` or ` FAILURE`.
+The status of the CodeDeploy deployment, for example `SUCCESS` or ` FAILURE`.
 Type: String
 Required: No
 
  ** EbsCause **   <a name="appinsights-Type-Observation-EbsCause"></a>
- The cause of an EBS CloudWatch event.
+The cause of an EBS CloudWatch event.
 Type: String
 Required: No
 
  ** EbsEvent **   <a name="appinsights-Type-Observation-EbsEvent"></a>
- The type of EBS CloudWatch event, such as `createVolume`, `deleteVolume` or `attachVolume`.
+The type of EBS CloudWatch event, such as `createVolume`, `deleteVolume` or `attachVolume`.
 Type: String
 Required: No
 
  ** EbsRequestId **   <a name="appinsights-Type-Observation-EbsRequestId"></a>
- The request ID of an EBS CloudWatch event.
+The request ID of an EBS CloudWatch event.
 Type: String
 Required: No
 
  ** EbsResult **   <a name="appinsights-Type-Observation-EbsResult"></a>
- The result of an EBS CloudWatch event, such as `failed` or `succeeded`.
+The result of an EBS CloudWatch event, such as `failed` or `succeeded`.
 Type: String
 Required: No
 
  ** Ec2State **   <a name="appinsights-Type-Observation-Ec2State"></a>
- The state of the instance, such as `STOPPING` or `TERMINATING`.
+The state of the instance, such as `STOPPING` or `TERMINATING`.
 Type: String
 Required: No
 
@@ -81,27 +81,27 @@ Type: Timestamp
 Required: No
 
  ** HealthEventArn **   <a name="appinsights-Type-Observation-HealthEventArn"></a>
- The Amazon Resource Name (ARN) of the AWS Health Event-based observation.
+The Amazon Resource Name (ARN) of the AWS Health Event-based observation.
 Type: String
 Required: No
 
  ** HealthEventDescription **   <a name="appinsights-Type-Observation-HealthEventDescription"></a>
- The description of the AWS Health event provided by the service, such as Amazon EC2.
+The description of the AWS Health event provided by the service, such as Amazon EC2.
 Type: String
 Required: No
 
  ** HealthEventTypeCategory **   <a name="appinsights-Type-Observation-HealthEventTypeCategory"></a>
- The category of the AWS Health event, such as `issue`.
+The category of the AWS Health event, such as `issue`.
 Type: String
 Required: No
 
  ** HealthEventTypeCode **   <a name="appinsights-Type-Observation-HealthEventTypeCode"></a>
- The type of the AWS Health event, for example, `AWS_EC2_POWER_CONNECTIVITY_ISSUE`.
+The type of the AWS Health event, for example, `AWS_EC2_POWER_CONNECTIVITY_ISSUE`.
 Type: String
 Required: No
 
  ** HealthService **   <a name="appinsights-Type-Observation-HealthService"></a>
- The service to which the AWS Health Event belongs, such as EC2.
+The service to which the AWS Health Event belongs, such as EC2.
 Type: String
 Required: No
 
@@ -144,17 +144,17 @@ Type: String
 Required: No
 
  ** RdsEventCategories **   <a name="appinsights-Type-Observation-RdsEventCategories"></a>
- The category of an RDS event.
+The category of an RDS event.
 Type: String
 Required: No
 
  ** RdsEventMessage **   <a name="appinsights-Type-Observation-RdsEventMessage"></a>
- The message of an RDS event.
+The message of an RDS event.
 Type: String
 Required: No
 
  ** S3EventName **   <a name="appinsights-Type-Observation-S3EventName"></a>
- The name of the S3 CloudWatch Event-based observation.
+The name of the S3 CloudWatch Event-based observation.
 Type: String
 Required: No
 
@@ -174,22 +174,22 @@ Type: Timestamp
 Required: No
 
  ** StatesArn **   <a name="appinsights-Type-Observation-StatesArn"></a>
- The Amazon Resource Name (ARN) of the step function-based observation.
+The Amazon Resource Name (ARN) of the step function-based observation.
 Type: String
 Required: No
 
  ** StatesExecutionArn **   <a name="appinsights-Type-Observation-StatesExecutionArn"></a>
- The Amazon Resource Name (ARN) of the step function execution-based observation.
+The Amazon Resource Name (ARN) of the step function execution-based observation.
 Type: String
 Required: No
 
  ** StatesInput **   <a name="appinsights-Type-Observation-StatesInput"></a>
- The input to the step function-based observation.
+The input to the step function-based observation.
 Type: String
 Required: No
 
  ** StatesStatus **   <a name="appinsights-Type-Observation-StatesStatus"></a>
- The status of the step function-related observation.
+The status of the step function-related observation.
 Type: String
 Required: No
 
@@ -204,37 +204,37 @@ Type: Double
 Required: No
 
  ** XRayErrorPercent **   <a name="appinsights-Type-Observation-XRayErrorPercent"></a>
- The X-Ray request error percentage for this node.
+The X-Ray request error percentage for this node.
 Type: Integer
 Required: No
 
  ** XRayFaultPercent **   <a name="appinsights-Type-Observation-XRayFaultPercent"></a>
- The X-Ray request fault percentage for this node.
+The X-Ray request fault percentage for this node.
 Type: Integer
 Required: No
 
  ** XRayNodeName **   <a name="appinsights-Type-Observation-XRayNodeName"></a>
- The name of the X-Ray node.
+The name of the X-Ray node.
 Type: String
 Required: No
 
  ** XRayNodeType **   <a name="appinsights-Type-Observation-XRayNodeType"></a>
- The type of the X-Ray node.
+The type of the X-Ray node.
 Type: String
 Required: No
 
  ** XRayRequestAverageLatency **   <a name="appinsights-Type-Observation-XRayRequestAverageLatency"></a>
- The X-Ray node request average latency for this node.
+The X-Ray node request average latency for this node.
 Type: Long
 Required: No
 
  ** XRayRequestCount **   <a name="appinsights-Type-Observation-XRayRequestCount"></a>
- The X-Ray request count for this node.
+The X-Ray request count for this node.
 Type: Integer
 Required: No
 
  ** XRayThrottlePercent **   <a name="appinsights-Type-Observation-XRayThrottlePercent"></a>
- The X-Ray request throttle percentage for this node.
+The X-Ray request throttle percentage for this node.
 Type: Integer
 Required: No
 

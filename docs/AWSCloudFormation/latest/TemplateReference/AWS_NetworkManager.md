@@ -22,6 +22,8 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 + [AWS::NetworkManager::LinkAssociation](aws-resource-networkmanager-linkassociation.md)
 + [AWS::NetworkManager::Site](aws-resource-networkmanager-site.md)
 + [AWS::NetworkManager::SiteToSiteVpnAttachment](aws-resource-networkmanager-sitetositevpnattachment.md)
++ [AWS::NetworkManager::SseConnect](aws-resource-networkmanager-sseconnect.md)
++ [AWS::NetworkManager::SseConnectTransitGatewayAttachment](aws-resource-networkmanager-sseconnecttransitgatewayattachment.md)
 + [AWS::NetworkManager::TransitGatewayPeering](aws-resource-networkmanager-transitgatewaypeering.md)
 + [AWS::NetworkManager::TransitGatewayRegistration](aws-resource-networkmanager-transitgatewayregistration.md)
 + [AWS::NetworkManager::TransitGatewayRouteTableAttachment](aws-resource-networkmanager-transitgatewayroutetableattachment.md)

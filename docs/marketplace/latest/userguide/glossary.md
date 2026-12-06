@@ -60,6 +60,10 @@ Contact details for customer support, including email address and phone number. 
 ## D
 <a name="glossary-d"></a>
 
+**Data as a Service (DaaS) product**  <a name="glossary-daas-product"></a>
+A product that sells data and content through AWS Marketplace. The seller delivers the data to buyers directly and manages buyer access.
+*Learn more:* [DaaS products in AWS Marketplace](daas-products.md)
+
 **doing business as (DBA)**  <a name="glossary-dba"></a>
 A name under which a business operates that is different from its legal registered name. Can be used as the display name in AWS Marketplace.
 *See also:* [display name](#glossary-display-name), [legal company name](#glossary-legal-company-name)

@@ -134,7 +134,7 @@ The name of the resource group used for the application.
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `SNSNotificationArn`  <a name="cfn-applicationinsights-application-snsnotificationarn"></a>
- The SNS topic ARN that is associated with SNS notifications for updates or issues.
+The SNS topic ARN that is associated with SNS notifications for updates or issues.
 *Required*: No
 *Type*: String
 *Pattern*: `^arn:aws(-[\w]+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*$`

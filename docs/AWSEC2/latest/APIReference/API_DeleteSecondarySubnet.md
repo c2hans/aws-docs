@@ -6,6 +6,8 @@ source_url: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DeleteSec
 
 Deletes a secondary subnet. A secondary subnet must not contain any secondary interfaces prior to deletion.
 
+A `virtual-edge` secondary subnet also must not have a route table association, route server peers, or a secondary network ACL association prior to deletion.
+
 ## Request Parameters
 <a name="API_DeleteSecondarySubnet_RequestParameters"></a>
 
@@ -51,7 +53,7 @@ For information about the errors that are common to all actions, see [Common Err
 ## Examples
 <a name="API_DeleteSecondarySubnet_Examples"></a>
 
-### Example
+### Example – Delete a secondary subnet
 <a name="API_DeleteSecondarySubnet_Example_1"></a>
 
 This example deletes a secondary subnet.
@@ -60,8 +62,8 @@ This example deletes a secondary subnet.
 <a name="API_DeleteSecondarySubnet_Example_1_Request"></a>
 
 ```
-https://ec2.amazonaws.com/?Action=DeleteSecondarySubnet
-   &SecondarySubnetId=ss-0123456789abcdef0
+https://ec2.us-east-2.amazonaws.com/?Action=DeleteSecondarySubnet
+   &SecondarySubnetId=ss-1234567890abcdef0
    &ClientToken=550e8400-e29b-41d4-a716-446655440000
    &AUTHPARAMS
 ```
@@ -69,24 +71,24 @@ https://ec2.amazonaws.com/?Action=DeleteSecondarySubnet
 #### Sample Response
 <a name="API_DeleteSecondarySubnet_Example_1_Response"></a>
 
-```
+```xml
 <DeleteSecondarySubnetResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
    <requestId>59dbff89-35bd-4eac-99ed-be587EXAMPLE</requestId>
    <secondarySubnet>
-      <secondarySubnetId>ss-0123456789abcdef0</secondarySubnetId>
-      <secondarySubnetArn>arn:aws:ec2:us-east-2:123456789012:secondary-subnet/ss-0123456789abcdef0</secondarySubnetArn>
-      <secondaryNetworkId>sn-0123456789abcdef0</secondaryNetworkId>
+      <secondarySubnetId>ss-1234567890abcdef0</secondarySubnetId>
+      <secondarySubnetArn>arn:aws:ec2:us-east-2:111122223333:secondary-subnet/ss-1234567890abcdef0</secondarySubnetArn>
+      <secondaryNetworkId>sn-1234567890abcdef0</secondaryNetworkId>
       <secondaryNetworkType>rdma</secondaryNetworkType>
-      <ownerId>123456789012</ownerId>
+      <ownerId>111122223333</ownerId>
       <availabilityZoneId>use2-az1</availabilityZoneId>
       <availabilityZone>us-east-2a</availabilityZone>
-      <ipv4CidrBlockAssociations>
+      <ipv4CidrBlockAssociationSet>
          <item>
-            <associationId>ss-cidr-assoc-56789901234abcdef0</associationId>
+            <associationId>ss-cidr-assoc-1234567890abcdef01</associationId>
             <cidrBlock>10.0.0.0/24</cidrBlock>
             <state>disassociating</state>
          </item>
-      </ipv4CidrBlockAssociations>
+      </ipv4CidrBlockAssociationSet>
       <state>delete-in-progress</state>
       <tagSet>
          <item>

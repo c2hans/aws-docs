@@ -10,12 +10,12 @@ Counts describing the coverage of a completed Organizational Report. Includes th
 <a name="API_CoverageSummary_Contents"></a>
 
  ** accountsWithoutProfile **   <a name="wellarchitected-Type-CoverageSummary-accountsWithoutProfile"></a>
-Number of in-scope accounts that had no Agent Profile at the time of the snapshot.
+Number of in-scope accounts that had no optimization profile at the time of the snapshot.
 Type: Long
 Required: Yes
 
  ** accountsWithProfile **   <a name="wellarchitected-Type-CoverageSummary-accountsWithProfile"></a>
-Number of in-scope accounts that had an Agent Profile and were successfully processed.
+Number of in-scope accounts that had an optimization profile and were successfully processed.
 Type: Long
 Required: Yes
 
@@ -30,7 +30,7 @@ Type: Long
 Required: Yes
 
  ** totalProfiles **   <a name="wellarchitected-Type-CoverageSummary-totalProfiles"></a>
-Total number of Agent Profiles contributing to the report.
+Total number of optimization profiles contributing to the report.
 Type: Long
 Required: Yes
 

@@ -37,7 +37,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/uninsta
 **To uninstall the connector**
 **Note**
  All of the following steps are performed in your Jira account, not in your AWS account.
- We recommend verifying that all connected AWS accounts are unlinked in the configuration of the connector prior to uninstalling the connector.
+ Before you uninstall the connector, verify that all connected AWS accounts are unlinked in the connector configuration.
 
 1.  Log in to your Jira account.
 

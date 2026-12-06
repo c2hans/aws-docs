@@ -71,6 +71,10 @@ HTTP Status Code: 400
 The state of the private CA does not allow this action to occur.
 HTTP Status Code: 400
 
+ ** ResourceInUseException **
+The requested resource can not be deleted or modified because it is currently in use.
+HTTP Status Code: 400
+
  ** ResourceNotFoundException **
 A resource such as a private CA, S3 bucket, certificate, audit report, or policy cannot be found.
 HTTP Status Code: 400

@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/cloudwatch/latest/APIReference/API_Confi
 
 # ConfigurationEvent
 
- The event information.
+The event information.
 
 ## Contents
 <a name="API_ConfigurationEvent_Contents"></a>
@@ -13,38 +13,38 @@ source_url: https://docs.aws.amazon.com/cloudwatch/latest/APIReference/API_Confi
 The AWS account ID for the owner of the application to which the configuration event belongs.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^\d{12}$`
+Pattern: `\d{12}`
 Required: No
 
  ** EventDetail **   <a name="appinsights-Type-ConfigurationEvent-EventDetail"></a>
- The details of the event in plain text.
+The details of the event in plain text.
 Type: String
 Required: No
 
  ** EventResourceName **   <a name="appinsights-Type-ConfigurationEvent-EventResourceName"></a>
- The name of the resource Application Insights attempted to configure.
+The name of the resource Application Insights attempted to configure.
 Type: String
 Required: No
 
  ** EventResourceType **   <a name="appinsights-Type-ConfigurationEvent-EventResourceType"></a>
- The resource type that Application Insights attempted to configure, for example, CLOUDWATCH\_ALARM.
+The resource type that Application Insights attempted to configure, for example, CLOUDWATCH\_ALARM.
 Type: String
 Valid Values: `CLOUDWATCH_ALARM | CLOUDWATCH_LOG | CLOUDFORMATION | SSM_ASSOCIATION`
 Required: No
 
  ** EventStatus **   <a name="appinsights-Type-ConfigurationEvent-EventStatus"></a>
- The status of the configuration update event. Possible values include INFO, WARN, and ERROR.
+The status of the configuration update event. Possible values include INFO, WARN, and ERROR.
 Type: String
 Valid Values: `INFO | WARN | ERROR`
 Required: No
 
  ** EventTime **   <a name="appinsights-Type-ConfigurationEvent-EventTime"></a>
- The timestamp of the event.
+The timestamp of the event.
 Type: Timestamp
 Required: No
 
  ** MonitoredResourceARN **   <a name="appinsights-Type-ConfigurationEvent-MonitoredResourceARN"></a>
- The resource monitored by Application Insights.
+The resource monitored by Application Insights.
 Type: String
 Required: No
 

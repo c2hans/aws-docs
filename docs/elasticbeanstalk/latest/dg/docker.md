@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/elasticbeanstalk/latest/dg/docker.html
 
 # Using the Elastic Beanstalk Docker platform branch
 
-This section describes how to prepare your Docker image for launch with the either of the Elastic Beanstalk platform branches *Docker running AL2 or AL2023*.
+This section describes how to prepare your Docker image for launch with the Elastic Beanstalk platform branch *Docker running AL2023*.
 
 Follow the steps in [QuickStart for Docker](docker-quickstart.md) to create a Docker "Hello World" application and deploy it to an Elastic Beanstalk environment using the EB CLI.
 

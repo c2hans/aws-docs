@@ -57,6 +57,79 @@ The solution supports k6 framework-based testing. You can upload the k6 test fil
 In Standard mode, your k6 script can define concurrency (virtual users), stages, thresholds, and other load parameters. The solution overrides all of them with the values you specify in the Traffic Shape screen during test creation. That configuration controls the task count, concurrency (virtual users per task), ramp-up duration, and hold duration for the test execution.
 In Native mode, the solution runs `k6 run` against your script and passes no load parameters. k6 applies your options block, scenarios, stages, and thresholds exactly as written. For more information, refer to [Traffic shape modes](#traffic-shape-modes-architecture).
 
+#### k6 extensions
+<a name="k6-extensions"></a>
+
+k6 tests support k6’s [automatic extension resolution](https://grafana.com/docs/k6/latest/extensions/run/). When your script imports an Official or Community extension, for example `import faker from "k6/x/faker"`, k6 provisions a k6 binary that includes the extension when the test starts. Automatic extension resolution is on by default and requires no configuration.
+
+Use a custom k6 binary instead when any of the following applies:
++  **Your test tasks have no internet access.** Automatic extension resolution downloads extensions when the test starts, so it does not work in subnets without outbound internet access.
++  **You use your own extensions.** Automatic extension resolution covers only Official and Community extensions, and not output extensions. Internal extensions, forks, and other extensions must be compiled into the k6 binary.
++  **You need a different k6 version.** For example, k6 2.x or a specific patch release.
+
+#### Custom k6 binaries
+<a name="k6-custom-binaries"></a>
+
+Each k6 test scenario can run a k6 binary that you provide instead of the k6 release that the solution installs. Each scenario chooses its own binary, so scenarios can use different extensions and k6 versions side by side. Scenarios that don’t choose a binary run the standard k6 release.
+
+ **Build the binary**
+
+Build a single k6 executable for Linux on x86-64 (amd64), the platform that the solution’s test tasks run on. Use Grafana’s [xk6](https://grafana.com/docs/k6/latest/extensions/run/#use-extensions-with-a-custom-k6-binary) tool and set the target platform explicitly, including on Linux:
+
+```bash
+GOOS=linux GOARCH=amd64 CGO_ENABLED=0 \
+  xk6 build <k6-version> --with github.com/<owner>/<extension>
+```
++ Add one `--with` option for each extension.
++  `CGO_ENABLED=0` produces a self-contained binary that does not depend on the container’s system libraries. A few extensions build only with `CGO_ENABLED=1`. Build those in an Amazon Linux 2023 container so that the binary links against the same system libraries that the test containers provide.
++ Building on an Apple silicon Mac without `GOOS=linux GOARCH=amd64` produces a macOS arm64 binary, which the solution rejects.
+
+To check the result before you upload it, run `file k6`. The output must include `ELF 64-bit LSB executable, x86-64`.
+
+ **Upload the binary**
+
+Upload the binary itself, not a .zip or .tar archive, directly into the `frameworks/k6/` folder of the solution’s scenarios bucket:
+
+```bash
+aws s3 cp k6 s3://<scenarios-bucket>/frameworks/k6/<name>
+```
+
+To find the scenarios bucket name, open the solution’s main stack in the AWS CloudFormation console, choose the **Outputs** tab, and copy the value of the `ScenariosBucket` output.
+
+The binary name must meet the following requirements:
++ Use only letters, digits, `.`, `_`, and `-`.
++ Be 1 to 128 characters long.
++ Not be `.`, `..`, or `README.md` in any capitalization.
+
+Names are case-sensitive. A binary in a subfolder of `frameworks/k6/` cannot be selected. The solution writes a `README.md` file to the folder at every deployment and update that repeats these requirements.
+
+**Important**
+Use a new name for each new binary. Replacing a file under an existing name changes every scenario that uses that name on its next run, including scheduled scenarios.
+
+ **Choose the binary for a scenario**
+
+Choose the binary when you create or edit a k6 test scenario, in either traffic shape mode:
++  **Web console** — In the **Custom k6 binary** section below the script upload, select the binary. For more information, refer to [Step 2: Scenario configuration](create-test-scenario.md#step-2-scenario-configuration).
++  **DLT CLI** — Use `--k6-binary <name>`. For more information, refer to [DLT CLI](dlt-cli.md).
++  **MCP Server** — Set `custom_k6_binary` in `create_test`, `update_test`, or a schedule tool. For more information, refer to [create\_test](mcp-tools-specification.md#create-test-tool).
++  **API** — Set `k6Binary` in the `POST /scenarios` request. For more information, refer to [POST /scenarios](distributed-load-testing-api.md#post-scenarios).
+
+To list the uploaded binaries, use the web console, the `dlt frameworks k6 list` command, the `list_k6_binaries` MCP tool, or `GET /frameworks/k6`. Each binary is marked as usable or not usable, with the reason. The list includes at most the first 10 binaries by name. A binary beyond the first 10 can still be chosen by name.
+
+ **Validation**
+
+The solution checks the binary when you save or schedule the scenario. The API confirms that the name meets the requirements, that the scenario’s test type is k6, and that `frameworks/k6/<name>` exists. It then reads the first bytes of the file to confirm that it is a Linux executable built for x86-64. If a check fails, the solution does not save the scenario and returns the reason, for example `built for arm64 but DLT runs on linux/amd64`.
+
+The solution checks the binary again when each test task starts, because the file can change after the scenario is saved. The task downloads the binary, makes it executable, repeats the header checks, and runs `k6 version`, which must succeed within 5 seconds. If any check fails, the test run fails at startup with the reason. The solution never falls back to the standard k6 release, because running a different k6 binary than the scenario requested would produce misleading results.
+
+ **Confirm which binary ran**
+
+Each task writes a `k6 runtime installed` entry to its Amazon CloudWatch Logs log stream. The entry shows whether the custom or the standard k6 binary ran, its version, and every extension built into it.
+
+ **Remove a binary**
+
+Before you delete a binary from `frameworks/k6/`, update every scenario that uses it to another binary or to the standard k6 release. A scenario that still names a deleted binary fails when it is saved or started.
+
 ### Locust tests
 <a name="locust-script-support"></a>
 

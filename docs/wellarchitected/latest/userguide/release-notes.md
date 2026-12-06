@@ -6,7 +6,18 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/release
 
 This page describes changes to the AWS Well-Architected user guide. For notification about updates to this documentation, you can subscribe to the RSS feed.
 
-## Well-Architected optimization feature update (11-16-2026)
+## Well-Architected optimization now supports 16 AWS Regions and AWS Ops Agent integration (12-2-2026)
+<a name="update-2026-12-02"></a>
+
+Key capabilities added with this release:
++ **Regional expansion:** You can now host optimization profiles in 16 AWS Regions, which expands the previous hosting footprint of US East (N. Virginia), US East (Ohio), and US West (Oregon). Profiles continue to scan resources across all AWS Regions. For the list of supported hosting AWS Regions, see [Well-Architected optimization](https://docs.aws.amazon.com/devopsagent/latest/userguide/specialists-well-architected-optimization.html) in the *AWS Ops Agent User Guide*.
++ **AWS Ops Agent integration:** WA optimization now integrates with AWS Ops Agent (formerly AWS DevOps Agent) through a Well-Architected optimization specialist. The specialist uses your WA optimization recommendations to help you plan and apply optimizations from the AWS Ops Agent experience.
+
+WA optimization is available to customers with a Business\+, Enterprise On-Ramp, Enterprise Support, or Unified Operations support plan. Optimization profiles are hosted in 16 AWS Regions, and scan resources across all AWS Regions.
+
+For more information, see [What is Well-Architected optimization (integrated with AWS Ops Agent)?](optimization.md).
+
+## Well-Architected optimization adds new feature functionality (11-16-2026)
 <a name="update-2026-11-09"></a>
 
 Key capabilities added with this release:

@@ -22,8 +22,10 @@ To declare this entity in your CloudFormation template, use the following syntax
 {
   "Type" : "AWS::EC2::VPCEncryptionControl",
   "Properties" : {
+      "[ApiGatewayV2ExclusionInput](#cfn-ec2-vpcencryptioncontrol-apigatewayv2exclusioninput)" : {{String}},
       "[EgressOnlyInternetGatewayExclusionInput](#cfn-ec2-vpcencryptioncontrol-egressonlyinternetgatewayexclusioninput)" : {{String}},
       "[ElasticFileSystemExclusionInput](#cfn-ec2-vpcencryptioncontrol-elasticfilesystemexclusioninput)" : {{String}},
+      "[GlobalAcceleratorExclusionInput](#cfn-ec2-vpcencryptioncontrol-globalacceleratorexclusioninput)" : {{String}},
       "[InternetGatewayExclusionInput](#cfn-ec2-vpcencryptioncontrol-internetgatewayexclusioninput)" : {{String}},
       "[LambdaExclusionInput](#cfn-ec2-vpcencryptioncontrol-lambdaexclusioninput)" : {{String}},
       "[Mode](#cfn-ec2-vpcencryptioncontrol-mode)" : {{String}},
@@ -43,8 +45,10 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```yaml
 Type: AWS::EC2::VPCEncryptionControl
 Properties:
+  [ApiGatewayV2ExclusionInput](#cfn-ec2-vpcencryptioncontrol-apigatewayv2exclusioninput): {{String}}
   [EgressOnlyInternetGatewayExclusionInput](#cfn-ec2-vpcencryptioncontrol-egressonlyinternetgatewayexclusioninput): {{String}}
   [ElasticFileSystemExclusionInput](#cfn-ec2-vpcencryptioncontrol-elasticfilesystemexclusioninput): {{String}}
+  [GlobalAcceleratorExclusionInput](#cfn-ec2-vpcencryptioncontrol-globalacceleratorexclusioninput): {{String}}
   [InternetGatewayExclusionInput](#cfn-ec2-vpcencryptioncontrol-internetgatewayexclusioninput): {{String}}
   [LambdaExclusionInput](#cfn-ec2-vpcencryptioncontrol-lambdaexclusioninput): {{String}}
   [Mode](#cfn-ec2-vpcencryptioncontrol-mode): {{String}}
@@ -60,6 +64,13 @@ Properties:
 ## Properties
 <a name="aws-resource-ec2-vpcencryptioncontrol-properties"></a>
 
+`ApiGatewayV2ExclusionInput`  <a name="cfn-ec2-vpcencryptioncontrol-apigatewayv2exclusioninput"></a>
+Property description not available.
+*Required*: No
+*Type*: String
+*Allowed values*: `enable | disable`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
 `EgressOnlyInternetGatewayExclusionInput`  <a name="cfn-ec2-vpcencryptioncontrol-egressonlyinternetgatewayexclusioninput"></a>
 Specifies whether to exclude egress-only internet gateway traffic from encryption enforcement.
 *Required*: No
@@ -69,6 +80,13 @@ Specifies whether to exclude egress-only internet gateway traffic from encryptio
 
 `ElasticFileSystemExclusionInput`  <a name="cfn-ec2-vpcencryptioncontrol-elasticfilesystemexclusioninput"></a>
 Specifies whether to exclude Elastic File System traffic from encryption enforcement.
+*Required*: No
+*Type*: String
+*Allowed values*: `enable | disable`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`GlobalAcceleratorExclusionInput`  <a name="cfn-ec2-vpcencryptioncontrol-globalacceleratorexclusioninput"></a>
+Property description not available.
 *Required*: No
 *Type*: String
 *Allowed values*: `enable | disable`
@@ -155,6 +173,12 @@ For more information, see [Enforce VPC encryption in transit](https://docs.aws.a
 ####
 <a name="aws-resource-ec2-vpcencryptioncontrol-return-values-fn--getatt-fn--getatt"></a>
 
+`ResourceExclusions.ApiGatewayV2.State`  <a name="ResourceExclusions.ApiGatewayV2.State-fn::getatt"></a>
+Property description not available.
+
+`ResourceExclusions.ApiGatewayV2.StateMessage`  <a name="ResourceExclusions.ApiGatewayV2.StateMessage-fn::getatt"></a>
+Property description not available.
+
 `ResourceExclusions.EgressOnlyInternetGateway.State`  <a name="ResourceExclusions.EgressOnlyInternetGateway.State-fn::getatt"></a>
 The current state of the exclusion configuration.
 
@@ -166,6 +190,12 @@ The current state of the exclusion configuration.
 
 `ResourceExclusions.ElasticFileSystem.StateMessage`  <a name="ResourceExclusions.ElasticFileSystem.StateMessage-fn::getatt"></a>
 A message providing additional information about the exclusion state.
+
+`ResourceExclusions.GlobalAccelerator.State`  <a name="ResourceExclusions.GlobalAccelerator.State-fn::getatt"></a>
+Property description not available.
+
+`ResourceExclusions.GlobalAccelerator.StateMessage`  <a name="ResourceExclusions.GlobalAccelerator.StateMessage-fn::getatt"></a>
+Property description not available.
 
 `ResourceExclusions.InternetGateway.State`  <a name="ResourceExclusions.InternetGateway.State-fn::getatt"></a>
 The current state of the exclusion configuration.

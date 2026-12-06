@@ -46,6 +46,11 @@ Date and time at which your private CA was last updated.
 Type: Timestamp
 Required: No
 
+ ** MultiRegionConfiguration **   <a name="privateca-Type-CertificateAuthority-MultiRegionConfiguration"></a>
+The multi-Region configuration of the private CA. This field is present only when the private CA is the primary or a replica of a multi-Region CA.
+Type: [MultiRegionConfiguration](API_MultiRegionConfiguration.md) object
+Required: No
+
  ** NotAfter **   <a name="privateca-Type-CertificateAuthority-NotAfter"></a>
 Date and time after which your private CA certificate is not valid.
 Type: Timestamp
@@ -78,6 +83,11 @@ Serial number of your private CA.
 Type: String
 Required: No
 
+ ** ServiceAffiliation **   <a name="privateca-Type-CertificateAuthority-ServiceAffiliation"></a>
+Service-affiliation details for the CA. Present only when the CA is service-affiliated.
+Type: [ServiceAffiliation](API_ServiceAffiliation.md) object
+Required: No
+
  ** Status **   <a name="privateca-Type-CertificateAuthority-Status"></a>
 Status of your private CA.
 Type: String
@@ -91,10 +101,11 @@ Valid Values: `ROOT | SUBORDINATE`
 Required: No
 
  ** UsageMode **   <a name="privateca-Type-CertificateAuthority-UsageMode"></a>
-Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.
+Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated AWS service can issue. Short-lived certificate validity is limited to seven days. For `SERVICE_AFFILIATED`, you must also specify `ServiceAffiliation`.
+You can't change the usage mode after you create the CA.
 The default value is GENERAL\_PURPOSE.
 Type: String
-Valid Values: `GENERAL_PURPOSE | SHORT_LIVED_CERTIFICATE`
+Valid Values: `GENERAL_PURPOSE | SHORT_LIVED_CERTIFICATE | SERVICE_AFFILIATED`
 Required: No
 
 ## See Also

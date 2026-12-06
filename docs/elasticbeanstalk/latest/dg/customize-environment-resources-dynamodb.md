@@ -13,7 +13,7 @@ This configuration file sets up the DynamoDB table as a session handler for a PH
 
 **`index.php`**
 
-```
+```php
 <?php
 
 // Include the SDK using the Composer autoloader
@@ -82,7 +82,7 @@ if (isset($_POST['continue'])) {
 
 **`.ebextensions/dynamodb.config`**
 
-```
+```yaml
 Resources:
   SessionTable:
     Type: AWS::DynamoDB::Table
@@ -201,7 +201,7 @@ files:
 
 container_commands:
  "1-install-composer":
-   command: "cd /var/app; curl -s http://getcomposer.org/installer | php"
+   command: "cd /var/app; curl -s https://getcomposer.org/installer | php"
  "2-install-dependencies":
    command: "cd /var/app; php composer.phar install"
  "3-cleanup-composer":
@@ -214,7 +214,7 @@ After we create and configure our AWS resources for our environment, we need to 
 
 **`.ebextensions/options.config`**
 
-```
+```yaml
 option_settings:
   "aws:elasticbeanstalk:customoption":
      SessionHashKeyName                      : username
@@ -229,7 +229,7 @@ option_settings:
 
 Replace the SessionAlarmEmail value with the email where you want alarm notifications sent. The `options.config` file contains the values used for some of the variables defined in `dynamodb.config`. For example, `dynamodb.config` contains the following lines:
 
-```
+```yaml
 Subscription:
   - Endpoint:
       Fn::GetOptionSetting:

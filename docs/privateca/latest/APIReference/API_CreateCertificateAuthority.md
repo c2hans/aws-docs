@@ -121,6 +121,9 @@ Both AWS Private CA and the IAM principal must have permission to write to the S
          "OcspCustomCname": "{{string}}"
       }
    },
+   "ServiceAffiliation": {
+      "ServiceAffiliationCode": "{{string}}"
+   },
    "Tags": [
       {
          "Key": "{{string}}",
@@ -176,6 +179,11 @@ The following requirements apply to revocation configurations.
 Type: [RevocationConfiguration](API_RevocationConfiguration.md) object
 Required: No
 
+ ** [ServiceAffiliation](#API_CreateCertificateAuthority_RequestSyntax) **   <a name="privateca-CreateCertificateAuthority-request-ServiceAffiliation"></a>
+Specifies the AWS service that can issue certificates from the new private CA. Specify this parameter when you set `UsageMode` to `SERVICE_AFFILIATED`. You can't change the service affiliation after you create the CA.
+Type: [ServiceAffiliation](API_ServiceAffiliation.md) object
+Required: No
+
  ** [Tags](#API_CreateCertificateAuthority_RequestSyntax) **   <a name="privateca-CreateCertificateAuthority-request-Tags"></a>
 Key-value pairs that will be attached to the new private CA. You can associate up to 50 tags with a private CA. For information using tags with IAM to manage permissions, see [Controlling Access Using IAM Tags](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_iam-tags.html).
 Type: Array of [Tag](API_Tag.md) objects
@@ -183,10 +191,11 @@ Array Members: Minimum number of 1 item. Maximum number of 50 items.
 Required: No
 
  ** [UsageMode](#API_CreateCertificateAuthority_RequestSyntax) **   <a name="privateca-CreateCertificateAuthority-request-UsageMode"></a>
-Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, or short-lived certificates that may optionally omit revocation because they expire quickly. Short-lived certificate validity is limited to seven days.
+Specifies whether the CA issues general-purpose certificates that typically require a revocation mechanism, short-lived certificates that might omit revocation because they expire quickly, or certificates that only an affiliated AWS service can issue. Short-lived certificate validity is limited to seven days. For `SERVICE_AFFILIATED`, you must also specify `ServiceAffiliation`.
+You can't change the usage mode after you create the CA.
 The default value is GENERAL\_PURPOSE.
 Type: String
-Valid Values: `GENERAL_PURPOSE | SHORT_LIVED_CERTIFICATE`
+Valid Values: `GENERAL_PURPOSE | SHORT_LIVED_CERTIFICATE | SERVICE_AFFILIATED`
 Required: No
 
 ## Response Syntax

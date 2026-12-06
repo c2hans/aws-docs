@@ -43,6 +43,24 @@ Content-type: application/json
          }
       ]
    },
+   "IntentFilterDefinition": {
+      "Groups": [
+         {
+            "Conditions": [
+               {
+                  "ComparisonOperator": "{{string}}",
+                  "Intent": {
+                     "IntentDomain": "{{string}}",
+                     "Type": "{{string}}"
+                  },
+                  "Values": [ "{{string}}" ]
+               }
+            ],
+            "LogicalOperator": "{{string}}"
+         }
+      ],
+      "LogicalOperator": "{{string}}"
+   },
    "ObjectTypeName": "{{string}}",
    "SegmentFilter": "{{string}}"
 }
@@ -85,6 +103,11 @@ Required: No
  ** [EventTriggerLimits](#API_connect-customer-profiles_UpdateEventTrigger_RequestSyntax) **   <a name="connect-connect-customer-profiles_UpdateEventTrigger-request-EventTriggerLimits"></a>
 Defines limits controlling whether an event triggers the destination, based on ingestion latency and the number of invocations per profile over specific time periods.
 Type: [EventTriggerLimits](API_connect-customer-profiles_EventTriggerLimits.md) object
+Required: No
+
+ ** [IntentFilterDefinition](#API_connect-customer-profiles_UpdateEventTrigger_RequestSyntax) **   <a name="connect-connect-customer-profiles_UpdateEventTrigger-request-IntentFilterDefinition"></a>
+Defines a filter on the intents of a profile. When set, the destination is triggered only if the event trigger conditions are met and the profile's intents also meet this filter. The intent types used in the filter must be enabled in the intent definition of the domain.
+Type: [IntentFilterDefinition](API_connect-customer-profiles_IntentFilterDefinition.md) object
 Required: No
 
  ** [ObjectTypeName](#API_connect-customer-profiles_UpdateEventTrigger_RequestSyntax) **   <a name="connect-connect-customer-profiles_UpdateEventTrigger-request-ObjectTypeName"></a>
@@ -140,6 +163,24 @@ Content-type: application/json
       ]
    },
    "EventTriggerName": "string",
+   "IntentFilterDefinition": {
+      "Groups": [
+         {
+            "Conditions": [
+               {
+                  "ComparisonOperator": "string",
+                  "Intent": {
+                     "IntentDomain": "string",
+                     "Type": "string"
+                  },
+                  "Values": [ "string" ]
+               }
+            ],
+            "LogicalOperator": "string"
+         }
+      ],
+      "LogicalOperator": "string"
+   },
    "LastUpdatedAt": number,
    "ObjectTypeName": "string",
    "SegmentFilter": "string",
@@ -179,6 +220,10 @@ The unique name of the event trigger.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 64.
 Pattern: `^[a-zA-Z0-9_-]+$`
+
+ ** [IntentFilterDefinition](#API_connect-customer-profiles_UpdateEventTrigger_ResponseSyntax) **   <a name="connect-connect-customer-profiles_UpdateEventTrigger-response-IntentFilterDefinition"></a>
+The filter on the intents of a profile. The destination is triggered only for profiles whose intents meet this filter.
+Type: [IntentFilterDefinition](API_connect-customer-profiles_IntentFilterDefinition.md) object
 
  ** [LastUpdatedAt](#API_connect-customer-profiles_UpdateEventTrigger_ResponseSyntax) **   <a name="connect-connect-customer-profiles_UpdateEventTrigger-response-LastUpdatedAt"></a>
 The timestamp of when the event trigger was most recently updated.

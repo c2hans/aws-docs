@@ -25,13 +25,12 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[AdditionalInfo](#cfn-ec2-instance-additionalinfo)" : {{String}},
       "[Affinity](#cfn-ec2-instance-affinity)" : {{String}},
       "[AvailabilityZone](#cfn-ec2-instance-availabilityzone)" : {{String}},
+      "[AvailabilityZoneId](#cfn-ec2-instance-availabilityzoneid)" : {{String}},
       "[BlockDeviceMappings](#cfn-ec2-instance-blockdevicemappings)" : {{[ BlockDeviceMapping, ... ]}},
       "[CpuOptions](#cfn-ec2-instance-cpuoptions)" : {{CpuOptions}},
       "[CreditSpecification](#cfn-ec2-instance-creditspecification)" : {{CreditSpecification}},
       "[DisableApiTermination](#cfn-ec2-instance-disableapitermination)" : {{Boolean}},
       "[EbsOptimized](#cfn-ec2-instance-ebsoptimized)" : {{Boolean}},
-      "[ElasticGpuSpecifications](#cfn-ec2-instance-elasticgpuspecifications)" : {{[ ElasticGpuSpecification, ... ]}},
-      "[ElasticInferenceAccelerators](#cfn-ec2-instance-elasticinferenceaccelerators)" : {{[ ElasticInferenceAccelerator, ... ]}},
       "[EnclaveOptions](#cfn-ec2-instance-enclaveoptions)" : {{EnclaveOptions}},
       "[HibernationOptions](#cfn-ec2-instance-hibernationoptions)" : {{HibernationOptions}},
       "[HostId](#cfn-ec2-instance-hostid)" : {{String}},
@@ -76,6 +75,7 @@ Properties:
   [AdditionalInfo](#cfn-ec2-instance-additionalinfo): {{String}}
   [Affinity](#cfn-ec2-instance-affinity): {{String}}
   [AvailabilityZone](#cfn-ec2-instance-availabilityzone): {{String}}
+  [AvailabilityZoneId](#cfn-ec2-instance-availabilityzoneid): {{String}}
   [BlockDeviceMappings](#cfn-ec2-instance-blockdevicemappings): {{
     - BlockDeviceMapping}}
   [CpuOptions](#cfn-ec2-instance-cpuoptions): {{
@@ -84,10 +84,6 @@ Properties:
     CreditSpecification}}
   [DisableApiTermination](#cfn-ec2-instance-disableapitermination): {{Boolean}}
   [EbsOptimized](#cfn-ec2-instance-ebsoptimized): {{Boolean}}
-  [ElasticGpuSpecifications](#cfn-ec2-instance-elasticgpuspecifications): {{
-    - ElasticGpuSpecification}}
-  [ElasticInferenceAccelerators](#cfn-ec2-instance-elasticinferenceaccelerators): {{
-    - ElasticInferenceAccelerator}}
   [EnclaveOptions](#cfn-ec2-instance-enclaveoptions): {{
     EnclaveOptions}}
   [HibernationOptions](#cfn-ec2-instance-hibernationoptions): {{
@@ -158,6 +154,12 @@ This parameter is not supported by [DescribeImageAttribute](https://docs.aws.ama
 *Type*: String
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
+`AvailabilityZoneId`  <a name="cfn-ec2-instance-availabilityzoneid"></a>
+The ID of the Availability Zone of the EC2 Instance Connect Endpoint.
+*Required*: No
+*Type*: String
+*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
 `BlockDeviceMappings`  <a name="cfn-ec2-instance-blockdevicemappings"></a>
 The block device mapping entries that defines the block devices to attach to the instance at launch.
 By default, the block devices specified in the block device mapping for the AMI are used. You can override the AMI block device mapping using the instance block device mapping. For the root volume, you can override only the volume size, volume type, volume encryption settings, and the `DeleteOnTermination` setting.
@@ -192,20 +194,6 @@ Default: `false`
 *Required*: No
 *Type*: Boolean
 *Update requires*: [Some interruptions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-some-interrupt)
-
-`ElasticGpuSpecifications`  <a name="cfn-ec2-instance-elasticgpuspecifications"></a>
-An elastic GPU to associate with the instance.
-Amazon Elastic Graphics reached end of life on January 8, 2024.
-*Required*: No
-*Type*: Array of [ElasticGpuSpecification](aws-properties-ec2-instance-elasticgpuspecification.md)
-*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
-
-`ElasticInferenceAccelerators`  <a name="cfn-ec2-instance-elasticinferenceaccelerators"></a>
-An elastic inference accelerator to associate with the instance.
-Amazon Elastic Inference is no longer available.
-*Required*: No
-*Type*: Array of [ElasticInferenceAccelerator](aws-properties-ec2-instance-elasticinferenceaccelerator.md)
-*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `EnclaveOptions`  <a name="cfn-ec2-instance-enclaveoptions"></a>
 Indicates whether the instance is enabled for AWS Nitro Enclaves.

@@ -3,7 +3,6 @@ source_url: https://docs.aws.amazon.com/prescriptive-guidance/latest/cmmc-level-
 ---
 
 # FAQ
-<a name="faq"></a>
 
 This section answers common questions about the CMMC program, the CMMC model and its relationship to NIST standards, assessment requirements and scoring, implementation timelines, the role of external service providers and FedRAMP, how the AWS Shared Responsibility Model applies to control inheritance, and how to prepare for a C3PAO assessment on AWS.
 
@@ -11,14 +10,14 @@ This section answers common questions about the CMMC program, the CMMC model and
 <a name="about-cmmc"></a>
 
 ### When will CMMC assessments be required for Department of Defense contracts?
-<a name="when-will-cmmc-assessments-be-required-for-department-of-defense-contracts-.7f99a1eb-4258-5710-b0a0-ae4e02bca928"></a>
+<a name="when-will-cmmc-assessments-be-required-for-department-of-defense-contracts-.f661c85d-8316-5696-ad58-d76455dbc540"></a>
 
 The DoD began incorporating CMMC assessment requirements in applicable procurements on November 10, 2025, when the revised DFARS clause 252.204-7021 became effective. The first 12 months of implementation primarily focus on self-assessments. For further information on the DoD's phased implementation plan, see 32 CFR 170.3(e).
 
 ### How much will it cost to achieve CMMC compliance?
-<a name="how-much-will-it-cost-to-achieve-cmmc-compliance-.1718f44c-205f-55de-be76-cf9ee2ded945"></a>
+<a name="how-much-will-it-cost-to-achieve-cmmc-compliance-.f12cb165-39d8-575c-a76b-3a36e1dca3a1"></a>
 
-Costs incurred to implement existing contract requirements for safeguarding information (for example, DFARS 252.204-7012) are not considered part of the CMMC compliance cost. The cost of achieving CMMC compliance (self-assessment or certification) depends on various factors, including the CMMC level required, the complexity of the DIB company's unclassified network, the existing cybersecurity posture of the organization, and market forces of supply and demand.
+The CMMC compliance cost doesn't include costs you incur to implement existing contract requirements for safeguarding information (for example, DFARS 252.204-7012). The cost of achieving CMMC compliance (self-assessment or certification) depends on various factors, including the CMMC level required, the complexity of the Defense Industrial Base (DIB) company's unclassified network, the existing cybersecurity posture of the organization, and market forces of supply and demand.
 
 ### What resources are available to assist companies in complying with DoD cybersecurity requirements?
 <a name="what-resources-are-available-to-assist-companies-in-complying-with-dod-cybersecurity-requirements-.7e0cbf67-bc92-51d1-9631-02f5279456d1"></a>
@@ -49,19 +48,19 @@ The DoD specifies the required CMMC level in the solicitation and the resulting 
 + Level 3 (Expert): 24 additional requirements from NIST SP 800-172, on top of the 110 Level 2 requirements. Government-led assessment by DIBCAC. Applies to the most sensitive CUI.
 
 ### What is the relationship between NIST SP 800-171 and CMMC?
-<a name="what-is-the-relationship-between-nist-sp-800-171-and-cmmc-.fd4e8226-115e-5727-b1a0-a19a17de6312"></a>
+<a name="what-is-the-relationship-between-nist-sp-800-171-and-cmmc-.614e4788-b44f-59ff-aa54-77aa69e4e5b2"></a>
 
-NIST SP 800-171 is the federal safeguarding standard for CUI required by 32 CFR Part 2002, which the DoD implemented contractually through DFARS clause 252.204-7012. Beginning November 10, 2025, applicable contractors are required to undergo a Level 2 self-assessment or a CMMC third-party assessment to verify compliance with NIST SP 800-171 Revision 2 requirements.
+NIST SP 800-171 is the federal safeguarding standard for CUI required by 32 CFR Part 2002, which the DoD implemented contractually through DFARS clause 252.204-7012. Beginning November 10, 2025, applicable contractors must complete a Level 2 self-assessment or a CMMC third-party assessment to verify compliance with NIST SP 800-171 Revision 2 requirements.
 
 ### Will the DoD update CMMC to use NIST SP 800-171 Revision 3?
-<a name="will-the-dod-update-cmmc-to-use-nist-sp-800-171-revision-3-.a2c9d4ab-e53e-5f84-938a-cd8ed1bda862"></a>
+<a name="will-the-dod-update-cmmc-to-use-nist-sp-800-171-revision-3-.45f05e47-4b04-5037-9039-7a5c86035f8a"></a>
 
-Yes. The DoD will incorporate Revision 3 through future rulemaking. In the interim, the DoD has issued a class deviation to DFARS clause 252.204-7012 to maintain Revision 2 as the assessment standard until Revision 3 has been incorporated into the 32 CFR CMMC Program rule.
+Yes. The DoD will incorporate Revision 3 through future rulemaking. In the interim, the DoD has issued a class deviation to DFARS clause 252.204-7012 to maintain Revision 2 as the assessment standard until the DoD incorporates Revision 3 into the 32 CFR CMMC Program rule.
 
 ### Can DoD contractors implement NIST SP 800-171 Revision 3 now?
-<a name="can-dod-contractors-implement-nist-sp-800-171-revision-3-now-.389dab76-4fc0-5417-958d-d7488afa0231"></a>
+<a name="can-dod-contractors-implement-nist-sp-800-171-revision-3-now-.ffb94eb1-eca9-5c0d-ab34-17fdeb9af1e1"></a>
 
-Yes. Companies can implement Revision 3 but must use the DoD's ODPs defined in the April 2025 memorandum. Because CMMC assessments will be conducted against Revision 2 until the class deviation is withdrawn or superseded, DIB companies must ensure any identified gaps between Revision 2 and Revision 3 are addressed.
+Yes. Companies can implement Revision 3 but must use the organization-defined parameters (ODPs) that the DoD defined in the April 2025 memorandum. Because assessors will conduct CMMC assessments against Revision 2 until the DoD withdraws or supersedes the class deviation, Defense Industrial Base (DIB) companies must address any gaps between Revision 2 and Revision 3.
 
 ### What is the relationship between NIST SP 800-172 and CMMC?
 <a name="what-is-the-relationship-between-nist-sp-800-172-and-cmmc-.1411bf4e-61e8-5e3e-89cb-bfae2561b32e"></a>
@@ -69,16 +68,16 @@ Yes. Companies can implement Revision 3 but must use the DoD's ODPs defined in t
 NIST SP 800-172 provides security requirements designed to address advanced persistent threats and forms the basis for CMMC Level 3. Contractors must implement 24 requirements from NIST SP 800-172 in addition to the 110 requirements from NIST SP 800-171 when the DoD identifies Level 3 as a contract requirement.
 
 ### Will CMMC requirements flow down to subcontractors?
-<a name="will-cmmc-requirements-flow-down-to-subcontractors-.e5ae18b6-724f-546a-922b-beca9f814b97"></a>
+<a name="will-cmmc-requirements-flow-down-to-subcontractors-.5c40ee6e-e5a8-5669-89c3-a5384515f679"></a>
 
-Yes. Per 32 CFR 170.23, CMMC requirements flow down to subcontractors based on the type of data (FCI or CUI) that will be processed, stored, or transmitted on the subcontractor's information system:
+Yes. Per 32 CFR 170.23, CMMC requirements flow down to subcontractors based on the type of data (FCI or CUI) that the subcontractor will process, store, or transmit on its information system:
 + Subcontractor handles FCI only: Level 1 (Self-Assessment) required.
 + Subcontractor handles CUI, prime requires Level 2 (Self): Level 2 (Self) minimum.
 + Subcontractor handles CUI, prime requires Level 2 (C3PAO): Level 2 (C3PAO) minimum.
 + Prime contract requires Level 3: Minimum flow-down is Level 2 (C3PAO), unless the government provides specific contractual guidance (for example, a Security Classification Guide).
 
 ### What is the difference between FCI and CUI?
-<a name="what-is-the-difference-between-fci-and-cui-.ee0040c8-bcdf-5929-83aa-d0869b550242"></a>
+<a name="what-is-the-difference-between-fci-and-cui-.1a17bc6b-ada8-5822-81de-a168c1d7bb4f"></a>
 
 Both FCI and CUI are information that is "not intended for public release." However, CUI requires additional safeguarding and may also be subject to dissemination controls.
 + FCI is defined in FAR clause 52.204-21.
@@ -87,11 +86,11 @@ Both FCI and CUI are information that is "not intended for public release." Howe
 CMMC makes no changes to CUI definitions or safeguarding requirements. If your contract involves CUI, you need Level 2. If it involves only FCI, Level 1 applies.
 
 ### Is encrypted CUI still considered to be CUI?
-<a name="is-encrypted-cui-still-considered-to-be-cui-.eada1b66-0754-5d01-941e-22fe0bbc53fa"></a>
+<a name="is-encrypted-cui-still-considered-to-be-cui-.088b8950-5622-55b7-ac79-5d5178a94f62"></a>
 
-Yes. Per 32 CFR Part 2002, CUI remains controlled until it is formally decontrolled. Encrypted CUI data retains the control designation given to the plain text counterpart. While certain risks (for example, transmission across unsecured networks) are accepted for cipher text that would not be accepted for plain text, this does not mean the original controlled information is considered decontrolled.
+Yes. Per 32 CFR Part 2002, CUI remains controlled until the government formally decontrols it. Encrypted CUI data retains the control designation of its plaintext counterpart. While organizations can accept certain risks for ciphertext (for example, transmission across unsecured networks) that they would not accept for plaintext, this does not mean the original controlled information is decontrolled.
 
-This has direct implications for cloud deployments: even if CUI is encrypted at rest in a CSP environment, the CSP must still meet FedRAMP Moderate baseline requirements per DFARS 252.204-7012.
+This has direct implications for cloud deployments: even if CUI is encrypted at rest in a cloud service provider (CSP) environment, the CSP must still meet Federal Risk and Authorization Management Program (FedRAMP) Moderate baseline requirements per DFARS 252.204-7012.
 
 ## Assessments
 <a name="assessments"></a>
@@ -107,7 +106,7 @@ Level 1 self-assessments are required annually. CMMC Levels 2 and 3 assessments 
 No. If a DIB company does not process, store, or transmit CUI, it does not need an independent (C3PAO) assessment. If the company handles FCI only, a CMMC Level 1 self-assessment is required.
 
 ### Will CMMC assessments be required for classified systems or classified environments?
-<a name="will-cmmc-assessments-be-required-for-classified-systems-or-classified-environments-.5ddafccf-f4a2-5249-b444-c1d89199d979"></a>
+<a name="will-cmmc-assessments-be-required-for-classified-systems-or-classified-environments-.d1e55dd3-a948-5f5c-8269-2321a244e913"></a>
 
 No. CMMC only applies to DIB contractors' nonfederal unclassified information systems that process, store, or transmit FCI or CUI.
 
@@ -119,14 +118,14 @@ The public will not have access to a listing of DIB companies that have complete
 A company can view its own scores and status in SPRS. Suppliers may print verification of their status from SPRS to share with primes. Subcontractors may voluntarily share their CMMC Status, assessment scores, or certificates to facilitate business teaming arrangements.
 
 ### Does my company need a specific CAGE code for each location to comply with CMMC?
-<a name="does-my-company-need-a-specific-cage-code-for-each-location-to-comply-with-cmmc-.32470700-8732-5f14-b4a2-965d2f5149c4"></a>
+<a name="does-my-company-need-a-specific-cage-code-for-each-location-to-comply-with-cmmc-.1b658a84-fb0a-56ce-8550-147446835f2d"></a>
 
 No. Another existing Commercial and Government Entity (CAGE) code in the company's hierarchy may be used to submit the appropriate assessment identified by the CMMC Unique Identifier (UID). The CMMC UID must contain the scope that covers the assessment. CAGE codes (including the Highest-Level Owner) are used for metrics purposes, to enforce authorized access to data in SPRS, and to perform annual affirmations.
 
 ### Which requirements are not allowed on a Plan of Action and Milestones?
-<a name="which-requirements-are-not-allowed-on-a-plan-of-action-and-milestones-.031c0e22-3ee1-5437-a9c8-6a1461804261"></a>
+<a name="which-requirements-are-not-allowed-on-a-plan-of-action-and-milestones-.787f861e-4dec-5d95-8bdf-51511889a4ca"></a>
 
-The 26 POA&M-ineligible requirements are identified in 32 CFR 170.21. These are primarily Basic security requirements that must be MET at the time of assessment. If any POA&M-ineligible requirement is NOT MET, the organization cannot achieve even Conditional CMMC Status regardless of overall score.
+32 CFR 170.21 identifies the 26 POA&M-ineligible requirements. These are primarily Basic security requirements that must be MET at the time of assessment. If any POA&M-ineligible requirement is NOT MET, the organization cannot achieve even Conditional CMMC Status, regardless of overall score.
 
 The POA&M-ineligible requirements are:
 + Access Control (AC): 3.1.1, 3.1.2, 3.1.20, 3.1.22
@@ -180,11 +179,11 @@ If a contractor who was only provided hard-copy CUI plans to place it on an info
 For organizations that handle paper CUI in addition to digital CUI, the CMMC assessment will address both, in accordance with the applicable NIST SP 800-171 security requirements.
 
 ### Can encryption alone create logical separation for a network within a CMMC Assessment Scope?
-<a name="can-encryption-alone-create-logical-separation-for-a-network-within-a-cmmc-assessment-scope-.78ad173a-980a-53c4-9f1c-95528fc9fe67"></a>
+<a name="can-encryption-alone-create-logical-separation-for-a-network-within-a-cmmc-assessment-scope-.2713ebc0-bf7e-5107-a2b0-d34b61e33e03"></a>
 
 No. Logical separation occurs when data transfer between physically connected assets (wired or wireless) is prevented by non-physical means such as software or network assets (for example, firewalls, routers, VPNs, VLANs). While properly implemented encryption provides necessary confidentiality protection, it does not, by itself, prevent data transfer or enforce the security boundary of a network.
 
-On AWS logical separation is typically achieved through Amazon VPC configurations (subnets, security groups, network access control lists), AWS Transit Gateway routing policies, and AWS PrivateLink for private connectivity, in combination with encryption provided by AWS KMS.
+On AWS, logical separation is typically achieved through Amazon VPC configurations (subnets, security groups, network access control lists), AWS Transit Gateway routing policies, and AWS PrivateLink for private connectivity, in combination with encryption provided by AWS KMS.
 
 ### If our enclave relies on enterprise networking components outside the enclave, and all CUI data is encrypted before leaving the enclave, must the enterprise networking components be in scope?
 <a name="if-our-enclave-relies-on-enterprise-networking-components-outside-the-enclave--and-all-cui-data-is-encrypted-before-leaving-the-enclave--must-the-enterprise-networking-components-be-in-scope-.4ebafb7d-799d-5755-8dab-7fed42c7cf4f"></a>
@@ -197,7 +196,7 @@ This principle applies to AWS architectures where a CUI-processing Amazon VPC tr
 <a name="implementation"></a>
 
 ### How will the DoD implement CMMC?
-<a name="how-will-the-dod-implement-cmmc-.4ecffc82-1f82-52d8-9a2b-4450b8eb0e36"></a>
+<a name="how-will-the-dod-implement-cmmc-.feceff8c-f87e-5454-9d92-061ecb05e8c1"></a>
 
 Beginning November 10, 2025, the DoD is implementing CMMC requirements in four phases over a three-year period, as described in 32 CFR 170.3(e):
 + Phase 1 (November 2025): DoD begins including Level 1 and Level 2 self-assessment requirements in new solicitations and contracts. The first 12 months focus primarily on self-assessments.
@@ -205,12 +204,12 @@ Beginning November 10, 2025, the DoD is implementing CMMC requirements in four p
 + Phase 3 (November 2027): DoD begins including Level 3 DIBCAC assessment requirements in applicable solicitations.
 + Phase 4 (November 2028): Full implementation across all applicable solicitations and contracts, including option periods.
 
-The phased approach is intended to address ramp-up issues, provide time to train assessors, allow companies time to implement requirements, and minimize financial impacts to defense contractors (especially small businesses) and disruption to the defense supply chain.
+The phased approach aims to address ramp-up issues, provide time to train assessors, allow companies time to implement requirements, and minimize financial impacts to defense contractors (especially small businesses) and disruption to the defense supply chain.
 
-### How can businesses best prepare for CMMC?
-<a name="how-can-businesses-best-prepare-for-cmmc-.f89bf46b-9662-5f42-aedd-6477b1b65a6b"></a>
+### How can businesses prepare for CMMC?
+<a name="how-can-businesses-prepare-for-cmmc-.37f9131d-bca6-50ef-90ef-73fe516a86cf"></a>
 
-Whether a company has previously been awarded a defense contract with DFARS clause 252.204-7012 or is new to defense contracting, the best preparation is to carefully conduct a self-assessment of contractor-owned information systems to verify implementation of the necessary cybersecurity measures for FAR clause 52.204-21 (for FCI) or DFARS clause 252.204-7012 (for CUI). If the self-assessment identifies unmet requirements, companies should take corrective action to address those gaps and fully implement the necessary security measures before initiating a CMMC assessment.
+Whether a company has previously been awarded a defense contract with DFARS clause 252.204-7012 or is new to defense contracting, an effective way to prepare is to conduct a self-assessment of contractor-owned information systems to verify implementation of the necessary cybersecurity measures for FAR clause 52.204-21 (for FCI) or DFARS clause 252.204-7012 (for CUI). If the self-assessment identifies unmet requirements, companies should take corrective action to address those gaps and implement the necessary security measures before initiating a CMMC assessment.
 
 For organizations building on AWS, this includes reviewing the AWS CRM to understand which of the 110 requirements are fully inheritable from AWS, which are shared, and which are solely the customer's responsibility.
 
@@ -225,11 +224,11 @@ Yes. When CMMC requirements are identified in DoD solicitations, they apply to a
 Yes. Individuals and organizations that meet all requirements established under 32 CFR Part 170 are eligible to apply to be members of the CMMC Ecosystem, regardless of nationality or country of origin.
 
 ### During Phase 1, does DoD policy require Program Managers to include CMMC Level 2 (C3PAO) in a solicitation if the contractor will handle CUI from the Defense Organizational Index Grouping?
-<a name="during-phase-1--does-dod-policy-require-program-managers-to-include-cmmc-level-2--c3pao--in-a-solicitation-if-the-contractor-will-handle-cui-from-the-defense-organizational-index-grouping-.ffe95ba7-b46c-5501-86de-775ff3d5e8c8"></a>
+<a name="during-phase-1--does-dod-policy-require-program-managers-to-include-cmmc-level-2--c3pao--in-a-solicitation-if-the-contractor-will-handle-cui-from-the-defense-organizational-index-grouping-.a08c9ce3-f798-57ce-a3d4-22aeec102b7b"></a>
 
 No. During Phase 1, the DoD's intent is that all solicitations focus on including the right CMMC self-assessment requirement: Level 1 when only FCI will be processed, stored, or transmitted, and Level 2 (Self) when any CUI will be processed, stored, or transmitted in contractor-owned information systems.
 
-While 32 CFR Part 170 provides Program Managers some discretion to include Level 2 (C3PAO) requirements during Phase 1, it is not required. The DoD anticipates that during Phase 1, some solicitations will only include a Level 2 (Self) assessment requirement, even when the CUI comes from the Defense Organizational Index Group.
+While 32 CFR Part 170 provides Program Managers some discretion to include Level 2 (C3PAO) requirements during Phase 1, it is not required. The DoD anticipates that during Phase 1, some solicitations will only include a Level 2 (Self) assessment requirement, even when the CUI comes from the Defense Organizational Index Grouping.
 
 Program Managers may also discuss with their Contracting Officer the possibility of including the CMMC clause with a Level 2 (Self) requirement at the time of award but specifying that Level 2 (C3PAO) will be required at the time of any option period exercise. Program Managers should only use the discretion to include Level 2 (C3PAO) during Phase 1 when, informed by adequate market research, there is reason to believe enough qualified offerors exist to provide adequate competition.
 
@@ -237,7 +236,7 @@ Program Managers may also discuss with their Contracting Officer the possibility
 <a name="external-service-providers-cloud-and-fed-ramp"></a>
 
 ### Must my CSP meet FedRAMP Moderate baseline requirements if it processes, stores, or transmits CUI?
-<a name="must-my-csp-meet-fedramp-moderate-baseline-requirements-if-it-processes--stores--or-transmits-cui-.ea9d0374-a5a4-58d3-9486-960becf6c1f8"></a>
+<a name="must-my-csp-meet-fedramp-moderate-baseline-requirements-if-it-processes--stores--or-transmits-cui-.8281ccb3-aca5-5644-a82d-1ced9d36c6a7"></a>
 
 Yes. Per DFARS 252.204-7012, if the contractor intends to use a CSP to store, process, or transmit CUI in the performance of a contract, the contractor shall require and ensure that the CSP meets security requirements equivalent to those established by the government for the FedRAMP Moderate baseline. This can be met by:
 + Using a FedRAMP Moderate (or higher) authorized service provider, or
@@ -251,46 +250,46 @@ AWS GovCloud (US) is FedRAMP High authorized (exceeds the Moderate requirement).
 No. If a contractor intends to use an external CSP in the performance of a DoD contract to store encrypted CUI data, the contractor shall require and ensure that the CSP meets security requirements equivalent to those established for the FedRAMP Moderate baseline. Encryption alone does not remove the FedRAMP requirement.
 
 ### An OSA stores CUI in a system provided by a Managed Service Provider that is not a cloud offering. Does the MSP require its own CMMC assessment?
-<a name="an-osa-stores-cui-in-a-system-provided-by-a-managed-service-provider-that-is-not-a-cloud-offering.-does-the-msp-require-its-own-cmmc-assessment-.d012502a-28f4-5206-9655-67691f6faec6"></a>
+<a name="an-osa-stores-cui-in-a-system-provided-by-a-managed-service-provider-that-is-not-a-cloud-offering.-does-the-msp-require-its-own-cmmc-assessment-.146fbe81-801b-5da9-b9cd-5b40e8ecf026"></a>
 
 No. The MSP is not required to have its own CMMC assessment but may elect to perform its own self-assessment or undergo a certification assessment. If the MSP chooses to attain a CMMC certification to simplify the OSA's assessment, the assessment level and type need to be the same, or above, as the level and type specified in the OSA's contract with the DoD and cover those assets that are in scope for the OSA's assessment.
 
 The MSP's services are assessed as part of the OSA's assessment. A CRM documenting the division of responsibilities between the OSA and the MSP is required and will be evaluated by the C3PAO Assessment Team.
 
 ### We outsource IT support to one ESP (an MSP) and security tools to another ESP (a Managed Security Service Provider, or MSSP). No CUI is sent to either vendor. Are they required to be assessed?
-<a name="we-outsource-it-support-to-one-esp--an-msp--and-security-tools-to-another-esp--a-managed-security-service-provider--or-mssp-.-no-cui-is-sent-to-either-vendor.-are-they-required-to-be-assessed-.813f21e1-48ff-5356-8ea9-6f39f6ab9aad"></a>
+<a name="we-outsource-it-support-to-one-esp--an-msp--and-security-tools-to-another-esp--a-managed-security-service-provider--or-mssp-.-no-cui-is-sent-to-either-vendor.-are-they-required-to-be-assessed-.1ea8444a-a3c9-571a-b545-8c337368bdd8"></a>
 
 Yes. Both the MSP and the MSSP qualify as ESPs and will be assessed as part of the OSA's assessment against applicable security requirements. The ESPs do not require their own CMMC certification, but a CRM is required for each.
 
-On AWS, this scenario commonly arises when an organization uses a third-party MSP to administer their AWS environment and a separate MSSP to manage Security Hub, GuardDuty, or other security tooling. Even though CUI is not sent to these providers, they handle SPD (log files, configuration data, vulnerability data, credentials) and are in scope.
+On AWS, this scenario commonly arises when an organization uses a third-party MSP to administer its AWS environment and a separate MSSP to manage Security Hub, GuardDuty, or other security tooling. Even though CUI is not sent to these providers, they handle Security Protection Data (SPD), such as log files, configuration data, vulnerability data, and credentials, so they are in scope.
 
 ### We store CUI in the cloud and our MSP administers the environment. Is the MSP a CSP?
-<a name="we-store-cui-in-the-cloud-and-our-msp-administers-the-environment.-is-the-msp-a-csp-.6ebf1885-f305-5cca-aa0a-54d031319dea"></a>
+<a name="we-store-cui-in-the-cloud-and-our-msp-administers-the-environment.-is-the-msp-a-csp-.5a3d1850-17a8-58bb-8c51-2c3922f00910"></a>
 
 It depends on the relationships between the CSP, the MSP, and the OSA:
 + If the cloud tenant is subscribed or licensed to the OSA (even if the MSP resells the service), the MSP is not a CSP.
 + If the MSP contracts with the CSP and modifies the basic cloud service, the MSP may be a CSP and must meet applicable FedRAMP or equivalency requirements.
 
-For example, if your organization holds the AWS account directly and the MSP administers it on your behalf, the MSP is an ESP (not a CSP), and AWS remains the CSP. If the MSP operates its own platform built on AWS and provides that platform to you as a service, the MSP may itself be a CSP.
+For example, if your organization holds the AWS account directly and the MSP administers it on your behalf, the MSP is an ESP (not a CSP), and AWS remains the CSP. If the MSP operates its own solution built on AWS and provides that solution to you as a service, the MSP may itself be a CSP.
 
 ### CUI is processed, stored, and transmitted in a Virtual Desktop Infrastructure. Are the endpoints used to access the VDI in scope as CUI assets?
-<a name="cui-is-processed--stored--and-transmitted-in-a-virtual-desktop-infrastructure.-are-the-endpoints-used-to-access-the-vdi-in-scope-as-cui-assets-.a17c987f-595a-50d7-a303-2fa76df6fa73"></a>
+<a name="cui-is-processed--stored--and-transmitted-in-a-virtual-desktop-infrastructure.-are-the-endpoints-used-to-access-the-vdi-in-scope-as-cui-assets-.6d2d6c77-ddf4-5d1a-9e6d-ff830fc0a736"></a>
 
-An endpoint hosting a Virtual Desktop Infrastructure (VDI) client is considered an Out-of-Scope Asset if it is configured to not allow any processing, storage, or transmission of CUI beyond the keyboard, video, and mouse data sent to the VDI client. Proper configuration of the VDI client must be verified. If the configuration allows the endpoint to process, store, or transmit CUI, the endpoint will be considered a CUI Asset and is in scope.
+An endpoint hosting a Virtual Desktop Infrastructure (VDI) client is an Out-of-Scope Asset if you configure it to not allow any processing, storage, or transmission of CUI beyond the keyboard, video, and mouse data sent to the VDI client. Verify the configuration of the VDI client. If the configuration allows the endpoint to process, store, or transmit CUI, the endpoint is a CUI Asset and is in scope.
 
 On AWS, Amazon WorkSpaces or Amazon AppStream 2.0 can serve as VDI solutions. The scoping determination depends on the client configuration, not the AWS service itself.
 
 ### Can the endpoint used to access a VDI be considered "out of scope" if CUI remains entirely within the VDI instance?
-<a name="can-the-endpoint-used-to-access-a-vdi-be-considered--out-of-scope--if-cui-remains-entirely-within-the-vdi-instance-.23d2ea28-0b89-50af-911b-25424da4c68d"></a>
+<a name="can-the-endpoint-used-to-access-a-vdi-be-considered--out-of-scope--if-cui-remains-entirely-within-the-vdi-instance-.b048e6b2-b729-5c2e-959e-d294a9a68cb4"></a>
 
 Yes, the endpoint could be considered out of scope, but this depends on how the VDI and VDI server are implemented. To achieve out-of-scope status, these conditions must be met:
-+ The virtual desktop server must be configured to block copy-paste, file transfers, or any other data exchange across the session.
-+ The VDI should only transmit video, keyboard, and mouse data.
-+ Users must log into the virtual desktop and handle CUI entirely within the session.
-+ MFA to the VDI server must be separate from the unmanaged client, such as using a hardware-based one-time password token or Public Key Infrastructure (PKI) token with a password or PIN.
-+ Only authorized users should be allowed to access the virtual desktop environment, and access should be restricted to allowable locations.
++ You must configure the virtual desktop server to block copy-paste, file transfers, and any other data exchange across the session.
++ The VDI must transmit only video, keyboard, and mouse data.
++ Users must log in to the virtual desktop and handle CUI entirely within the session.
++ Multi-factor authentication (MFA) to the VDI server must be separate from the unmanaged client, such as using a hardware-based one-time password token or Public Key Infrastructure (PKI) token with a password or PIN.
++ Only authorized users can access the virtual desktop environment, and you must restrict access to approved locations.
 
-VDI systems may include features that cache data on the client device or allow the virtual desktop to connect to the local machine's file system, printers, or other resources, depending on the implementation. To support NIST SP 800-171 compliance and out-of-scope endpoint determinations, any such features should be disabled on the server side to help prevent unmanaged endpoints from mounting drives, printing files, or performing other actions that invoke system protocols beyond the basic VDI protocol. Verify the specific configuration options available in your VDI platform.
+VDI systems may include features that cache data on the client device or allow the virtual desktop to connect to the local machine's file system, printers, or other resources, depending on the implementation. To support NIST SP 800-171 compliance and out-of-scope endpoint determinations, disable any such features on the server side to help prevent unmanaged endpoints from mounting drives, printing files, or performing other actions that invoke system protocols beyond the basic VDI protocol. Verify the specific configuration options available in your VDI solution.
 
 For Amazon WorkSpaces, this means configuring the WorkSpaces directory settings to disable clipboard redirection, drive redirection, and printing redirection, and enforcing MFA through the WorkSpaces client authentication settings.
 
@@ -298,15 +297,15 @@ For Amazon WorkSpaces, this means configuring the WorkSpaces directory settings 
 <a name="aws-shared-responsibility-and-inheritance"></a>
 
 ### How does the AWS Shared Responsibility Model apply to CMMC Level 2?
-<a name="how-does-the-9999999999999999aws--shared-responsibility-model-apply-to-cmmc-level-2-.4995af68-ff06-5ce5-a414-445f4ebd2db8"></a>
+<a name="how-does-the-9999999999999999aws--shared-responsibility-model-apply-to-cmmc-level-2-.c72e5d70-99c5-5989-8dc4-dcf13b6efb7d"></a>
 
-Under the AWS Shared Responsibility Model, AWS is responsible for security "of" the cloud (physical infrastructure, hypervisor, managed services), and the customer is responsible for security "in" the cloud (data, identity management, application configuration, network controls, encryption). For CMMC Level 2, the AWS CRM maps all 110 requirements as follows:
-+ 21 Fully Inheritable controls: AWS satisfies these entirely. The customer must still document the inheritance in their SSP via the CRM.
-+ 79 Partially Inheritable controls: Shared responsibility. AWS provides infrastructure-level controls; the customer must configure, operate, and provide evidence for their portion.
-+ 10 Customer-Only controls: No AWS service coverage. These require organizational policies or non-AWS technology.
+Under the AWS Shared Responsibility Model, AWS is responsible for security "of" the cloud (physical infrastructure, hypervisor, managed services), and the customer is responsible for security "in" the cloud (data, identity management, application configuration, network controls, encryption). For Cybersecurity Maturity Model Certification (CMMC) Level 2, the AWS Customer Responsibility Matrix (CRM) maps all 110 requirements as follows:
++ 21 fully inheritable controls: AWS satisfies these controls. The customer must still document the inheritance in their System Security Plan (SSP) by using the CRM.
++ 79 partially inheritable controls: These controls fall under shared responsibility. AWS provides infrastructure-level controls, and the customer must configure, operate, and provide evidence for their portion.
++ 10 customer-only controls: AWS services don't cover these controls. These controls require organizational policies or non-AWS technology.
 
 ### Which controls are fully inheritable from AWS?
-<a name="which-controls-are-fully-inheritable-from-9999999999999999aws--.7a1e2f8c-bfe1-516d-83cb-62abd8686beb"></a>
+<a name="which-controls-are-fully-inheritable-from-9999999999999999aws--.9dd7b157-29d1-5e22-ac7a-9173df160954"></a>
 
 The 21 fully inheritable controls are primarily in the Physical Protection, Media Protection, and Maintenance families:
 + Physical Protection (PE): All 6 practices (3.10.1 through 3.10.6), covering AWS data center physical security
@@ -314,10 +313,10 @@ The 21 fully inheritable controls are primarily in the Physical Protection, Medi
 + Maintenance (MA): 3.7.1, 3.7.2, 3.7.3, 3.7.4, 3.7.6, covering AWS infrastructure maintenance
 + Access Control (AC): 3.1.16, 3.1.17, covering wireless access and authentication for AWS-managed infrastructure
 
-For each fully inheritable control, the customer must document the inheritance relationship in their SSP and reference the CRM. The C3PAO accepts the FedRAMP authorization as evidence for these controls.
+For each fully inheritable control, the customer must document the inheritance relationship in their SSP and reference the CRM. The CMMC Third-Party Assessment Organization (C3PAO) can accept the Federal Risk and Authorization Management Program (FedRAMP) authorization as evidence for these controls.
 
 ### What are the 10 customer-only controls that AWS cannot address?
-<a name="what-are-the-10-customer-only-controls-that-9999999999999999aws--cannot-address-.9d3a6583-d84e-50f2-bcd0-58298d6ea5b3"></a>
+<a name="what-are-the-10-customer-only-controls-that-9999999999999999aws--cannot-address-.89c7e981-baf2-5cec-a512-8af3d522314a"></a>
 
 These controls require organizational policies, endpoint management, or non-AWS technology:
 
@@ -327,12 +326,12 @@ These controls require organizational policies, endpoint management, or non-AWS 
 | --- |--- |--- |
 | AC.L2-3.1.8 | Unsuccessful logon attempts | Implement lockout policy and mechanism |
 | AC.L2-3.1.18 | Mobile device connection | Establish organizational policy |
-| AC.L2-3.1.19 | Encrypt CUI on mobile devices | Enforce encryption on mobile endpoints |
+| AC.L2-3.1.19 | Encrypt Controlled Unclassified Information (CUI) on mobile devices | Enforce encryption on mobile endpoints |
 | AC.L2-3.1.21 | Portable storage use | Establish organizational policy |
 | IA.L2-3.5.7 | Password complexity | Configure in IAM password policy and organizational policy |
 | IA.L2-3.5.8 | Password reuse prohibition | Configure in IAM password policy and organizational policy |
 | IA.L2-3.5.9 | Temporary password use | Establish organizational policy |
-| SC.L2-3.13.7 | Split tunneling prevention | Configure network and VPN settings |
+| SC.L2-3.13.7 | Split tunneling prevention | Configure network and virtual private network (VPN) settings |
 | SC.L2-3.13.12 | Collaborative device control | Establish organizational policy for conferencing equipment |
 | SC.L2-3.13.14 | Voice/video protection | Implement encryption for communications |
 
@@ -360,7 +359,7 @@ See the AWS CRM for the complete service-to-control mapping.
 <a name="preparing-for-assessment-on-aws"></a>
 
 ### What should I do first to prepare for CMMC Level 2 on AWS?
-<a name="what-should-i-do-first-to-prepare-for-cmmc-level-2-on-9999999999999999aws--.1fe1a9fa-8c81-502c-b804-9c8661871bb2"></a>
+<a name="what-should-i-do-first-to-prepare-for-cmmc-level-2-on-9999999999999999aws--.78183510-c100-5596-af5b-b6101f21c5ff"></a>
 
 1. Determine your scope. Identify which systems process, store, or transmit CUI. Classify all assets into the five scoping categories defined in 32 CFR 170.19(c)(1) and the CMMC Scoping Guide Level 2 v2.13 (CUI Assets, Security Protection Assets, CRMAs, Specialized Assets, Out-of-Scope Assets).
 
@@ -368,31 +367,31 @@ See the AWS CRM for the complete service-to-control mapping.
 
 1. Develop your SSP. Document your system boundary, data flows, asset inventory, and control implementation narratives addressing all 320 assessment objectives across the 110 requirements.
 
-1. Conduct a gap assessment. Evaluate your current implementation against each requirement and calculate your projected SPRS score. Prioritize POA&M-ineligible requirements and 5-point Basic requirements first.
+1. Conduct a gap assessment. Evaluate your current implementation against each requirement and calculate your projected SPRS score. Prioritize POA&M-ineligible requirements and 5-point requirements first.
 
 1. Build your evidence package. Collect artifacts (policies, configurations, screenshots, logs) mapped to examine, interview, and test methods per NIST SP 800-171A. Evidence must be in final form.
 
 1. Engage a C3PAO. If your contract requires C3PAO certification, engage early. The Pre-Assessment phase (SSP review, scope validation) must be completed before the formal assessment begins.
 
 ### What SPRS score do I need?
-<a name="what-sprs-score-do-i-need-.29d578ec-abc0-5168-a234-e72e404584b1"></a>
+<a name="what-sprs-score-do-i-need-.8731533e-fd52-5d2f-aa3f-f0cff9920102"></a>
 
 The SPRS scoring model for Level 2:
-+ Maximum score: 110 (one point per requirement when MET)
-+ Basic requirements (30 total) deduct 5 points each if NOT MET
-+ Derived requirements (80 total) deduct 1 point each if NOT MET
++ Maximum score: 110 (all 110 requirements MET)
++ Each requirement that is NOT MET deducts 5, 3, or 1 points from 110, depending on the point value assigned to that requirement in the DoD Assessment Methodology (5-point requirements have the greatest impact on the score)
++ Point values are assigned per requirement and are not determined by whether a requirement is Basic or Derived
 + Conditional CMMC Status threshold: 88 or above (with all NOT MET items on eligible POA&Ms)
 + Final CMMC Status: All 110 requirements MET, all POA&Ms closed
 + Certificate validity: Three years from the Final CMMC Status Date, with annual affirmation
 
 ### Can AWS help me achieve CMMC compliance?
-<a name="can-9999999999999999aws--help-me-achieve-cmmc-compliance-.c3f83a10-2729-586e-bc5e-41fb2a02890f"></a>
+<a name="can-9999999999999999aws--help-me-achieve-cmmc-compliance-.5fdeb3ad-7405-50ad-a3fd-6174f52baece"></a>
 
 AWS provides services, resources, and programs designed to support your CMMC compliance journey:
-+ AWS Compliance Programs: Documentation of AWS compliance certifications and attestations, including FedRAMP.
++ AWS Compliance Programs: Documentation of AWS compliance certifications and attestations, including the Federal Risk and Authorization Management Program (FedRAMP).
 + AWS Artifact: On-demand access to AWS compliance reports and select online agreements.
 + Security Hub: Aggregates security findings and checks compliance against standards including NIST SP 800-171.
 + AWS Security Assurance Services: Advisory and implementation support for compliance programs.
 + AWS CRM: Maps all 110 CMMC Level 2 requirements to AWS services with detailed implementation guidance.
 
-AWS helps support your compliance requirements, but achieving CMMC certification is the customer's responsibility under the Shared Responsibility Model.
+AWS helps support your compliance requirements, but achieving CMMC certification is your responsibility under the AWS Shared Responsibility Model.

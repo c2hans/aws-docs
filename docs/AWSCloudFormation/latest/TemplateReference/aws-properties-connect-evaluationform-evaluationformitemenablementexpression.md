@@ -42,7 +42,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 A comparator to be used against a list of values. `IN`, `NOT_IN`, `ALL_IN`, and `EXACT` compare sets of values. `GREATER_THAN`, `LESS_THAN`, `GREATER_THAN_OR_EQUAL_TO`, and `LESS_THAN_OR_EQUAL_TO` compare a single numeric or date and time value. `EQUAL_TO` and `NOT_EQUAL_TO` compare a single value.
 *Required*: Yes
 *Type*: String
-*Allowed values*: `IN | NOT_IN | ALL_IN | EXACT`
+*Allowed values*: `IN | NOT_IN | ALL_IN | EXACT | GREATER_THAN | LESS_THAN | GREATER_THAN_OR_EQUAL_TO | LESS_THAN_OR_EQUAL_TO | EQUAL_TO | NOT_EQUAL_TO`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Source`  <a name="cfn-connect-evaluationform-evaluationformitemenablementexpression-source"></a>

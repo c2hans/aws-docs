@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/iot/latest/apireference/API_ListPrincipa
 
 Lists the things associated with the specified principal. A principal can be an X.509 certificate or an Amazon Cognito ID.
 
-Requires permission to access the [ListPrincipalThings](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsiot.html#awsiot-actions-as-permissions) action.
+Requires permission to access the [ListPrincipalThingsV2](https://docs.aws.amazon.com/service-authorization/latest/reference/list_iot.html) action.
 
 ## Request Syntax
 <a name="API_ListPrincipalThingsV2_RequestSyntax"></a>

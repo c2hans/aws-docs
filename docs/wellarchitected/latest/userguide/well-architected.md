@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/wellarchitected/latest/userguide/well-ar
 
 # What is AWS Well-Architected?
 
-Last updated: **November 16, 2026** ([Release notes](release-notes.md))
+Last updated: **December 2, 2026** ([Release notes](release-notes.md))
 
  AWS Well-Architected provides two distinct ways to review your cloud architecture:
 + **Well-Architected optimization:** An AI-powered service that delivers contextual, personalized optimization recommendations based on your specific architecture and business goals. It provides ready-to-use automation scripts and infrastructure as code (IaC) template updates that align with AWS best practices.
@@ -15,8 +15,6 @@ Last updated: **November 16, 2026** ([Release notes](release-notes.md))
   To get started with the AWS Well-Architected Tool, see [What is AWS Well-Architected Tool?](tool.md)
 
 The following table summarizes the differences between the two services:
-
-**Comparison of Well-Architected optimization and AWS Well-Architected Tool**
 
 |  | Well-Architected optimization | AWS Well-Architected Tool |
 | --- | --- | --- |

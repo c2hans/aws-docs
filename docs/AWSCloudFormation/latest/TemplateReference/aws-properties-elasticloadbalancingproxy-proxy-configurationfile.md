@@ -36,4 +36,5 @@ To declare this entity in your CloudFormation template, use the following syntax
 The contents of the proxy configuration file, as a base64-encoded string. The decoded contents must be a valid Envoy bootstrap configuration for the proxy version and can be at most 128 KB (131,072 bytes).
 *Required*: Yes
 *Type*: String
+*Pattern*: `^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}(?:==)?|[A-Za-z0-9+/]{3}=?)?$(?![\s\S])`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

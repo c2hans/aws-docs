@@ -139,6 +139,9 @@ Required: No
          "FailureReason": "string",
          "KeyStorageSecurityStandard": "string",
          "LastStateChangeAt": number,
+         "MultiRegionConfiguration": {
+            "MultiRegionType": "string"
+         },
          "NotAfter": number,
          "NotBefore": number,
          "OwnerAccount": "string",
@@ -162,6 +165,9 @@ Required: No
             }
          },
          "Serial": "string",
+         "ServiceAffiliation": {
+            "ServiceAffiliationCode": "string"
+         },
          "Status": "string",
          "Type": "string",
          "UsageMode": "string"

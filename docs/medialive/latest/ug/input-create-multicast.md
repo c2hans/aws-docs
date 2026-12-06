@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/medialive/latest/ug/input-create-multicast.html
 ---
 
-# Creating a multicast input
+# Setting up a multicast input
 
 This section describes how to create a multicast input. A multicast input connects an IP multicast stream on your network to a channel. The channel runs on a node in an AWS Elemental MediaLive Anywhere cluster. Create the input before you create the channel that ingests the input.
 
@@ -14,6 +14,6 @@ With a multicast input, the node joins the multicast group when the channel star
 A multicast input can optionally have a *secondary source*: a second copy of the same stream, delivered on a second network interface. MediaLive merges the two copies with SMPTE 2022-7 seamless protection switching. For more information, see [SMPTE 2022-7 seamless protection switching for multicast inputs](multicast-2022-7.md).
 
 **Topics**
-+ [Obtain information](setup-multicast-obtain-info.md)
-+ [Create a multicast input](setup-input-multicast.md)
++ [Obtaining information](setup-multicast-obtain-info.md)
++ [Creating the multicast input](setup-input-multicast.md)
 + [SMPTE 2022-7 seamless protection switching for multicast inputs](multicast-2022-7.md)

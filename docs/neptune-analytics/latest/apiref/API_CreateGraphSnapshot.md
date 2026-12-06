@@ -51,7 +51,7 @@ Adds metadata tags to the new graph. These tags can also be used with cost alloc
 Type: String to string map
 Map Entries: Minimum number of 0 items. Maximum number of 50 items.
 Key Length Constraints: Minimum length of 1. Maximum length of 128.
-Key Pattern: `(?!aws:)[a-zA-Z+-=._:/]+`
+Key Pattern: `[a-zA-Z+-=._:/]+`
 Value Length Constraints: Minimum length of 0. Maximum length of 256.
 Required: No
 
@@ -93,7 +93,7 @@ Pattern: `gs-[a-z0-9]{10}`
 The ID of the KMS key used to encrypt and decrypt graph data.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
-Pattern: `arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
+Pattern: `arn:aws[^:]*:kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
 
  ** [name](#API_CreateGraphSnapshot_ResponseSyntax) **   <a name="neptunegraph-CreateGraphSnapshot-response-name"></a>
 The name of the snapshot created.
@@ -142,6 +142,8 @@ HTTP Status Code: 404
 
  ** ServiceQuotaExceededException **
 A service quota was exceeded.
+ ** message **
+A message describing the problem.
  ** quotaCode **
 Service quota code of the resource for which quota was exceeded.
  ** resourceId **

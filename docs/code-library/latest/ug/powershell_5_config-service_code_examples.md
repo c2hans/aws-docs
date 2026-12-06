@@ -225,7 +225,7 @@ The following code example shows how to use `Get-CFGAggregateResourceConfig`.
 **Output:**
 
 ```
-{"description":"default VPC security group","groupName":"default","ipPermissions":[{"ipProtocol":"-1","ipv6Ranges":[],"prefixListIds":[],"userIdGroupPairs":[{"groupId":"sg-4fc1d234","userId":"123456789012"}],"ipv4Ranges":[],"ipRanges":[]},{"fromPort":3389,"ipProtocol":"tcp","ipv6Ranges":[],"prefixListIds":[],"toPort":3389,"userIdGroupPairs":[],"ipv4Ranges":[{"cidrIp":"54.240.197.224/29","description":"office subnet"},{"cidrIp":"72.21.198.65/32","description":"home pc"}],"ipRanges":["54.240.197.224/29","72.21.198.65/32"]}],"ownerId":"123456789012","groupId":"sg-4fc1d234","ipPermissionsEgress":[{"ipProtocol":"-1","ipv6Ranges":[],"prefixListIds":[],"userIdGroupPairs":[],"ipv4Ranges":[{"cidrIp":"0.0.0.0/0"}],"ipRanges":["0.0.0.0/0"]}],"tags":[],"vpcId":"vpc-2d1c2e34"}
+{"description":"default VPC security group","groupName":"default","ipPermissions":[{"ipProtocol":"-1","ipv6Ranges":[],"prefixListIds":[],"userIdGroupPairs":[{"groupId":"sg-4fc1d234","userId":"123456789012"}],"ipv4Ranges":[],"ipRanges":[]},{"fromPort":3389,"ipProtocol":"tcp","ipv6Ranges":[],"prefixListIds":[],"toPort":3389,"userIdGroupPairs":[],"ipv4Ranges":[{"cidrIp":"198.51.100.224/29","description":"office subnet"},{"cidrIp":"203.0.113.65/32","description":"home pc"}],"ipRanges":["198.51.100.224/29","203.0.113.65/32"]}],"ownerId":"123456789012","groupId":"sg-4fc1d234","ipPermissionsEgress":[{"ipProtocol":"-1","ipv6Ranges":[],"prefixListIds":[],"userIdGroupPairs":[],"ipv4Ranges":[{"cidrIp":"0.0.0.0/0"}],"ipRanges":["0.0.0.0/0"]}],"tags":[],"vpcId":"vpc-2d1c2e34"}
 ```
 +  For API details, see [GetAggregateResourceconfig-service](https://docs.aws.amazon.com/powershell/v5/reference) in *AWS Tools for PowerShell Cmdlet Reference (V5)*.
 
@@ -540,12 +540,12 @@ Get-CFGConfigurationAggregatorSourcesStatus -ConfigurationAggregatorName raju | 
 SourceType   LastUpdateStatus LastUpdateTime        SourceId
 ----------   ---------------- --------------        --------
 ORGANIZATION SUCCEEDED        12/31/2019 7:45:06 AM Organization
-ACCOUNT      SUCCEEDED        12/31/2019 7:09:38 AM 612641234567
-ACCOUNT      SUCCEEDED        12/31/2019 7:12:53 AM 933301234567
-ACCOUNT      SUCCEEDED        12/31/2019 7:18:10 AM 933301234567
-ACCOUNT      SUCCEEDED        12/31/2019 7:25:17 AM 933301234567
-ACCOUNT      SUCCEEDED        12/31/2019 7:25:49 AM 612641234567
-ACCOUNT      SUCCEEDED        12/31/2019 7:26:11 AM 612641234567
+ACCOUNT      SUCCEEDED        12/31/2019 7:09:38 AM 111122223333
+ACCOUNT      SUCCEEDED        12/31/2019 7:12:53 AM 123456789012
+ACCOUNT      SUCCEEDED        12/31/2019 7:18:10 AM 123456789012
+ACCOUNT      SUCCEEDED        12/31/2019 7:25:17 AM 123456789012
+ACCOUNT      SUCCEEDED        12/31/2019 7:25:49 AM 111122223333
+ACCOUNT      SUCCEEDED        12/31/2019 7:26:11 AM 111122223333
 ```
 +  For API details, see [DescribeConfigurationAggregatorSourcesStatus](https://docs.aws.amazon.com/powershell/v5/reference) in *AWS Tools for PowerShell Cmdlet Reference (V5)*.
 

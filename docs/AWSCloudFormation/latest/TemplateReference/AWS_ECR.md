@@ -7,6 +7,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 # Amazon ECR
 
 **Resource types**
++ [AWS::ECR::PublicPremiumRepository](aws-resource-ecr-publicpremiumrepository.md)
 + [AWS::ECR::PublicRepository](aws-resource-ecr-publicrepository.md)
 + [AWS::ECR::PullThroughCacheRule](aws-resource-ecr-pullthroughcacherule.md)
 + [AWS::ECR::PullTimeUpdateExclusion](aws-resource-ecr-pulltimeupdateexclusion.md)

@@ -29,7 +29,7 @@ The request accepts the following data in JSON format.
 The AWS account ID for the resource group owner.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^\d{12}$`
+Pattern: `\d{12}`
 Required: No
 
  ** [PatternName](#API_DescribeLogPattern_RequestSyntax) **   <a name="appinsights-DescribeLogPattern-request-PatternName"></a>
@@ -80,7 +80,7 @@ The following data is returned in JSON format by the service.
 The AWS account ID for the resource group owner.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^\d{12}$`
+Pattern: `\d{12}`
 
  ** [LogPattern](#API_DescribeLogPattern_ResponseSyntax) **   <a name="appinsights-DescribeLogPattern-response-LogPattern"></a>
 The successfully created log pattern.
@@ -99,11 +99,11 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** InternalServerException **
 The server encountered an internal error and is unable to complete the request.
-HTTP Status Code: 400
+HTTP Status Code: 500
 
  ** ResourceNotFoundException **
 The resource does not exist in the customer account.
-HTTP Status Code: 400
+HTTP Status Code: 404
 
  ** ValidationException **
 The parameter is not valid.

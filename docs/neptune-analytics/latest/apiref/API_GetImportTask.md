@@ -71,7 +71,7 @@ The number of the current attempts to execute the import task.
 Type: Integer
 
  ** [format](#API_GetImportTask_ResponseSyntax) **   <a name="neptunegraph-GetImportTask-response-format"></a>
-Specifies the format of S3 data to be imported. Valid values are `CSV`, which identifies the [Gremlin CSV format](https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-gremlin.html) or `OPENCYPHER`, which identies the [openCypher load format](https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-opencypher.html).
+Specifies the format of S3 data to be imported. Valid values are `CSV`, which identifies the [Gremlin CSV format](https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-gremlin.html) or `OPENCYPHER`, which identifies the [openCypher load format](https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-opencypher.html).
 Type: String
 Valid Values: `CSV | OPEN_CYPHER | PARQUET | NTRIPLES`
 

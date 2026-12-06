@@ -20,7 +20,7 @@ Required: Yes
  ** type **   <a name="networkflowmonitor-Type-MonitorLocalResource-type"></a>
 The type of the local resource. Valid values are `AWS::EC2::VPC` `AWS::AvailabilityZone`, `AWS::EC2::Subnet`, `AWS::EKS::Cluster`, or `AWS::Region`.
 Type: String
-Valid Values: `AWS::EC2::VPC | AWS::AvailabilityZone | AWS::EC2::Subnet | AWS::Region`
+Valid Values: `AWS::EC2::VPC | AWS::AvailabilityZone | AWS::EC2::Subnet | AWS::Region | AWS::EKS::Cluster`
 Required: Yes
 
 ## See Also

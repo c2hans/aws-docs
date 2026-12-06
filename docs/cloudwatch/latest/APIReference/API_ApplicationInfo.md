@@ -13,7 +13,7 @@ Describes the status of the application.
 The AWS account ID for the owner of the application.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^\d{12}$`
+Pattern: `\d{12}`
 Required: No
 
  ** AttachMissingPermission **   <a name="appinsights-Type-ApplicationInfo-AttachMissingPermission"></a>
@@ -22,17 +22,17 @@ Type: Boolean
 Required: No
 
  ** AutoConfigEnabled **   <a name="appinsights-Type-ApplicationInfo-AutoConfigEnabled"></a>
- Indicates whether auto-configuration is turned on for this application.
+Indicates whether auto-configuration is turned on for this application.
 Type: Boolean
 Required: No
 
  ** CWEMonitorEnabled **   <a name="appinsights-Type-ApplicationInfo-CWEMonitorEnabled"></a>
- Indicates whether Application Insights can listen to CloudWatch events for the application resources, such as `instance terminated`, `failed deployment`, and others.
+Indicates whether Application Insights can listen to CloudWatch events for the application resources, such as `instance terminated`, `failed deployment`, and others.
 Type: Boolean
 Required: No
 
  ** DiscoveryType **   <a name="appinsights-Type-ApplicationInfo-DiscoveryType"></a>
- The method used by Application Insights to onboard your resources.
+The method used by Application Insights to onboard your resources.
 Type: String
 Valid Values: `RESOURCE_GROUP_BASED | ACCOUNT_BASED`
 Required: No
@@ -43,15 +43,15 @@ Type: String
 Required: No
 
  ** OpsCenterEnabled **   <a name="appinsights-Type-ApplicationInfo-OpsCenterEnabled"></a>
- Indicates whether Application Insights will create opsItems for any problem detected by Application Insights for an application.
+Indicates whether Application Insights will create opsItems for any problem detected by Application Insights for an application.
 Type: Boolean
 Required: No
 
  ** OpsItemSNSTopicArn **   <a name="appinsights-Type-ApplicationInfo-OpsItemSNSTopicArn"></a>
- The SNS topic provided to Application Insights that is associated to the created opsItems to receive SNS notifications for opsItem updates.
+The SNS topic provided to Application Insights that is associated to the created opsItems to receive SNS notifications for opsItem updates.
 Type: String
 Length Constraints: Minimum length of 20. Maximum length of 300.
-Pattern: `^arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*$`
+Pattern: `arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*`
 Required: No
 
  ** Remarks **   <a name="appinsights-Type-ApplicationInfo-Remarks"></a>
@@ -69,10 +69,10 @@ Pattern: `[a-zA-Z0-9\.\-_]*`
 Required: No
 
  ** SNSNotificationArn **   <a name="appinsights-Type-ApplicationInfo-SNSNotificationArn"></a>
- The SNS topic ARN that is associated with SNS notifications for updates or issues.
+The SNS topic ARN that is associated with SNS notifications for updates or issues.
 Type: String
 Length Constraints: Minimum length of 20. Maximum length of 300.
-Pattern: `^arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*$`
+Pattern: `arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*`
 Required: No
 
 ## See Also

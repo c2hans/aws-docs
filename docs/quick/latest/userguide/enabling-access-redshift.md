@@ -27,8 +27,11 @@ For AWS Quick to connect to an Amazon Redshift instance, you must create a new s
 
 Enabling connection from AWS Quick servers to your cluster is just one of several prerequisites for creating a data set based on an AWS database data source. For more information about what is required, see [Creating a dataset from a database](https://docs.aws.amazon.com/quicksuite/latest/userguide/create-a-database-data-set.html).
 
+To connect to an Amazon Redshift federated catalog for schema and table discovery, see [Connecting to Amazon Redshift federated catalogs](#redshift-federated-catalogs).
+
 **Topics**
 + [Enabling trusted identity propagation with Amazon Redshift](#redshift-trusted-identity-propagation)
++ [Connecting to Amazon Redshift federated catalogs](#redshift-federated-catalogs)
 + [Connecting to Amazon Redshift Serverless with express configuration](#redshift-serverless-express)
 + [Manually enabling access to an Amazon Redshift cluster in a VPC](#redshift-vpc-access)
 + [Enabling access to Amazon Redshift Spectrum](#redshift-spectrum-access)
@@ -40,10 +43,14 @@ Trusted identity propagation authenticates the end user in Amazon Redshift when 
 
 Trusted identity propagation data sources are supported only in Direct Query datasets. SPICE datasets do not currently support trusted identity propagation.
 
+**Note**
+Trusted identity propagation with Amazon Redshift supports two distinct identity routes. The IAM Identity Center route is described in this section. The IAM federation route is described in [Using the IAM federation route for trusted identity propagation with Amazon Redshift](#redshift-trusted-identity-propagation-iam-federation). For an overview of trusted identity propagation, see [Trusted identity propagation in AWS Quick](trusted-identity-propagation.md).
+
 **Topics**
 + [Prerequisites](#redshift-trusted-identity-propagation-prerequisites)
 + [Enabling trusted identity propagation in AWS Quick Sight](#redshift-trusted-identity-propagation-enable)
 + [Connecting to Amazon Redshift with trusted identity propagation](#redshift-trusted-identity-propagation-connect)
++ [Using the IAM federation route for trusted identity propagation with Amazon Redshift](#redshift-trusted-identity-propagation-iam-federation)
 
 ### Prerequisites
 <a name="redshift-trusted-identity-propagation-prerequisites"></a>
@@ -88,9 +95,131 @@ Use the procedure below to connect to Amazon Redshift trusted identity propagati
 
 1. Choose Amazon Redshift as the data source for the new dataset.
 **Note**
-The authentication type of an existing data source can't be changed to trusted identity propagation
+On the IAM Identity Center route, you can't change the authentication type of an existing data source to trusted identity propagation. To turn on trusted identity propagation for an existing Amazon Redshift connection, use the IAM federation route described in [Using the IAM federation route for trusted identity propagation with Amazon Redshift](#redshift-trusted-identity-propagation-iam-federation).
 
 1. Choose IAM Identity Center as the identity option for the data source, and then choose **Create data source**.
+
+### Using the IAM federation route for trusted identity propagation with Amazon Redshift
+<a name="redshift-trusted-identity-propagation-iam-federation"></a>
+
+In addition to the IAM Identity Center route described earlier in this section, Quick supports trusted identity propagation to Amazon Redshift through the IAM federation identity route. In this route, an external identity provider federates to Quick through IAM federation, and Quick propagates the end user's identity to Amazon Redshift. The two identity routes are distinct. For an overview of trusted identity propagation, see [Trusted identity propagation in AWS Quick](trusted-identity-propagation.md).
+
+This route reuses the Amazon Redshift permissions and network prerequisites that the IAM Identity Center route uses. Complete the prerequisites in [Prerequisites](#redshift-trusted-identity-propagation-prerequisites).
+
+**Note**
+Before you use this route, note the following:
+Set up IAM federation and trusted identity propagation on your identity provider first (context provider and federation role). See [Step 6 (recommended): Configure trusted identity propagation](external-identity-providers-setting-up-saml.md#external-identity-providers-tip) and [Trusted identity propagation in AWS Quick](trusted-identity-propagation.md).
+Use the same AWS Regions documented for trusted identity propagation with Amazon Redshift in Quick. See [URLs, endpoints, and IP addresses](regions.md#regions-qs).
+Data permissions are enforced in AWS Lake Formation and resolve to the individual end user. For Amazon Redshift, access is through a Lake Formation external schema or catalog mount.
+The same dataset restrictions as the IAM Identity Center route apply: DirectQuery datasets only. SPICE datasets and Custom SQL on data sources are not supported.
+Cross-account access is not supported, and Amazon Redshift Serverless requires separate configuration.
+
+#### Configure data access for Amazon Redshift
+<a name="redshift-tip-iam-federation-configure"></a>
+
+Before you create or convert a data source, complete the following setup on the AWS side for this route. This setup covers SAML federation and same-account access.
+
+In AWS Quick, choose **Manage account**, choose **AWS resources**, and grant Amazon Redshift.
+
+For provisioned Amazon Redshift, configure the AWS Lake Formation external schema or catalog mount with the `IAM_ROLE` value `'SESSION'`. Grant the required SQL `USAGE` permission separately from the Lake Formation `SELECT` permission.
+
+#### Create a new Amazon Redshift data source with trusted identity propagation
+<a name="redshift-tip-iam-federation-new"></a>
+
+On the IAM federation route, you can create a new Amazon Redshift data source that uses trusted identity propagation.
+
+**To create a new Amazon Redshift data source with trusted identity propagation**
+
+1. In AWS Quick, start creating a new data source. For more information about connecting to data in AWS Quick, see [Creating datasets](https://docs.aws.amazon.com/quicksight/latest/user/creating-data-sets.html).
+
+1. Choose Amazon Redshift as the data source.
+
+1. Select **Single Sign On** authentication.
+
+1. Choose **Create data source**.
+
+#### Turn on trusted identity propagation for an existing Amazon Redshift connection
+<a name="redshift-tip-iam-federation-convert"></a>
+
+You can also turn on trusted identity propagation for an existing Amazon Redshift connection. You do not need to create a new data source.
+
+**To turn on trusted identity propagation for an existing Amazon Redshift connection**
+
+1. Open the existing Amazon Redshift connection.
+
+1. Choose **Edit data source**.
+
+1. Select **Single Sign On** authentication.
+
+1. Save the data source.
+
+**Note**
+For Amazon Redshift, the control is **Single Sign On**, which differs from the **Trusted Identity Propagation** check box that Amazon Athena uses.
+
+#### Feature support
+<a name="redshift-tip-iam-federation-support"></a>
+
+The IAM federation route for trusted identity propagation with Amazon Redshift supports the following Quick features:
++ Dashboard consumption
++ Chat against datasets and topics (Q&A)
++ Flows and Automate
+
+Apps are not supported today.
+
+## Connecting to Amazon Redshift federated catalogs
+<a name="redshift-federated-catalogs"></a>
+
+Amazon Redshift federated catalogs let Quick discover and authorize access to the schemas and tables that a Amazon Redshift warehouse exposes through a federated catalog. Federated catalogs are a data-discovery and authorization capability. They are distinct from IAM identity federation, which is an identity route for trusted identity propagation.
+
+The `FederatedCatalog` is the database that Quick uses for schema and table discovery. It takes the exact name that `SHOW DATABASES` returns, for example `producer_database@catalog_name`. The `FederatedCatalog` value must differ from the connection `Database`.
+
+**Topics**
++ [Supported authentication](#redshift-federated-catalogs-authentication)
++ [Run-as IAM role connection (API or AWS CLI)](#redshift-federated-catalogs-run-as-role)
++ [IAM Identity Center connection](#redshift-federated-catalogs-identity-center)
++ [Update behavior](#redshift-federated-catalogs-update)
++ [Limitations and permissions](#redshift-federated-catalogs-limitations)
+
+### Supported authentication
+<a name="redshift-federated-catalogs-authentication"></a>
+
+**Note**
+The federated-catalog creation steps in this console procedure currently apply to Quick accounts that are integrated with IAM Identity Center. For a run-as IAM role connection, use the API or AWS CLI procedure described in [Run-as IAM role connection (API or AWS CLI)](#redshift-federated-catalogs-run-as-role).
+
+You can create a federated-catalog connection with one of two authentication paths. The console flow is available only for Quick accounts that are integrated with IAM Identity Center. The run-as IAM role path is available only through the API or AWS CLI.
+
+### Run-as IAM role connection (API or AWS CLI)
+<a name="redshift-federated-catalogs-run-as-role"></a>
+
+To create a run-as IAM role federated-catalog connection, use the API or AWS CLI. Provide the `RedshiftParameters.IAMParameters.RoleArn`, the connection `Database`, and the `FederatedCatalog` that identifies the federated catalog to discover.
+
+On a run-as IAM role connection, the permissions of the role apply to all consumers of that connection. The connection does not enforce each consumer's own identity.
+
+Before you create the connection, make sure that the following prerequisites are in place:
++ The Quick service role has the `iam:PassRole` permission for the run-as role.
++ The trust policy of the run-as role allows Quick to assume it.
+
+### IAM Identity Center connection
+<a name="redshift-federated-catalogs-identity-center"></a>
+
+The console flow for creating a federated-catalog connection requires a Quick account that uses the same organization instance of IAM Identity Center as the Amazon Redshift warehouse. This shared-organization-instance prerequisite applies only to the IAM Identity Center route.
+
+The `IdentityCenterConfiguration` parameter has its own IAM Identity Center-specific API restriction and is used only for the IAM Identity Center route.
+
+### Update behavior
+<a name="redshift-federated-catalogs-update"></a>
+
+When you call `UpdateDataSource`, omitting `FederatedCatalog` keeps the current value. To clear the value, pass an empty string.
+
+### Limitations and permissions
+<a name="redshift-federated-catalogs-limitations"></a>
+
+Trusted identity propagation datasets that use a federated catalog are supported only in DirectQuery mode. These datasets do not support SPICE.
+
+**Note**
+The federated-catalog creation steps in this console procedure currently apply to Quick accounts that are integrated with IAM Identity Center. For a run-as IAM role connection, use the API or AWS CLI procedure described in [Run-as IAM role connection (API or AWS CLI)](#redshift-federated-catalogs-run-as-role).
+
+For information about registering a federated catalog, source-warehouse permissions, row-level security, column-level access controls, and data masking, see [Federated permissions](https://docs.aws.amazon.com/redshift/latest/dg/federated-permissions.html) in the *Amazon Redshift Database Developer Guide*.
 
 ## Connecting to Amazon Redshift Serverless with express configuration
 <a name="redshift-serverless-express"></a>

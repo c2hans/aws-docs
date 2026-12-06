@@ -12,7 +12,7 @@ You can view the details of custom lenses that you own and custom lenses that ha
 
 1. In the left navigation pane, choose **Custom lenses**.
 **Note**
- The **Custom lenses** section is empty if you have not created a custom lens or had a custom lens shared with you.
+ The **Custom lenses** section is empty if you haven't created a custom lens or had a custom lens shared with you.
 
 1. Choose which custom lenses you want to view:
    + **Owned by me** – Shows custom lenses that you have created.

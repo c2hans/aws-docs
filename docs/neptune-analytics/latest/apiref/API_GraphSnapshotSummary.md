@@ -32,7 +32,7 @@ Required: Yes
 The ID of the KMS key used to encrypt and decrypt the snapshot.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
-Pattern: `arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
+Pattern: `arn:aws[^:]*:kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
 Required: No
 
  ** snapshotCreateTime **   <a name="neptunegraph-Type-GraphSnapshotSummary-snapshotCreateTime"></a>

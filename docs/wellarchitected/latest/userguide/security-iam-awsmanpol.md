@@ -80,6 +80,8 @@ For more details about this policy, including the full JSON policy document, see
 
 View details about updates to AWS managed policies for AWS Well-Architected since this service began tracking these changes. For automatic alerts about changes to this page, subscribe to the RSS feed in [Release notes](release-notes.md).
 
+The following table describes the updates to AWS managed policies for AWS Well-Architected.
+
 | Change | Description | Date |
 | --- | --- | --- |
 | [AWSWellArchitectedAgentOrganizationsServiceRolePolicy](#security-iam-awsmanpol-AWSWellArchitectedAgentOrganizationsServiceRolePolicy) – New policy | Well-Architected optimization added a new service-linked role policy that grants read-only access to your organization structure for organizational profiles and reports.  | November 16, 2026 |

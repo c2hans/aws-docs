@@ -30,6 +30,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   AssociateAccountModels  **
+  - **IAM action:**  [workspaces:AssociateAccountModels](#list_workspaces-action-AssociateAccountModels)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   AssociateAgentEnforcedPolicy  **
+  - **IAM action:**  [workspaces:AssociateAgentEnforcedPolicy](#list_workspaces-action-AssociateAgentEnforcedPolicy)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   AssociateConnectionAlias  **
   - **IAM action:**  [workspaces:AssociateConnectionAlias](#list_workspaces-action-AssociateConnectionAlias)
   - **Condition key:**
@@ -42,8 +54,32 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   AssociateWorkspaceAgenticConnectors  **
+  - **IAM action:**  [workspaces:AssociateWorkspaceAgenticConnectors](#list_workspaces-action-AssociateWorkspaceAgenticConnectors)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   AssociateWorkspaceAgenticContexts  **
+  - **IAM action:**  [workspaces:AssociateWorkspaceAgenticContexts](#list_workspaces-action-AssociateWorkspaceAgenticContexts)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   AssociateWorkspaceApplication  **
   - **IAM action:**  [workspaces:AssociateWorkspaceApplication](#list_workspaces-action-AssociateWorkspaceApplication)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   AssociateWorkspaceEnforcedPolicy  **
+  - **IAM action:**  [workspaces:AssociateWorkspaceEnforcedPolicy](#list_workspaces-action-AssociateWorkspaceEnforcedPolicy)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   AssociateWorkspaceModels  **
+  - **IAM action:**  [workspaces:AssociateWorkspaceModels](#list_workspaces-action-AssociateWorkspaceModels)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** Write
@@ -51,6 +87,48 @@ The following table maps API operations to the IAM actions they authorize. Only 
 - **   AuthorizeIpRules  **
   - **IAM action:**  [workspaces:AuthorizeIpRules](#list_workspaces-action-AuthorizeIpRules)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [workspaces:UpdateRulesOfIpGroup](#list_workspaces-action-UpdateRulesOfIpGroup)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+
+- **   BatchGetAgentEnforcedPolicy  **
+  - **IAM action:**  [workspaces:BatchGetAgentEnforcedPolicy](#list_workspaces-action-BatchGetAgentEnforcedPolicy)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
+
+- **   BatchGetAgentRuntime  **
+  - **IAM action:**  [workspaces:BatchGetAgentRuntime](#list_workspaces-action-BatchGetAgentRuntime)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
+
+- **   BatchGetAgenticConnector  **
+  - **IAM action:**  [workspaces:BatchGetAgenticConnector](#list_workspaces-action-BatchGetAgenticConnector)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
+
+- **   BatchGetAgenticContextMetadata  **
+  - **IAM action:**  [workspaces:BatchGetAgenticContextMetadata](#list_workspaces-action-BatchGetAgenticContextMetadata)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
+
+- **   BatchGetAgenticPersonaConfiguration  **
+  - **IAM action:**  [workspaces:BatchGetAgenticPersonaConfiguration](#list_workspaces-action-BatchGetAgenticPersonaConfiguration)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
+
+- **   BatchGetModel  **
+  - **IAM action:**  [workspaces:BatchGetModel](#list_workspaces-action-BatchGetModel)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
+
+- **   BatchGetWorkspaceEnforcedPolicy  **
+  - **IAM action:**  [workspaces:BatchGetWorkspaceEnforcedPolicy](#list_workspaces-action-BatchGetWorkspaceEnforcedPolicy)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
 
 - **   CopyWorkspaceImage  **
   - **IAM action:**  [workspaces:CopyWorkspaceImage](#list_workspaces-action-CopyWorkspaceImage)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -62,6 +140,18 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** Write
+
+- **   CreateAgentEnforcedPolicy  **
+  - **IAM action:**  [workspaces:CreateAgentEnforcedPolicy](#list_workspaces-action-CreateAgentEnforcedPolicy)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [workspaces:CreateTags](#list_workspaces-action-CreateTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateAgenticContext  **
+  - **IAM action:**  [workspaces:CreateAgenticContext](#list_workspaces-action-CreateAgenticContext)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [workspaces:CreateTags](#list_workspaces-action-CreateTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+
+- **   CreateAgenticPersonaConfiguration  **
+  - **IAM action:**  [workspaces:CreateAgenticPersonaConfiguration](#list_workspaces-action-CreateAgenticPersonaConfiguration)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+  - **IAM action:**  [workspaces:CreateTags](#list_workspaces-action-CreateTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
 
 - **   CreateConnectClientAddIn  **
   - **IAM action:**  [workspaces:CreateConnectClientAddIn](#list_workspaces-action-CreateConnectClientAddIn)
@@ -96,6 +186,10 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [workspaces:CreateTags](#list_workspaces-action-CreateTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [workspaces:CreateWorkspaceBundle](#list_workspaces-action-CreateWorkspaceBundle)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
+- **   CreateWorkspaceEnforcedPolicy  **
+  - **IAM action:**  [workspaces:CreateTags](#list_workspaces-action-CreateTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
+  - **IAM action:**  [workspaces:CreateWorkspaceEnforcedPolicy](#list_workspaces-action-CreateWorkspaceEnforcedPolicy)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
+
 - **   CreateWorkspaceImage  **
   - **IAM action:**  [workspaces:CreateTags](#list_workspaces-action-CreateTags)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Tagging, Write
   - **IAM action:**  [workspaces:CreateWorkspaceImage](#list_workspaces-action-CreateWorkspaceImage)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
@@ -110,6 +204,24 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DeleteAccountLinkInvitation  **
   - **IAM action:**  [workspaces:DeleteAccountLinkInvitation](#list_workspaces-action-DeleteAccountLinkInvitation)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   DeleteAgentEnforcedPolicy  **
+  - **IAM action:**  [workspaces:DeleteAgentEnforcedPolicy](#list_workspaces-action-DeleteAgentEnforcedPolicy)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   DeleteAgenticContext  **
+  - **IAM action:**  [workspaces:DeleteAgenticContext](#list_workspaces-action-DeleteAgenticContext)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   DeleteAgenticPersonaConfiguration  **
+  - **IAM action:**  [workspaces:DeleteAgenticPersonaConfiguration](#list_workspaces-action-DeleteAgenticPersonaConfiguration)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** Write
@@ -146,6 +258,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   DeleteWorkspaceBundle  **
   - **IAM action:**  [workspaces:DeleteWorkspaceBundle](#list_workspaces-action-DeleteWorkspaceBundle)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   DeleteWorkspaceEnforcedPolicy  **
+  - **IAM action:**  [workspaces:DeleteWorkspaceEnforcedPolicy](#list_workspaces-action-DeleteWorkspaceEnforcedPolicy)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** Write
@@ -312,6 +430,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** List
 
+- **   DisassociateAccountModels  **
+  - **IAM action:**  [workspaces:DisassociateAccountModels](#list_workspaces-action-DisassociateAccountModels)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   DisassociateConnectionAlias  **
   - **IAM action:**  [workspaces:DisassociateConnectionAlias](#list_workspaces-action-DisassociateConnectionAlias)
   - **Condition key:**
@@ -324,14 +448,50 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   DisassociateWorkspaceAgenticConnectors  **
+  - **IAM action:**  [workspaces:DisassociateWorkspaceAgenticConnectors](#list_workspaces-action-DisassociateWorkspaceAgenticConnectors)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   DisassociateWorkspaceAgenticContexts  **
+  - **IAM action:**  [workspaces:DisassociateWorkspaceAgenticContexts](#list_workspaces-action-DisassociateWorkspaceAgenticContexts)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   DisassociateWorkspaceApplication  **
   - **IAM action:**  [workspaces:DisassociateWorkspaceApplication](#list_workspaces-action-DisassociateWorkspaceApplication)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** Write
 
+- **   DisassociateWorkspaceModels  **
+  - **IAM action:**  [workspaces:DisassociateWorkspaceModels](#list_workspaces-action-DisassociateWorkspaceModels)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   GetAccountLink  **
   - **IAM action:**  [workspaces:GetAccountLink](#list_workspaces-action-GetAccountLink)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
+
+- **   GetAgenticAccountSetup  **
+  - **IAM action:**  [workspaces:GetAgenticAccountSetup](#list_workspaces-action-GetAgenticAccountSetup)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
+
+- **   GetAgenticContext  **
+  - **IAM action:**  [workspaces:GetAgenticContext](#list_workspaces-action-GetAgenticContext)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Read
+
+- **   GetAgenticWorkspaceConfiguration  **
+  - **IAM action:**  [workspaces:GetAgenticWorkspaceConfiguration](#list_workspaces-action-GetAgenticWorkspaceConfiguration)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** Read
@@ -356,8 +516,50 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **Possible value(s):**
   - **Access level:** List
 
+- **   ListAccountModels  **
+  - **IAM action:**  [workspaces:ListAccountModels](#list_workspaces-action-ListAccountModels)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
+- **   ListAgentEnforcedPolicies  **
+  - **IAM action:**  [workspaces:ListAgentEnforcedPolicies](#list_workspaces-action-ListAgentEnforcedPolicies)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
+- **   ListAgenticConnectors  **
+  - **IAM action:**  [workspaces:ListAgenticConnectors](#list_workspaces-action-ListAgenticConnectors)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
+- **   ListAgenticContexts  **
+  - **IAM action:**  [workspaces:ListAgenticContexts](#list_workspaces-action-ListAgenticContexts)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
+- **   ListAgenticPersonaConfigurations  **
+  - **IAM action:**  [workspaces:ListAgenticPersonaConfigurations](#list_workspaces-action-ListAgenticPersonaConfigurations)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
 - **   ListAvailableManagementCidrRanges  **
   - **IAM action:**  [workspaces:ListAvailableManagementCidrRanges](#list_workspaces-action-ListAvailableManagementCidrRanges)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
+- **   ListSupportedModels  **
+  - **IAM action:**  [workspaces:ListSupportedModels](#list_workspaces-action-ListSupportedModels)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** List
+
+- **   ListWorkspaceEnforcedPolicies  **
+  - **IAM action:**  [workspaces:ListWorkspaceEnforcedPolicies](#list_workspaces-action-ListWorkspaceEnforcedPolicies)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** List
@@ -464,6 +666,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
   - **IAM action:**  [workspaces:RevokeIpRules](#list_workspaces-action-RevokeIpRules)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
   - **IAM action:**  [workspaces:UpdateRulesOfIpGroup](#list_workspaces-action-UpdateRulesOfIpGroup)  / **Condition key:**  / **Possible value(s):**  / **Access level:** Write
 
+- **   StartAgenticAccountSetup  **
+  - **IAM action:**  [workspaces:StartAgenticAccountSetup](#list_workspaces-action-StartAgenticAccountSetup)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
 - **   StartWorkspaces  **
   - **IAM action:**  [workspaces:StartWorkspaces](#list_workspaces-action-StartWorkspaces)
   - **Condition key:**
@@ -502,6 +710,12 @@ The following table maps API operations to the IAM actions they authorize. Only 
 
 - **   TerminateWorkspacesPoolSession  **
   - **IAM action:**  [workspaces:TerminateWorkspacesPoolSession](#list_workspaces-action-TerminateWorkspacesPoolSession)
+  - **Condition key:**
+  - **Possible value(s):**
+  - **Access level:** Write
+
+- **   UpdateAgenticConnectorActivationStatus  **
+  - **IAM action:**  [workspaces:UpdateAgenticConnectorActivationStatus](#list_workspaces-action-UpdateAgenticConnectorActivationStatus)
   - **Condition key:**
   - **Possible value(s):**
   - **Access level:** Write
@@ -552,6 +766,18 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**
   - **Access level:** Write
 
+- **   [AssociateAccountModels](https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateAccountModels.html)  **
+  - **Description:** Grants permission to enable models for agentic WorkSpaces in your account
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** Write
+
+- **   [AssociateAgentEnforcedPolicy](https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateAgentEnforcedPolicy.html)  **
+  - **Description:** Grants permission to associate an agent-enforced policy with an agentic WorkSpace
+  - **Resource types (\*required):** [agentenforcedpolicy\*](#list_workspaces-resource-agentenforcedpolicy) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [AssociateConnectionAlias](https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateConnectionAlias.html)  **
   - **Description:** Grants permission to associate connection aliases with directories
   - **Resource types (\*required):** [connectionalias\*](#list_workspaces-resource-connectionalias) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
@@ -564,10 +790,34 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [workspaceipgroup\*](#list_workspaces-resource-workspaceipgroup) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [AssociateWorkspaceAgenticConnectors](https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateWorkspaceAgenticConnectors.html)  **
+  - **Description:** Grants permission to associate agentic connectors with an agentic WorkSpace
+  - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [AssociateWorkspaceAgenticContexts](https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateWorkspaceAgenticContexts.html)  **
+  - **Description:** Grants permission to associate agentic contexts with an agentic WorkSpace
+  - **Resource types (\*required):** [agenticcontext\*](#list_workspaces-resource-agenticcontext) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [AssociateWorkspaceApplication](https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateWorkspaceApplication.html)  **
   - **Description:** Grants permission to associate a workspace application with a WorkSpace
   - **Resource types (\*required):** [workspaceapplication\*](#list_workspaces-resource-workspaceapplication) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [AssociateWorkspaceEnforcedPolicy](https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateWorkspaceEnforcedPolicy.html)  **
+  - **Description:** Grants permission to associate a WorkSpace-enforced policy with an agentic WorkSpace
+  - **Resource types (\*required):** [workspaceenforcedpolicy\*](#list_workspaces-resource-workspaceenforcedpolicy) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [AssociateWorkspaceModels](https://docs.aws.amazon.com/workspaces/latest/api/API_AssociateWorkspaceModels.html)  **
+  - **Description:** Grants permission to associate models with an agentic WorkSpace
+  - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [AuthorizeIpRules](https://docs.aws.amazon.com/workspaces/latest/api/API_AuthorizeIpRules.html)  **
@@ -575,6 +825,48 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [workspaceipgroup\*](#list_workspaces-resource-workspaceipgroup)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Access level:** Write
+
+- **   [BatchGetAgentEnforcedPolicy](https://docs.aws.amazon.com/workspaces/latest/api/API_BatchGetAgentEnforcedPolicy.html)  **
+  - **Description:** Grants permission to retrieve information about agent-enforced policies
+  - **Resource types (\*required):** [agentenforcedpolicy\*](#list_workspaces-resource-agentenforcedpolicy)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [BatchGetAgentRuntime](https://docs.aws.amazon.com/workspaces/latest/api/API_BatchGetAgentRuntime.html)  **
+  - **Description:** Grants permission to retrieve information about agent runtimes for agentic WorkSpaces
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** Read
+
+- **   [BatchGetAgenticConnector](https://docs.aws.amazon.com/workspaces/latest/api/API_BatchGetAgenticConnector.html)  **
+  - **Description:** Grants permission to retrieve information about agentic connectors
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** Read
+
+- **   [BatchGetAgenticContextMetadata](https://docs.aws.amazon.com/workspaces/latest/api/API_BatchGetAgenticContextMetadata.html)  **
+  - **Description:** Grants permission to retrieve metadata about agentic contexts
+  - **Resource types (\*required):** [agenticcontext\*](#list_workspaces-resource-agenticcontext)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [BatchGetAgenticPersonaConfiguration](https://docs.aws.amazon.com/workspaces/latest/api/API_BatchGetAgenticPersonaConfiguration.html)  **
+  - **Description:** Grants permission to retrieve information about agentic persona configurations
+  - **Resource types (\*required):** [agenticpersonaconfiguration\*](#list_workspaces-resource-agenticpersonaconfiguration)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [BatchGetModel](https://docs.aws.amazon.com/workspaces/latest/api/API_BatchGetModel.html)  **
+  - **Description:** Grants permission to retrieve information about models for agentic WorkSpaces
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** Read
+
+- **   [BatchGetWorkspaceEnforcedPolicy](https://docs.aws.amazon.com/workspaces/latest/api/API_BatchGetWorkspaceEnforcedPolicy.html)  **
+  - **Description:** Grants permission to retrieve information about WorkSpace-enforced policies
+  - **Resource types (\*required):** [workspaceenforcedpolicy\*](#list_workspaces-resource-workspaceenforcedpolicy)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
 
 - **   [CopyWorkspaceImage](https://docs.aws.amazon.com/workspaces/latest/api/API_CopyWorkspaceImage.html)  **
   - **Description:** Grants permission to copy a WorkSpace image
@@ -586,6 +878,26 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to invite other AWS accounts to share the same configuration for WorkSpaces BYOL
   - **Resource types (\*required):**
   - **Condition keys:**
+  - **Access level:** Write
+
+- **   [CreateAgentEnforcedPolicy](https://docs.aws.amazon.com/workspaces/latest/api/API_CreateAgentEnforcedPolicy.html)  **
+  - **Description:** Grants permission to create an agent-enforced policy
+  - **Resource types (\*required):** [agentenforcedpolicy\*](#list_workspaces-resource-agentenforcedpolicy)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateAgenticContext](https://docs.aws.amazon.com/workspaces/latest/api/API_CreateAgenticContext.html)  **
+  - **Description:** Grants permission to create an agentic context
+  - **Resource types (\*required):** [agenticcontext\*](#list_workspaces-resource-agenticcontext)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Access level:** Write
+
+- **   [CreateAgenticPersonaConfiguration](https://docs.aws.amazon.com/workspaces/latest/api/API_CreateAgenticPersonaConfiguration.html)  **
+  - **Description:** Grants permission to create an agentic persona configuration
+  - **Resource types (\*required):** [agentenforcedpolicy](#list_workspaces-resource-agentenforcedpolicy) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [agenticcontext](#list_workspaces-resource-agenticcontext) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [agenticpersonaconfiguration\*](#list_workspaces-resource-agenticpersonaconfiguration) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [workspaceenforcedpolicy](#list_workspaces-resource-workspaceenforcedpolicy) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
   - **Access level:** Write
 
 - **   [CreateConnectClientAddIn](https://docs.aws.amazon.com/workspaces/latest/api/API_CreateConnectClientAddIn.html)  **
@@ -614,8 +926,17 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [CreateTags](https://docs.aws.amazon.com/workspaces/latest/api/API_CreateTags.html)  **
   - **Description:** Grants permission to create tags for WorkSpaces resources
-  - **Resource types (\*required):**
-  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [agentenforcedpolicy\*](#list_workspaces-resource-agentenforcedpolicy) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [agenticcontext\*](#list_workspaces-resource-agenticcontext) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [agenticpersonaconfiguration\*](#list_workspaces-resource-agenticpersonaconfiguration) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [connectionalias\*](#list_workspaces-resource-connectionalias) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [directoryid\*](#list_workspaces-resource-directoryid) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [workspacebundle\*](#list_workspaces-resource-workspacebundle) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [workspaceenforcedpolicy\*](#list_workspaces-resource-workspaceenforcedpolicy) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [workspaceimage\*](#list_workspaces-resource-workspaceimage) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [workspaceipgroup\*](#list_workspaces-resource-workspaceipgroup) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [workspacespool\*](#list_workspaces-resource-workspacespool) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [CreateUpdatedWorkspaceImage](https://docs.aws.amazon.com/workspaces/latest/api/API_CreateUpdatedWorkspaceImage.html)  **
@@ -630,6 +951,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [workspaceimage\*](#list_workspaces-resource-workspaceimage) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [CreateWorkspaceEnforcedPolicy](https://docs.aws.amazon.com/workspaces/latest/api/API_CreateWorkspaceEnforcedPolicy.html)  **
+  - **Description:** Grants permission to create a WorkSpace-enforced policy
+  - **Resource types (\*required):** [workspaceenforcedpolicy\*](#list_workspaces-resource-workspaceenforcedpolicy)
+  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Access level:** Write
+
 - **   [CreateWorkspaceImage](https://docs.aws.amazon.com/workspaces/latest/api/API_CreateWorkspaceImage.html)  **
   - **Description:** Grants permission to create a new WorkSpace image
   - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
@@ -638,6 +965,7 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [CreateWorkspaces](https://docs.aws.amazon.com/workspaces/latest/api/API_CreateWorkspaces.html)  **
   - **Description:** Grants permission to create one or more WorkSpaces
+  - **Resource types (\*required):** [agenticpersonaconfiguration](#list_workspaces-resource-agenticpersonaconfiguration) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [directoryid\*](#list_workspaces-resource-directoryid) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [workspacebundle\*](#list_workspaces-resource-workspacebundle) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
@@ -654,6 +982,24 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Description:** Grants permission to delete invitations to other AWS accounts to share the same configuration for WorkSpaces BYOL
   - **Resource types (\*required):**
   - **Condition keys:**
+  - **Access level:** Write
+
+- **   [DeleteAgentEnforcedPolicy](https://docs.aws.amazon.com/workspaces/latest/api/API_DeleteAgentEnforcedPolicy.html)  **
+  - **Description:** Grants permission to delete an agent-enforced policy
+  - **Resource types (\*required):** [agentenforcedpolicy\*](#list_workspaces-resource-agentenforcedpolicy)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteAgenticContext](https://docs.aws.amazon.com/workspaces/latest/api/API_DeleteAgenticContext.html)  **
+  - **Description:** Grants permission to delete an agentic context
+  - **Resource types (\*required):** [agenticcontext\*](#list_workspaces-resource-agenticcontext)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteAgenticPersonaConfiguration](https://docs.aws.amazon.com/workspaces/latest/api/API_DeleteAgenticPersonaConfiguration.html)  **
+  - **Description:** Grants permission to delete an agentic persona configuration
+  - **Resource types (\*required):** [agenticpersonaconfiguration\*](#list_workspaces-resource-agenticpersonaconfiguration)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
 - **   [DeleteClientBranding](https://docs.aws.amazon.com/workspaces/latest/api/API_DeleteClientBranding.html)  **
@@ -682,13 +1028,28 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [DeleteTags](https://docs.aws.amazon.com/workspaces/latest/api/API_DeleteTags.html)  **
   - **Description:** Grants permission to delete tags from WorkSpaces resources
-  - **Resource types (\*required):**
-  - **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [agentenforcedpolicy\*](#list_workspaces-resource-agentenforcedpolicy) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [agenticcontext\*](#list_workspaces-resource-agenticcontext) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [agenticpersonaconfiguration\*](#list_workspaces-resource-agenticpersonaconfiguration) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [connectionalias\*](#list_workspaces-resource-connectionalias) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [directoryid\*](#list_workspaces-resource-directoryid) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [workspacebundle\*](#list_workspaces-resource-workspacebundle) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [workspaceenforcedpolicy\*](#list_workspaces-resource-workspaceenforcedpolicy) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [workspaceimage\*](#list_workspaces-resource-workspaceimage) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [workspaceipgroup\*](#list_workspaces-resource-workspaceipgroup) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
+  - **Resource types (\*required):** [workspacespool\*](#list_workspaces-resource-workspacespool) / **Condition keys:** [aws:RequestTag/${TagKey}](#list_workspaces-aws_RequestTag___TagKey_)<br />[aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)<br />[aws:TagKeys](#list_workspaces-aws_TagKeys)
   - **Access level:** Tagging, Write
 
 - **   [DeleteWorkspaceBundle](https://docs.aws.amazon.com/workspaces/latest/api/API_DeleteWorkspaceBundle.html)  **
   - **Description:** Grants permission to delete WorkSpace bundles
   - **Resource types (\*required):** [workspacebundle\*](#list_workspaces-resource-workspacebundle)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DeleteWorkspaceEnforcedPolicy](https://docs.aws.amazon.com/workspaces/latest/api/API_DeleteWorkspaceEnforcedPolicy.html)  **
+  - **Description:** Grants permission to delete a WorkSpace-enforced policy
+  - **Resource types (\*required):** [workspaceenforcedpolicy\*](#list_workspaces-resource-workspaceenforcedpolicy)
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
@@ -790,8 +1151,17 @@ You can specify the following actions in the `Action` element of an IAM policy s
 
 - **   [DescribeTags](https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeTags.html)  **
   - **Description:** Grants permission to describe the tags for WorkSpaces resources
-  - **Resource types (\*required):**
-  - **Condition keys:**
+  - **Resource types (\*required):** [agentenforcedpolicy\*](#list_workspaces-resource-agentenforcedpolicy) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [agenticcontext\*](#list_workspaces-resource-agenticcontext) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [agenticpersonaconfiguration\*](#list_workspaces-resource-agenticpersonaconfiguration) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [connectionalias\*](#list_workspaces-resource-connectionalias) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [directoryid\*](#list_workspaces-resource-directoryid) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [workspacebundle\*](#list_workspaces-resource-workspacebundle) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [workspaceenforcedpolicy\*](#list_workspaces-resource-workspaceenforcedpolicy) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [workspaceimage\*](#list_workspaces-resource-workspaceimage) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [workspaceipgroup\*](#list_workspaces-resource-workspaceipgroup) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [workspacespool\*](#list_workspaces-resource-workspacespool) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [DescribeWorkspaceAssociations](https://docs.aws.amazon.com/workspaces/latest/api/API_DescribeWorkspaceAssociations.html)  **
@@ -854,6 +1224,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**
   - **Access level:** List
 
+- **   [DisassociateAccountModels](https://docs.aws.amazon.com/workspaces/latest/api/API_DisassociateAccountModels.html)  **
+  - **Description:** Grants permission to disable models for agentic WorkSpaces in your account
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** Write
+
 - **   [DisassociateConnectionAlias](https://docs.aws.amazon.com/workspaces/latest/api/API_DisassociateConnectionAlias.html)  **
   - **Description:** Grants permission to disassociate connection aliases from directories
   - **Resource types (\*required):** [connectionalias\*](#list_workspaces-resource-connectionalias)
@@ -866,16 +1242,52 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Resource types (\*required):** [workspaceipgroup\*](#list_workspaces-resource-workspaceipgroup) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [DisassociateWorkspaceAgenticConnectors](https://docs.aws.amazon.com/workspaces/latest/api/API_DisassociateWorkspaceAgenticConnectors.html)  **
+  - **Description:** Grants permission to disassociate agentic connectors from an agentic WorkSpace
+  - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
+- **   [DisassociateWorkspaceAgenticContexts](https://docs.aws.amazon.com/workspaces/latest/api/API_DisassociateWorkspaceAgenticContexts.html)  **
+  - **Description:** Grants permission to disassociate agentic contexts from an agentic WorkSpace
+  - **Resource types (\*required):** [agenticcontext\*](#list_workspaces-resource-agenticcontext) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [DisassociateWorkspaceApplication](https://docs.aws.amazon.com/workspaces/latest/api/API_DisassociateWorkspaceApplication.html)  **
   - **Description:** Grants permission to disassociate a workspace application from a WorkSpace
   - **Resource types (\*required):** [workspaceapplication\*](#list_workspaces-resource-workspaceapplication) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [DisassociateWorkspaceModels](https://docs.aws.amazon.com/workspaces/latest/api/API_DisassociateWorkspaceModels.html)  **
+  - **Description:** Grants permission to disassociate models from an agentic WorkSpace
+  - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Write
+
 - **   [GetAccountLink](https://docs.aws.amazon.com/workspaces/latest/api/API_GetAccountLink.html)  **
   - **Description:** Grants permission to retrieve a link with another AWS Account for sharing configuration for WorkSpaces BYOL
   - **Resource types (\*required):**
   - **Condition keys:**
+  - **Access level:** Read
+
+- **   [GetAgenticAccountSetup](https://docs.aws.amazon.com/workspaces/latest/api/API_GetAgenticAccountSetup.html)  **
+  - **Description:** Grants permission to retrieve the status of agentic account setup
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** Read
+
+- **   [GetAgenticContext](https://docs.aws.amazon.com/workspaces/latest/api/API_GetAgenticContext.html)  **
+  - **Description:** Grants permission to retrieve the content of an agentic context
+  - **Resource types (\*required):** [agenticcontext\*](#list_workspaces-resource-agenticcontext)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Read
+
+- **   [GetAgenticWorkspaceConfiguration](https://docs.aws.amazon.com/workspaces/latest/api/API_GetAgenticWorkspaceConfiguration.html)  **
+  - **Description:** Grants permission to retrieve the agentic configuration of a WorkSpace
+  - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid)
+  - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Access level:** Read
 
 - **   [ImportClientBranding](https://docs.aws.amazon.com/workspaces/latest/api/API_ImportClientBranding.html)  **
@@ -902,8 +1314,50 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**
   - **Access level:** List
 
+- **   [ListAccountModels](https://docs.aws.amazon.com/workspaces/latest/api/API_ListAccountModels.html)  **
+  - **Description:** Grants permission to list the models enabled for agentic WorkSpaces in your account
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** List
+
+- **   [ListAgentEnforcedPolicies](https://docs.aws.amazon.com/workspaces/latest/api/API_ListAgentEnforcedPolicies.html)  **
+  - **Description:** Grants permission to list agent-enforced policies
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** List
+
+- **   [ListAgenticConnectors](https://docs.aws.amazon.com/workspaces/latest/api/API_ListAgenticConnectors.html)  **
+  - **Description:** Grants permission to list agentic connectors
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** List
+
+- **   [ListAgenticContexts](https://docs.aws.amazon.com/workspaces/latest/api/API_ListAgenticContexts.html)  **
+  - **Description:** Grants permission to list agentic contexts
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** List
+
+- **   [ListAgenticPersonaConfigurations](https://docs.aws.amazon.com/workspaces/latest/api/API_ListAgenticPersonaConfigurations.html)  **
+  - **Description:** Grants permission to list agentic persona configurations
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** List
+
 - **   [ListAvailableManagementCidrRanges](https://docs.aws.amazon.com/workspaces/latest/api/API_ListAvailableManagementCidrRanges.html)  **
   - **Description:** Grants permission to list the available CIDR ranges for enabling Bring Your Own License (BYOL) for WorkSpaces accounts
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** List
+
+- **   [ListSupportedModels](https://docs.aws.amazon.com/workspaces/latest/api/API_ListSupportedModels.html)  **
+  - **Description:** Grants permission to list the models supported for agentic WorkSpaces
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** List
+
+- **   [ListWorkspaceEnforcedPolicies](https://docs.aws.amazon.com/workspaces/latest/api/API_ListWorkspaceEnforcedPolicies.html)  **
+  - **Description:** Grants permission to list WorkSpace-enforced policies
   - **Resource types (\*required):**
   - **Condition keys:**
   - **Access level:** List
@@ -1016,6 +1470,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
   - **Access level:** Write
 
+- **   [StartAgenticAccountSetup](https://docs.aws.amazon.com/workspaces/latest/api/API_StartAgenticAccountSetup.html)  **
+  - **Description:** Grants permission to start agentic account setup
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** Write
+
 - **   [StartWorkspaces](https://docs.aws.amazon.com/workspaces/latest/api/API_StartWorkspaces.html)  **
   - **Description:** Grants permission to start AutoStop WorkSpaces
   - **Resource types (\*required):** [workspaceid\*](#list_workspaces-resource-workspaceid)
@@ -1064,6 +1524,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
   - **Condition keys:**
   - **Access level:** Write
 
+- **   [UpdateAgenticConnectorActivationStatus](https://docs.aws.amazon.com/workspaces/latest/api/API_UpdateAgenticConnectorActivationStatus.html)  **
+  - **Description:** Grants permission to activate or deactivate an agentic connector in your account
+  - **Resource types (\*required):**
+  - **Condition keys:**
+  - **Access level:** Write
+
 - **   [UpdateConnectClientAddIn](https://docs.aws.amazon.com/workspaces/latest/api/API_UpdateConnectClientAddIn.html)  **
   - **Description:** Grants permission to update an Amazon Connect client add-in. Use this action to update the name and endpoint URL of an Amazon Connect client add-in
   - **Resource types (\*required):** [directoryid\*](#list_workspaces-resource-directoryid)
@@ -1104,6 +1570,12 @@ You can specify the following actions in the `Action` element of an IAM policy s
 <a name="list_workspaces-permission-only-actions"></a>
 
 The following actions are defined by Amazon WorkSpaces but are not directly invocable through any API operation. They can only be used in IAM policy statements to grant or deny permissions.
+
+- **   [AllowVendedLogDeliveryForResource](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html)  **
+  - **Description:** Grants permission to configure vended log delivery for a WorkSpaces resource
+  - **Resource types (\*required):** [account](#list_workspaces-resource-account) / **Condition keys:**
+  - **Resource types (\*required):** [workspaceimage](#list_workspaces-resource-workspaceimage) / **Condition keys:** [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_)
+  - **Access level:** Permissions management, Write
 
 - **   [CreateRootClientCertificate](https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp-console-permissions-ref.html)  **
   - **Description:** Grants permission to create a root client certificate
@@ -1196,11 +1668,16 @@ The following resource types are defined by this service and can be used in the 
 
 | Resource types | ARN | Condition keys |
 | --- | --- | --- |
+|  [account](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html)  | arn:${Partition}:workspaces:${Region}:${Account}:account/${AccountId} |   |
+|  [agentenforcedpolicy](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html)  | arn:${Partition}:workspaces:${Region}:${Account}:agent-enforced-policy/${AgentEnforcedPolicyId} | [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_) |
+|  [agenticcontext](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html)  | arn:${Partition}:workspaces:${Region}:${Account}:agenticcontext/${AgenticContextId} | [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_) |
+|  [agenticpersonaconfiguration](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html)  | arn:${Partition}:workspaces:${Region}:${Account}:agenticpersonaconfiguration/${AgenticPersonaConfigurationId} | [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_) |
 |  [certificateid](https://docs.aws.amazon.com/workspaces/latest/adminguide/trusted-devices.html)  | arn:${Partition}:workspaces:${Region}:${Account}:workspacecertificate/${CertificateId} | [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_) |
 |  [connectionalias](https://docs.aws.amazon.com/workspaces/latest/adminguide/cross-region-redirection.html)  | arn:${Partition}:workspaces:${Region}:${Account}:connectionalias/${ConnectionAliasId} | [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_) |
 |  [directoryid](https://docs.aws.amazon.com/workspaces/latest/adminguide/manage-workspaces-directory.html)  | arn:${Partition}:workspaces:${Region}:${Account}:directory/${DirectoryId} | [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_) |
 |  [workspaceapplication](https://docs.aws.amazon.com/workspaces/latest/adminguide/application-bundle-management.html)  | arn:${Partition}:workspaces:${Region}:${Account}:workspaceapplication/${WorkSpaceApplicationId} | [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_) |
 |  [workspacebundle](https://docs.aws.amazon.com/workspaces/latest/adminguide/bundles.html)  | arn:${Partition}:workspaces:${Region}:${Account}:workspacebundle/${BundleId} | [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_) |
+|  [workspaceenforcedpolicy](https://docs.aws.amazon.com/workspaces/latest/adminguide/workspaces-access-control.html)  | arn:${Partition}:workspaces:${Region}:${Account}:workspace-enforced-policy/${WorkspaceEnforcedPolicyId} | [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_) |
 |  [workspaceid](https://docs.aws.amazon.com/workspaces/latest/adminguide/wsp_workspace_management.html)  | arn:${Partition}:workspaces:${Region}:${Account}:workspace/${WorkspaceId} | [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_) |
 |  [workspaceimage](https://docs.aws.amazon.com/workspaces/latest/adminguide/bundles.html)  | arn:${Partition}:workspaces:${Region}:${Account}:workspaceimage/${ImageId} | [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_) |
 |  [workspaceipgroup](https://docs.aws.amazon.com/workspaces/latest/adminguide/amazon-workspaces-ip-access-control-groups.html)  | arn:${Partition}:workspaces:${Region}:${Account}:workspaceipgroup/${GroupId} | [aws:ResourceTag/${TagKey}](#list_workspaces-aws_ResourceTag___TagKey_) |

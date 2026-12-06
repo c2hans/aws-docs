@@ -8,6 +8,9 @@ Creates a new Neptune Analytics graph and imports data into it, either from Amaz
 
 The data can be loaded from files in S3 that in either the [Gremlin CSV format](https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-gremlin.html) or the [openCypher load format](https://docs.aws.amazon.com/neptune/latest/userguide/bulk-load-tutorial-format-opencypher.html).
 
+**Note**
+Graph session cannot be created using this API. Create an empty Graph Session using [CreateGraph](https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_CreateGraph.html) or restore a snapshot as Graph Session using [RestoreGraphFromSnapshot](https://docs.aws.amazon.com/neptune-analytics/latest/apiref/API_RestoreGraphFromSnapshot.html) and use [neptune.load CALL procedure](https://docs.aws.amazon.com/neptune-analytics/latest/userguide/batch-load.html) to load data into the Graph Session instead.
+
 ## Request Syntax
 <a name="API_CreateGraphUsingImportTask_RequestSyntax"></a>
 
@@ -89,20 +92,20 @@ Required: No
 Specifies a KMS key to use to encrypt data imported into the new graph.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
-Pattern: `arn:aws(|-cn|-us-gov):kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
+Pattern: `arn:aws[^:]*:kms:[a-zA-Z0-9-]*:[0-9]{12}:key/[a-zA-Z0-9-]{36}`
 Required: No
 
  ** [maxProvisionedMemory](#API_CreateGraphUsingImportTask_RequestSyntax) **   <a name="neptunegraph-CreateGraphUsingImportTask-request-maxProvisionedMemory"></a>
 The maximum provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Default: 1024, or the approved upper limit for your account.
  If both the minimum and maximum values are specified, the final `provisioned-memory` will be chosen per the actual size of your imported data. If neither value is specified, 128 m-NCUs are used.
 Type: Integer
-Valid Range: Minimum value of 16. Maximum value of 24576.
+Valid Range: Minimum value of 1. Maximum value of 24576.
 Required: No
 
  ** [minProvisionedMemory](#API_CreateGraphUsingImportTask_RequestSyntax) **   <a name="neptunegraph-CreateGraphUsingImportTask-request-minProvisionedMemory"></a>
 The minimum provisioned memory-optimized Neptune Capacity Units (m-NCUs) to use for the graph. Default: 16
 Type: Integer
-Valid Range: Minimum value of 16. Maximum value of 24576.
+Valid Range: Minimum value of 1. Maximum value of 24576.
 Required: No
 
  ** [parquetType](#API_CreateGraphUsingImportTask_RequestSyntax) **   <a name="neptunegraph-CreateGraphUsingImportTask-request-parquetType"></a>
@@ -117,7 +120,7 @@ Type: Boolean
 Required: No
 
  ** [replicaCount](#API_CreateGraphUsingImportTask_RequestSyntax) **   <a name="neptunegraph-CreateGraphUsingImportTask-request-replicaCount"></a>
-The number of replicas in other AZs to provision on the new graph after import. Default = 0, Min = 0, Max = 2.
+The number of replicas in other AZs to provision on the new graph after import. Default = 1, Min = 0, Max = 2.
  Additional charges equivalent to the m-NCUs selected for the graph apply for each replica.
 Type: Integer
 Valid Range: Minimum value of 0. Maximum value of 2.
@@ -139,7 +142,7 @@ Adds metadata tags to the new graph. These tags can also be used with cost alloc
 Type: String to string map
 Map Entries: Minimum number of 0 items. Maximum number of 50 items.
 Key Length Constraints: Minimum length of 1. Maximum length of 128.
-Key Pattern: `(?!aws:)[a-zA-Z+-=._:/]+`
+Key Pattern: `[a-zA-Z+-=._:/]+`
 Value Length Constraints: Minimum length of 0. Maximum length of 256.
 Required: No
 
@@ -234,6 +237,8 @@ HTTP Status Code: 500
 
  ** ServiceQuotaExceededException **
 A service quota was exceeded.
+ ** message **
+A message describing the problem.
  ** quotaCode **
 Service quota code of the resource for which quota was exceeded.
  ** resourceId **

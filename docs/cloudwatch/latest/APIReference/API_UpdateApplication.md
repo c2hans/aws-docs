@@ -35,29 +35,29 @@ Type: Boolean
 Required: No
 
  ** [AutoConfigEnabled](#API_UpdateApplication_RequestSyntax) **   <a name="appinsights-UpdateApplication-request-AutoConfigEnabled"></a>
- Turns auto-configuration on or off.
+Turns auto-configuration on or off.
 Type: Boolean
 Required: No
 
  ** [CWEMonitorEnabled](#API_UpdateApplication_RequestSyntax) **   <a name="appinsights-UpdateApplication-request-CWEMonitorEnabled"></a>
- Indicates whether Application Insights can listen to CloudWatch events for the application resources, such as `instance terminated`, `failed deployment`, and others.
+Indicates whether Application Insights can listen to CloudWatch events for the application resources, such as `instance terminated`, `failed deployment`, and others.
 Type: Boolean
 Required: No
 
  ** [OpsCenterEnabled](#API_UpdateApplication_RequestSyntax) **   <a name="appinsights-UpdateApplication-request-OpsCenterEnabled"></a>
- When set to `true`, creates opsItems for any problems detected on an application.
+When set to `true`, creates opsItems for any problems detected on an application.
 Type: Boolean
 Required: No
 
  ** [OpsItemSNSTopicArn](#API_UpdateApplication_RequestSyntax) **   <a name="appinsights-UpdateApplication-request-OpsItemSNSTopicArn"></a>
- The SNS topic provided to Application Insights that is associated to the created opsItem. Allows you to receive notifications for updates to the opsItem.
+The SNS topic provided to Application Insights that is associated to the created opsItem. Allows you to receive notifications for updates to the opsItem.
 Type: String
 Length Constraints: Minimum length of 20. Maximum length of 300.
-Pattern: `^arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*$`
+Pattern: `arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*`
 Required: No
 
  ** [RemoveSNSTopic](#API_UpdateApplication_RequestSyntax) **   <a name="appinsights-UpdateApplication-request-RemoveSNSTopic"></a>
- Disassociates the SNS topic from the opsItem created for detected problems.
+Disassociates the SNS topic from the opsItem created for detected problems.
 Type: Boolean
 Required: No
 
@@ -69,10 +69,10 @@ Pattern: `[a-zA-Z0-9\.\-_]*`
 Required: Yes
 
  ** [SNSNotificationArn](#API_UpdateApplication_RequestSyntax) **   <a name="appinsights-UpdateApplication-request-SNSNotificationArn"></a>
- The SNS topic ARN. Allows you to receive SNS notifications for updates and issues with an application.
+The SNS topic ARN. Allows you to receive SNS notifications for updates and issues with an application.
 Type: String
 Length Constraints: Minimum length of 20. Maximum length of 300.
-Pattern: `^arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*$`
+Pattern: `arn:aws(-\w+)*:[\w\d-]+:([\w\d-]*)?:[\w\d_-]*([:/].+)*`
 Required: No
 
 ## Response Syntax
@@ -114,11 +114,11 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** InternalServerException **
 The server encountered an internal error and is unable to complete the request.
-HTTP Status Code: 400
+HTTP Status Code: 500
 
  ** ResourceNotFoundException **
 The resource does not exist in the customer account.
-HTTP Status Code: 400
+HTTP Status Code: 404
 
  ** ValidationException **
 The parameter is not valid.

@@ -14,7 +14,7 @@ Compared with calling each payment service provider directly, AgentCore payments
 
 AgentCore payments supports the following payment service providers:
 +  [Amazon Pay](payments-amazon-pay.md): the buyer pays with their Amazon account. AgentCore payments signs Amazon Pay calls as your Solution Provider.
-+  [Stripe](payments-stripe.md): the buyer pays by card in the Stripe Payment Element. AgentCore payments uses your Stripe restricted key.
++  [Stripe](payments-stripe.md): the buyer pays in the Stripe Payment Element. Methods supported across all capture strategies include cards (including Apple Pay and Google Pay), Link, etc. For `INSTANT` and `FUTURE` only, supported methods also include Cash App Pay, Amazon Pay, Affirm, etc. AgentCore payments uses your Stripe restricted key.
 +  [PayPal](payments-paypal.md): the buyer pays with PayPal. AgentCore payments uses your PayPal REST app credentials.
 
 **Topics**

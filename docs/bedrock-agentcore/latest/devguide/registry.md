@@ -50,7 +50,7 @@ As organizations scale their use of AI agents and tools, discovering the right r
 +  **Catalog browsing** – Paginate through approved records with filters, or fetch details for many records at once, for building directory-style discovery experiences.
 +  **MCP-native access** – The Registry is available at a remote MCP endpoint that lets MCP-compatible clients interact with the registry directly using the Model Context Protocol.
 +  **Flexible authorization** – Choose between AWS IAM credentials or JSON Web Tokens (JWT) from your corporate identity provider to control who can search, browse, and invoke the registry’s MCP endpoint.
-+  **Entitlement-based discovery** – Add an optional record visibility configuration to a registry to decide which approved records each caller discovers. The configuration compares caller attributes, such as IAM principal tags or JWT claims, with record attributes, such as custom metadata.
++  **Entitlement-based discovery (Preview)** – Add an optional record visibility configuration to a registry to decide which approved records each caller discovers. The configuration compares caller attributes, such as IAM principal tags or JWT claims, with record attributes, such as custom metadata.
 
 ## How it works
 <a name="registry-how-it-works"></a>

@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_DeleteSec
 
 # DeleteSecondaryNetwork
 
-Deletes a secondary network. You must delete all secondary subnets in the secondary network before you can delete the secondary network.
+Deletes a secondary network. You must delete all secondary subnets, virtual edge network gateways, and secondary network ACLs in the secondary network before you can delete the secondary network.
 
 ## Request Parameters
 <a name="API_DeleteSecondaryNetwork_RequestParameters"></a>
@@ -51,7 +51,7 @@ For information about the errors that are common to all actions, see [Common Err
 ## Examples
 <a name="API_DeleteSecondaryNetwork_Examples"></a>
 
-### Example
+### Example – Delete a secondary network
 <a name="API_DeleteSecondaryNetwork_Example_1"></a>
 
 This example deletes a secondary network.
@@ -60,8 +60,8 @@ This example deletes a secondary network.
 <a name="API_DeleteSecondaryNetwork_Example_1_Request"></a>
 
 ```
-https://ec2.amazonaws.com/?Action=DeleteSecondaryNetwork
-   &SecondaryNetworkId=sn-0123456789abcdef0
+https://ec2.us-east-2.amazonaws.com/?Action=DeleteSecondaryNetwork
+   &SecondaryNetworkId=sn-1234567890abcdef0
    &ClientToken=550e8400-e29b-41d4-a716-446655440000
    &AUTHPARAMS
 ```
@@ -69,22 +69,22 @@ https://ec2.amazonaws.com/?Action=DeleteSecondaryNetwork
 #### Sample Response
 <a name="API_DeleteSecondaryNetwork_Example_1_Response"></a>
 
-```
+```xml
 <DeleteSecondaryNetworkResponse xmlns="http://ec2.amazonaws.com/doc/2016-11-15/">
    <requestId>59dbff89-35bd-4eac-99ed-be587EXAMPLE</requestId>
    <secondaryNetwork>
-      <secondaryNetworkId>sn-0123456789abcdef0</secondaryNetworkId>
-      <secondaryNetworkArn>arn:aws:ec2:us-east-2:123456789012:secondary-network/sn-0123456789abcdef0</secondaryNetworkArn>
-      <ownerId>123456789012</ownerId>
+      <secondaryNetworkId>sn-1234567890abcdef0</secondaryNetworkId>
+      <secondaryNetworkArn>arn:aws:ec2:us-east-2:111122223333:secondary-network/sn-1234567890abcdef0</secondaryNetworkArn>
+      <ownerId>111122223333</ownerId>
       <type>rdma</type>
       <state>delete-in-progress</state>
-      <ipv4CidrBlockAssociations>
+      <ipv4CidrBlockAssociationSet>
          <item>
-            <associationId>sn-cidr-assoc-56789901234abcdef0</associationId>
+            <associationId>sn-cidr-assoc-1234567890abcdef01</associationId>
             <cidrBlock>10.0.0.0/16</cidrBlock>
             <state>disassociating</state>
          </item>
-      </ipv4CidrBlockAssociations>
+      </ipv4CidrBlockAssociationSet>
       <tagSet>
          <item>
             <key>Name</key>

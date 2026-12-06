@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/cloudwatch/latest/APIReference/API_ListC
 
 # ListConfigurationHistory
 
- Lists the INFO, WARN, and ERROR events for periodic configuration updates performed by Application Insights. Examples of events represented are:
+Lists the INFO, WARN, and ERROR events for periodic configuration updates performed by Application Insights. Examples of events represented are:
 + INFO: creating a new alarm or updating an alarm threshold.
 + WARN: alarm not created due to insufficient data points used to predict thresholds.
 + ERROR: alarm not created due to permission errors or exceeding quotas.
@@ -35,7 +35,7 @@ The request accepts the following data in JSON format.
 The AWS account ID for the resource group owner.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^\d{12}$`
+Pattern: `\d{12}`
 Required: No
 
  ** [EndTime](#API_ListConfigurationHistory_RequestSyntax) **   <a name="appinsights-ListConfigurationHistory-request-EndTime"></a>
@@ -50,7 +50,7 @@ Valid Values: `INFO | WARN | ERROR`
 Required: No
 
  ** [MaxResults](#API_ListConfigurationHistory_RequestSyntax) **   <a name="appinsights-ListConfigurationHistory-request-MaxResults"></a>
- The maximum number of results returned by `ListConfigurationHistory` in paginated output. When this parameter is used, `ListConfigurationHistory` returns only `MaxResults` in a single page along with a `NextToken` response element. The remaining results of the initial request can be seen by sending another `ListConfigurationHistory` request with the returned `NextToken` value. If this parameter is not used, then `ListConfigurationHistory` returns all results.
+The maximum number of results returned by `ListConfigurationHistory` in paginated output. When this parameter is used, `ListConfigurationHistory` returns only `MaxResults` in a single page along with a `NextToken` response element. The remaining results of the initial request can be seen by sending another `ListConfigurationHistory` request with the returned `NextToken` value. If this parameter is not used, then `ListConfigurationHistory` returns all results.
 Type: Integer
 Valid Range: Minimum value of 1. Maximum value of 40.
 Required: No
@@ -103,7 +103,7 @@ If the action is successful, the service sends back an HTTP 200 response.
 The following data is returned in JSON format by the service.
 
  ** [EventList](#API_ListConfigurationHistory_ResponseSyntax) **   <a name="appinsights-ListConfigurationHistory-response-EventList"></a>
- The list of configuration events and their corresponding details.
+The list of configuration events and their corresponding details.
 Type: Array of [ConfigurationEvent](API_ConfigurationEvent.md) objects
 
  ** [NextToken](#API_ListConfigurationHistory_ResponseSyntax) **   <a name="appinsights-ListConfigurationHistory-response-NextToken"></a>
@@ -119,11 +119,11 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** InternalServerException **
 The server encountered an internal error and is unable to complete the request.
-HTTP Status Code: 400
+HTTP Status Code: 500
 
  ** ResourceNotFoundException **
 The resource does not exist in the customer account.
-HTTP Status Code: 400
+HTTP Status Code: 404
 
  ** ValidationException **
 The parameter is not valid.

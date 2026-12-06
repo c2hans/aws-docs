@@ -42,7 +42,7 @@ Required: No
  ** resourceType **
 The type of the resource.
 Type: String
-Valid Values: `ipam-pool | vpc | ec2-public-ipv4-pool | custom | subnet | eip | anycast-ip-list`
+Valid Values: `ipam-pool | vpc | ec2-public-ipv4-pool | custom | subnet | eip | anycast-ip-list | virtual-edge-network-gateway-allowed-advertisement`
 Required: No
 
  ** TagSet.N **
