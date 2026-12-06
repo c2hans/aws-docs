@@ -274,5 +274,221 @@ class ManifestTests(unittest.TestCase):
             self.assertNotIn(url, manifest.data)
 
 
+def page_response(status=200, text="", content_type="text/html", url=None,
+                  location=None, history=()):
+    resp = mock.Mock(status_code=status, text=text, url=url, history=list(history))
+    resp.headers = {"Content-Type": content_type}
+    if location:
+        resp.headers["Location"] = location
+    resp.is_redirect = location is not None
+    return resp
+
+
+class MissingExportTests(unittest.TestCase):
+    """fetch_page when <page>.md does not serve markdown."""
+
+    URL = "https://docs.aws.amazon.com/guide/latest/ug/page.html"
+    MD = "https://docs.aws.amazon.com/guide/latest/ug/page.md"
+
+    def fetch(self, md_resp, html_resp):
+        fake = mock.Mock()
+        fake.get.side_effect = [md_resp, html_resp]
+        with mock.patch.object(sync, "session", return_value=fake):
+            result = sync.fetch_page(self.URL, 1, None)
+        # The HTML page must be fetched without following redirects, so a
+        # moved page is seen as the redirect it is.
+        self.assertFalse(fake.get.call_args_list[1].kwargs["allow_redirects"])
+        return result
+
+    def test_md_redirecting_to_offsite_refresh_stub_is_offsite(self):
+        # freertos/embedded-csdk lib-ref: .md 302s to the .html, a doxygen stub.
+        stub = '<meta content="0; url=\'https://aws.github.io/x.html\'" http-equiv="refresh"/>'
+        md = page_response(200, stub, url=self.URL, history=[mock.Mock()])
+        result = self.fetch(md, page_response(200, stub, url=self.URL))
+        self.assertEqual(result.source, "offsite")
+
+    def test_moved_page_is_redirect_with_canonical_target(self):
+        md = page_response(404, url="https://docs.aws.amazon.com/new/latest/ug/page.md",
+                           history=[mock.Mock()])
+        html = page_response(301, location="https://docs.aws.amazon.com/new/latest/ug/page.html#x")
+        result = self.fetch(md, html)
+        self.assertEqual(result.source, "redirect")
+        self.assertEqual(result.target, "https://docs.aws.amazon.com/new/latest/ug/page.html")
+
+    def test_relative_redirect_is_resolved(self):
+        result = self.fetch(page_response(404, url=self.MD),
+                            page_response(301, location="/other/latest/ug/p.html"))
+        self.assertEqual(result.target, "https://docs.aws.amazon.com/other/latest/ug/p.html")
+
+    def test_html_redirecting_off_site_is_offsite(self):
+        result = self.fetch(page_response(404, url=self.MD),
+                            page_response(301, location="https://aws.amazon.com/x/"))
+        self.assertEqual(result.source, "offsite")
+
+    def test_redirect_to_directory_has_no_page_target(self):
+        result = self.fetch(page_response(404, url=self.MD),
+                            page_response(301, location="https://docs.aws.amazon.com/guide/"))
+        self.assertEqual((result.source, result.target), ("redirect", None))
+
+    def test_md_alias_of_another_export_is_redirect(self):
+        # Sitemap lists "x.html.html"; AWS 302s x.html.md to x.md.
+        url = "https://docs.aws.amazon.com/guide/latest/ug/x.html.html"
+        md = page_response(404, url="https://docs.aws.amazon.com/guide/latest/ug/x.md",
+                           history=[mock.Mock()])
+        fake = mock.Mock()
+        fake.get.side_effect = [md, page_response(200, "<html>real page</html>")]
+        with mock.patch.object(sync, "session", return_value=fake):
+            result = sync.fetch_page(url, 1, None)
+        self.assertEqual(result.source, "redirect")
+        self.assertEqual(result.target, "https://docs.aws.amazon.com/guide/latest/ug/x.html")
+
+    def test_html_page_without_export_is_still_an_error(self):
+        result = self.fetch(page_response(404, url=self.MD),
+                            page_response(200, "<html>content</html>"))
+        self.assertEqual(result.source, "error")
+
+    def test_dead_page_is_gone(self):
+        result = self.fetch(page_response(404, url=self.MD), page_response(404))
+        self.assertEqual(result.source, "gone")
+
+    def test_html_403_is_blocked(self):
+        result = self.fetch(page_response(404, url=self.MD), page_response(403))
+        self.assertEqual(result.source, "blocked")
+
+    def test_md_403_is_blocked_without_fetching_html(self):
+        fake = mock.Mock()
+        fake.get.return_value = page_response(403, url=self.MD)
+        with mock.patch.object(sync, "session", return_value=fake):
+            result = sync.fetch_page(self.URL, 1, None)
+        self.assertEqual(result.source, "blocked")
+        fake.get.assert_called_once()
+
+
+class LinkExtractionTests(unittest.TestCase):
+    PAGE = "https://docs.aws.amazon.com/lambda/latest/dg/with-msk.html"
+
+    def test_extracts_and_canonicalizes_doc_links(self):
+        md = (
+            "[a](with-kafka.md) [b](./sub/page.md#frag) [c](../api/API_X.html)\n"
+            "[d](https://docs.aws.amazon.com/IAM/latest/UserGuide/x.html?y=1#z)\n"
+            "[e](http://docs.aws.amazon.com:443/s3/latest/u/y.html)\n"
+            '[f](<https://docs.aws.amazon.com/g/latest/u/t.html> "title")\n'
+            "[skip1](#anchor) [skip2](https://aws.amazon.com/x.html) "
+            "[skip3](https://docs.aws.amazon.com/outposts/latest/userguide/x.htm) "
+            "[skip4](https://docs.aws.amazon.com/lambda/) [skip5](mailto:a@b.c)"
+        )
+        self.assertEqual(
+            sync.extract_doc_links(md, self.PAGE),
+            {
+                "https://docs.aws.amazon.com/lambda/latest/dg/with-kafka.html",
+                "https://docs.aws.amazon.com/lambda/latest/dg/sub/page.html",
+                "https://docs.aws.amazon.com/lambda/latest/api/API_X.html",
+                "https://docs.aws.amazon.com/IAM/latest/UserGuide/x.html",
+                "https://docs.aws.amazon.com/s3/latest/u/y.html",
+                "https://docs.aws.amazon.com/g/latest/u/t.html",
+            },
+        )
+
+    def test_dedupe_destinations_prefers_clean_url(self):
+        urls = [
+            "https://docs.aws.amazon.com//solutions/x//index.html",
+            "https://docs.aws.amazon.com/solutions/x/index.html",
+            "https://docs.aws.amazon.com/other/a.html",
+        ]
+        self.assertEqual(
+            sync.dedupe_destinations(urls),
+            ["https://docs.aws.amazon.com/other/a.html",
+             "https://docs.aws.amazon.com/solutions/x/index.html"],
+        )
+
+    def test_process_url_records_links_and_redirect_targets(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            manifest = sync.Manifest(root / "m.json")
+            links = {}
+            page = "https://docs.aws.amazon.com/g/latest/u/a.html"
+            moved = "https://docs.aws.amazon.com/g/latest/u/old.html"
+            results = {
+                page: sync.FetchResult(page, root / "docs/g/latest/u/a.md", "[x](b.md)\n", "md"),
+                moved: sync.FetchResult(moved, root / "docs/g/latest/u/old.md", None, "redirect",
+                                        target="https://docs.aws.amazon.com/n/latest/u/old.html"),
+            }
+            with (
+                mock.patch.object(sync, "DOCS_DIR", root / "docs"),
+                mock.patch.object(sync, "REPO_ROOT", root),
+                mock.patch.object(sync, "fetch_page", side_effect=lambda u, *_: results[u]),
+            ):
+                self.assertEqual(sync.process_url(page, 1, manifest, True, False, links)[0], "written")
+                self.assertEqual(sync.process_url(moved, 1, manifest, True, False, links)[0], "redirect")
+            self.assertEqual(links[page], {"https://docs.aws.amazon.com/g/latest/u/b.html"})
+            self.assertEqual(links[moved], {"https://docs.aws.amazon.com/n/latest/u/old.html"})
+
+
+class FollowLinksRunTests(unittest.TestCase):
+    """run_sync end to end (dry run) with discovery and fetching mocked."""
+
+    B = "https://docs.aws.amazon.com"
+
+    def run_sync(self, pages, follow=True):
+        def fetch(url, timeout, cache):
+            path = sync.url_to_local_path(url)
+            if url in pages:
+                kind, payload = pages[url]
+                if kind == "md":
+                    return sync.FetchResult(url, path, payload, "md")
+                return sync.FetchResult(url, path, None, kind, error=kind, target=payload)
+            return sync.FetchResult(url, path, None, "gone", error="404")
+
+        args = mock.Mock(
+            dry_run=True, commit=False, all_locales=False, include_sdk_references=False,
+            guide_filter=None, max_sitemaps=None, limit=None, timeout=1, workers=2,
+            no_cache=False, follow_links=follow, follow_rounds=5, push=False,
+        )
+        with tempfile.TemporaryDirectory() as tmp, (
+            mock.patch.object(sync, "DOCS_DIR", Path(tmp) / "docs")), (
+            mock.patch.object(sync, "REPO_ROOT", Path(tmp))), (
+            mock.patch.object(sync, "MANIFEST_PATH", Path(tmp) / "m.json")), (
+            mock.patch.object(sync, "discover_guide_sitemaps", return_value=["s"])), (
+            mock.patch.object(sync, "discover_pages",
+                              return_value=[f"{self.B}/g/latest/u/index.html",
+                                            f"{self.B}/g/latest/u/old.html"])), (
+            mock.patch.object(sync, "fetch_page", side_effect=fetch)) as fetched, (
+            mock.patch("sys.stderr")
+        ):
+            rc = sync.run_sync(args)
+        return rc, {c.args[0] for c in fetched.call_args_list}
+
+    def test_follows_links_within_known_dirs_and_redirect_targets(self):
+        B = self.B
+        pages = {
+            f"{B}/g/latest/u/index.html": ("md",
+                "[a](a.md) [b](https://docs.aws.amazon.com/other/latest/x/p.html) "
+                "[c](https://docs.aws.amazon.com/cli/latest/reference/s3/ls.html)"),
+            f"{B}/g/latest/u/a.html": ("md", "[deep](deeper.md) [back](index.md)"),
+            f"{B}/g/latest/u/deeper.html": ("md", "end"),
+            f"{B}/g/latest/u/old.html": ("redirect", f"{B}/newhome/latest/u/old.html"),
+            f"{B}/newhome/latest/u/old.html": ("md", "moved here"),
+        }
+        rc, fetched = self.run_sync(pages)
+        self.assertEqual(rc, 0)
+        self.assertEqual(fetched, set(pages))  # nothing outside g/latest/u or SDK refs
+
+    def test_no_follow_links_fetches_only_sitemap_pages(self):
+        pages = {f"{self.B}/g/latest/u/index.html": ("md", "[a](a.md)")}
+        rc, fetched = self.run_sync(pages, follow=False)
+        self.assertEqual(fetched, {f"{self.B}/g/latest/u/index.html",
+                                   f"{self.B}/g/latest/u/old.html"})
+
+    def test_failed_linked_page_does_not_fail_run(self):
+        B = self.B
+        pages = {
+            f"{B}/g/latest/u/index.html": ("md", "[a](broken.md)"),
+            f"{B}/g/latest/u/broken.html": ("error", None),
+        }
+        rc, fetched = self.run_sync(pages)
+        self.assertIn(f"{B}/g/latest/u/broken.html", fetched)
+        self.assertEqual(rc, 0)
+
+
 if __name__ == "__main__":
     unittest.main()

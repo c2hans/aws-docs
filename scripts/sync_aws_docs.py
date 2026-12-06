@@ -9,13 +9,18 @@ Strategy per page:
      whose HTML is only a meta refresh to another site (e.g. the doxygen trees
      under embedded-csdk/*/lib-ref); those are skipped. Any other page without
      an export is logged as an error rather than scraped from HTML.
+     Pages whose .md 302s to an off-site meta-refresh stub, or that moved (the
+     HTML 301s to another docs page), are skipped, not treated as errors.
   2. Normalize whitespace, so re-running the script against unchanged upstream
      content always reproduces byte-identical output (idempotent -> empty
      `git status`).
 
 Discovery: AWS publishes a sitemap index (https://docs.aws.amazon.com/sitemap_index.xml)
 listing ~10,900 per-guide sitemaps across 11 locales. By default only the
-English (no locale prefix) guides are synced.
+English (no locale prefix) guides are synced. Sitemaps are not complete (some
+guides list only a fraction of their pages), so links found in synced pages that
+point into an already-known guide directory, and redirect targets of moved
+pages, are followed for a few rounds (--no-follow-links disables this).
 
 A local cache manifest (.cache/manifest.json, gitignored) stores each page's
 ETag/Last-Modified/content hash so re-runs use conditional GETs and skip
@@ -256,10 +261,11 @@ class FetchResult:
     url: str
     local_path: Path
     markdown: str | None
-    source: str  # "md" | "cached" | "offsite" | "gone" | "error" | "blocked"
+    source: str  # "md" | "cached" | "offsite" | "gone" | "redirect" | "error" | "blocked"
     etag: str | None = None
     last_modified: str | None = None
     error: str | None = None
+    target: str | None = None  # canonical URL a "redirect" page moved to
 
 
 def normalize_markdown(text: str) -> str:
@@ -335,6 +341,94 @@ def offsite_refresh_target(html: str, page_url: str) -> str | None:
     return target
 
 
+def canonical_page_url(target: str) -> str | None:
+    """Normalize a docs.aws.amazon.com page link to its canonical .html URL.
+
+    Accepts http/https, an explicit :443, a .md export link (relative links
+    inside the exports point at sibling .md files), and drops query/fragment.
+    Returns None for anything that is not a docs page.
+    """
+    p = urlparse(target)
+    if p.scheme not in {"http", "https"} or p.hostname != urlparse(BASE).hostname:
+        return None
+    if p.port not in {None, 443}:
+        return None
+    path = p.path
+    if path.endswith(".md"):
+        path = path[:-3] + ".html"
+    if not path.endswith(".html"):
+        return None
+    return urlunparse(("https", urlparse(BASE).netloc, path, "", "", ""))
+
+
+# Markdown inline links: [text](target) or [text](<target> "title").
+_MD_LINK_RE = re.compile(r"\]\(\s*<?([^)\s>]+)>?(?:\s+\"[^\"]*\")?\s*\)")
+
+
+def extract_doc_links(markdown: str, page_url: str) -> set[str]:
+    """All docs.aws.amazon.com page URLs a mirrored page links to."""
+    out: set[str] = set()
+    for m in _MD_LINK_RE.finditer(markdown):
+        href = m.group(1)
+        if href.startswith("#"):
+            continue
+        url = canonical_page_url(urljoin(page_url, href))
+        if url:
+            out.add(url)
+    return out
+
+
+def page_dir(url: str) -> str:
+    return url.rsplit("/", 1)[0] + "/"
+
+
+def classify_missing_export(
+    url: str, local_path: Path, md_resp: requests.Response, timeout: float
+) -> FetchResult | None:
+    """Explain a page whose .md URL did not return markdown, or None if unexplained."""
+    try:
+        html_resp = session().get(url, timeout=timeout, allow_redirects=False)
+    except requests.RequestException as e:
+        return FetchResult(url, local_path, None, "error", error=str(e))
+
+    if html_resp.is_redirect:
+        target = urljoin(url, html_resp.headers.get("Location", ""))
+        if urlparse(target).hostname != urlparse(BASE).hostname:
+            return FetchResult(url, local_path, None, "offsite", error=f"redirects to {target}")
+        return FetchResult(
+            url, local_path, None, "redirect",
+            error=f"moved to {target}", target=canonical_page_url(target),
+        )
+    if html_resp.status_code == 200:
+        target = offsite_refresh_target(html_resp.text, url)
+        if target:
+            return FetchResult(url, local_path, None, "offsite", error=f"redirect stub to {target}")
+        # The .md URL itself redirected to another page's export: the sitemap
+        # entry is an alias of that page (e.g. a doubled ".html.html").
+        md_final = urlparse(getattr(md_resp, "url", "") or "").path
+        if (
+            getattr(md_resp, "history", None)
+            and md_final.endswith(".md")
+            and md_final != urlparse(markdown_url(url)).path
+        ):
+            target = canonical_page_url(f"{BASE}{md_final}")
+            return FetchResult(
+                url, local_path, None, "redirect",
+                error=f"export moved to {md_final}", target=target,
+            )
+        return None
+    if html_resp.status_code in {404, 410}:
+        # Dead sitemap entry (e.g. freertos/latest/lib-ref lists broken
+        # relative paths like .../lib-ref/embedded-csdk/...).
+        return FetchResult(
+            url, local_path, None, "gone",
+            error=f"page itself returns HTTP {html_resp.status_code}",
+        )
+    if html_resp.status_code == 403:
+        return FetchResult(url, local_path, None, "blocked", error="HTML page returns HTTP 403")
+    return None
+
+
 def sha256(text: str) -> str:
     return hashlib.sha256(text.encode("utf-8")).hexdigest()
 
@@ -382,32 +476,18 @@ def fetch_page(url: str, timeout: float, cache_entry: dict | None) -> FetchResul
             last_modified=resp.headers.get("Last-Modified"),
         )
 
-    if resp.status_code == 404:
-        # Some trees (e.g. embedded-csdk/*/lib-ref doxygen output) are listed in
-        # the sitemaps but every page is a stub that meta-refreshes to another
-        # site and has no .md export. There is no AWS content to mirror there.
-        try:
-            html_resp = session().get(url, timeout=timeout)
-        except requests.RequestException as e:
-            return FetchResult(url, local_path, None, "error", error=str(e))
-        if urlparse(html_resp.url).hostname != urlparse(BASE).hostname:
-            target = html_resp.url
-        elif html_resp.status_code == 200:
-            target = offsite_refresh_target(html_resp.text, html_resp.url)
-        else:
-            target = None
-        if target:
-            return FetchResult(
-                url, local_path, None, "offsite", error=f"redirect stub to {target}"
-            )
-        if html_resp.status_code in {404, 410}:
-            # Dead sitemap entry (e.g. freertos/latest/lib-ref lists broken
-            # relative paths like .../lib-ref/embedded-csdk/...): neither the
-            # page nor its export exists.
-            return FetchResult(
-                url, local_path, None, "gone",
-                error=f"page itself returns HTTP {html_resp.status_code}",
-            )
+    if resp.status_code != 403:
+        # No markdown export here (a 404, or the .md URL redirected somewhere
+        # that is not markdown). Inspect the HTML page itself to tell why:
+        #  - doxygen trees (freertos/embedded-csdk lib-ref) are listed in the
+        #    sitemaps, but each page is a stub that meta-refreshes off-site;
+        #    their .md URL 302s back to that stub;
+        #  - moved pages: the sitemap still lists the old URL, which 301s to
+        #    the page's new home (covered by its own sitemap entry);
+        #  - dead entries: neither the page nor its export exists.
+        classified = classify_missing_export(url, local_path, resp, timeout)
+        if classified:
+            return classified
 
     return FetchResult(
         url,
@@ -579,6 +659,7 @@ class Stats:
     cached_skip: int = 0
     offsite: int = 0
     gone: int = 0
+    redirect: int = 0
     errors: int = 0
     lock: threading.Lock = field(default_factory=threading.Lock)
 
@@ -588,9 +669,33 @@ class Stats:
                 setattr(self, k, getattr(self, k) + v)
 
 
+def dedupe_destinations(urls: list[str]) -> list[str]:
+    """Drop sitemap URLs that map to the same local file as another.
+
+    Some sitemaps list sloppy duplicates of a page (e.g.
+    "https://docs.aws.amazon.com//solutions/x//index.html" next to the
+    single-slash form). Keep the cleanest URL rather than aborting the run.
+    """
+    by_dest: dict[Path, str] = {}
+    for url in sorted(set(urls), key=lambda u: ("//" in urlparse(u).path, u)):
+        dest = url_to_local_path(url)
+        if dest in by_dest:
+            print(f"WARN: {url} duplicates {by_dest[dest]}; skipping it", file=sys.stderr)
+            continue
+        by_dest[dest] = url
+    return sorted(by_dest.values())
+
+
 def process_url(
-    url: str, timeout: float, manifest: Manifest, dry_run: bool, no_cache: bool
+    url: str,
+    timeout: float,
+    manifest: Manifest,
+    dry_run: bool,
+    no_cache: bool,
+    links_out: dict[str, set[str]] | None = None,
 ) -> tuple[str, str]:
+    """Sync one page. If links_out is given, record the page's outgoing doc
+    links in it (keyed by url), or for a moved page its redirect target."""
     cache_entry = None if no_cache else manifest.get(url)
     local_path = url_to_local_path(url)
     if cache_entry:
@@ -604,11 +709,24 @@ def process_url(
                 cache_entry = None
     result = fetch_page(url, timeout, cache_entry)
 
+    if result.source == "redirect":
+        if links_out is not None and result.target:
+            links_out[url] = {result.target}
+        return result.source, f"{url}: {result.error}"
+
     if result.source in {"error", "blocked", "offsite", "gone"}:
         return result.source, f"{url}: {result.error}"
 
     if result.source == "cached":
+        if links_out is not None:
+            try:
+                links_out[url] = extract_doc_links(local_path.read_text(), url)
+            except OSError:
+                pass
         return "cached_skip", url
+
+    if links_out is not None:
+        links_out[url] = extract_doc_links(result.markdown, url)
 
     local_path = result.local_path
     existing = local_path.read_text() if local_path.exists() else None
@@ -715,6 +833,16 @@ def main() -> int:
         help="include per-class/per-method language SDK, CLI, CDK, and PowerShell "
         "references (default: excluded, see SDK_REFERENCE_PATTERNS)",
     )
+    ap.add_argument(
+        "--no-follow-links",
+        dest="follow_links",
+        action="store_false",
+        default=True,
+        help="only sync pages the sitemaps list (default: also follow links from "
+        "synced pages into the same guide directories, and redirect targets, "
+        "to catch pages missing from incomplete sitemaps)",
+    )
+    ap.add_argument("--follow-rounds", type=int, default=30, help="max link-following rounds")
     ap.add_argument("--no-cache", action="store_true", help="ignore manifest, force full refetch")
     ap.add_argument("--dry-run", action="store_true", help="fetch/convert only, do not write files")
     ap.add_argument("--commit", dest="commit", action="store_true", default=True)
@@ -799,12 +927,9 @@ def run_sync(args: argparse.Namespace) -> int:
         )
         return 1
     try:
-        destinations = [url_to_local_path(url) for url in all_pages]
+        all_pages = dedupe_destinations(all_pages)
     except SyncError as e:
         print(f"ERROR: {e}", file=sys.stderr)
-        return 1
-    if len(set(destinations)) != len(destinations):
-        print("ERROR: multiple documentation URLs map to the same local path", file=sys.stderr)
         return 1
     if args.limit is not None:
         all_pages = all_pages[: args.limit]
@@ -814,61 +939,125 @@ def run_sync(args: argparse.Namespace) -> int:
     changed_urls: list[str] = []
     offsite_urls: set[str] = set()
     gone_urls: set[str] = set()
+    redirect_urls: set[str] = set()
+    followed_urls: set[str] = set()
+    follow_failed: list[str] = []
+    links: dict[str, set[str]] | None = {} if args.follow_links else None
+    # Link-following state: pages already scheduled, the directories the
+    # sitemaps cover, and the link targets found so far that are neither.
+    queued = set(all_pages)
+    known_dirs = {page_dir(u) for u in all_pages}
+    known_dests = {url_to_local_path(u) for u in all_pages}
+    candidates: set[str] = set()
     t0 = time.time()
-    with ThreadPoolExecutor(max_workers=args.workers) as pool:
-        futures = {
-            pool.submit(
-                process_url, url, args.timeout, manifest, args.dry_run, args.no_cache
-            ): url
-            for url in all_pages
-        }
-        done = 0
-        consecutive_blocked = 0
-        for fut in as_completed(futures):
-            try:
-                kind, info = fut.result()
-            except Exception as e:
-                stats.bump(errors=1)
-                print(f"ERROR {futures[fut]}: {e}", file=sys.stderr)
-                done += 1
+
+    def collect_links(src: str, kind: str) -> None:
+        targets = links.pop(src, None) if links is not None else None
+        for t in targets or ():
+            if t in queued or t in candidates or not is_english(t) or is_sdk_reference(t):
                 continue
-            consecutive_blocked = consecutive_blocked + 1 if kind == "blocked" else 0
-            if kind in {"error", "blocked"}:
-                stats.bump(errors=1)
-                print(f"ERROR {info}", file=sys.stderr)
-                if consecutive_blocked >= MAX_CONSECUTIVE_BLOCKED:
+            if kind != "redirect" and page_dir(t) not in known_dirs:
+                continue
+            try:
+                if url_to_local_path(t) in known_dests:
+                    continue
+            except SyncError:
+                continue
+            candidates.add(t)
+
+    def run_batch(batch: list[str], follow_round: int) -> bool:
+        """Sync one batch of pages; returns False if aborted on 403s.
+
+        Errors on pages found by link-following (follow_round > 0) do not fail
+        the run: those pages are best-effort extras no sitemap promised.
+        """
+        with ThreadPoolExecutor(max_workers=args.workers) as pool:
+            futures = {
+                pool.submit(
+                    process_url, url, args.timeout, manifest, args.dry_run,
+                    args.no_cache, links,
+                ): url
+                for url in batch
+            }
+            done = 0
+            consecutive_blocked = 0
+            for fut in as_completed(futures):
+                url = futures[fut]
+                try:
+                    kind, info = fut.result()
+                except Exception as e:
+                    kind, info = "error", f"{url}: {e}"
+                collect_links(url, kind)
+                consecutive_blocked = consecutive_blocked + 1 if kind == "blocked" else 0
+                if kind in {"error", "blocked"}:
+                    if follow_round and kind == "error":
+                        follow_failed.append(info)
+                    else:
+                        stats.bump(errors=1)
+                        print(f"ERROR {info}", file=sys.stderr)
+                    if consecutive_blocked >= MAX_CONSECUTIVE_BLOCKED:
+                        print(
+                            f"ERROR: {consecutive_blocked} consecutive HTTP 403s; "
+                            "docs.aws.amazon.com appears to be rate-limiting this client. "
+                            "Aborting; retry later, with fewer --workers.",
+                            file=sys.stderr,
+                        )
+                        pool.shutdown(wait=True, cancel_futures=True)
+                        return False
+                elif kind == "written":
+                    stats.bump(written=1)
+                    changed_urls.append(info)
+                elif kind == "unchanged":
+                    stats.bump(unchanged=1)
+                elif kind == "cached_skip":
+                    stats.bump(cached_skip=1)
+                elif kind == "offsite":
+                    stats.bump(offsite=1)
+                    offsite_urls.add(url)
+                elif kind == "gone":
+                    stats.bump(gone=1)
+                    gone_urls.add(url)
+                elif kind == "redirect":
+                    stats.bump(redirect=1)
+                    redirect_urls.add(url)
+                done += 1
+                if done % 200 == 0 or done == len(batch):
+                    elapsed = time.time() - t0
                     print(
-                        f"ERROR: {consecutive_blocked} consecutive HTTP 403s; "
-                        "docs.aws.amazon.com appears to be rate-limiting this client. "
-                        "Aborting; retry later, with fewer --workers.",
+                        f"  {'round ' + str(follow_round) + ': ' if follow_round else ''}"
+                        f"{done}/{len(batch)} done "
+                        f"(written={stats.written} unchanged={stats.unchanged} "
+                        f"cached={stats.cached_skip} offsite={stats.offsite} gone={stats.gone} "
+                        f"moved={stats.redirect} errors={stats.errors}) "
+                        f"[{elapsed:.0f}s]",
                         file=sys.stderr,
                     )
-                    pool.shutdown(wait=True, cancel_futures=True)
-                    break
-            elif kind == "written":
-                stats.bump(written=1)
-                changed_urls.append(info)
-            elif kind == "unchanged":
-                stats.bump(unchanged=1)
-            elif kind == "cached_skip":
-                stats.bump(cached_skip=1)
-            elif kind == "offsite":
-                stats.bump(offsite=1)
-                offsite_urls.add(futures[fut])
-            elif kind == "gone":
-                stats.bump(gone=1)
-                gone_urls.add(futures[fut])
-            done += 1
-            if done % 200 == 0 or done == len(all_pages):
-                elapsed = time.time() - t0
-                print(
-                    f"  {done}/{len(all_pages)} done "
-                    f"(written={stats.written} unchanged={stats.unchanged} "
-                    f"cached={stats.cached_skip} offsite={stats.offsite} gone={stats.gone} "
-                    f"errors={stats.errors}) "
-                    f"[{elapsed:.0f}s]",
-                    file=sys.stderr,
-                )
+        return True
+
+    completed = run_batch(all_pages, 0)
+
+    # Link-following discovery. Some sitemaps are incomplete (in Dec 2026,
+    # sagemaker-unified-studio/latest/userguide's listed one page while many
+    # more were live), and moved pages point at new homes that no sitemap
+    # may list. Follow links into directories the sitemaps already cover, plus
+    # every redirect target, until nothing new turns up.
+    follow_round = 0
+    while completed and links is not None and args.limit is None:
+        follow_round += 1
+        if follow_round > args.follow_rounds or not candidates:
+            break
+        batch = sorted(candidates)
+        candidates.clear()
+        queued.update(batch)
+        known_dests.update(url_to_local_path(u) for u in batch)
+        followed_urls.update(batch)
+        stats.bump(total=len(batch))
+        print(
+            f"Link discovery round {follow_round}: {len(batch)} linked page(s) "
+            "not listed in any sitemap.",
+            file=sys.stderr,
+        )
+        completed = run_batch(batch, follow_round)
 
     if offsite_urls:
         print(
@@ -878,14 +1067,29 @@ def run_sync(args: argparse.Namespace) -> int:
         )
     if gone_urls:
         print(
-            f"Skipped {len(gone_urls)} sitemap entr(y/ies) whose page returns 404/410.",
+            f"Skipped {len(gone_urls)} entr(y/ies) whose page returns 404/410.",
             file=sys.stderr,
         )
+    if redirect_urls:
+        print(
+            f"Skipped {len(redirect_urls)} entr(y/ies) that moved to another docs page.",
+            file=sys.stderr,
+        )
+    if followed_urls:
+        found = len(followed_urls - offsite_urls - gone_urls - redirect_urls) - len(follow_failed)
+        print(
+            f"Link discovery: {found} page(s) mirrored that no sitemap lists; "
+            f"{len(follow_failed)} linked page(s) failed (not fatal).",
+            file=sys.stderr,
+        )
+        for info in follow_failed[:50]:
+            print(f"WARN linked page: {info}", file=sys.stderr)
 
     changed_paths = [url_to_local_path(url) for url in changed_urls]
 
     complete_full_run = (
-        not args.guide_filter
+        completed
+        and not args.guide_filter
         and args.max_sitemaps is None
         and args.limit is None
         and not args.all_locales
@@ -895,11 +1099,12 @@ def run_sync(args: argparse.Namespace) -> int:
     )
     removed_paths: list[Path] = []
     if complete_full_run:
-        # Off-site stubs and dead entries have no mirror; any file left from
-        # before a page became one is stale.
+        # Off-site stubs, dead and moved entries have no mirror; any file left
+        # from before a page became one is stale. Linked pages that failed this
+        # run stay protected, so a transient error never deletes them.
         removed_paths, stale_errors = remove_stale_pages(
             manifest,
-            set(all_pages) - offsite_urls - gone_urls,
+            (set(all_pages) | followed_urls) - offsite_urls - gone_urls - redirect_urls,
             args.dry_run,
             lambda url: is_english(url) and not is_sdk_reference(url),
         )
@@ -913,7 +1118,8 @@ def run_sync(args: argparse.Namespace) -> int:
     print(
         f"\nDone. total={stats.total} written={stats.written} "
         f"unchanged={stats.unchanged} cached_skip={stats.cached_skip} "
-        f"offsite_skip={stats.offsite} gone_skip={stats.gone} errors={stats.errors} elapsed={time.time()-t0:.0f}s",
+        f"offsite_skip={stats.offsite} gone_skip={stats.gone} moved_skip={stats.redirect} "
+        f"errors={stats.errors} elapsed={time.time()-t0:.0f}s",
         file=sys.stderr,
     )
 
