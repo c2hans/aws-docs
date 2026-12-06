@@ -927,6 +927,7 @@ The following data types are supported by Amazon Connect Customer Profiles:
 +  [DiversityConfig](API_connect-customer-profiles_DiversityConfig.md)
 +  [DomainObjectTypeField](API_connect-customer-profiles_DomainObjectTypeField.md)
 +  [DomainObjectTypesListItem](API_connect-customer-profiles_DomainObjectTypesListItem.md)
++  [DomainReplicaDefinition](API_connect-customer-profiles_DomainReplicaDefinition.md)
 +  [DomainStats](API_connect-customer-profiles_DomainStats.md)
 +  [EngagementPreferences](API_connect-customer-profiles_EngagementPreferences.md)
 +  [EventParameters](API_connect-customer-profiles_EventParameters.md)
