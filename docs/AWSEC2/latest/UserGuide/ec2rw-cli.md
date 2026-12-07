@@ -4,6 +4,9 @@ source_url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2rw-cli.html
 
 # Troubleshoot impaired Windows instance with the EC2Rescue CLI
 
+**Note**
+This topic describes EC2Rescue V1 (`EC2RescueCmd.exe`). For the EC2Rescue V2 PowerShell module, see [Troubleshoot impaired Windows instance with the EC2Rescue V2 PowerShell module](ec2rw-v2.md).
+
 The EC2Rescue for Windows Server command line interface (CLI) allows you to run an EC2Rescue for Windows Server plugin (referred as an "action") programmatically.
 
 The EC2Rescue for Windows Server tool has two execution modes:

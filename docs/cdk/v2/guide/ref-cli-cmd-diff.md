@@ -16,7 +16,9 @@ $ cdk diff <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-diff-args"></a><a name="ref-cli-cmd-diff-args-stack-name"></a>
+<a name="ref-cli-cmd-diff-args"></a>
+
+<a name="ref-cli-cmd-diff-args-stack-name"></a>
 
  **CDK stack ID**
 The construct ID of the CDK stack from your app to perform a diff.
@@ -26,7 +28,9 @@ The construct ID of the CDK stack from your app to perform a diff.
 ## Options
 <a name="ref-cli-cmd-diff-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-diff-options-method"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-diff-options-method"></a>
 
  `--method, -m <STRING>`
 Specifies how to compute the diff.
@@ -34,40 +38,60 @@ Specifies how to compute the diff.
 +  `change-set` – Always creates a change set and fails if it can’t be created. Use this when you need guaranteed accuracy. Uses the deploy role.
 +  `template` – Compares CloudFormation templates directly. Faster, but less accurate. Any change detected to properties that require resource replacement is displayed as a resource replacement, even if the change is purely cosmetic. Uses the lookup role.
 
-   *Default value*: `auto` <a name="ref-cli-cmd-diff-options-change-set"></a>
+   *Default value*: `auto`
+
+<a name="ref-cli-cmd-diff-options-change-set"></a>
 
  `--change-set <BOOLEAN>` *(deprecated)*
 Specifies whether to create a change set to analyze resource replacements. Use `--method` instead.
- `--change-set` maps to `--method=auto`. `--no-change-set` maps to `--method=template`.<a name="ref-cli-cmd-diff-options-context-lines"></a>
+ `--change-set` maps to `--method=auto`. `--no-change-set` maps to `--method=template`.
+
+<a name="ref-cli-cmd-diff-options-context-lines"></a>
 
  `--context-lines <NUMBER>`
 Number of context lines to include in arbitrary JSON diff rendering.
- *Default value*: `3` <a name="ref-cli-cmd-diff-options-exclusively"></a>
+ *Default value*: `3`
+
+<a name="ref-cli-cmd-diff-options-exclusively"></a>
 
  `--exclusively, -e <BOOLEAN>`
-Only diff requested stacks and don’t include dependencies.<a name="ref-cli-cmd-diff-options-fail"></a>
+Only diff requested stacks and don’t include dependencies.
+
+<a name="ref-cli-cmd-diff-options-fail"></a>
 
  `--fail <BOOLEAN>`
-Fail and exit with a code of `1` if differences are detected.<a name="ref-cli-cmd-diff-options-help"></a>
+Fail and exit with a code of `1` if differences are detected.
+
+<a name="ref-cli-cmd-diff-options-help"></a>
 
  `--help, -h <BOOLEAN>`
-Show command reference information for the `cdk diff` command.<a name="ref-cli-cmd-diff-options-processed"></a>
+Show command reference information for the `cdk diff` command.
+
+<a name="ref-cli-cmd-diff-options-processed"></a>
 
  `--processed <BOOLEAN>`
 Specify whether to compare against the template with CloudFormation transforms already processed.
- *Default value*: `false` <a name="ref-cli-cmd-diff-options-quiet"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-diff-options-quiet"></a>
 
  `--quiet, -q <BOOLEAN>`
 Do not print the CDK stack name and default `cdk diff` message to `stdout` when no changes are detected.
- *Default value*: `false` <a name="ref-cli-cmd-diff-options-security-only"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-diff-options-security-only"></a>
 
  `--security-only <BOOLEAN>`
 Only diff for broadened security changes.
- *Default value*: `false` <a name="ref-cli-cmd-diff-options-strict"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-diff-options-strict"></a>
 
  `--strict <BOOLEAN>`
 Modify `cdk diff` behavior to be more precise or stringent. When true, the CDK CLI will not filter out ` AWS::CDK::Metadata` resources or unreadable non-ASCII characters.
- *Default value*: `false` <a name="ref-cli-cmd-diff-options-template"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-diff-options-template"></a>
 
  `--template <STRING>`
 The path to the CloudFormation template to compare a CDK stack with. Implies `--method=template`.

@@ -21,7 +21,9 @@ As a best practice, we strongly recommend that you create the role so that it ha
 
 Create the IAM role that your application running on Amazon EC2 can assume. Choose the appropriate permissions so that the application that is subsequently given the role can make the specific API calls that it needs.
 
-If you use the IAM console instead of the AWS CLI or one of the AWS SDKs, the console creates an instance profile automatically and gives it the same name as the role to which it corresponds. <a name="create-iam-role-console"></a>
+If you use the IAM console instead of the AWS CLI or one of the AWS SDKs, the console creates an instance profile automatically and gives it the same name as the role to which it corresponds.
+
+<a name="create-iam-role-console"></a>
 
 **To create an IAM role (console)**
 

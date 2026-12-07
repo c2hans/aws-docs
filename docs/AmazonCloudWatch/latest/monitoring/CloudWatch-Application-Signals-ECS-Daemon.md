@@ -997,7 +997,9 @@ If you are enabling Application Signals for a Node.js application with ESM, see 
        }
      ]
    }
-   ```<a name="ECSDaemon-NodeJs-ESM"></a>
+   ```
+
+<a name="ECSDaemon-NodeJs-ESM"></a>
 
 **Setting up a Node.js application with the ESM module format**
 

@@ -28,7 +28,9 @@ To install a specific version of the CDK CLI, use the following command structur
 $ npm install -g aws-cdk@X.YY.Z
 ```
 
-If you want to use multiple versions of the AWS CDK, consider installing a matching version of the CDK CLI in individual CDK projects. To do this, remove the `-g` option from the `npm install` command. Then, use `npx aws-cdk` to invoke the CDK CLI. This will run a local version if it exists. Otherwise, the globally installed version will be used.<a name="getting-started-install-troubleshoot"></a>
+If you want to use multiple versions of the AWS CDK, consider installing a matching version of the CDK CLI in individual CDK projects. To do this, remove the `-g` option from the `npm install` command. Then, use `npx aws-cdk` to invoke the CDK CLI. This will run a local version if it exists. Otherwise, the globally installed version will be used.
+
+<a name="getting-started-install-troubleshoot"></a>
 
  **Troubleshoot a CDK CLI installation**
 If you get a permission error, and have administrator access on your system, run the following:

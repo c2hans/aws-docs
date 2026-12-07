@@ -4,7 +4,9 @@ source_url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/profiles-d
 
 # Disassociating a resource from an Amazon Route 53 Profile
 
-Before you delete a Profile, you must dissociate all resources from it.<a name="profiles-disassociate-resources-procedure"></a>
+Before you delete a Profile, you must dissociate all resources from it.
+
+<a name="profiles-disassociate-resources-procedure"></a>
 
 **To disassociate a resource associated to a Route 53 Profile**
 

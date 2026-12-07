@@ -7,7 +7,9 @@ source_url: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/activat
 Management account owners can activate the AWS-generated tags in the Billing and Cost Management console. When a management account owner activates the tag, it's also activated for all member accounts. This tag is visible only in the Billing and Cost Management console and reports.
 
 **Note**
-You can activate the `createdBy` tag in the Billing and Cost Management console. This tag is available in specific AWS Regions. For more information, see [Using AWS-generated tags](aws-tags.md).<a name="activate-built-in-tag"></a>
+You can activate the `createdBy` tag in the Billing and Cost Management console. This tag is available in specific AWS Regions. For more information, see [Using AWS-generated tags](aws-tags.md).
+
+<a name="activate-built-in-tag"></a>
 
 **To activate the AWS-generated tags**
 

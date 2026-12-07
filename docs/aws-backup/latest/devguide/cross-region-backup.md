@@ -65,7 +65,9 @@ Choose the IAM role that AWS Backup will use when creating the copy. The role mu
 ## Scheduling cross-Region backup
 <a name="scheduled-crb"></a>
 
-You can use a scheduled backup plan to copy backups across AWS Regions.<a name="copy-with-backup-plan"></a>
+You can use a scheduled backup plan to copy backups across AWS Regions.
+
+<a name="copy-with-backup-plan"></a>
 
 **To copy a backup using a scheduled backup plan**
 

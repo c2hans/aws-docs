@@ -14,7 +14,9 @@ To test locally, you must install the AWS SAM CLI. see [Install the AWS SAM CL
 ## Creating and locally testing an AWS CDK application
 <a name="testing-locally-getting-started-tutorial"></a>
 
-To locally test an AWS CDK application using the AWS SAM CLI, you must have an AWS CDK application that contains a Lambda function. Use the following steps to create a basic AWS CDK application with a Lambda function. For more information, see [Creating a serverless application using the AWS CDK](https://docs.aws.amazon.com/cdk/latest/guide/serverless_example.html) in the * AWS Cloud Development Kit (AWS CDK) Developer Guide*.<a name="testing-locally-getting-started-tutorial-init"></a>
+To locally test an AWS CDK application using the AWS SAM CLI, you must have an AWS CDK application that contains a Lambda function. Use the following steps to create a basic AWS CDK application with a Lambda function. For more information, see [Creating a serverless application using the AWS CDK](https://docs.aws.amazon.com/cdk/latest/guide/serverless_example.html) in the * AWS Cloud Development Kit (AWS CDK) Developer Guide*.
+
+<a name="testing-locally-getting-started-tutorial-init"></a>
 
  **Step 1: Create an AWS CDK application**
 For this tutorial, initialize an AWS CDK application that uses TypeScript.
@@ -24,7 +26,9 @@ Command to run:
 $ mkdir cdk-sam-example
 $ cd cdk-sam-example
 $ cdk init app --language typescript
-```<a name="testing-locally-getting-started-tutorial-lambda"></a>
+```
+
+<a name="testing-locally-getting-started-tutorial-lambda"></a>
 
  **Step 2: Add a Lambda function to your application**
 Replace the code in `lib/cdk-sam-example-stack.ts` with the following:
@@ -45,7 +49,9 @@ export class CdkSamExampleStack extends Stack {
     });
   }
 }
-```<a name="testing-locally-getting-started-tutorial-code"></a>
+```
+
+<a name="testing-locally-getting-started-tutorial-code"></a>
 
  **Step 3: Add your Lambda function code**
 Create a directory named `my_function`. In that directory, create a file named `app.py`.
@@ -75,7 +81,9 @@ Add the following code to `app.py`:
 ```
 def lambda_handler(event, context):
     return "Hello from SAM and the CDK!"
-```<a name="testing-locally-getting-started-tutorial-function"></a>
+```
+
+<a name="testing-locally-getting-started-tutorial-function"></a>
 
  **Step 4: Test your Lambda function**
 You can use the AWS SAM CLI to locally invoke a Lambda function that you define in an AWS CDK application. To do this, you need the function construct identifier and the path to your synthesized AWS CloudFormation template.

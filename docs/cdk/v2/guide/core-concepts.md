@@ -32,16 +32,24 @@ With AWS CloudFormation, you must define every detail of how your resources are 
 With the AWS CDK, you can have the same control over your resource configurations. However, the AWS CDK also offers powerful abstractions, which can speed up and simplify the infrastructure development process. For example, the AWS CDK includes constructs that provide sensible default configurations and helper methods that generate boilerplate code for you. The AWS CDK also offers tools, such as the AWS CDK Command Line Interface (AWS CDK CLI), that perform infrastructure management actions for you.
 
 ## Learn more about core AWS CDK concepts
-<a name="concepts-learn"></a><a name="concepts-learn-interact"></a>
+<a name="concepts-learn"></a>
+
+<a name="concepts-learn-interact"></a>
 
  **Interacting with the AWS CDK**
-When using with the AWS CDK, you will primarily interact with the AWS Construct Library and the AWS CDK CLI.<a name="concepts-learn-develop"></a>
+When using with the AWS CDK, you will primarily interact with the AWS Construct Library and the AWS CDK CLI.
+
+<a name="concepts-learn-develop"></a>
 
  **Developing with the AWS CDK**
-The AWS CDK can be written in any [supported programming language](languages.md). You start with a [CDK project](projects.md), which contains a structure of folders and files, including [assets](assets.md). Within the project, you create a [CDK application](apps.md). Within the app, you define a [stack](stacks.md), which directly represents a CloudFormation stack. Within the stack, you define your AWS resources and properties using [constructs](constructs.md).<a name="concepts-learn-deploy"></a>
+The AWS CDK can be written in any [supported programming language](languages.md). You start with a [CDK project](projects.md), which contains a structure of folders and files, including [assets](assets.md). Within the project, you create a [CDK application](apps.md). Within the app, you define a [stack](stacks.md), which directly represents a CloudFormation stack. Within the stack, you define your AWS resources and properties using [constructs](constructs.md).
+
+<a name="concepts-learn-deploy"></a>
 
  **Deploying with the AWS CDK**
-You deploy CDK apps into an AWS [environment](environments.md). Before deploying, you must perform a one-time [bootstrapping](bootstrapping.md) to prepare your environment.<a name="concepts-learn-more"></a>
+You deploy CDK apps into an AWS [environment](environments.md). Before deploying, you must perform a one-time [bootstrapping](bootstrapping.md) to prepare your environment.
+
+<a name="concepts-learn-more"></a>
 
  **Learn more**
 To learn more about AWS CDK core concepts, see the topics in this section.

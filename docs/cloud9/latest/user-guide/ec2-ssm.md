@@ -239,7 +239,9 @@ If your AWS Cloud9 environment’s EC2 instance doesn't have access to the inter
 Setting up a VPC endpoint for Amazon S3 also involves customizing the access policy. You want the access policy to allow access to only the trusted S3 bucket that contains the dependencies to be downloaded.
 
 **Note**
-You can create and configure VPC endpoints using the AWS Management Console, AWS CLI, or Amazon VPC API. The following procedure shows how to create a VPC endpoint by using the console interface.<a name="create-s3-endpoint"></a>
+You can create and configure VPC endpoints using the AWS Management Console, AWS CLI, or Amazon VPC API. The following procedure shows how to create a VPC endpoint by using the console interface.
+
+<a name="create-s3-endpoint"></a>
 
 ## Create and configure a VPC endpoint for Amazon S3
 <a name="create-s3-endpoint"></a>

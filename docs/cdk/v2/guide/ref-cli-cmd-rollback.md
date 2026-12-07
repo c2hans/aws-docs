@@ -19,7 +19,9 @@ $ cdk rollback <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-rollback-args"></a><a name="ref-cli-cmd-rollback-args-stack-name"></a>
+<a name="ref-cli-cmd-rollback-args"></a>
+
+<a name="ref-cli-cmd-rollback-args-stack-name"></a>
 
  **CDK stack ID**
 The construct ID of the CDK stack from your app to rollback.
@@ -29,18 +31,26 @@ The construct ID of the CDK stack from your app to rollback.
 ## Options
 <a name="ref-cli-cmd-rollback-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-rollback-options-all"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-rollback-options-all"></a>
 
  `--all <BOOLEAN>`
 Rollback all stacks in your CDK app.
- *Default value*: `false` <a name="ref-cli-cmd-rollback-options-force"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-rollback-options-force"></a>
 
  `--force, -f <BOOLEAN>`
 When you use `cdk rollback`, some resources may fail to rollback. Provide this option to force the rollback of all resources. This is the same behavior as providing the `--orphan` option for each resource in your stack.
- *Default value*: `false` <a name="ref-cli-cmd-rollback-options-help"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-rollback-options-help"></a>
 
  `--help, -h <BOOLEAN>`
-Show command reference information for the `cdk rollback` command.<a name="ref-cli-cmd-rollback-options-orphan"></a>
+Show command reference information for the `cdk rollback` command.
+
+<a name="ref-cli-cmd-rollback-options-orphan"></a>
 
  `--orphan <LogicalId>`
 When you use `cdk rollback`, some resources may fail to rollback. When this happens, you can try to force the rollback of a resource by using this option and providing the logical ID of the resource that failed to rollback.
@@ -49,12 +59,16 @@ This option can be provided multiple times in a single command The following is 
 ```
 $ cdk rollback MyStack --orphan MyLambdaFunction --orphan MyLambdaFunction2
 ```
-To force the rollback of all resources, use the `--force` option instead.<a name="ref-cli-cmd-rollback-options-toolkit-stack-name"></a>
+To force the rollback of all resources, use the `--force` option instead.
+
+<a name="ref-cli-cmd-rollback-options-toolkit-stack-name"></a>
 
  `--toolkit-stack-name <STRING>`
 The name of the existing CDK Toolkit stack that the environment is bootstrapped with.
 By default, `cdk bootstrap` deploys a stack named `CDKToolkit` into the specified AWS environment. Use this option to provide a different name for your bootstrap stack.
-The CDK CLI uses this value to verify your bootstrap stack version.<a name="ref-cli-cmd-rollback-options-validate-bootstrap-version"></a>
+The CDK CLI uses this value to verify your bootstrap stack version.
+
+<a name="ref-cli-cmd-rollback-options-validate-bootstrap-version"></a>
 
  `--validate-bootstrap-version <BOOLEAN>`
 Specify whether to validate the bootstrap stack version. Provide `--validate-bootstrap-version=false` or `--no-validate-bootsrap-version` to turn off this behavior.

@@ -4,7 +4,9 @@ source_url: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/delete-
 
 # Deleting your purchase orders
 
-You can use the Billing and Cost Management console to delete your purchase order at any time, along with all of its notifications and associated contacts. A deleted purchase order can't be recovered.<a name="delete-po-steps"></a>
+You can use the Billing and Cost Management console to delete your purchase order at any time, along with all of its notifications and associated contacts. A deleted purchase order can't be recovered.
+
+<a name="delete-po-steps"></a>
 
 **To delete a purchase order**
 

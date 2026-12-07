@@ -13,7 +13,9 @@ The following example policies show permissions that you can assign to IAM users
 + [Example policies to manage agreements](#example-policy-manage-agreements-govcloud)
 + [Example policies to integrate with AWS Organizations](#example-policy-integrate-with-organizations-govcloud)
 + [Example policies to manage agreements for the management account](#example-policy-agreements-master-govcloud)
-+ [Example policies to manage organizational agreements](#example-policy-organizational-agreements-govcloud)<a name="example-policy-manage-reports-govcloud"></a>
++ [Example policies to manage organizational agreements](#example-policy-organizational-agreements-govcloud)
+
+<a name="example-policy-manage-reports-govcloud"></a>
 
 **Example policies to manage reports**
 The following policy grants permission to download all reports.
@@ -75,7 +77,9 @@ The following policy grants permission to download only the SOC, PCI, and ISO re
     }
   ]
 }
-```<a name="example-policy-manage-agreements-govcloud"></a>
+```
+
+<a name="example-policy-manage-agreements-govcloud"></a>
 
 **Example policies to manage agreements**
 The following policy grants permission to download all agreements. IAM users must also have this permission to accept agreements.
@@ -212,7 +216,9 @@ The following policy grants permissions to view and execute account level agreem
     }
   ]
 }
-```<a name="example-policy-integrate-with-organizations-govcloud"></a>
+```
+
+<a name="example-policy-integrate-with-organizations-govcloud"></a>
 
 **Example policies to integrate with AWS Organizations**
 The following policy grants permission to create the IAM role that AWS Artifact uses to integrate with AWS Organizations. Your organization's management account must have these permissions to get started with organizational agreements.
@@ -273,7 +279,9 @@ The following policy grants permission to grant AWS Artifact the permissions to 
         }
     ]
 }
-```<a name="example-policy-agreements-master-govcloud"></a>
+```
+
+<a name="example-policy-agreements-master-govcloud"></a>
 
 **Example policies to manage agreements for the management account**
 The following policy grants permissions to manage agreements for the management account.
@@ -354,7 +362,9 @@ The following policy grants permissions to manage agreements for the management 
     }
   ]
 }
-```<a name="example-policy-organizational-agreements-govcloud"></a>
+```
+
+<a name="example-policy-organizational-agreements-govcloud"></a>
 
 **Example policies to manage organizational agreements**
 The following policy grants permissions to manage organizational agreements. Another user with the required permissions must set up the organizational agreements.

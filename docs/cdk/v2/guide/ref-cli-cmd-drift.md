@@ -27,7 +27,9 @@ $ cdk drift <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-drift-args"></a><a name="ref-cli-cmd-drift-args-stack-name"></a>
+<a name="ref-cli-cmd-drift-args"></a>
+
+<a name="ref-cli-cmd-drift-args-stack-name"></a>
 
  **Stack name**
 The name of the stack that you want to check for drift. The stack must be previously deployed to CloudFormation to perform drift detection.
@@ -38,11 +40,15 @@ If no stack is specified, drift detection will be performed on all stacks define
 ## Options
 <a name="ref-cli-cmd-drift-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-drift-options-fail"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-drift-options-fail"></a>
 
  `--fail <BOOLEAN>`
 Return with exit code 1 if drift is detected.
- *Default value*: `false` <a name="ref-cli-cmd-drift-options-help"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-drift-options-help"></a>
 
  `--help, -h <BOOLEAN>`
 Show command reference information for the `cdk drift` command.

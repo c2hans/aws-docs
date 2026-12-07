@@ -93,7 +93,9 @@ aws route53 create-hosted-zone \
 For more information, see [create-hosted-zone](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/route53/create-hosted-zone.html).
 
 ------
-#### [ Console ]<a name="hosted-zones-migrating-create-hosted-zone-procedure"></a>
+#### [ Console ]
+
+<a name="hosted-zones-migrating-create-hosted-zone-procedure"></a>
 
 **To create the new hosted zone using a different account**
 
@@ -134,7 +136,9 @@ You should lower the NS TTL in the new zone as well, similar to Lower TTL settin
 ------
 #### [ CLI ]
 
-If your zone contains a large number of records, you can export the records you want to migrate to a file, edit the file, and then use the edited file to create records in the new hosted zone. The following procedure uses AWS CLI commands, though third-party tools are also available for this purpose.<a name="hosted-zones-migrating-create-file-procedure"></a>
+If your zone contains a large number of records, you can export the records you want to migrate to a file, edit the file, and then use the edited file to create records in the new hosted zone. The following procedure uses AWS CLI commands, though third-party tools are also available for this purpose.
+
+<a name="hosted-zones-migrating-create-file-procedure"></a>
 
 1. Run the following command:
 
@@ -275,7 +279,9 @@ If your hosted zone is in use - for example, if your users are using the domain 
 ## Step 7: Change the TTL for the NS record back to a higher value
 <a name="hosted-zones-migrating-change-ttl"></a>
 
-In the new hosted zone, change the TTL for the NS record to a more typical value, for example, 172800 seconds (two days). This improves latency for your users because they don't have to wait as often for DNS resolvers to send a query for the name servers for your domain.<a name="change-ttl-back-procedure"></a>
+In the new hosted zone, change the TTL for the NS record to a more typical value, for example, 172800 seconds (two days). This improves latency for your users because they don't have to wait as often for DNS resolvers to send a query for the name servers for your domain.
+
+<a name="change-ttl-back-procedure"></a>
 
 **To change the TTL**
 

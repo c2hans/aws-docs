@@ -295,7 +295,13 @@ To create a collaboration and run a custom analysis, the companies do the follow
 1. AWS Clean Rooms returns only the rows backed by at least 100 distinct users and suppresses the rest, so Company B learns daily reach for the Holiday Promotion campaign without learning about any individual or small group.
 
 <table>
+<thead>
+  <tr><th><code>event_date</code></th><th><code>reach</code></th></tr>
+</thead>
 <tbody>
+  <tr><td>2026-01-01</td><td>142</td></tr>
+  <tr><td>2026-01-02</td><td>118</td></tr>
+  <tr><td>2026-01-04</td><td>103</td></tr>
 </tbody>
 </table>
 

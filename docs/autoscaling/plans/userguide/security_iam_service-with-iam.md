@@ -105,7 +105,9 @@ AWS Auto Scaling uses a few types of service-linked roles to call other AWS serv
 + *Amazon EC2 Auto Scaling service-linked role* — Allows AWS Auto Scaling to access and manage target tracking scaling policies for Auto Scaling groups. For more information, see [Service-linked roles for Amazon EC2 Auto Scaling](https://docs.aws.amazon.com/autoscaling/ec2/userguide/autoscaling-service-linked-role.html) in the *Amazon EC2 Auto Scaling User Guide*.
 + *Application Auto Scaling service-linked role* — Allows AWS Auto Scaling to access and manage target tracking scaling policies for other scalable resources. There is one service-linked role for each service. For more information, see [Service-linked roles for Application Auto Scaling](https://docs.aws.amazon.com/autoscaling/application/userguide/application-auto-scaling-service-linked-roles.html) in the *Application Auto Scaling User Guide*.
 
-You can use the following procedure to determine if your account already has a service-linked role.<a name="procedure_check_instance_role"></a>
+You can use the following procedure to determine if your account already has a service-linked role.
+
+<a name="procedure_check_instance_role"></a>
 
 **To determine whether a service-linked role already exists**
 

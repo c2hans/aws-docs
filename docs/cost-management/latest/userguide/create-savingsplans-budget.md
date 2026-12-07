@@ -7,7 +7,9 @@ source_url: https://docs.aws.amazon.com/cost-management/latest/userguide/create-
 Use this procedure to create a budget that's specifically for Savings Plans utilization or coverage.
 
 **Note**
-It can take up to 48 hours for Savings Plans utilization and coverage metrics to generate, which is longer than the time frame for cost and usage data.<a name="savingsplans-budget"></a>
+It can take up to 48 hours for Savings Plans utilization and coverage metrics to generate, which is longer than the time frame for cost and usage data.
+
+<a name="savingsplans-budget"></a>
 
 **To create a Savings Plans budget**
 

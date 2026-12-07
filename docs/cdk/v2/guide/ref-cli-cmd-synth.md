@@ -20,7 +20,9 @@ cdk synthesize <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-synth-args"></a><a name="ref-cli-cmd-synth-args-stack-name"></a>
+<a name="ref-cli-cmd-synth-args"></a>
+
+<a name="ref-cli-cmd-synth-args-stack-name"></a>
 
  **CDK stack ID**
 The construct ID of the CDK stack from your app to synthesize.
@@ -30,13 +32,19 @@ The construct ID of the CDK stack from your app to synthesize.
 ## Options
 <a name="ref-cli-cmd-synth-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-synth-options-exclusively"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-synth-options-exclusively"></a>
 
  `--exclusively, -e <BOOLEAN>`
-Only synthesize requested stacks, don’t include dependencies.<a name="ref-cli-cmd-synth-options-help"></a>
+Only synthesize requested stacks, don’t include dependencies.
+
+<a name="ref-cli-cmd-synth-options-help"></a>
 
  `--help, -h <BOOLEAN>`
-Show command reference information for the `cdk synthesize` command.<a name="ref-cli-cmd-synth-options-quiet"></a>
+Show command reference information for the `cdk synthesize` command.
+
+<a name="ref-cli-cmd-synth-options-quiet"></a>
 
  `--quiet, -q <BOOLEAN>`
 Do not output the CloudFormation template to `stdout`.
@@ -47,7 +55,9 @@ This option can be configured in the CDK project’s `cdk.json` file. The follow
    "quiet": true
 }
 ```
- *Default value*: `false` <a name="ref-cli-cmd-synth-options-validation"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-synth-options-validation"></a>
 
  `--validation <BOOLEAN>`
 Validate the generated CloudFormation templates after synthesis by performing additional checks.

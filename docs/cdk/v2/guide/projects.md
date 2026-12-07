@@ -12,16 +12,24 @@ You can create your AWS CDK project manually or with the AWS CDK Command Line In
 Project structure created by the AWS CDK CLI may vary across versions over time.
 
 ## Universal files and folders
-<a name="projects-universal"></a><a name="projects-universal-git"></a>
+<a name="projects-universal"></a>
+
+<a name="projects-universal-git"></a>
 
  `.git`
-If you have `git` installed, the AWS CDK CLI automatically initializes a Git repository for your project. The `.git` directory contains information about the repository.<a name="projects-universal-gitignore"></a>
+If you have `git` installed, the AWS CDK CLI automatically initializes a Git repository for your project. The `.git` directory contains information about the repository.
+
+<a name="projects-universal-gitignore"></a>
 
  `.gitignore`
-Text file used by Git to specify files and folders to ignore.<a name="projects-universal-readme"></a>
+Text file used by Git to specify files and folders to ignore.
+
+<a name="projects-universal-readme"></a>
 
  `README.md`
-Text file that provides you with basic guidance and important information for managing your AWS CDK project. Modify this file as necessary to document important information regarding your CDK project.<a name="projects-universal-cdk"></a>
+Text file that provides you with basic guidance and important information for managing your AWS CDK project. Modify this file as necessary to document important information regarding your CDK project.
+
+<a name="projects-universal-cdk"></a>
 
  `cdk.json`
 Configuration file for the AWS CDK. This file provides instruction to the AWS CDK CLI regarding how to run your app.

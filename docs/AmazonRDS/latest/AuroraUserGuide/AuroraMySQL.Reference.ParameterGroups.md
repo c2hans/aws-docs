@@ -3,6 +3,7 @@ source_url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraM
 ---
 
 # Aurora MySQL configuration parameters
+
 <a name="param_groups"></a>
 
 You manage your Amazon Aurora MySQL DB cluster in the same way that you manage other Amazon RDS DB instances, by using parameters in a DB parameter group. Amazon Aurora differs from other DB engines in that you have a DB cluster that contains multiple DB instances. As a result, some of the parameters that you use to manage your Aurora MySQL DB cluster apply to the entire cluster. Other parameters apply only to a particular DB instance in the DB cluster.
@@ -25,7 +26,11 @@ For more information about DB parameter groups, see [Parameter groups for Amazon
 + [MySQL parameters that don't apply to Aurora MySQL](#AuroraMySQL.Reference.Parameters.Inapplicable)
 
 ## Cluster-level parameters
-<a name="AuroraMySQL.Reference.Parameters.Cluster"></a><a name="cluster_params"></a><a name="params"></a>
+<a name="AuroraMySQL.Reference.Parameters.Cluster"></a>
+
+<a name="cluster_params"></a>
+
+<a name="params"></a>
 
 The following table shows all of the parameters that apply to the entire Aurora MySQL DB cluster.
 
@@ -178,7 +183,11 @@ The following table shows all of the parameters that apply to the entire Aurora 
 |  `validate_password.special_char_count`  |  Yes  | Available in Aurora MySQL version 8.4 and higher. |
 
 ## Instance-level parameters
-<a name="AuroraMySQL.Reference.Parameters.Instance"></a><a name="instance_params"></a><a name="db_params"></a>
+<a name="AuroraMySQL.Reference.Parameters.Instance"></a>
+
+<a name="instance_params"></a>
+
+<a name="db_params"></a>
 
  The following table shows all of the parameters that apply to a specific DB instance in an Aurora MySQL DB cluster.
 

@@ -19,7 +19,9 @@ $ cdk flags <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-flags-args"></a><a name="ref-cli-cmd-flags-args-flagname"></a>
+<a name="ref-cli-cmd-flags-args"></a>
+
+<a name="ref-cli-cmd-flags-args-flagname"></a>
 
  **FLAGNAME**
 The name of the specific feature flag that you want to view or modify.
@@ -29,29 +31,45 @@ The name of the specific feature flag that you want to view or modify.
 ## Options
 <a name="ref-cli-cmd-flags-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-flags-options-set"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-flags-options-set"></a>
 
  `--set <BOOLEAN>`
-Modify a feature flag configuration.<a name="ref-cli-cmd-flags-options-all"></a>
+Modify a feature flag configuration.
+
+<a name="ref-cli-cmd-flags-options-all"></a>
 
  `--all <BOOLEAN>`
-Modify or view all feature flags.<a name="ref-cli-cmd-flags-options-recommended"></a>
+Modify or view all feature flags.
+
+<a name="ref-cli-cmd-flags-options-recommended"></a>
 
  `--recommended <BOOLEAN>`
-Change flags to recommended states.<a name="ref-cli-cmd-flags-options-default"></a>
+Change flags to recommended states.
+
+<a name="ref-cli-cmd-flags-options-default"></a>
 
  `--default <BOOLEAN>`
-Change flags to default states.<a name="ref-cli-cmd-flags-options-unconfigured"></a>
+Change flags to default states.
+
+<a name="ref-cli-cmd-flags-options-unconfigured"></a>
 
  `--unconfigured <BOOLEAN>`
-Modify unconfigured feature flags.<a name="ref-cli-cmd-flags-options-value"></a>
+Modify unconfigured feature flags.
+
+<a name="ref-cli-cmd-flags-options-value"></a>
 
  `--value <STRING>`
 The value to set the feature flag configuration to.
- *requiresArg*: true<a name="ref-cli-cmd-flags-options-safe"></a>
+ *requiresArg*: true
+
+<a name="ref-cli-cmd-flags-options-safe"></a>
 
  `--safe <BOOLEAN>`
-Enable all feature flags that do not impact your application.<a name="ref-cli-cmd-flags-options-interactive"></a>
+Enable all feature flags that do not impact your application.
+
+<a name="ref-cli-cmd-flags-options-interactive"></a>
 
  `--interactive, -i <BOOLEAN>`
 Interactive option for the flags command.

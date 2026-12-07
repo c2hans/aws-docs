@@ -11,13 +11,19 @@ For an introduction to bootstrapping, see [AWS CDK bootstrapping](bootstrapping.
 ## Use the CDK CLI to customize bootstrapping
 <a name="bootstrapping-customizing-cli"></a>
 
-The following are a few examples of how you can customize bootstrapping by using the CDK CLI. For a list of all `cdk bootstrap` options, see [cdk bootstrap](ref-cli-cmd-bootstrap.md).<a name="bootstrapping-customizing-cli-s3-name"></a>
+The following are a few examples of how you can customize bootstrapping by using the CDK CLI. For a list of all `cdk bootstrap` options, see [cdk bootstrap](ref-cli-cmd-bootstrap.md).
+
+<a name="bootstrapping-customizing-cli-s3-name"></a>
 
  **Override the name of the Amazon S3 bucket**
-Use the `--bootstrap-bucket-name` option to override the default Amazon S3 bucket name. This may require that you modify template synthesis. For more information, see [Customize CDK stack synthesis](configure-synth.md#bootstrapping-custom-synth).<a name="bootstrapping-customizing-keys"></a>
+Use the `--bootstrap-bucket-name` option to override the default Amazon S3 bucket name. This may require that you modify template synthesis. For more information, see [Customize CDK stack synthesis](configure-synth.md#bootstrapping-custom-synth).
+
+<a name="bootstrapping-customizing-keys"></a>
 
  **Modify server-side encryption keys for the Amazon S3 bucket**
-By default, the Amazon S3 bucket in the bootstrap stack is configure to use AWS managed keys for server-side encryption. To use an existing customer managed key, use the `--bootstrap-kms-key-id` option and provide a value for the AWS Key Management Service (AWS KMS) key to use. If you want more control over the encryption key, provide `--bootstrap-customer-key` to use a customer managed key.<a name="bootstrapping-customizing-cli-deploy-role"></a>
+By default, the Amazon S3 bucket in the bootstrap stack is configure to use AWS managed keys for server-side encryption. To use an existing customer managed key, use the `--bootstrap-kms-key-id` option and provide a value for the AWS Key Management Service (AWS KMS) key to use. If you want more control over the encryption key, provide `--bootstrap-customer-key` to use a customer managed key.
+
+<a name="bootstrapping-customizing-cli-deploy-role"></a>
 
  **Attach managed policies to the deployment role assumed by AWS CloudFormation**
 By default, stacks are deployed with full administrator permissions using the `AdministratorAccess` policy. To use your own managed policies, use the `--cloudformation-execution-policies` option and provide the ARNs of the managed policies to attach to the deployment role.
@@ -52,10 +58,14 @@ Trusted accounts for lookup: (none)
 Execution policies: arn:aws:iam::aws:policy/AdministratorAccess
 CDKToolkit: creating CloudFormation changeset...
  ✅  Environment aws://123456789012/us-west-2 bootstrapped.
-```<a name="bootstrapping-customizing-cli-accounts-lookup"></a>
+```
+
+<a name="bootstrapping-customizing-cli-accounts-lookup"></a>
 
  **Specify additional AWS accounts that can look up information in the environment being bootstrapped**
-Use the `--trust-for-lookup` option to specify AWS accounts that are allowed to look up context information from the environment being bootstrapped. This option is useful to give accounts permission to synthesize stacks that will be deployed into the environment, without actually giving them permission to deploy those stacks directly.<a name="bootstrapping-customizing-cli-protection"></a>
+Use the `--trust-for-lookup` option to specify AWS accounts that are allowed to look up context information from the environment being bootstrapped. This option is useful to give accounts permission to synthesize stacks that will be deployed into the environment, without actually giving them permission to deploy those stacks directly.
+
+<a name="bootstrapping-customizing-cli-protection"></a>
 
  **Enable termination protection for the bootstrap stack**
 If a bootstrap stack is deleted, the AWS resources that were originally provisioned in the environment will also be deleted. After your environment is bootstrapped, we recommend that you don’t delete and recreate the environment’s bootstrap stack, unless you are intentionally doing so. Instead, try to update the bootstrap stack to a new version by running the `cdk bootstrap` command again.

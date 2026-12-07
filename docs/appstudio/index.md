@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/appstudio/index.html
 title: 'AWS App Studio Documentation'
 canonical_url: https://docs.aws.amazon.com/appstudio/
 source: aws-documentation
-generated_on: 2026-12-04
+generated_on: 2026-12-07
 ---
 
 # AWS App Studio Documentation

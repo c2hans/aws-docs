@@ -4,7 +4,9 @@ source_url: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/manage-
 
 # Making partial payments
 
-You can use the **Payments** page of the AWS Billing and Cost Management console to pay your AWS bill using the partial payment method. This section outlines the procedure in the console, as well as how to troubleshoot scenarios if your payment attempt fails.<a name="making-partial-payment-procedure"></a>
+You can use the **Payments** page of the AWS Billing and Cost Management console to pay your AWS bill using the partial payment method. This section outlines the procedure in the console, as well as how to troubleshoot scenarios if your payment attempt fails.
+
+<a name="making-partial-payment-procedure"></a>
 
 **To make a partial payment**
 
@@ -42,7 +44,9 @@ The payment amount is at least 300 units in the invoice currency (for example, 3
 ## Troubleshooting partial payments
 <a name="making-partial-payment-troubleshoot"></a>
 
-If you receive an email notification that AWS failed the previous charge attempt on your payment card, attempt the following troubleshooting process.<a name="making-partial-payment-troubleshoot-steps"></a>
+If you receive an email notification that AWS failed the previous charge attempt on your payment card, attempt the following troubleshooting process.
+
+<a name="making-partial-payment-troubleshoot-steps"></a>
 
 **To troubleshoot a partial payment charge fail**
 

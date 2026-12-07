@@ -4,6 +4,9 @@ source_url: https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2rw-gui.html
 
 # Troubleshoot impaired Windows instance with the EC2Rescue GUI
 
+**Note**
+This topic describes EC2Rescue V1 (the GUI). For the EC2Rescue V2 PowerShell module, see [Troubleshoot impaired Windows instance with the EC2Rescue V2 PowerShell module](ec2rw-v2.md).
+
 EC2Rescue for Windows Server can perform the following analysis on ** offline instances**:
 
 | Option | Description |

@@ -14,7 +14,9 @@ $ cdk metadata <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-metadata-args"></a><a name="ref-cli-cmd-metadata-args-stack-name"></a>
+<a name="ref-cli-cmd-metadata-args"></a>
+
+<a name="ref-cli-cmd-metadata-args-stack-name"></a>
 
  **CDK stack ID**
 The construct ID of the CDK stack from your app to display metadata for.
@@ -24,7 +26,9 @@ The construct ID of the CDK stack from your app to display metadata for.
 ## Options
 <a name="ref-cli-cmd-metadata-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-metadata-options-help"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-metadata-options-help"></a>
 
  `--help, -h <BOOLEAN>`
 Show command reference information for the `cdk metadata` command.

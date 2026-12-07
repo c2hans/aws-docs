@@ -11,7 +11,9 @@ To configure your workflow to require an approval, you must add the **Approval**
 For more information about this gate, see [Requiring approvals on workflow runs](workflows-approval.md).
 
 ------
-#### [ Visual ]<a name="workflows-add-trigger-add-console"></a>
+#### [ Visual ]
+
+<a name="workflows-add-trigger-add-console"></a>
 
 **To add an 'Approval' gate to a workflow (visual editor)**
 

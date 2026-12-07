@@ -28,7 +28,9 @@ For more information, see the [Amazon CloudWatch User Guide](https://docs.aws.am
 + [Target group health](#target-group-health-metric-table)
 + [Lambda functions](#lambda-metric-table)
 + [User authentication](#user-authentication-metric-table)
-+ [Target Optimizer](#target-optimizer-metric-table)<a name="load-balancer-metric-table"></a>
++ [Target Optimizer](#target-optimizer-metric-table)
+
+<a name="load-balancer-metric-table"></a>
 
 The `AWS/ApplicationELB` namespace includes the following metrics for load balancers.
 
@@ -62,7 +64,9 @@ The `AWS/ApplicationELB` namespace includes the following metrics for load balan
 | ProcessedBytes | The total number of bytes processed by the load balancer over IPv4 and IPv6 (HTTP header and HTTP payload). This count includes traffic to and from clients and Lambda functions, traffic over Websocket connections, and traffic from an Identity Provider (IdP) if user authentication is enabled.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
 | RejectedConnectionCount | The number of connections that were rejected because the load balancer had reached its maximum number of connections.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
 | RequestCount | The number of requests processed over IPv4 and IPv6. This metric is only incremented for requests where the load balancer node was able to choose a target. Requests that are rejected before a target is chosen are not reflected in this metric.<br />**Reporting criteria**: Reported if there are registered targets.<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `LoadBalancer`, `AvailabilityZone` <br />+  `LoadBalancer`, `TargetGroup` <br />+  `LoadBalancer`, `AvailabilityZone`, `TargetGroup`  |
-| RuleEvaluations | The number of rules evaluated by the load balancer while processing requests. The default rule is not counted. The 10 free rule evaluations per request are included in this count.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer`  | <a name="lcu-metric-table"></a>
+| RuleEvaluations | The number of rules evaluated by the load balancer while processing requests. The default rule is not counted. The 10 free rule evaluations per request are included in this count.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer`  |
+
+<a name="lcu-metric-table"></a>
 
 The `AWS/ApplicationELB` namespace includes the following metrics for load balancer capacity units (LCU).
 
@@ -71,7 +75,9 @@ The `AWS/ApplicationELB` namespace includes the following metrics for load balan
 | ConsumedLCUs | The number of load balancer capacity units (LCU) used by your load balancer. You pay for the number of LCUs that you use per hour. ConsumedLCUs always reports your actual LCU consumption, even when LCU reservation is active. For example, if you reserve 1,000 LCUs and consume 600 LCUs, ConsumedLCUs reports 600 LCUs. If you have a reservation, you pay for the Reserved LCU amount plus any consumption that exceeds it. If you have no reservation, you pay for your total consumption. For more information, see [Elastic Load Balancing pricing](https://aws.amazon.com/elasticloadbalancing/pricing/).<br />**Reporting criteria**: Always reported<br />**Statistics**: All+  `LoadBalancer`  |
 | PeakLCUs | The maximum number of load balancer capacity units (LCU) used by your load balancer at a given point in time. Only applicable when using LCU Reservation.<br />**Reporting criteria**: Always<br />**Statistics**: The most useful statistics are `Sum` and `Max`.+  `LoadBalancer`  |
 | ReservedLCUs | A billing metric that reports the reserved capacity on a per-minute basis. The total ReservedLCUs over any period is the amount of LCUs you will be charged for. For example, if 500 LCUs are reserved for an hour, the per-minute metric will be 8.33 LCUs. For more information, see [Monitor reservation](monitor-capacity-unit-reservation.md).<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: All+  `LoadBalancer`  |
-| CapacityUtilization | The percentage of available load balancer capacity in use during the selected period. Values range from 0 to 100. A value of 100 percent can occur briefly during rapid traffic spikes when demand exceeds the load balancer's automatic scaling capacity. If this value remains high, set or increase your LCU reservation.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Max`.+  `LoadBalancer`  | <a name="target-metric-table"></a>
+| CapacityUtilization | The percentage of available load balancer capacity in use during the selected period. Values range from 0 to 100. A value of 100 percent can occur briefly during rapid traffic spikes when demand exceeds the load balancer's automatic scaling capacity. If this value remains high, set or increase your LCU reservation.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Max`.+  `LoadBalancer`  |
+
+<a name="target-metric-table"></a>
 
 The `AWS/ApplicationELB` namespace includes the following metrics for targets.
 
@@ -86,7 +92,9 @@ The `AWS/ApplicationELB` namespace includes the following metrics for targets.
 | TargetResponseTime | The time elapsed, in seconds, after the request leaves the load balancer until the target starts to send the response headers. This is equivalent to the `target_processing_time` field in the access logs.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The most useful statistics are `Average` and `pNN.NN` (percentiles).+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer` <br />+  `TargetGroup`, `LoadBalancer` <br />+  `TargetGroup`, `AvailabilityZone`, `LoadBalancer`  |
 | TargetTLSNegotiationErrorCount | The number of TLS connections initiated by the load balancer that did not establish a session with the target. Possible causes include a mismatch of ciphers or protocols. This metric does not apply if the target is a Lambda function.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer` <br />+  `TargetGroup`, `LoadBalancer` <br />+  `TargetGroup`, `AvailabilityZone`, `LoadBalancer`  |
 | UnHealthyHostCount | The number of targets that are considered unhealthy.<br />When you deregister a target, this decreases `HealthyHostCount` but does not increase `UnhealthyHostCount`.<br />**Reporting criteria**: Reported if there are registered targets.<br />**Statistics**: The most useful statistics are `Average`, `Minimum`, and `Maximum`.+  `LoadBalancer`, `TargetGroup` <br />+  `LoadBalancer`, `AvailabilityZone`, `TargetGroup`  |
-| ActiveZonalShiftHostCount | The number of targets that are considered disabled due to zonal shift.<br />**Reporting criteria**: Reported when there is a value<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer`, `TargetGroup`. <br />+  `AvailabilityZone`, `LoadBalancer`, `TargetGroup`.  | <a name="target-group-health-metric-table"></a>
+| ActiveZonalShiftHostCount | The number of targets that are considered disabled due to zonal shift.<br />**Reporting criteria**: Reported when there is a value<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer`, `TargetGroup`. <br />+  `AvailabilityZone`, `LoadBalancer`, `TargetGroup`.  |
+
+<a name="target-group-health-metric-table"></a>
 
 The `AWS/ApplicationELB` namespace includes the following metrics for target group health. For more information, see [Target group health](load-balancer-target-groups.md#target-group-health).
 
@@ -96,7 +104,9 @@ The `AWS/ApplicationELB` namespace includes the following metrics for target gro
 | HealthyStateRouting | The number of zones that meet the routing healthy state requirements.<br />**Statistics**: The most useful statistic is `Max`.+  `LoadBalancer`, `TargetGroup` <br />+  `AvailabilityZone`, `LoadBalancer`, `TargetGroup`  |
 | UnhealthyRoutingRequestCount | The number of requests that are routed using the routing failover action (fail open).<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer`, `TargetGroup` <br />+  `AvailabilityZone`, `LoadBalancer`, `TargetGroup`  |
 | UnhealthyStateDNS | The number of zones that do not meet the DNS healthy state requirements and therefore were marked unhealthy in DNS.<br />**Statistics**: The most useful statistic is `Min`.+  `LoadBalancer`, `TargetGroup` <br />+  `AvailabilityZone`, `LoadBalancer`, `TargetGroup`  |
-| UnhealthyStateRouting | The number of zones that do not meet the routing healthy state requirements, and therefore the load balancer distributes traffic to all targets in the zone, including the unhealthy targets.<br />**Statistics**: The most useful statistic is `Min`.+  `LoadBalancer`, `TargetGroup` <br />+  `AvailabilityZone`, `LoadBalancer`, `TargetGroup`  | <a name="lambda-metric-table"></a>
+| UnhealthyStateRouting | The number of zones that do not meet the routing healthy state requirements, and therefore the load balancer distributes traffic to all targets in the zone, including the unhealthy targets.<br />**Statistics**: The most useful statistic is `Min`.+  `LoadBalancer`, `TargetGroup` <br />+  `AvailabilityZone`, `LoadBalancer`, `TargetGroup`  |
+
+<a name="lambda-metric-table"></a>
 
 The `AWS/ApplicationELB` namespace includes the following metrics for Lambda functions that are registered as targets.
 
@@ -104,7 +114,9 @@ The `AWS/ApplicationELB` namespace includes the following metrics for Lambda fun
 | --- | --- |
 | LambdaInternalError | The number of requests to a Lambda function that failed because of an issue internal to the load balancer or AWS Lambda. To get the error reason codes, check the error\_reason field of the access log.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The only meaningful statistic is `Sum`.+  `TargetGroup` <br />+  `TargetGroup`, `LoadBalancer`  |
 | LambdaTargetProcessedBytes | The total number of bytes processed by the load balancer for requests to and responses from a Lambda function.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The only meaningful statistic is `Sum`.+  `LoadBalancer`  |
-| LambdaUserError | The number of requests to a Lambda function that failed because of an issue with the Lambda function. For example, the load balancer did not have permission to invoke the function, the load balancer received JSON from the function that is malformed or missing required fields, or the size of the request body or response exceeded the maximum size of 1 MB. To get the error reason codes, check the error\_reason field of the access log.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The only meaningful statistic is `Sum`.+  `TargetGroup` <br />+  `TargetGroup`, `LoadBalancer`  | <a name="user-authentication-metric-table"></a>
+| LambdaUserError | The number of requests to a Lambda function that failed because of an issue with the Lambda function. For example, the load balancer did not have permission to invoke the function, the load balancer received JSON from the function that is malformed or missing required fields, or the size of the request body or response exceeded the maximum size of 1 MB. To get the error reason codes, check the error\_reason field of the access log.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The only meaningful statistic is `Sum`.+  `TargetGroup` <br />+  `TargetGroup`, `LoadBalancer`  |
+
+<a name="user-authentication-metric-table"></a>
 
 The `AWS/ApplicationELB` namespace includes the following metrics for user authentication.
 
@@ -115,7 +127,9 @@ The `AWS/ApplicationELB` namespace includes the following metrics for user authe
 | ELBAuthLatency | The time elapsed, in milliseconds, to query the IdP for the ID token and user info. If one or more of these operations fail, this is the time to failure.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: All statistics are meaningful.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
 | ELBAuthRefreshTokenSuccess | The number of times the load balancer successfully refreshed user claims using a refresh token provided by the IdP.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The only meaningful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
 | ELBAuthSuccess | The number of authenticate actions that were successful. This metric is incremented at the end of the authentication workflow, after the load balancer has retrieved the user claims from the IdP.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
-| ELBAuthUserClaimsSizeExceeded | The number of times that a configured IdP returned user claims that exceeded 11K bytes in size.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The only meaningful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  | <a name="target-optimizer-metric-table"></a>
+| ELBAuthUserClaimsSizeExceeded | The number of times that a configured IdP returned user claims that exceeded 11K bytes in size.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The only meaningful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+
+<a name="target-optimizer-metric-table"></a>
 
 The `AWS/ApplicationELB` namespace includes the following metrics for target optimizer.
 

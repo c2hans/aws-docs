@@ -11,7 +11,9 @@ If DataBrew is unable to infer the file type, make sure to select the correct fi
 File formats and supported compression algorithms are shown in the following table.
 
 **Note**
-CSV, Excel, and JSON files must be encoded with Unicode (UTF-8).<a name="datasets.databrew-input-formats"></a>
+CSV, Excel, and JSON files must be encoded with Unicode (UTF-8).
+
+<a name="datasets.databrew-input-formats"></a>
 
 | **Format** | **File extension (optional)** |  **Extensions for compressed files (required)**  |
 | --- | --- | --- |

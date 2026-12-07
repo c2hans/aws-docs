@@ -3,7 +3,10 @@ source_url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes
 ---
 
 # Aurora MySQL database engine updates 2024-07-19 (version 2.11.6, compatible with MySQL 5.7.12) - RDS Extended Support version
-<a name="2116"></a><a name="2.11.6"></a>
+
+<a name="2116"></a>
+
+<a name="2.11.6"></a>
 
 **Version:** 2.11.6
 

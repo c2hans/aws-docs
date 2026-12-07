@@ -18,7 +18,9 @@ $ cdk deploy <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-deploy-args"></a><a name="ref-cli-cmd-deploy-args-stack-name"></a>
+<a name="ref-cli-cmd-deploy-args"></a>
+
+<a name="ref-cli-cmd-deploy-args-stack-name"></a>
 
  **CDK stack ID**
 The construct ID of the CDK stack from your app to deploy.
@@ -28,49 +30,71 @@ The construct ID of the CDK stack from your app to deploy.
 ## Options
 <a name="ref-cli-cmd-deploy-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-deploy-options-all"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-deploy-options-all"></a>
 
  `--all <BOOLEAN>`
 Deploy all stacks in your CDK app.
- *Default value*: `false` <a name="ref-cli-cmd-deploy-options-asset-parallelism"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-deploy-options-asset-parallelism"></a>
 
  `--asset-parallelism <BOOLEAN>`
-Specify whether to build and publish assets in parallel.<a name="ref-cli-cmd-deploy-options-asset-prebuild"></a>
+Specify whether to build and publish assets in parallel.
+
+<a name="ref-cli-cmd-deploy-options-asset-prebuild"></a>
 
  `--asset-prebuild <BOOLEAN>`
 Specify whether to build all assets before deploying the first stack. This option is useful for failing Docker builds.
- *Default value*: `true` <a name="ref-cli-cmd-deploy-options-build-exclude"></a>
+ *Default value*: `true`
+
+<a name="ref-cli-cmd-deploy-options-build-exclude"></a>
 
  `--build-exclude, -E <ARRAY>`
 Do not rebuild asset with the given ID.
 This option can be specified multiple times in a single command.
- *Default value*: `[]` <a name="ref-cli-cmd-deploy-options-change-set-name"></a>
+ *Default value*: `[]`
+
+<a name="ref-cli-cmd-deploy-options-change-set-name"></a>
 
  `--change-set-name <STRING>`
 The name of the AWS CloudFormation change set to create.
-This option is not compatible with `--method='direct'`.<a name="ref-cli-cmd-deploy-options-concurrency"></a>
+This option is not compatible with `--method='direct'`.
+
+<a name="ref-cli-cmd-deploy-options-concurrency"></a>
 
  `--concurrency <NUMBER>`
 Deploy multiple stacks in parallel while accounting for inter-stack dependencies. Use this option to speed up deployments. You must still factor in AWS CloudFormation and other AWS account rate limiting.
 Provide a number to specify the maximum number of simultaneous deployments (dependency permitting) to perform.
- *Default value*: `1` <a name="ref-cli-cmd-deploy-options-exclusively"></a>
+ *Default value*: `1`
+
+<a name="ref-cli-cmd-deploy-options-exclusively"></a>
 
  `--exclusively, -e <BOOLEAN>`
-Only deploy requested stacks and don’t include dependencies.<a name="ref-cli-cmd-deploy-options-express"></a>
+Only deploy requested stacks and don’t include dependencies.
+
+<a name="ref-cli-cmd-deploy-options-express"></a>
 
  `--express <BOOLEAN>`
 Deploy using CloudFormation express mode. Express mode allows for faster deployments through CloudFormation by reporting stack operations as completed as soon as CloudFormation applies the resource configuration. However, CloudFormation reports success without waiting for resources to stabilize. Additionally, express mode does not perform rollback automatically and will leave stacks in a failed state if something goes wrong. To enable automatic rollback with express mode, include the ` --rollback ` flag in your express mode deployment.
 For more information, see [express mode](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-express-mode.html) in the * AWS CloudFormation User Guide*.
 Express mode does not wait for stabilization before reporting success and does not perform automatic rollback upon failure. We do not recommend express mode for production deployments. Express mode is targeted towards iterative deployments you would perform while developing your application.
- *Default value*: `false` <a name="ref-cli-cmd-deploy-options-force"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-deploy-options-force"></a>
 
  `--force, -f <BOOLEAN>`
 When you deploy to update an existing stack, the CDK CLI will compare the template and tags of the deployed stack to the stack about to be deployed. If no changes are detected, the CDK CLI will skip deployment.
 To override this behavior and always deploy stacks, even if no changes are detected, use this option.
- *Default value*: `false` <a name="ref-cli-cmd-deploy-options-help"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-deploy-options-help"></a>
 
  `--help, -h <BOOLEAN>`
-Show command reference information for the `cdk deploy` command.<a name="ref-cli-cmd-deploy-options-hotswap"></a>
+Show command reference information for the `cdk deploy` command.
+
+<a name="ref-cli-cmd-deploy-options-hotswap"></a>
 
  `--hotswap <BOOLEAN>`
 Hotswap deployments for faster development. This option attempts to perform a faster, hotswap deployment if possible. For example, if you modify the code of a Lambda function in your CDK app, the CDK CLI will update the resource directly through service APIs instead of performing a CloudFormation deployment.
@@ -105,17 +129,23 @@ This option is also compatible with nested stacks.
 + This option deliberately introduces drift in CloudFormation stacks in order to speed up deployments. For this reason, only use it for development purposes. Do not use this option for your production deployments.
 + Defaults for certain parameters may be different with the hotswap parameter. For example, an Amazon ECS service’s minimum healthy percentage will currently be set at `0`. Review the source accordingly if this occurs.
 + When performing a CloudFormation deployment after hotswap deployments, use ` cdk deploy --revert-drift ` to deploy with a drift-aware change set and reconcile any drift introduced by hotswapping.
- *Default value*: `false` <a name="ref-cli-cmd-deploy-options-hotswap-fallback"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-deploy-options-hotswap-fallback"></a>
 
  `--hotswap-fallback <BOOLEAN>`
 This option is similar to `--hotswap`. The difference is that `--hotswap-fallback` will fall back to perform a CloudFormation deployment if a change is detected that requires it.
 For more information about this option, see `--hotswap`.
- *Default value*: `false` <a name="ref-cli-cmd-deploy-options-ignore-no-stacks"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-deploy-options-ignore-no-stacks"></a>
 
  `--ignore-no-stacks <BOOLEAN>`
 Perform a deployment even if your CDK app doesn’t contain any stacks.
 This option is helpful in the following scenario: You may have an app with multiple environments, such as `dev` and `prod`. When starting development, your prod app may not have any resources, or the resources may be commented out. This will result in a deployment error with a message stating that the app has no stacks. Use `--ignore-no-stacks` to bypass this error.
- *Default value*: `false` <a name="ref-cli-cmd-deploy-options-import-existing-resources"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-deploy-options-import-existing-resources"></a>
 
  `--import-existing-resources <BOOLEAN>`
 Import existing, unmanaged AWS CloudFormation resources from your AWS account.
@@ -124,12 +154,16 @@ You can use this option to import existing resources into new or existing stacks
 You can import existing resources and deploy new resources in the same `cdk deploy` command.
 To learn more about custom names, see [Name type](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-name.html) in the * AWS CloudFormation User Guide*.
 To learn more about the `ImportExistingResources` CloudFormation parameter, see [AWS CloudFormation simplifies resource import with a new parameter for ChangeSets](https://aws.amazon.com/about-aws/whats-new/2023/11/aws-cloudformation-import-parameter-changesets/).
-For more information on using this option, see [Import existing resources](https://github.com/aws/aws-cdk-cli/tree/main/packages/aws-cdk#import-existing-resources) in the *aws-cdk-cli GitHub repository*.<a name="ref-cli-cmd-deploy-options-logs"></a>
+For more information on using this option, see [Import existing resources](https://github.com/aws/aws-cdk-cli/tree/main/packages/aws-cdk#import-existing-resources) in the *aws-cdk-cli GitHub repository*.
+
+<a name="ref-cli-cmd-deploy-options-logs"></a>
 
  `--logs <BOOLEAN>`
 Show Amazon CloudWatch log in the standard output (`stdout`) for all events from all resources in the selected stacks.
 This option is only compatible with `--watch`.
- *Default value*: `true` <a name="ref-cli-cmd-deploy-options-method"></a>
+ *Default value*: `true`
+
+<a name="ref-cli-cmd-deploy-options-method"></a>
 
  `--method, -m <STRING>`
 Configure the method to perform a deployment.
@@ -138,15 +172,21 @@ Configure the method to perform a deployment.
 +  `prepare-change-set` – Create change set but don’t perform deployment. This is useful if you have external tools that will inspect the change set or if you have an approval process for change sets. Use `execute-change-set` to execute the prepared change set.
 +  `execute-change-set` – Execute a change set that was previously created with `prepare-change-set`. The change set name defaults to `cdk-deploy-change-set`, or you can specify a custom name with `--change-set-name`.
  *Valid values*: `change-set`, `direct`, `execute-change-set`, `prepare-change-set`
- *Default value*: `change-set` <a name="ref-cli-cmd-deploy-options-monitoring-time-minutes"></a>
+ *Default value*: `change-set`
+
+<a name="ref-cli-cmd-deploy-options-monitoring-time-minutes"></a>
 
  `--monitoring-time-minutes <NUMBER>`
 The number of minutes that CloudFormation continues to monitor the rollback trigger alarms after the deployment completes, before cleaning up old resources. The value must be a whole number between 0 and 180.
 You must use this option together with ` --rollback-trigger-alarm-arns `.
- *Default value*: `0` (CloudFormation monitors the alarms only while the deployment is in progress)<a name="ref-cli-cmd-deploy-options-notification-arns"></a>
+ *Default value*: `0` (CloudFormation monitors the alarms only while the deployment is in progress)
+
+<a name="ref-cli-cmd-deploy-options-notification-arns"></a>
 
  `--notification-arns <ARRAY>`
-The ARNs of Amazon SNS topics that CloudFormation will notify for stack related events.<a name="ref-cli-cmd-deploy-options-outputs-file"></a>
+The ARNs of Amazon SNS topics that CloudFormation will notify for stack related events.
+
+<a name="ref-cli-cmd-deploy-options-outputs-file"></a>
 
  `--outputs-file, -O <STRING>`
 The path to where stack outputs from deployments are written to.
@@ -160,7 +200,9 @@ You can configure this option in the project’s `cdk.json` file or at `~/.cdk.j
    "outputsFile": "outputs.json"
 }
 ```
-If multiple stacks are deployed, outputs are written to the same output file, organized by keys representing the stack name.<a name="ref-cli-cmd-deploy-options-parameters"></a>
+If multiple stacks are deployed, outputs are written to the same output file, organized by keys representing the stack name.
+
+<a name="ref-cli-cmd-deploy-options-parameters"></a>
 
  `--parameters <ARRAY>`
 Pass additional parameters to CloudFormation during deployment.
@@ -170,12 +212,16 @@ This option accepts an array in the following format: `STACK:KEY=VALUE`.
 +  `VALUE` – The value to pass at deployment.
 If a stack name is not provided, or if `*` is provided as the stack name, parameters will be applied to all stacks being deployed. If a stack does not make use of the parameter, deployment will fail.
 Parameters do not propagate to nested stacks. To pass parameters to nested stacks, use the ` [NestedStack](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.NestedStack.html) ` construct.
- *Default value*: `{}` <a name="ref-cli-cmd-deploy-options-previous-parameters"></a>
+ *Default value*: `{}`
+
+<a name="ref-cli-cmd-deploy-options-previous-parameters"></a>
 
  `--previous-parameters <BOOLEAN>`
 Use previous values for existing parameters.
 When this option is set to `false`, you must specify all parameters on every deployment.
- *Default value*: `true` <a name="ref-cli-cmd-deploy-options-progress"></a>
+ *Default value*: `true`
+
+<a name="ref-cli-cmd-deploy-options-progress"></a>
 
  `--progress <STRING>`
 Configure how the CDK CLI displays deployment progress.
@@ -189,7 +235,9 @@ You can also configure this option in the project’s `cdk.json` file or at `~/.
 }
 ```
  *Valid values*: `bar`, `events`
- *Default value*: `bar` <a name="ref-cli-cmd-deploy-options-require-approval"></a>
+ *Default value*: `bar`
+
+<a name="ref-cli-cmd-deploy-options-require-approval"></a>
 
  `--require-approval <STRING>`
 Specify what changes require manual approval.
@@ -197,30 +245,40 @@ Specify what changes require manual approval.
 +  `broadening` – Manual approval required if changes involve a broadening of permissions or security group rules.
 +  `never` – Approval is not required.
  *Valid values*: `any-change`, `broadening`, `never`
- *Default value*: `broadening` <a name="ref-cli-cmd-deploy-options-revert-drift"></a>
+ *Default value*: `broadening`
+
+<a name="ref-cli-cmd-deploy-options-revert-drift"></a>
 
  `--revert-drift`
 Use a drift-aware change set for deployment. This creates a change set with CloudFormation’s `REVERT_DRIFT` deployment mode, which detects resources that have drifted from their template definitions due to out-of-band changes and reverts them to the desired state defined in your template.
 See [Cloudformation documentation on drift aware changesets](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/drift-aware-change-sets.html) for more information about how they work.
- *Default value*: `false` <a name="ref-cli-cmd-deploy-options-rollback"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-deploy-options-rollback"></a>
 
  `--rollback` \| `--no-rollback`, `-R`
 During deployment, if a resource fails to be created or updated, the deployment will roll back to the latest stable state before the CDK CLI returns. All changes made up to that point will be undone. Resources that were created will be deleted and updates that were made will be rolled back.
 Specify `--no-rollback` to turn off this behavior. If a resource fails to be created or updated, the CDK CLI will leave changes made up to that point in place and return. This will leave your deployment in a failed, paused state. From here, you can update your code and try the deployment again. This may be helpful in development environments where you are iterating quickly.
 If a deployment performed with `--no-rollback` fails, and you decide that you want to rollback the deployment, you can use the `cdk rollback` command. For more information, see [cdk rollback](ref-cli-cmd-rollback.md).
 With `--no-rollback`, deployments that cause resource replacements will always fail. You can only use this option value for deployments that update or create new resources.
- *Default value*: `--rollback` <a name="ref-cli-cmd-deploy-options-rollback-trigger-alarm-arns"></a>
+ *Default value*: `--rollback`
+
+<a name="ref-cli-cmd-deploy-options-rollback-trigger-alarm-arns"></a>
 
  `--rollback-trigger-alarm-arns <ARRAY>`
 The ARNs of the CloudWatch alarms that CloudFormation monitors during the deployment. If any of these alarms goes to the `ALARM` state, CloudFormation rolls back the deployment. You can specify a maximum of 5 alarms. The alarms are treated as metric alarms (`AWS::CloudWatch::Alarm`).
 This option can be specified multiple times in a single command.
 To clear any rollback triggers that were previously configured on the stack, pass the single value `none`.
-To control how long CloudFormation continues to monitor these alarms after the deployment completes, use ` --monitoring-time-minutes `.<a name="ref-cli-cmd-deploy-options-toolkit-stack-name"></a>
+To control how long CloudFormation continues to monitor these alarms after the deployment completes, use ` --monitoring-time-minutes `.
+
+<a name="ref-cli-cmd-deploy-options-toolkit-stack-name"></a>
 
  `--toolkit-stack-name <STRING>`
 The name of the existing CDK Toolkit stack.
 By default, `cdk bootstrap` deploys a stack named `CDKToolkit` into the specified AWS environment. Use this option to provide a different name for your bootstrap stack.
-The CDK CLI uses this value to verify your bootstrap stack version.<a name="ref-cli-cmd-deploy-options-watch"></a>
+The CDK CLI uses this value to verify your bootstrap stack version.
+
+<a name="ref-cli-cmd-deploy-options-watch"></a>
 
  `--watch <BOOLEAN>`
 Continuously observe CDK project files, and deploy the specified stacks automatically when changes are detected.

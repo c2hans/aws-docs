@@ -34,7 +34,9 @@ $ cdk refactor <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-refactor-args"></a><a name="ref-cli-cmd-refactor-args-stack-id"></a>
+<a name="ref-cli-cmd-refactor-args"></a>
+
+<a name="ref-cli-cmd-refactor-args-stack-id"></a>
 
  **CDK stack ID**
 The construct ID of the CDK stack from your app to refactor.
@@ -46,18 +48,26 @@ If you don’t provide any stack IDs, all stacks in the app will be considered f
 ## Options
 <a name="ref-cli-cmd-refactor-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-refactor-options-dry-run"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-refactor-options-dry-run"></a>
 
  `--dry-run`
 Print the mapping to the console without applying it.
-This option is useful for validating your changes before actually performing the refactoring, especially when working with complex applications. It shows you exactly what changes would be made without modifying any resources.<a name="ref-cli-cmd-refactor-options-force"></a>
+This option is useful for validating your changes before actually performing the refactoring, especially when working with complex applications. It shows you exactly what changes would be made without modifying any resources.
+
+<a name="ref-cli-cmd-refactor-options-force"></a>
 
  `--force`
 Proceed with refactoring without prompting the user for confirmation.
-This is useful in interactive environments when you’re confident about the changes. In non-interactive environments such as CI/CD pipelines, the CDK CLI automatically proceeds without prompting, so this option isn’t necessary.<a name="ref-cli-cmd-refactor-options-help"></a>
+This is useful in interactive environments when you’re confident about the changes. In non-interactive environments such as CI/CD pipelines, the CDK CLI automatically proceeds without prompting, so this option isn’t necessary.
+
+<a name="ref-cli-cmd-refactor-options-help"></a>
 
  `--help, -h <BOOLEAN>`
-Show command reference information for the `cdk refactor` command.<a name="ref-cli-cmd-refactor-options-override-file"></a>
+Show command reference information for the `cdk refactor` command.
+
+<a name="ref-cli-cmd-refactor-options-override-file"></a>
 
  `--override-file <FILE>`
 Provide overrides when the CDK CLI is unable to determine a refactoring resolution for resources. This file contains resource mappings in JSON format. The following is an example:
@@ -75,7 +85,9 @@ Provide overrides when the CDK CLI is unable to determine a refactoring resoluti
         }
     ]
 }
-```<a name="ref-cli-cmd-refactor-options-revert"></a>
+```
+
+<a name="ref-cli-cmd-refactor-options-revert"></a>
 
  `--revert <FILE>`
 Revert a previous refactor. You must provide an override file with resource mappings.

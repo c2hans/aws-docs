@@ -3,7 +3,10 @@ source_url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes
 ---
 
 # Aurora MySQL database engine updates 2025-02-17 (version 3.08.1, compatible with MySQL 8.0.39)
-<a name="3.08.1"></a><a name="3.08.1"></a>
+
+<a name="3.08.1"></a>
+
+<a name="3.08.1"></a>
 
 **Version:** 3.08.1
 

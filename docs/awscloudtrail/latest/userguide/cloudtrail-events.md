@@ -669,7 +669,9 @@ The following example shows a successful AWS KMS `ListKeys` event that traversed
     "vpcEndpointAccountId": "123456789012",
     "eventCategory": "NetworkActivity"
 }
-```<a name="network-event-example"></a>
+```
+
+<a name="network-event-example"></a>
 
 The next example shows an unsuccessful AWS KMS `ListKeys` event with a VPC endpoint policy violation. Because a VPC policy violation occurred, both the `errorCode` and `errorMessage` fields are present. The account ID in the `recipientAccountId` and `vpcEndpointAccountId` fields is the same, which indicates the event was sent to the VPC endpoint owner. The `accountId` in the `userIdentity` element is not the `vpcEndpointAccountId`, which indicates that the user making the request is not the VPC endpoint owner.
 

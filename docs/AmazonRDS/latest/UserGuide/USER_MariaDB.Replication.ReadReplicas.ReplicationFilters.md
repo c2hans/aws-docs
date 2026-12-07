@@ -74,7 +74,9 @@ The following examples set replication filters:
 + [Escaping wildcard characters in names](#rep-filter-escape-wildcards-mariadb)
 + [Excluding databases from replication](#rep-filter-ex-dbs-mariadb)
 + [Excluding tables from replication](#rep-filter-ex-tables-mariadb)
-+ [Excluding tables from replication using wildcard characters](#rep-filter-ex-tables-wildcards-mariadb)<a name="rep-filter-in-dbs-mariadb"></a>
++ [Excluding tables from replication using wildcard characters](#rep-filter-ex-tables-wildcards-mariadb)
+
+<a name="rep-filter-in-dbs-mariadb"></a>
 
 **Example Including databases in replication**
 The following example includes the `mydb1` and `mydb2` databases in replication. When you set `replicate-do-db` for a read replica, only the databases specified in the parameter are replicated.
@@ -91,7 +93,9 @@ For Windows:
 aws rds modify-db-parameter-group ^
   --db-parameter-group-name myparametergroup ^
   --parameters "[{"ParameterName": "replicate-do-db", "ParameterValue": "mydb1,mydb2", "ApplyMethod":"immediate"}]"
-```<a name="rep-filter-in-tables-mariadb"></a>
+```
+
+<a name="rep-filter-in-tables-mariadb"></a>
 
 **Example Including tables in replication**
 The following example includes the `table1` and `table2` tables in database `mydb1` in replication.
@@ -108,7 +112,9 @@ For Windows:
 aws rds modify-db-parameter-group ^
   --db-parameter-group-name myparametergroup ^
   --parameters "[{"ParameterName": "replicate-do-table", "ParameterValue": "mydb1.table1,mydb1.table2", "ApplyMethod":"immediate"}]"
-```<a name="rep-filter-in-tables-wildcards-mariadb"></a>
+```
+
+<a name="rep-filter-in-tables-wildcards-mariadb"></a>
 
 **Example Including tables in replication using wildcard characters**
 The following example includes tables with names that begin with `orders` and `returns` in database `mydb` in replication.
@@ -125,7 +131,9 @@ For Windows:
 aws rds modify-db-parameter-group ^
   --db-parameter-group-name myparametergroup ^
   --parameters "[{"ParameterName": "replicate-wild-do-table", "ParameterValue": "mydb.orders%,mydb.returns%", "ApplyMethod":"immediate"}]"
-```<a name="rep-filter-escape-wildcards-mariadb"></a>
+```
+
+<a name="rep-filter-escape-wildcards-mariadb"></a>
 
 **Example Escaping wildcard characters in names**
 The following example shows you how to use the escape character `\` to escape a wildcard character that is part of a name.
@@ -143,7 +151,9 @@ For Windows:
 aws rds modify-db-parameter-group ^
   --db-parameter-group-name myparametergroup ^
   --parameters "[{"ParameterName": "replicate-wild-do-table", "ParameterValue": "my\_table%", "ApplyMethod":"immediate"}]"
-```<a name="rep-filter-ex-dbs-mariadb"></a>
+```
+
+<a name="rep-filter-ex-dbs-mariadb"></a>
 
 **Example Excluding databases from replication**
 The following example excludes the `mydb1` and `mydb2` databases from replication.
@@ -160,7 +170,9 @@ For Windows:
 aws rds modify-db-parameter-group ^
   --db-parameter-group-name myparametergroup ^
   --parameters "[{"ParameterName": "replicate-ignore-db", "ParameterValue": "mydb1,mydb2", "ApplyMethod":"immediate"}]"
-```<a name="rep-filter-ex-tables-mariadb"></a>
+```
+
+<a name="rep-filter-ex-tables-mariadb"></a>
 
 **Example Excluding tables from replication**
 The following example excludes tables `table1` and `table2` in database `mydb1` from replication.
@@ -177,7 +189,9 @@ For Windows:
 aws rds modify-db-parameter-group ^
   --db-parameter-group-name myparametergroup ^
   --parameters "[{"ParameterName": "replicate-ignore-table", "ParameterValue": "mydb1.table1,mydb1.table2", "ApplyMethod":"immediate"}]"
-```<a name="rep-filter-ex-tables-wildcards-mariadb"></a>
+```
+
+<a name="rep-filter-ex-tables-wildcards-mariadb"></a>
 
 **Example Excluding tables from replication using wildcard characters**
 The following example excludes tables with names that begin with `orders` and `returns` in database `mydb` from replication.

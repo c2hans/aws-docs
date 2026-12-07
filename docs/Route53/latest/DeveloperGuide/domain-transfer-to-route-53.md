@@ -187,7 +187,9 @@ The procedure that you use depends on whether you want to transfer a single doma
 + [To transfer domain registration of a single domain to Route 53](#domain-transfer-to-route-53-single-procedure)
 + [To transfer domain registration to Route 53 for up to five domains](#domain-transfer-to-route-53-up-to-five-procedure)
 
-Use the **Transfer domain to your account** process to transfer a single domain to your account.<a name="domain-transfer-to-route-53-single-procedure"></a>
+Use the **Transfer domain to your account** process to transfer a single domain to your account.
+
+<a name="domain-transfer-to-route-53-single-procedure"></a>
 
 **To transfer domain registration of a single domain to Route 53**
 
@@ -267,7 +269,9 @@ The registrant contact must follow the instructions in the email to verify that 
 If you create records in a hosted zone other than the one that Route 53 creates automatically, you must update the name servers for the domain to use the name servers for the new hosted zone.
    + **Another DNS service** – Configure your new domain to route DNS queries to the other DNS service. Perform the procedure [Updating name servers to use another registrar](domain-register-other-dns-service.md).
 
-Use the following procedure to transfer up to five domains to your account.<a name="domain-transfer-to-route-53-up-to-five-procedure"></a>
+Use the following procedure to transfer up to five domains to your account.
+
+<a name="domain-transfer-to-route-53-up-to-five-procedure"></a>
 
 **To transfer domain registration to Route 53 for up to five domains**
 

@@ -7,7 +7,9 @@ source_url: https://docs.aws.amazon.com/cost-management/latest/userguide/sns-ale
 You can use Amazon Q Developer to receive and monitor your budget alerts in Amazon Chime, Microsoft Teams, and Slack.
 
 ------
-#### [ Amazon Chime ]<a name="receive-alerts-chime"></a>
+#### [ Amazon Chime ]
+
+<a name="receive-alerts-chime"></a>
 
 **To begin receiving your budget alerts in Amazon Chime**
 

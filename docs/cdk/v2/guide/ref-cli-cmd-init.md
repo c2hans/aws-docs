@@ -14,7 +14,9 @@ $ cdk init <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-init-args"></a><a name="ref-cli-cmd-init-args-template-type"></a>
+<a name="ref-cli-cmd-init-args"></a>
+
+<a name="ref-cli-cmd-init-args-template-type"></a>
 
  **Template type**
 The CDK template type to initialize a new CDK project from.
@@ -26,18 +28,26 @@ The CDK template type to initialize a new CDK project from.
 ## Options
 <a name="ref-cli-cmd-init-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-init-options-generate-only"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-init-options-generate-only"></a>
 
  `--generate-only <BOOLEAN>`
 Specify this option to generate project files without initiating additional operations such as setting up a git repository, installing dependencies, or compiling the project.
- *Default value*: `false` <a name="ref-cli-cmd-init-options-help"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-init-options-help"></a>
 
  `--help, -h <BOOLEAN>`
-Show command reference information for the `cdk init` command.<a name="ref-cli-cmd-init-options-language"></a>
+Show command reference information for the `cdk init` command.
+
+<a name="ref-cli-cmd-init-options-language"></a>
 
  `--language, -l <STRING>`
 The language to be used for the new project. This option can be configured in the project’s `cdk.json` configuration file or at `~/.cdk.json` on your local development machine.
- *Valid values*: `csharp`, `fsharp`, `go`, `java`, `javascript`, `python`, `typescript` <a name="ref-cli-cmd-init-options-list"></a>
+ *Valid values*: `csharp`, `fsharp`, `go`, `java`, `javascript`, `python`, `typescript`
+
+<a name="ref-cli-cmd-init-options-list"></a>
 
  `--list <BOOLEAN>`
 List the available template types and languages.

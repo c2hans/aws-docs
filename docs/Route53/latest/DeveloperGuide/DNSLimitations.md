@@ -92,7 +92,9 @@ This section includes all the Route 53 VPC Resolver quotas
 #### Quotas on Route 53 VPC Resolver
 <a name="increase-resolver-quotas"></a>
 
-Use the following procedure to increase quotas for Route 53 VPC Resolver.<a name="increase-quota-procedure"></a>
+Use the following procedure to increase quotas for Route 53 VPC Resolver.
+
+<a name="increase-quota-procedure"></a>
 
 **To increase Resolver quotas**
 

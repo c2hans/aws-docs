@@ -11,7 +11,9 @@ Bootstrap your AWS environment to prepare it for AWS Cloud Development Kit (AWS 
 ## How to bootstrap your environment
 <a name="bootstrapping-howto"></a>
 
-You can use the AWS CDK Command Line Interface (AWS CDK CLI) or your preferred AWS CloudFormation deployment tool to bootstrap your environment.<a name="bootstrapping-howto-cli"></a>
+You can use the AWS CDK Command Line Interface (AWS CDK CLI) or your preferred AWS CloudFormation deployment tool to bootstrap your environment.
+
+<a name="bootstrapping-howto-cli"></a>
 
  **Use the CDK CLI**
 You can use the CDK CLI `cdk bootstrap` command to bootstrap your environment. This is the method that we recommend if you don’t require significant modifications to bootstrapping.
@@ -55,7 +57,9 @@ To bootstrap an environment that is specified in your `config` and `credentials`
 ```
 $ cdk bootstrap --profile <prod>
 ```
-For more information on the `cdk bootstrap` command and supported options, see [cdk bootstrap](ref-cli-cmd-bootstrap.md).<a name="bootstrapping-howto-cfn"></a>
+For more information on the `cdk bootstrap` command and supported options, see [cdk bootstrap](ref-cli-cmd-bootstrap.md).
+
+<a name="bootstrapping-howto-cfn"></a>
 
  **Use any AWS CloudFormation tool**
 You can copy the [bootstrap template](https://github.com/aws/aws-cdk-cli/blob/main/packages/aws-cdk/lib/api/bootstrap/bootstrap-template.yaml) from the *aws-cdk-cli GitHub repository* or obtain the template with the `cdk bootstrap --show-template` command. Then, use any AWS CloudFormation tool to deploy the template into your environment.
@@ -114,13 +118,17 @@ $ cdk deploy
 ✨  Synthesis time: 2.02s
 
  ❌ Deployment failed: Error: BootstrapExampleStack: SSM parameter /cdk-bootstrap/hnb659fds/version not found. Has the environment been bootstrapped? Please run 'cdk bootstrap' (see https://docs.aws.amazon.com/cdk/latest/guide/bootstrapping.html)
-```<a name="bootstrapping-env-when-update"></a>
+```
+
+<a name="bootstrapping-env-when-update"></a>
 
  **Update your bootstrap stack**
 Periodically, the CDK team will update the bootstrap template to a new version. When this happens, we recommend that you update your bootstrap stack. If you haven’t customized the bootstrapping process, you can update your bootstrap stack by following the same steps that you took to originally bootstrap your environment. For more information, see [Bootstrap template version history](#bootstrap-template-history).
 
 ## Default resources created during bootstrapping
-<a name="bootstrapping-env-default"></a><a name="bootstrapping-env-roles"></a>
+<a name="bootstrapping-env-default"></a>
+
+<a name="bootstrapping-env-roles"></a>
 
  **IAM roles created during bootstrapping**
 By default, bootstrapping provisions the following AWS Identity and Access Management (IAM) roles in your environment:
@@ -128,7 +136,9 @@ By default, bootstrapping provisions the following AWS Identity and Access Manag
 +  `DeploymentActionRole`
 +  `FilePublishingRole`
 +  `ImagePublishingRole`
-+  `LookupRole` <a name="bootstrapping-env-roles-cfn"></a>
++  `LookupRole`
+
+<a name="bootstrapping-env-roles-cfn"></a>
  `CloudFormationExecutionRole`
 This IAM role is a CloudFormation service role that grants CloudFormation permission to perform stack deployments on your behalf. This role gives CloudFormation permission to perform AWS API calls in your account, including deploying stacks.
 By using a service role, the permissions provisioned for the service role determine what actions can be performed on your CloudFormation resources. Without this service role, the security credentials you provide with the CDK CLI would determine what CloudFormation is allowed to do.
@@ -140,7 +150,9 @@ This IAM role grants permission to perform actions against the bootstrapped Amaz
  `ImagePublishingRole`
 This IAM role grants permission to perform actions against the bootstrapped Amazon Elastic Container Registry (Amazon ECR) repository. It is assumed by the CDK CLI during deployments.
  `LookupRole`
-This IAM role grants `readOnly` permission to look up [context values](context.md) from the AWS environment. It is assumed by the CDK CLI when performing tasks such as template synthesis and deployments.<a name="bootstrapping-env-default-id"></a>
+This IAM role grants `readOnly` permission to look up [context values](context.md) from the AWS environment. It is assumed by the CDK CLI when performing tasks such as template synthesis and deployments.
+
+<a name="bootstrapping-env-default-id"></a>
 
  **Resource IDs created during bootstrapping**
 When you deploy the default bootstrap template, physical IDs for bootstrap resources are created using the following structure: `cdk-<qualifier>-<description>-<account-ID>-<Region>`.
@@ -194,7 +206,9 @@ If you are using CDK Pipelines to deploy into another account’s environment, a
 Policy contains a statement with one or more invalid principals
 ```
 
-This error message means that the appropriate IAM roles do not exist in the other environment. The most likely cause is that the environment has not been bootstrapped. Bootstrap the environment and try again.<a name="bootstrapping-env-pipelines-protect"></a>
+This error message means that the appropriate IAM roles do not exist in the other environment. The most likely cause is that the environment has not been bootstrapped. Bootstrap the environment and try again.
+
+<a name="bootstrapping-env-pipelines-protect"></a>
 
  **Protecting your bootstrap stack from deletion**
 If a bootstrap stack is deleted, the AWS resources that were originally provisioned in the environment to support CDK deployments will also be deleted. This will cause the pipeline to stop working. If this happens, there is no general solution for recovery.
@@ -268,7 +282,9 @@ An environment that was bootstrapped using the legacy template must be upgraded 
 ## Address Security Hub Findings
 <a name="bootstrapping-securityhub"></a>
 
-If you are using AWS Security Hub, you may see findings reported on some of the resources created by the AWS CDK bootstrapping process. Security Hub findings help you find resource configurations you should double-check for accuracy and safety. We have reviewed these specific resource configurations with AWS Security and are confident they do not constitute a security problem.<a name="bootstrapping-securityhub-kms2"></a>
+If you are using AWS Security Hub, you may see findings reported on some of the resources created by the AWS CDK bootstrapping process. Security Hub findings help you find resource configurations you should double-check for accuracy and safety. We have reviewed these specific resource configurations with AWS Security and are confident they do not constitute a security problem.
+
+<a name="bootstrapping-securityhub-kms2"></a>
 
  **[KMS.2] IAM principals should not have IAM inline policies that allow decryption actions on all KMS keys**
 The *deploy role* (`DeploymentActionRole`) grants permission to read encrypted data, which is necessary for cross-account deployments with CDK Pipelines. Policies in this role do not grant permission to all data. It only grants permission to read encrypted data from Amazon S3 and AWS KMS, and only when those resources allow it through their bucket or key policy.
@@ -311,7 +327,9 @@ DeploymentActionRole:
                     kms:ViaService:
                       Fn::Sub: s3.${AWS::Region}.amazonaws.com
               ...
-```<a name="bootstrapping-securityhub-kms2-why"></a>
+```
+
+<a name="bootstrapping-securityhub-kms2-why"></a>
  **Why does Security Hub flag this?**
 The policies contain a `Resource: *` combined with a `Condition` clause. Security Hub flags the `*` wildcard. This wildcard is used because at the time the account is bootstrapped, the AWS KMS key created by CDK Pipelines for the CodePipeline artifact bucket does not exist yet, and therefore, can’t be referenced on the bootstrap template by ARN. In addition, Security Hub does not consider the `Condition` clause when raising this flag. This `Condition` restricts `Resource: *` to requests made from the same AWS account of the AWS KMS key. These requests must come from Amazon S3 in the same AWS Region as the AWS KMS key.
  **Do I need to fix this finding?**

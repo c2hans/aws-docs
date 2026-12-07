@@ -21,17 +21,25 @@ $ cdk context <options>
 ## Options
 <a name="ref-cli-cmd-context-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-context-options-clear"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-context-options-clear"></a>
 
  `--clear <BOOLEAN>`
-Clear all context.<a name="ref-cli-cmd-context-options-force"></a>
+Clear all context.
+
+<a name="ref-cli-cmd-context-options-force"></a>
 
  `--force, -f <BOOLEAN>`
 Ignore missing key error.
- *Default value*: `false` <a name="ref-cli-cmd-context-options-help"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-context-options-help"></a>
 
  `--help, -h <BOOLEAN>`
-Show command reference information for the `cdk context` command.<a name="ref-cli-cmd-context-options-reset"></a>
+Show command reference information for the `cdk context` command.
+
+<a name="ref-cli-cmd-context-options-reset"></a>
 
  `--reset, -e <STRING>`
 The context key, or its index, to reset.

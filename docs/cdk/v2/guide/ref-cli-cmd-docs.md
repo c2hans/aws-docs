@@ -16,11 +16,15 @@ $ cdk docs <options>
 ## Options
 <a name="ref-cli-cmd-docs-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-docs-options-browser"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-docs-options-browser"></a>
 
  `--browser, -b <STRING>`
 The command to use to open the browser, using `%u` as a placeholder for the path of the file to open.
- *Default value*: `open %u` <a name="ref-cli-cmd-docs-options-help"></a>
+ *Default value*: `open %u`
+
+<a name="ref-cli-cmd-docs-options-help"></a>
 
  `--help, -h <BOOLEAN>`
 Show command reference information for the `cdk docs` command.

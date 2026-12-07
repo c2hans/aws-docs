@@ -35,7 +35,9 @@ $ cdk watch <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-watch-args"></a><a name="ref-cli-cmd-watch-args-stack-name"></a>
+<a name="ref-cli-cmd-watch-args"></a>
+
+<a name="ref-cli-cmd-watch-args-stack-name"></a>
 
  **CDK stack ID**
 The construct ID of the CDK stack from your app to watch.
@@ -45,41 +47,61 @@ The construct ID of the CDK stack from your app to watch.
 ## Options
 <a name="ref-cli-cmd-watch-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-watch-options-build-exclude"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-watch-options-build-exclude"></a>
 
  `--build-exclude, -E <ARRAY>`
 Do not rebuild asset with the given ID.
 This option can be specified multiple times in a single command.
- *Default value*: `[]` <a name="ref-cli-cmd-watch-options-change-set-name"></a>
+ *Default value*: `[]`
+
+<a name="ref-cli-cmd-watch-options-change-set-name"></a>
 
  `--change-set-name <STRING>`
-The name of the CloudFormation change set to create.<a name="ref-cli-cmd-watch-options-concurrency"></a>
+The name of the CloudFormation change set to create.
+
+<a name="ref-cli-cmd-watch-options-concurrency"></a>
 
  `--concurrency <NUMBER>`
 Deploy and hotswap multiple stacks in parallel while accounting for inter-stack dependencies. Use this option to speed up deployments. You must still factor in CloudFormation and other AWS account rate limiting.
 Provide a number to specify the maximum number of simultaneous deployments (dependency permitting) to perform.
- *Default value*: `1` <a name="ref-cli-cmd-watch-options-exclusively"></a>
+ *Default value*: `1`
+
+<a name="ref-cli-cmd-watch-options-exclusively"></a>
 
  `--exclusively, -e <BOOLEAN>`
-Only deploy requested stacks and don’t include dependencies.<a name="ref-cli-cmd-watch-options-force"></a>
+Only deploy requested stacks and don’t include dependencies.
+
+<a name="ref-cli-cmd-watch-options-force"></a>
 
  `--force, -f <BOOLEAN>`
 Always deploy stacks, even if templates are identical.
- *Default value*: `false` <a name="ref-cli-cmd-watch-options-help"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-watch-options-help"></a>
 
  `--help, -h <BOOLEAN>`
-Show command reference information for the `cdk watch` command.<a name="ref-cli-cmd-watch-options-hotswap"></a>
+Show command reference information for the `cdk watch` command.
+
+<a name="ref-cli-cmd-watch-options-hotswap"></a>
 
  `--hotswap <BOOLEAN>`
 By default, `cdk watch` uses hotswap deployments when possible to update your resources. The CDK CLI will attempt to perform a hotswap deployment and will not fall back to a full CloudFormation deployment if unsuccessful. Any changes detected that cannot be updated through a hotswap are ignored.
- *Default value*: `true` <a name="ref-cli-cmd-watch-options-hotswap-fallback"></a>
+ *Default value*: `true`
+
+<a name="ref-cli-cmd-watch-options-hotswap-fallback"></a>
 
  `--hotswap-fallback <BOOLEAN>`
-By default, `cdk watch` attempts to perform hotswap deployments and ignores changes that require CloudFormation deployments. Provide `--hotswap-fallback` to fall back and perform a full CloudFormation deployment if the hotswap deployment is unsuccessful.<a name="ref-cli-cmd-watch-options-logs"></a>
+By default, `cdk watch` attempts to perform hotswap deployments and ignores changes that require CloudFormation deployments. Provide `--hotswap-fallback` to fall back and perform a full CloudFormation deployment if the hotswap deployment is unsuccessful.
+
+<a name="ref-cli-cmd-watch-options-logs"></a>
 
  `--logs <BOOLEAN>`
 By default, `cdk watch` monitors all CloudWatch log groups in your application and streams the log events locally to `stdout`.
- *Default value*: `true` <a name="ref-cli-cmd-watch-options-progress"></a>
+ *Default value*: `true`
+
+<a name="ref-cli-cmd-watch-options-progress"></a>
 
  `--progress <STRING>`
 Configure how the CDK CLI displays deployment progress.
@@ -93,13 +115,17 @@ You can also configure this option in the project’s `cdk.json` file or at `~/.
 }
 ```
  *Valid values*: `bar`, `events`
- *Default value*: `bar` <a name="ref-cli-cmd-watch-options-rollback"></a>
+ *Default value*: `bar`
+
+<a name="ref-cli-cmd-watch-options-rollback"></a>
 
  `--rollback <BOOLEAN>`
 During deployment, if a resource fails to be created or updated, the deployment will roll back to the latest stable state before the CDK CLI returns. All changes made up to that point will be undone. Resources that were created will be deleted and updates that were made will be rolled back.
 Use `--no-rollback` or `-R` to deactivate this behavior. If a resource fails to be created or updated, the CDK CLI will leave changes made up to that point in place and return. This may be helpful in development environments where you are iterating quickly.
 When `false`, deployments that cause resource replacements will always fail. You can only use this value for deployments that update or create new resources.
- *Default value*: `true` <a name="ref-cli-cmd-watch-options-toolkit-stack-name"></a>
+ *Default value*: `true`
+
+<a name="ref-cli-cmd-watch-options-toolkit-stack-name"></a>
 
  `--toolkit-stack-name <STRING>`
 The name of the existing CDK Toolkit stack.

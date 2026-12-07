@@ -191,7 +191,9 @@ By default, the AWS CDK CLI will scan the entire AWS environment and migrate res
 ### Scanning for resources with IaC generator
 <a name="migrate-resources-scan"></a>
 
-Depending on the number of resources in your account, scanning may take a few minutes. A progress bar will display during the scanning process.<a name="migrate-resources-supported"></a>
+Depending on the number of resources in your account, scanning may take a few minutes. A progress bar will display during the scanning process.
+
+<a name="migrate-resources-supported"></a>
 
  **Supported resource types**
 The AWS CDK CLI will migrate resources supported by the IaC generator. For a full list, see [Resource type support](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/resource-import-supported-resources.html) in the * AWS CloudFormation User Guide*.

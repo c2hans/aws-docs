@@ -18,7 +18,9 @@ $ cdk acknowledge <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-ack-args"></a><a name="ref-cli-cmd-ack-args-notice-id"></a>
+<a name="ref-cli-cmd-ack-args"></a>
+
+<a name="ref-cli-cmd-ack-args-notice-id"></a>
 
  **Notice ID**
 The ID of the notice.
@@ -28,7 +30,9 @@ The ID of the notice.
 ## Options
 <a name="ref-cli-cmd-ack-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-ack-options-help"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-ack-options-help"></a>
 
  `--help, -h <BOOLEAN>`
 Show command reference information for the `cdk acknowledge` command.

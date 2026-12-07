@@ -3,7 +3,10 @@ source_url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes
 ---
 
 # Aurora MySQL database engine updates 2023-05-11 (version 3.03.1) (Deprecated)
-<a name="3.03.1"></a><a name="3.03.1"></a>
+
+<a name="3.03.1"></a>
+
+<a name="3.03.1"></a>
 
  **Version:** 3.03.1
 

@@ -32,7 +32,11 @@ source_url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-
  Before you can perform a switchover or failover to a headless secondary Aurora DB cluster, you must add a DB instance to it. For more information about headless DB clusters, see [Creating a headless Aurora DB cluster in a secondary Region](aurora-global-database-attach.console.headless.md).
 
 ## Performing switchovers for Amazon Aurora global databases
-<a name="aurora-global-database-disaster-recovery.managed-failover"></a><a name="planned_failover"></a><a name="switchover"></a>
+<a name="aurora-global-database-disaster-recovery.managed-failover"></a>
+
+<a name="planned_failover"></a>
+
+<a name="switchover"></a>
 
 **Note**
  Switchovers were previously called **managed planned failovers**.
@@ -126,7 +130,11 @@ aws rds --region {{region_of_primary}} ^
  To perform a switchover for Aurora Global Database, run the [SwitchoverGlobalCluster](https://docs.aws.amazon.com/AmazonRDS/latest/APIReference/API_SwitchoverGlobalCluster.html) API operation.
 
 ## Recovering an Amazon Aurora global database from an unplanned outage
-<a name="aurora-global-database-failover"></a><a name="unplanned_failover"></a><a name="failover"></a>
+<a name="aurora-global-database-failover"></a>
+
+<a name="unplanned_failover"></a>
+
+<a name="failover"></a>
 
  On rare occasions, your Aurora global database might experience an unexpected outage in its primary AWS Region. If this happens, your primary Aurora DB cluster and its writer node aren't available, and the replication between the primary and secondary DB clusters stops. To minimize both downtime (RTO) and data loss (RPO), you can work quickly to perform a cross-Region failover.
 

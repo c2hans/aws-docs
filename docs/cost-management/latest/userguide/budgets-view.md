@@ -53,7 +53,9 @@ You can view detailed information about your budgets in two ways.
     + For daily views: Up to 14 months of historical data
     + For monthly views: Up to 12 months of historical data
 
-You can use this information to see how well your budget has matched your costs and usage in the past. You can also download all of the data that Budgets used to create the table through the following procedure.<a name="download-budget-csv"></a>
+You can use this information to see how well your budget has matched your costs and usage in the past. You can also download all of the data that Budgets used to create the table through the following procedure.
+
+<a name="download-budget-csv"></a>
 
 **To download a budget in a CSV file**
 

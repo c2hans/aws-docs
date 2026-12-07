@@ -3,6 +3,7 @@ source_url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/AuroraM
 ---
 
 # Amazon Aurora MySQL lab mode
+
 <a name="labmode"></a>
 
 **Important**

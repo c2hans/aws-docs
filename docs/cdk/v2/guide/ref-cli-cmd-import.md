@@ -42,7 +42,9 @@ $ cdk import <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-import-args"></a><a name="ref-cli-cmd-import-args-stack-name"></a>
+<a name="ref-cli-cmd-import-args"></a>
+
+<a name="ref-cli-cmd-import-args-stack-name"></a>
 
  **CDK stack ID**
 The construct ID of the CDK stack from your app to import resources to. This argument can be provided multiple times in a single command.
@@ -52,33 +54,49 @@ The construct ID of the CDK stack from your app to import resources to. This arg
 ## Options
 <a name="ref-cli-cmd-import-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-import-options-change-set-name"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-import-options-change-set-name"></a>
 
  `--change-set-name <STRING>`
-The name of the CloudFormation change set to create.<a name="ref-cli-cmd-import-options-execute"></a>
+The name of the CloudFormation change set to create.
+
+<a name="ref-cli-cmd-import-options-execute"></a>
 
  `--execute <BOOLEAN>`
 Specify whether to execute change set.
- *Default value*: `true` <a name="ref-cli-cmd-import-options-force"></a>
+ *Default value*: `true`
+
+<a name="ref-cli-cmd-import-options-force"></a>
 
  `--force, -f <BOOLEAN>`
-By default, the CDK CLI exits the process if the template diff includes updates or deletions. Specify `true` to override this behavior and always continue with importing.<a name="ref-cli-cmd-import-options-help"></a>
+By default, the CDK CLI exits the process if the template diff includes updates or deletions. Specify `true` to override this behavior and always continue with importing.
+
+<a name="ref-cli-cmd-import-options-help"></a>
 
  `--help, -h <BOOLEAN>`
-Show command reference information for the `cdk import` command.<a name="ref-cli-cmd-import-options-record-resource-mapping"></a>
+Show command reference information for the `cdk import` command.
+
+<a name="ref-cli-cmd-import-options-record-resource-mapping"></a>
 
  `--record-resource-mapping, -r <STRING>`
-Use this option to generate a mapping of existing physical resources to the CDK resources that will be imported. The mapping will be written to the file path that you provide. No actual import operations will be performed.<a name="ref-cli-cmd-import-options-resource-mapping"></a>
+Use this option to generate a mapping of existing physical resources to the CDK resources that will be imported. The mapping will be written to the file path that you provide. No actual import operations will be performed.
+
+<a name="ref-cli-cmd-import-options-resource-mapping"></a>
 
  `--resource-mapping, -m <STRING>`
 Use this option to specify a file that defines your resource mapping. The CDK CLI will use this file to map physical resources to resources for import instead of interactively asking you.
-This option can be run from scripts.<a name="ref-cli-cmd-import-options-rollback"></a>
+This option can be run from scripts.
+
+<a name="ref-cli-cmd-import-options-rollback"></a>
 
  `--rollback <BOOLEAN>`
 Roll back the stack to stable state on failure.
 To specify `false`, you can use `--no-rollback` or `-R`.
 Specify `false` to iterate more rapidly. Deployments containing resource replacements will always fail.
- *Default value*: `true` <a name="ref-cli-cmd-import-options-toolkit-stack-name"></a>
+ *Default value*: `true`
+
+<a name="ref-cli-cmd-import-options-toolkit-stack-name"></a>
 
  `--toolkit-stack-name <STRING>`
 The name of the CDK Toolkit stack to create.

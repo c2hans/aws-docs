@@ -79,7 +79,9 @@ Creating an EFS file system with custom settings by using the console is a four-
 + Step 1 – Configure general file system settings, including the storage class and throughput mode.
 + Step 2 – Configure file system network settings, including the virtual private cloud (VPC) and mount targets. For each mount target, set the Availability Zone, subnet, IP address, and security groups.
 + Step 3 – (Optional) Create a file system policy to control NFS client access to the file system.
-+ Step 4 – Review the file system settings, make any changes, and then create the file system.<a name="config-file-system-settings"></a>
++ Step 4 – Review the file system settings, make any changes, and then create the file system.
+
+<a name="config-file-system-settings"></a>
 
 **Step 1: Configure file system settings**
 
@@ -126,7 +128,9 @@ Due to the higher per-operation latencies with Max I/O, we recommend using Gener
 
 1. (Optional) Add tag key-value pairs to your file system.
 
-1. Choose **Next** to configure network access for the file system.<a name="configure-efs-network-access"></a>
+1. Choose **Next** to configure network access for the file system.
+
+<a name="configure-efs-network-access"></a>
 
 **Step 2: Configure network access**
 

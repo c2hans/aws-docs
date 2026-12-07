@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/dlm/index.html
 title: 'Amazon Data Lifecycle Manager'
 canonical_url: https://docs.aws.amazon.com/dlm/
 source: aws-documentation
-generated_on: 2026-12-02
+generated_on: 2026-12-07
 ---
 
 # Amazon Data Lifecycle Manager

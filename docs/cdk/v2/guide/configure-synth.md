@@ -215,7 +215,9 @@ $ cdk synth MyStackName
 If you don’t synthesize a stack and run `cdk deploy`, the CDK CLI will automatically synthesize your stack before deployment.
 
 ## How synthesis works by default
-<a name="how-synth-default"></a><a name="how-synth-default-logical-ids"></a>
+<a name="how-synth-default"></a>
+
+<a name="how-synth-default-logical-ids"></a>
 
  **Generated logical IDs in your AWS CloudFormation template**
 When you synthesize a CDK stack to produce a CloudFormation template, logical IDs are generated from the following sources, formatted as `construct-pathconstruct-IDunique-hash`:

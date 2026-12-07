@@ -153,7 +153,9 @@ The following platforms integrates with the AWS e-invoice delivery feature.
 ## Credit sharing preferences
 <a name="credit-sharing-preferences"></a>
 
-Use the **Credit sharing preferences** section to activate credit sharing for accounts and to choose a group sharing mode for credits. For how credit sharing works, including credit-level sharing preferences, see [Step 4: Sharing AWS credits](useconsolidatedbilling-credits.md#credit-sharing).<a name="credit-group-sharing"></a>
+Use the **Credit sharing preferences** section to activate credit sharing for accounts and to choose a group sharing mode for credits. For how credit sharing works, including credit-level sharing preferences, see [Step 4: Sharing AWS credits](useconsolidatedbilling-credits.md#credit-sharing).
+
+<a name="credit-group-sharing"></a>
 
 **To set up group sharing for credits**
 

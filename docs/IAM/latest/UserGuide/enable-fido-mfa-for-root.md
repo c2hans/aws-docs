@@ -4,7 +4,9 @@ source_url: https://docs.aws.amazon.com/IAM/latest/UserGuide/enable-fido-mfa-for
 
 # Enable a passkey or security key for the root user (console)
 
-You can configure and enable a passkey for your root user from the AWS Management Console only, not from the AWS CLI or AWS API. <a name="enable_fido_root"></a>
+You can configure and enable a passkey for your root user from the AWS Management Console only, not from the AWS CLI or AWS API.
+
+<a name="enable_fido_root"></a>
 
 **To enable a passkey or security key for your root user (console)**
 

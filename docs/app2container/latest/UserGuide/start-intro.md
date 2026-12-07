@@ -633,7 +633,12 @@ Perform the actions in the list below once per Active Directory domain before yo
 Set up a secret in SecretsManager that stores the Domain credentials with the following key value pairs:
 
 <table>
+<thead>
+  <tr><th>Key</th><th>Value</th></tr>
+</thead>
 <tbody>
+  <tr><td>Username</td><td>&lt;DomainNetBIOSName&gt;\&lt;DomainUser&gt;</td></tr>
+  <tr><td>Password</td><td>&lt;DomainUserPassword&gt;</td></tr>
 </tbody>
 </table>
 

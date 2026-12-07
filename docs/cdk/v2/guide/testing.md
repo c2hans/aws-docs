@@ -713,7 +713,9 @@ Now we can assert that the Lambda function and the Amazon SNS subscription were 
 
 Our Lambda function test asserts that two particular properties of the function resource have specific values. By default, the `hasResourceProperties` method performs a partial match on the resource’s properties as given in the synthesized CloudFormation template. This test requires that the provided properties exist and have the specified values, but the resource can also have other properties, which are not tested.
 
-Our Amazon SNS assertion asserts that the synthesized template contains a subscription, but nothing about the subscription itself. We included this assertion mainly to illustrate how to assert on resource counts. The `Template` class offers more specific methods to write assertions against the `Resources`, `Outputs`, and `Mapping` sections of the CloudFormation template.<a name="testing-fine-grained-matchers"></a>
+Our Amazon SNS assertion asserts that the synthesized template contains a subscription, but nothing about the subscription itself. We included this assertion mainly to illustrate how to assert on resource counts. The `Template` class offers more specific methods to write assertions against the `Resources`, `Outputs`, and `Mapping` sections of the CloudFormation template.
+
+<a name="testing-fine-grained-matchers"></a>
 
  **Matchers**
 The default partial matching behavior of `hasResourceProperties` can be changed using *matchers* from the ` [Match](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.assertions.Match.html#methods) ` class.
@@ -982,7 +984,9 @@ For example, Step Functions state machines are defined using a string in the JSO
                         }}
                     })
                 )}});
-```<a name="testing-fine-grained-capture"></a>
+```
+
+<a name="testing-fine-grained-capture"></a>
 
  **Capturing**
 It’s often useful to test properties to make sure they follow specific formats, or have the same value as another property, without needing to know their exact values ahead of time. The `assertions` module provides this capability in its ` [Capture](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.assertions.Capture.html) ` class.

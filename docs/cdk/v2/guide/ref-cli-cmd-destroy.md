@@ -18,7 +18,9 @@ $ cdk destroy <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-destroy-args"></a><a name="ref-cli-cmd-destroy-args-stack-name"></a>
+<a name="ref-cli-cmd-destroy-args"></a>
+
+<a name="ref-cli-cmd-destroy-args-stack-name"></a>
 
  **CDK stack ID**
 The construct ID of the CDK stack from your app to delete.
@@ -28,28 +30,40 @@ The construct ID of the CDK stack from your app to delete.
 ## Options
 <a name="ref-cli-cmd-destroy-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-destroy-options-all"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-destroy-options-all"></a>
 
  `--all <BOOLEAN>`
 Destroy all available stacks.
- *Default value*: `false` <a name="ref-cli-cmd-destroy-options-concurrency"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-destroy-options-concurrency"></a>
 
  `--concurrency <NUMBER>`
 Destroy multiple stacks in parallel while accounting for inter-stack dependencies. Use this option to speed up destroy operations. You must still factor in AWS CloudFormation and other AWS account rate limiting.
 Provide a number to specify the maximum number of simultaneous destroy operations (dependency permitting) to perform.
- *Default value*: `1` <a name="ref-cli-cmd-destroy-options-exclusively"></a>
+ *Default value*: `1`
+
+<a name="ref-cli-cmd-destroy-options-exclusively"></a>
 
  `--exclusively, -e <BOOLEAN>`
-Only destroy requested stacks and don’t include dependencies.<a name="ref-cli-cmd-destroy-options-express"></a>
+Only destroy requested stacks and don’t include dependencies.
+
+<a name="ref-cli-cmd-destroy-options-express"></a>
 
  `--express <BOOLEAN>`
 Destroy stacks using CloudFormation express mode. Express mode allows for faster deletions through CloudFormation by reporting stack operations as completed as soon as CloudFormation applies the resource configuration. However, CloudFormation reports success without waiting for resources to stabilize. Additionally, express mode does not perform rollback automatically and will leave stacks in a failed state if something goes wrong.
 For more information, see [express mode](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/cloudformation-express-mode.html) in the * AWS CloudFormation User Guide*.
 Express mode does not wait for stabilization before reporting success and does not perform automatic rollback upon failure. We do not recommend express mode for production stack teardown. Express mode is targeted towards iterative deployments you would perform while developing your application.
- *Default value*: `false` <a name="ref-cli-cmd-destroy-options-force"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-destroy-options-force"></a>
 
  `--force, -f <BOOLEAN>`
-Do not ask for confirmation before destroying the stacks.<a name="ref-cli-cmd-destroy-options-help"></a>
+Do not ask for confirmation before destroying the stacks.
+
+<a name="ref-cli-cmd-destroy-options-help"></a>
 
  `--help, -h <BOOLEAN>`
 Show command reference information for the `cdk destroy` command.

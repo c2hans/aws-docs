@@ -4,7 +4,9 @@ source_url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/health-che
 
 # Viewing health check status and the reason for health check failures
 
-On the Route 53 console, you can view the status (healthy or unhealthy) of your health checks as reported by Route 53 health checkers. For all health checks except calculated health checks, you can also view the reason for the last health check failure, for example, health checkers were unable to establish a connection with the endpoint. <a name="health-checks-view-status-proc"></a>
+On the Route 53 console, you can view the status (healthy or unhealthy) of your health checks as reported by Route 53 health checkers. For all health checks except calculated health checks, you can also view the reason for the last health check failure, for example, health checkers were unable to establish a connection with the endpoint.
+
+<a name="health-checks-view-status-proc"></a>
 
 **To view the status and last failure reason for a health check**
 

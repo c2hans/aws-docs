@@ -19,7 +19,9 @@ $ cdk publish-assets <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-publish-assets-args"></a><a name="ref-cli-cmd-publish-assets-args-stack-name"></a>
+<a name="ref-cli-cmd-publish-assets-args"></a>
+
+<a name="ref-cli-cmd-publish-assets-args-stack-name"></a>
 
  **CDK stack ID**
 The construct ID of the CDK stack from your app to publish assets for.
@@ -29,22 +31,32 @@ The construct ID of the CDK stack from your app to publish assets for.
 ## Options
 <a name="ref-cli-cmd-publish-assets-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-publish-assets-options-all"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-publish-assets-options-all"></a>
 
  `--all <BOOLEAN>`
 Publish assets for all stacks in your CDK app.
- *Default value*: `false` <a name="ref-cli-cmd-publish-assets-options-concurrency"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-publish-assets-options-concurrency"></a>
 
  `--concurrency <NUMBER>`
 Specify the maximum number of simultaneous asset publishing operations to perform.
- *Default value*: `4` <a name="ref-cli-cmd-publish-assets-options-exclusively"></a>
+ *Default value*: `4`
+
+<a name="ref-cli-cmd-publish-assets-options-exclusively"></a>
 
  `--exclusively, -e <BOOLEAN>`
-Only publish assets for requested stacks and don’t include dependencies.<a name="ref-cli-cmd-publish-assets-options-force"></a>
+Only publish assets for requested stacks and don’t include dependencies.
+
+<a name="ref-cli-cmd-publish-assets-options-force"></a>
 
  `--force <BOOLEAN>`
 Re-publish all assets, even if they already exist at the destination.
- *Default value*: `false` <a name="ref-cli-cmd-publish-assets-options-help"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-publish-assets-options-help"></a>
 
  `--help, -h <BOOLEAN>`
 Show command reference information for the `cdk publish-assets` command.

@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/cloudtrail/index.html
 title: 'AWS CloudTrail Documentation'
 canonical_url: https://docs.aws.amazon.com/cloudtrail/
 source: aws-documentation
-generated_on: 2026-12-02
+generated_on: 2026-12-07
 ---
 
 # AWS CloudTrail Documentation

@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/apigateway/index.html
 title: 'Amazon API Gateway Documentation'
 canonical_url: https://docs.aws.amazon.com/apigateway/
 source: aws-documentation
-generated_on: 2026-12-02
+generated_on: 2026-12-07
 ---
 
 # Amazon API Gateway Documentation

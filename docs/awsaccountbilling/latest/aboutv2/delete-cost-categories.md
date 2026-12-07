@@ -4,7 +4,9 @@ source_url: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/delete-
 
 # Deleting cost categories
 
-You can delete your cost categories using the following procedure. <a name="edit-cost-categories-steps"></a>
+You can delete your cost categories using the following procedure.
+
+<a name="edit-cost-categories-steps"></a>
 
 **To delete a cost category**
 

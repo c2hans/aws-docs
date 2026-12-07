@@ -18,7 +18,9 @@ $ cdk doctor <options>
 ## Options
 <a name="ref-cli-cmd-doctor-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-doctor-options-help"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-doctor-options-help"></a>
 
  `--help, -h <BOOLEAN>`
 Show command reference information for the `cdk doctor` command.

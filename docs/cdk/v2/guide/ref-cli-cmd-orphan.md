@@ -62,7 +62,9 @@ $ cdk orphan <PATHS> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-orphan-args"></a><a name="ref-cli-cmd-orphan-args-paths"></a>
+<a name="ref-cli-cmd-orphan-args"></a>
+
+<a name="ref-cli-cmd-orphan-args-paths"></a>
 
  **PATHS**
 One or more construct paths to orphan, in the format `StackName/ConstructPath`. For example, `MyStack/MyTable`. Multiple paths can be provided to orphan several resources in a single command.
@@ -73,7 +75,9 @@ All paths must reference the same stack.
 ## Options
 <a name="ref-cli-cmd-orphan-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-orphan-options-help"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-orphan-options-help"></a>
 
  `--help, -h <BOOLEAN>`
 Show command reference information for the `cdk orphan` command.

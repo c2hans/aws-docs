@@ -31,12 +31,16 @@ Once you’ve configured security credentials on your local machine, you can use
 ## Configure and manage security credentials for IAM Identity Center users
 <a name="configure-access-sso"></a>
 
-IAM Identity Center users can authenticate with IAM Identity Center or manually by using short-term credentials.<a name="configure-access-sso-auto"></a>
+IAM Identity Center users can authenticate with IAM Identity Center or manually by using short-term credentials.
+
+<a name="configure-access-sso-auto"></a>
 
  **Authenticate with IAM Identity Center to generate short-term credentials**
 You can configure the AWS CLI to authenticate with IAM Identity Center. This is the recommended approach of configuring security credentials for IAM Identity Center users. IAM Identity Center users can use the AWS CLI `aws configure sso` wizard to configure an IAM Identity Center profile and `sso-session`, which gets stored in the `config` file on your local machine. For instructions, see [Configure the AWS CLI to use AWS IAM Identity Center](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-sso.html) in the * AWS Command Line Interface User Guide*.
 Next, you can use the AWS CLI `aws sso login` command to request refreshed credentials. You can also use this command to switch profiles. For instructions, see [Use an IAM Identity Center named profile](https://docs.aws.amazon.com/cli/latest/userguide/sso-using-profile.html) in the * AWS Command Line Interface User Guide*.
-Once authenticated, you can use the CDK CLI to interact with AWS for the duration of your session. For an example, see [Example: Authenticate with IAM Identity Center automatic token refresh for use with the AWS CDK CLI](configure-access-sso-example-cli.md).<a name="configure-access-sso-manual"></a>
+Once authenticated, you can use the CDK CLI to interact with AWS for the duration of your session. For an example, see [Example: Authenticate with IAM Identity Center automatic token refresh for use with the AWS CDK CLI](configure-access-sso-example-cli.md).
+
+<a name="configure-access-sso-manual"></a>
 
  **Manually configure short-term credentials**
 As an alternative to using the AWS CLI and authenticating with IAM Identity Center, IAM Identity Center users can obtain short-term credentials from the AWS Management Console and manually configure the `credentials` and `config` files on their local machine. Once configured, you can use the CDK CLI to interact with AWS until your credentials expire. For instructions, see [Authenticate with short-term credentials](https://docs.aws.amazon.com/cli/latest/userguide/cli-authentication-short-term.html) in the * AWS Command Line Interface User Guide*.
@@ -44,11 +48,15 @@ As an alternative to using the AWS CLI and authenticating with IAM Identity Cent
 ## Configure and manage security credentials for IAM users
 <a name="configure-access-iam"></a>
 
-IAM users can use an IAM role or IAM user credentials with the CDK CLI.<a name="configure-access-iam-role"></a>
+IAM users can use an IAM role or IAM user credentials with the CDK CLI.
+
+<a name="configure-access-iam-role"></a>
 
  **Use an IAM role to configure short-term credentials**
 IAM users can assume IAM roles to gain additional (or different) permissions. For IAM users, this is the recommended approach since it provides short-term credentials.
-First, the IAM role and user’s permission to assume the role must be configured. This is typically performed by an administrator using the AWS Management Console or AWS CLI. Then, the IAM user can use the AWS CLI to assume the role and configure short-term credentials on their local machine. For instructions, see [Use an IAM role in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html) in the * AWS Command Line Interface User Guide*.<a name="configure-access-iam-user"></a>
+First, the IAM role and user’s permission to assume the role must be configured. This is typically performed by an administrator using the AWS Management Console or AWS CLI. Then, the IAM user can use the AWS CLI to assume the role and configure short-term credentials on their local machine. For instructions, see [Use an IAM role in the AWS CLI](https://docs.aws.amazon.com/cli/latest/userguide/cli-configure-role.html) in the * AWS Command Line Interface User Guide*.
+
+<a name="configure-access-iam-user"></a>
 
  **Use IAM user credentials**
 To avoid security risks, we don’t recommend using IAM user credentials since they provide long-term access. If you must use long-term credentials, we recommend that you [update access keys](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#rotate-credentials) as an IAM security best practice.

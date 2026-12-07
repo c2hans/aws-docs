@@ -43,7 +43,9 @@ The following table lists the models available in Amazon Bedrock that add a wate
 | OpenAI | GPT-6.1 Sol ‡ | Text | Off | OpenAI text verification |
 | OpenAI | GPT-6.1 Terra | Text | Off | OpenAI text verification |
 | OpenAI | GPT-6.2 Astra | Text | Off | OpenAI text verification |
-| OpenAI | GPT-6.2 Sol | Text | Off | OpenAI text verification | <a name="watermarking-sampling-note"></a>
+| OpenAI | GPT-6.2 Sol | Text | Off | OpenAI text verification |
+
+<a name="watermarking-sampling-note"></a>
 
 † When a request sets `temperature`, `top_p`, or `top_k` to a non-default value, output from this model doesn't reliably carry the watermark.
 

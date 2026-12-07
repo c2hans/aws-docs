@@ -3,6 +3,7 @@ source_url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/Aurora.
 ---
 
 # Creating an Amazon Aurora DB cluster
+
 <a name="create_cluster"></a>
 
 An Amazon Aurora DB cluster consists of a DB instance, compatible with either MySQL or PostgreSQL, and a cluster volume that holds the data for the DB cluster, copied across three Availability Zones as a single, virtual volume. By default, an Aurora DB cluster contains a primary DB instance that performs reads and writes, and, optionally, up to 15 Aurora Replicas (reader DB instances). For more information about Aurora DB clusters, see [Amazon Aurora DB clusters](Aurora.Overview.md).
@@ -210,7 +211,9 @@ You can't view the master user password again. If you don't record it, you might
 **Note**
 Before you can create an Aurora DB cluster using the AWS CLI, you must fulfill the required prerequisites, such as creating a VPC and an RDS DB subnet group. For more information, see [DB cluster prerequisites](#Aurora.CreateInstance.Prerequisites).
 
-You can use the AWS CLI to create an Aurora MySQL DB cluster or an Aurora PostgreSQL DB cluster.<a name="Aurora.CreateInstance.Creating.CLI.DBCluster.MySQL"></a>
+You can use the AWS CLI to create an Aurora MySQL DB cluster or an Aurora PostgreSQL DB cluster.
+
+<a name="Aurora.CreateInstance.Creating.CLI.DBCluster.MySQL"></a>
 
 **To create an Aurora MySQL DB cluster using the AWS CLI**
 
@@ -284,7 +287,9 @@ You can't set the `--storage-type` option for DB instances. You can set it only 
    ```
    aws rds create-db-instance --db-instance-identifier sample-instance ^
         --db-cluster-identifier sample-cluster --engine aurora-mysql --db-instance-class db.r5.large
-   ```<a name="Aurora.CreateInstance.Creating.CLI.DBCluster.PostgreSQL"></a>
+   ```
+
+<a name="Aurora.CreateInstance.Creating.CLI.DBCluster.PostgreSQL"></a>
 
 **To create an Aurora PostgreSQL DB cluster using the AWS CLI**
 

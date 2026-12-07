@@ -19,7 +19,9 @@ How you manage Resolver on Outpost depends on your AWS Outposts generation:
 ## Editing Resolver on Outpost (first-generation AWS Outposts only)
 <a name="outpost-edit-resolver"></a>
 
-To edit a Resolver on Outpost, perform the following procedure.<a name="resolver-outpost-resolver-managing-edit-procedure"></a>
+To edit a Resolver on Outpost, perform the following procedure.
+
+<a name="resolver-outpost-resolver-managing-edit-procedure"></a>
 
 **To edit a Resolver on Outpost**
 
@@ -43,7 +45,9 @@ To edit a Resolver on Outpost, perform the following procedure.<a name="resolver
 
 For second-generation AWS Outposts, viewing the resolver status is the primary way to confirm that Resolver on Outpost is present and healthy. You can't edit or delete it. AWS monitors Resolver on Outpost on second-generation AWS Outposts and contacts you if it fails.
 
-To view the status for Resolver on Outpost, perform the following procedure.<a name="resolver-outpost-viewing-status-procedure"></a>
+To view the status for Resolver on Outpost, perform the following procedure.
+
+<a name="resolver-outpost-viewing-status-procedure"></a>
 
 **To view the status of your Resolver on Outpost**
 
@@ -93,7 +97,9 @@ You can confirm that Resolver on Outpost is running and healthy in the following
 **Note**
 Before you can delete a Resolver on Outpost, you must first delete any endpoints associated with it.
 
-To delete a Resolver on Outpost, perform the following procedure.<a name="resolver-outpost-delete-procedure"></a>
+To delete a Resolver on Outpost, perform the following procedure.
+
+<a name="resolver-outpost-delete-procedure"></a>
 
 **To delete a Resolver on Outpost**
 

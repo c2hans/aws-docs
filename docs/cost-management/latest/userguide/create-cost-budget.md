@@ -4,7 +4,9 @@ source_url: https://docs.aws.amazon.com/cost-management/latest/userguide/create-
 
 # Creating a cost budget
 
-Use this procedure to create a budget that's based on your costs.<a name="cost-budget"></a>
+Use this procedure to create a budget that's based on your costs.
+
+<a name="cost-budget"></a>
 
 **To create a cost budget**
 

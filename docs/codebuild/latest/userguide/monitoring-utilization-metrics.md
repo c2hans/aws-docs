@@ -77,7 +77,9 @@ You can't customize the metrics or the graphs used to display them in the CodeBu
 The Amazon CloudWatch console can be used to access CodeBuild resource utilization metrics.
 
 ### Project-level resource utilization metrics
-<a name="cloudwatch-console-project-level-utilization"></a><a name="cw-project-cloudwatch-console"></a>
+<a name="cloudwatch-console-project-level-utilization"></a>
+
+<a name="cw-project-cloudwatch-console"></a>
 
 **To access project-level resource utilization metrics**
 

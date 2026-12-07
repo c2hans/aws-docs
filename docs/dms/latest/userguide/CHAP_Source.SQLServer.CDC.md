@@ -64,7 +64,9 @@ To check if distribution has already been configured, run the following command.
 sp_get_distributor
 ```
 
-If the result is `NULL` for column distribution, distribution isn't configured. You can use the following procedure to set up distribution.<a name="CHAP_Source.SQLServer.CDC.MSCDC.Setup"></a>
+If the result is `NULL` for column distribution, distribution isn't configured. You can use the following procedure to set up distribution.
+
+<a name="CHAP_Source.SQLServer.CDC.MSCDC.Setup"></a>
 
 **To set up distribution**
 
@@ -72,7 +74,9 @@ If the result is `NULL` for column distribution, distribution isn't configured. 
 
 1. Open the context (right-click) menu for the **Replication** folder, and choose **Configure Distribution**. The Configure Distribution wizard appears.
 
-1. Follow the wizard to enter the default values and create the distribution.<a name="CHAP_Source.SQLServer.CDC.MSCDC.Setup.CDC"></a>
+1. Follow the wizard to enter the default values and create the distribution.
+
+<a name="CHAP_Source.SQLServer.CDC.MSCDC.Setup.CDC"></a>
 
 **To set up CDC**
 

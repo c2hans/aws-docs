@@ -43,7 +43,9 @@ AWS Organization administrators (with management account access) with permission
 The following are required:
 + [AWS Organizations](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_introduction.html) with management account access
 + [IAM permissions](guardrails-permissions.md#guardrails-permissions-use) to create guardrails and [manage AWS Organizations policies](https://docs.aws.amazon.com/organizations/latest/userguide/orgs_permissions_overview.html)
-+ Understanding of your organization's safety requirements<a name="org-level-enforcement-steps"></a>
++ Understanding of your organization's safety requirements
+
+<a name="org-level-enforcement-steps"></a>
 
 **To set up organization-level guardrail enforcement**
 
@@ -242,7 +244,9 @@ AWS account administrators with permissions to create guardrails and configure a
 **What you'll need**
 The following are required:
 + An AWS account with appropriate IAM permissions
-+ Understanding of your account's safety requirements<a name="account-level-enforcement-steps"></a>
++ Understanding of your account's safety requirements
+
+<a name="account-level-enforcement-steps"></a>
 
 **To set up account-level guardrail enforcement**
 

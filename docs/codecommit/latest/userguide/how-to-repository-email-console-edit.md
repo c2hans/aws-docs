@@ -4,7 +4,9 @@ source_url: https://docs.aws.amazon.com/codecommit/latest/userguide/how-to-repos
 
 # Change or disable notifications
 
-You can use the AWS CodeCommit console to change how notifications created before November 5, 2019 are configured, including the event types that send emails to users and the Amazon SNS topic used to send emails about the repository. You can also use the CodeCommit console to manage the list of email addresses and endpoints subscribed to the topic or to disable notifications. <a name="how-to-repository-email-change-console"></a>
+You can use the AWS CodeCommit console to change how notifications created before November 5, 2019 are configured, including the event types that send emails to users and the Amazon SNS topic used to send emails about the repository. You can also use the CodeCommit console to manage the list of email addresses and endpoints subscribed to the topic or to disable notifications.
+
+<a name="how-to-repository-email-change-console"></a>
 
 **To change notification settings**
 
@@ -20,7 +22,9 @@ You can use the AWS CodeCommit console to change how notifications created befor
 
 Disabling notifications is an easy way to temporarily prevent users from receiving emails about repository events.
 
-To permanently delete a notification created before November 5, 2019, follow the steps in [Delete notifications](how-to-repository-email-delete.md). <a name="how-to-repository-email-disable-console"></a>
+To permanently delete a notification created before November 5, 2019, follow the steps in [Delete notifications](how-to-repository-email-delete.md).
+
+<a name="how-to-repository-email-disable-console"></a>
 
 **To disable notifications**
 

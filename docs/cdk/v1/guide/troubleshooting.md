@@ -5,6 +5,7 @@ source_url: https://docs.aws.amazon.com/cdk/v1/guide/troubleshooting.html
 This is the AWS CDK v1 Developer Guide. The older CDK v1 entered maintenance on June 1, 2022 and will now only receive critical bug fixes and security patches. New features will be developed for CDK v2 exclusively. Support for CDK v1 will end entirely on June 1, 2023. [Migrate to CDK v2](work-with-cdk-v2.md) to have access to the latest features and fixes.
 
 # Troubleshooting common AWS CDK issues
+
 <a name="troubleshooting_top"></a>
 
 This topic describes how to troubleshoot the following issues with the AWS CDK.
@@ -15,7 +16,9 @@ This topic describes how to troubleshoot the following issues with the AWS CDK.
 + [When synthesizing an AWS CDK stack, I get the message `--app is required either in command-line, in cdk.json or in ~/.cdk.json`](#troubleshooting_app_required)
 + [When synthesizing an AWS CDK stack, I receive an error because the CloudFormation template contains too many resources](#troubleshooting_resource_count)
 + [I specified three (or more) Availability Zones for my EC2 Auto-Scaling Group or Virtual Private Cloud, but it was only deployed in two](#troubleshooting_availability_zones)
-+ [My S3 bucket, DynamoDB table, or other resource is not deleted when I issue `cdk destroy`](#troubleshooting_resource_not_deleted)<a name="troubleshooting_modules"></a>
++ [My S3 bucket, DynamoDB table, or other resource is not deleted when I issue `cdk destroy`](#troubleshooting_resource_not_deleted)
+
+<a name="troubleshooting_modules"></a>
 
 **After updating the AWS CDK, code that used to work fine now results in errors**
 Errors in code that used to work is typically a symptom of having mismatched versions of AWS Construct Library modules. Make sure all library modules are the same version and up-to-date.
@@ -130,7 +133,9 @@ Use the Visual Studio NuGet GUI (**Tools** > **NuGet Package Manager** > **Manag
 
 ------
 
-([back to list](#troubleshooting_top))<a name="troubleshooting_toolkit"></a>
+([back to list](#troubleshooting_top))
+
+<a name="troubleshooting_toolkit"></a>
 
 **After updating the AWS CDK, the AWS CDK Toolkit (CLI) reports a mismatch with the AWS Construct Library**
 The version of the AWS CDK Toolkit (which provides the `cdk` command) must be at least equal to the version of the AWS Construct Library. The Toolkit is intended to be backward compatible within the same major version; the latest 1.x version of the toolkit can be used with any 1.x release of the library. For this reason, we recommend you install this component globally and keep it up-to-date.
@@ -159,7 +164,9 @@ npx aws-cdk deploy MyStack
 alias cdk="npx aws-cdk"
 ```
 
-([back to list](#troubleshooting_top))<a name="troubleshooting_nobucket"></a>
+([back to list](#troubleshooting_top))
+
+<a name="troubleshooting_nobucket"></a>
 
 **When deploying my AWS CDK stack, I receive a `NoSuchBucket` error**
 Your AWS environment does not have a staging bucket, which the AWS CDK uses to hold resources during deployment. Stacks require this bucket if they contain [Assets](assets.md) or synthesize to CloudFormation templates larger than 50 kilobytes. You can create the staging bucket with the following command:
@@ -180,12 +187,16 @@ You must bootstrap in every region where you will deploy stacks that require a s
 
 For more information, see [Bootstrapping](bootstrapping.md)
 
-([back to list](#troubleshooting_top))<a name="troubleshooting_forbidden_null"></a>
+([back to list](#troubleshooting_top))
+
+<a name="troubleshooting_forbidden_null"></a>
 
 **When deploying my AWS CDK stack, I receive a `forbidden: null` message**
 You are deploying a stack that requires the use of a staging bucket, but are using an IAM role or account that lacks permission to write to it. (The staging bucket is used when deploying stacks that contain assets or that synthesize an CloudFormation template larger than 50K.) Use an account or role that has permission to perform the action `s3:*` against the resource `arn:aws:s3:::cdktoolkit-stagingbucket-*`.
 
-([back to list](#troubleshooting_top))<a name="troubleshooting_app_required"></a>
+([back to list](#troubleshooting_top))
+
+<a name="troubleshooting_app_required"></a>
 
 **When synthesizing an AWS CDK stack, I get the message `--app is required either in command-line, in cdk.json or in ~/.cdk.json`**
  This message usually means that you aren't in the main directory of your AWS CDK project when you issue `cdk synth`. The file `cdk.json` in this directory, created by the `cdk init` command, contains the command line needed to run (and thereby synthesize) your AWS CDK app. For a TypeScript app, for example, the default `cdk.json` looks something like this:
@@ -208,7 +219,9 @@ For example, you might synthesize a stack from a TypeScript app as follows.
 cdk synth --app "npx ts-node my-cdk-app.ts" MyStack
 ```
 
-([back to list](#troubleshooting_top))<a name="troubleshooting_resource_count"></a>
+([back to list](#troubleshooting_top))
+
+<a name="troubleshooting_resource_count"></a>
 
 **When synthesizing an AWS CDK stack, I receive an error because the CloudFormation template contains too many resources**
 The AWS CDK generates and deploys CloudFormation templates. CloudFormation has a hard limit on the number of resources a stack can contain. With the AWS CDK, you can run up against this limit more quickly than you might expect.
@@ -246,7 +259,9 @@ As your stack's resource count approaches the limit, consider re-architecting to
 **Note**
 CloudFormation experts often suggest the use of nested stacks as a solution to the resource limit. The AWS CDK supports this approach via the [`NestedStack`](stacks.md#stack-nesting) construct.
 
-([back to list](#troubleshooting_top))<a name="troubleshooting_availability_zones"></a>
+([back to list](#troubleshooting_top))
+
+<a name="troubleshooting_availability_zones"></a>
 
 **I specified three (or more) Availability Zones for my EC2 Auto-Scaling Group or Virtual Private Cloud, but it was only deployed in two**
 To get the number of Availability Zones you requested, specify the account and region in the stack's `env` property. If you do not specify both, the AWS CDK, by default, synthesizes the stack as environment-agnostic, such that it can be deployed to any region. You can then deploy the stack to a specific region using CloudFormation. Because some regions have only two availability zones, an environment-agnostic template never uses more than two.
@@ -258,7 +273,9 @@ You can change this behavior by overriding your stack's [`availablilityZones`](h
 
 For more information about specifying a stack's account and region at synthesis time, while retaining the flexibility to deploy to any region, see [Environments](environments.md).
 
-([back to list](#troubleshooting_top))<a name="troubleshooting_resource_not_deleted"></a>
+([back to list](#troubleshooting_top))
+
+<a name="troubleshooting_resource_not_deleted"></a>
 
 **My S3 bucket, DynamoDB table, or other resource is not deleted when I issue `cdk destroy`**
 By default, resources that can contain user data have a `removalPolicy` (Python: `removal_policy`) property of `RETAIN`, and the resource is not deleted when the stack is destroyed. Instead, the resource is orphaned from the stack. You must then delete the resource manually after the stack is destroyed. Until you do, redeploying the stack fails, because the name of the new resource being created during deployment conflicts with the name of the orphaned resource.

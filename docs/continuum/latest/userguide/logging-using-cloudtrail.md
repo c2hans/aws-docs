@@ -22,7 +22,9 @@ CloudTrail is turned on for your AWS account when you create the account. To kee
 + [Configuring Amazon SNS notifications for CloudTrail](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/configure-sns-notifications-for-cloudtrail.html)
 + [Receiving CloudTrail log files from multiple regions](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/receive-cloudtrail-log-files-from-multiple-regions.html) and [Receiving CloudTrail log files from multiple accounts](https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrail-receive-logs-from-multiple-accounts.html)
 
-Continuum for software supply chain records the following decision operations as CloudTrail data events. For descriptions of these operations, see the [AWS Continuum API Reference](https://docs.aws.amazon.com/continuum/latest/APIReference/). Continuum for software supply chain records them under the following resource types:<a name="sc-cloudtrail-data-events"></a>
+Continuum for software supply chain records the following decision operations as CloudTrail data events. For descriptions of these operations, see the [AWS Continuum API Reference](https://docs.aws.amazon.com/continuum/latest/APIReference/). Continuum for software supply chain records them under the following resource types:
+
+<a name="sc-cloudtrail-data-events"></a>
 
 `AWS::Continuum::SupplyChainPackageDecision`
 `CreatePackageDecision`, `GetPackageDecision`, `ListPackageDecisions`, and `ListDecisionEvidence`.

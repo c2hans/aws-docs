@@ -6,4 +6,4 @@ source_url: https://docs.aws.amazon.com/credentialbroker-control/latest/APIRefer
 
 AWS IAM CredentialBroker obtains, refreshes, authorizes and vaults credentials issued by external identity providers and authorization servers on behalf of your workloads, so the workloads never handle long-lived secrets directly.
 
-This document was last published on December 2, 2026.
+This document was last published on December 7, 2026.

@@ -23,17 +23,25 @@ Before you can deploy an AWS CDK application, you must complete the following:
 + Configure security credentials for the CDK CLI.
 + Bootstrap your AWS environment.
 + Configure an AWS environment for each of your CDK stacks.
-+ Develop your CDK app.<a name="deploy-prerequisites-creds"></a>
++ Develop your CDK app.
+
+<a name="deploy-prerequisites-creds"></a>
 
  **Configure security credentials**
-To use the CDK CLI to interact with AWS, you must configure security credentials on your local machine. For instructions, see [Configure security credentials for the AWS CDK CLI](configure-access.md).<a name="deploy-prerequisites-bootstrap"></a>
+To use the CDK CLI to interact with AWS, you must configure security credentials on your local machine. For instructions, see [Configure security credentials for the AWS CDK CLI](configure-access.md).
+
+<a name="deploy-prerequisites-bootstrap"></a>
 
  **Bootstrap your AWS environment**
 A deployment is always associated with one or more AWS [environments](environments.md). Before you can deploy, the environment must first be [bootstrapped](bootstrapping.md). Bootstrapping provisions resources in your environment that the CDK uses to perform and manage deployments. These resources include an Amazon Simple Storage Service (Amazon S3) bucket and Amazon Elastic Container Registry (Amazon ECR) repository to store and manage [assets](assets.md). These resources also include AWS Identity and Access Management (IAM) roles that are used to provide permissions during development and deployment.
-We recommend that you use the AWS CDK Command Line Interface (AWS CDK CLI) `cdk bootstrap` command to bootstrap your environment. You can customize bootstrapping or manually create these resources in your environment if necessary. For instructions, see [Bootstrap your environment for use with the AWS CDK](bootstrapping-env.md).<a name="deploy-prerequisites-env"></a>
+We recommend that you use the AWS CDK Command Line Interface (AWS CDK CLI) `cdk bootstrap` command to bootstrap your environment. You can customize bootstrapping or manually create these resources in your environment if necessary. For instructions, see [Bootstrap your environment for use with the AWS CDK](bootstrapping-env.md).
+
+<a name="deploy-prerequisites-env"></a>
 
  **Configure AWS environments**
-Each CDK stack must be associated with an environment to determine where the stack is deployed to. For instructions, see [Configure environments to use with the AWS CDK](configure-env.md).<a name="deploy-prerequisites-develop"></a>
+Each CDK stack must be associated with an environment to determine where the stack is deployed to. For instructions, see [Configure environments to use with the AWS CDK](configure-env.md).
+
+<a name="deploy-prerequisites-develop"></a>
 
  **Develop your CDK app**
 Within a CDK [project](projects.md), you create and develop your CDK app. Within your app, you create one or more CDK [stacks](stacks.md). Within your stacks, you import and use [constructs](constructs.md) from the AWS Construct Library to define your infrastructure. Before you can deploy, your CDK app must contain at least one stack.
@@ -45,7 +53,9 @@ To perform synthesis, we recommend that you use the CDK CLI `cdk synth` command.
 
 Synthesis behavior is determined by the [stack synthesizer](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib-readme.html#stack-synthesizers) that you configure for your CDK stack. If you don’t configure a synthesizer, ` [DefaultStackSynthesizer](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.DefaultStackSynthesizer.html) ` will be used. You can also configure and customize synthesis to meet your needs. For instructions, see [Configure and perform CDK stack synthesis](configure-synth.md).
 
-For your synthesized CloudFormation template to deploy successfully into your environment, it must be compatible with how your environment was bootstrapped. For example, your CloudFormation template must specify the correct Amazon S3 bucket to deploy assets into. If you use the default method of bootstrapping your environment, the default stack synthesizer will work. If you customize CDK behavior, such as customizing bootstrapping or synthesis, CDK deployment behavior may vary.<a name="deploy-how-synth-app"></a>
+For your synthesized CloudFormation template to deploy successfully into your environment, it must be compatible with how your environment was bootstrapped. For example, your CloudFormation template must specify the correct Amazon S3 bucket to deploy assets into. If you use the default method of bootstrapping your environment, the default stack synthesizer will work. If you customize CDK behavior, such as customizing bootstrapping or synthesis, CDK deployment behavior may vary.
+
+<a name="deploy-how-synth-app"></a>
 
  **The app lifecycle**
 When you perform synthesis, your CDK app is run through the following phases, known as the *app lifecycle*:
@@ -57,7 +67,9 @@ During this phase, once the construct tree has been built, any [aspects](aspects
  **Validation**
 All constructs that have implemented the `validate` method can validate themselves to ensure that they’re in a state that will correctly deploy. You will get notified of any validation failures that happen during this phase. Generally, we recommend performing validation as soon as possible (usually as soon as you get some input) and throwing exceptions as early as possible. Performing validation early improves reliability as stack traces will be more accurate, and ensures that your code can continue to execute safely.
  **Synthesis**
-This is the final stage of running your CDK app. It’s triggered by a call to `app.synth()`, and it traverses the construct tree and invokes the `synthesize` method on all constructs. Constructs that implement `synthesize` can participate in synthesis and produce deployment artifacts to the resulting cloud assembly. These artifacts include CloudFormation templates, AWS Lambda application bundles, file and Docker image assets, and other deployment artifacts. In most cases, you won’t need to implement the `synthesize` method.<a name="deploy-how-synth-run"></a>
+This is the final stage of running your CDK app. It’s triggered by a call to `app.synth()`, and it traverses the construct tree and invokes the `synthesize` method on all constructs. Constructs that implement `synthesize` can participate in synthesis and produce deployment artifacts to the resulting cloud assembly. These artifacts include CloudFormation templates, AWS Lambda application bundles, file and Docker image assets, and other deployment artifacts. In most cases, you won’t need to implement the `synthesize` method.
+
+<a name="deploy-how-synth-run"></a>
 
  **Running your app**
 The CDK CLI needs to know how to run your CDK app. If you created the project from a template using the `cdk init` command, your app’s `cdk.json` file includes an `app` key. This key specifies the necessary command for the language that the app is written in. If your language requires compilation, the command line performs this step before running the app automatically.
@@ -111,7 +123,9 @@ The CDK CLI can also interact directly with an already-synthesized cloud assembl
 
 ```
 $ cdk --app <./my-cloud-assembly> ls
-```<a name="deploy-how-synth-assemblies"></a>
+```
+
+<a name="deploy-how-synth-assemblies"></a>
 
  **Cloud assemblies**
 The call to `app.synth()` is what tells the AWS CDK to synthesize a cloud assembly from an app. Typically you don’t interact directly with cloud assemblies. They are files that include everything needed to deploy your app to a cloud environment. For example, it includes an AWS CloudFormation template for each stack in your app. It also includes a copy of any file assets or Docker images that you reference in your app.
@@ -131,7 +145,9 @@ During deployment, the CDK CLI takes the cloud assembly produced by synthesis an
 
 By the time the AWS CloudFormation deployment phase starts, your CDK app has already finished running and exited. This has the following implications:
 + The CDK app can’t respond to events that happen during deployment, such as a resource being created or the whole deployment finishing. To run code during the deployment phase, you must inject it into the AWS CloudFormation template as a [custom resource](cfn-layer.md#develop-customize-custom). For more information about adding a custom resource to your app, see the [AWS CloudFormation module](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.aws_cloudformation-readme.html), or the [custom-resource](https://github.com/aws-samples/aws-cdk-examples/tree/master/typescript/custom-resource/) example. You can also configure the [Triggers](https://docs.aws.amazon.com/cdk/api/v2/docs/aws-cdk-lib.triggers-readme.html) module to run code during deployments.
-+ The CDK app might have to work with values that can’t be known at the time it runs. For example, if the AWS CDK app defines an Amazon S3 bucket with an automatically generated name, and you retrieve the `bucket.bucketName` (Python: `bucket_name`) attribute, that value is not the name of the deployed bucket. Instead, you get a `Token` value. To determine whether a particular value is available, call `cdk.isUnresolved(value)` (Python: `is_unresolved`). See [Tokens and the AWS CDK](tokens.md) for details.<a name="deploy-how-deploy-permissions"></a>
++ The CDK app might have to work with values that can’t be known at the time it runs. For example, if the AWS CDK app defines an Amazon S3 bucket with an automatically generated name, and you retrieve the `bucket.bucketName` (Python: `bucket_name`) attribute, that value is not the name of the deployed bucket. Instead, you get a `Token` value. To determine whether a particular value is available, call `cdk.isUnresolved(value)` (Python: `is_unresolved`). See [Tokens and the AWS CDK](tokens.md) for details.
+
+<a name="deploy-how-deploy-permissions"></a>
 
  **Deployment permissions**
 Before deployment can be performed, permissions must be established. The following diagram illustrates the permissions that are used during a default deployment, when using the default bootstrapping process and stack synthesizer:

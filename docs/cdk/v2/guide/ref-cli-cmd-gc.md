@@ -19,7 +19,9 @@ $ cdk gc <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-gc-args"></a><a name="ref-cli-cmd-gc-args-env"></a>
+<a name="ref-cli-cmd-gc-args"></a>
+
+<a name="ref-cli-cmd-gc-args-env"></a>
 
  ** AWS environment**
 The target AWS environment to perform garbage collection actions on.
@@ -30,7 +32,9 @@ By default, the CDK CLI will perform garbage collection actions on all environme
 ## Options
 <a name="ref-cli-cmd-gc-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-gc-options-action"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-gc-options-action"></a>
 
  `--action <STRING>`
 The action that `cdk gc` performs on your assets during a garbage collection.
@@ -39,29 +43,41 @@ The action that `cdk gc` performs on your assets during a garbage collection.
 +  `print` – Outputs the number of unused assets at the command prompt but doesn’t make any actual changes within your AWS environment.
 +  `tag` – Tags any newly identified unused assets, but doesn’t delete any assets within the range of buffer days that you provide.
  *Accepted values*: `delete-tagged`, `full`, `print`, `tag`
- *Default value*: `full` <a name="ref-cli-cmd-gc-options-bootstrap-stack-name"></a>
+ *Default value*: `full`
+
+<a name="ref-cli-cmd-gc-options-bootstrap-stack-name"></a>
 
  `--bootstrap-stack-name <STRING>`
 The name of the CDK bootstrap stack in your AWS environment. Provide this option if you customized your bootstrap stack name. If you are using the default `CDKToolkit` stack name, you don’t have to provide this option.
- *Default value*: `CDKToolkit` <a name="ref-cli-cmd-gc-options-confirm"></a>
+ *Default value*: `CDKToolkit`
+
+<a name="ref-cli-cmd-gc-options-confirm"></a>
 
  `--confirm <BOOLEAN>`
 Specify whether the CDK CLI will request manual confirmation from you before deleting any assets.
 Specify `false` to automatically delete assets without prompting you for manual confirmation.
- *Default value*: `true` <a name="ref-cli-cmd-gc-options-created-buffer-days"></a>
+ *Default value*: `true`
+
+<a name="ref-cli-cmd-gc-options-created-buffer-days"></a>
 
  `--created-buffer-days <NUMBER>`
 The number of days an asset must exist before it is eligible for garbage collection actions.
 When you provide a number, assets that have not existed beyond your specified number of days are filtered out from garbage collection actions.
- *Default value*: `1` <a name="ref-cli-cmd-gc-options-help"></a>
+ *Default value*: `1`
+
+<a name="ref-cli-cmd-gc-options-help"></a>
 
  `--help, -h <BOOLEAN>`
-Show command reference information for the `cdk gc` command.<a name="ref-cli-cmd-gc-options-rollback-buffer-days"></a>
+Show command reference information for the `cdk gc` command.
+
+<a name="ref-cli-cmd-gc-options-rollback-buffer-days"></a>
 
  `--rollback-buffer-days <NUMBER>`
 The number of days an asset must be tagged as isolated before it is eligible for garbage collection actions.
 When you provide a number, the CDK CLI will tag unused assets with the current date instead of deleting them. The CDK CLI will also check if any assets have been tagged during previous runs of the `cdk gc` command. Previously tagged assets that fall within the range of buffer days you provide will be deleted.
- *Default value*: `0` <a name="ref-cli-cmd-gc-options-type"></a>
+ *Default value*: `0`
+
+<a name="ref-cli-cmd-gc-options-type"></a>
 
  `--type <STRING>`
 The bootstrap resource type within your bootstrap stack to perform garbage collection actions on.
@@ -69,7 +85,9 @@ The bootstrap resource type within your bootstrap stack to perform garbage colle
 +  `ecr` – Perform garbage collection actions on assets in the Amazon Elastic Container Registry (Amazon ECR) repository of your bootstrap stack.
 +  `s3` – Perform garbage collection actions on assets in the Amazon S3 bucket of your bootstrap stack.
  *Accepted values*: `all`, `ecr`, `s3`
- *Default value*: `all` <a name="ref-cli-cmd-gc-options-unstable"></a>
+ *Default value*: `all`
+
+<a name="ref-cli-cmd-gc-options-unstable"></a>
 
  `--unstable <STRING>`
 Allow the usage of CDK CLI commands that are still in development.

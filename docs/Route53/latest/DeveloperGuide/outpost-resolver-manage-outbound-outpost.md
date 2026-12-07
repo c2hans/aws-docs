@@ -17,7 +17,9 @@ To manage outbound endpoints on Resolver on Outpost, perform the applicable proc
 ## Viewing and editing outbound endpoints
 <a name="resolver-forwarding-outbound-queries-managing-viewing-outpost"></a>
 
-To view and edit settings for an outbound endpoint, perform the following procedure.<a name="resolver-forwarding-outbound-queries-managing-viewing-outpost-procedure"></a>
+To view and edit settings for an outbound endpoint, perform the following procedure.
+
+<a name="resolver-forwarding-outbound-queries-managing-viewing-outpost-procedure"></a>
 
 **To view and edit settings for an outbound endpoint**
 
@@ -40,7 +42,9 @@ To view and edit settings for an outbound endpoint, perform the following proced
 ## Viewing the status for outbound endpoints
 <a name="resolver-forwarding-outbound-queries-managing-viewing-status-outpost"></a>
 
-To view the status for an outbound endpoint, perform the following procedure.<a name="resolver-forwarding-outbound-queries-managing-viewing-status-outpost-procedure"></a>
+To view the status for an outbound endpoint, perform the following procedure.
+
+<a name="resolver-forwarding-outbound-queries-managing-viewing-status-outpost-procedure"></a>
 
 **To view the status for an outbound endpoint**
 
@@ -76,7 +80,9 @@ Before you can delete an endpoint, you must first delete any rules that are asso
 To delete an outbound endpoint, perform the following procedure.
 
 **Important**
-If you delete an outbound endpoint, VPC Resolver stops forwarding DNS queries from your VPC to your network for rules that specify the deleted outbound endpoint.<a name="resolver-forwarding-outbound-queries-managing-deleting-outpost-procedure"></a>
+If you delete an outbound endpoint, VPC Resolver stops forwarding DNS queries from your VPC to your network for rules that specify the deleted outbound endpoint.
+
+<a name="resolver-forwarding-outbound-queries-managing-deleting-outpost-procedure"></a>
 
 **To delete an outbound endpoint**
 

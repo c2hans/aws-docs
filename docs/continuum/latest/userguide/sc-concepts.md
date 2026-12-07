@@ -155,7 +155,9 @@ If you provide a version range that the ecosystem doesn't accept, Continuum for 
 ### Supported ecosystems
 <a name="sc-concepts-package-identity-ecosystems"></a>
 
-Continuum for software supply chain supports the following package ecosystems. Each ecosystem has a purl type that you use in a package URL and a package identity:<a name="sc-concepts-package-identity-ecosystems-table"></a>
+Continuum for software supply chain supports the following package ecosystems. Each ecosystem has a purl type that you use in a package URL and a package identity:
+
+<a name="sc-concepts-package-identity-ecosystems-table"></a>
 + cargo (purl type `cargo`)
 + gem (purl type `gem`)
 + Go (purl type `golang`)

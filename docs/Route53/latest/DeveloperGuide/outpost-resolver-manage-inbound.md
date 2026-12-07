@@ -17,7 +17,9 @@ To manage inbound endpoints on Resolver on Outpost, perform the applicable proce
 ## Viewing and editing inbound endpoints
 <a name="resolver-forwarding-inbound-queries-managing-viewing-outpost"></a>
 
-To view and edit settings for an inbound endpoint, perform the following procedure.<a name="resolver-forwarding-inbound-queries-managing-viewing-outpost-procedure"></a>
+To view and edit settings for an inbound endpoint, perform the following procedure.
+
+<a name="resolver-forwarding-inbound-queries-managing-viewing-outpost-procedure"></a>
 
 **To view and edit settings for an inbound endpoint**
 
@@ -40,7 +42,9 @@ To view and edit settings for an inbound endpoint, perform the following procedu
 ## Viewing the status for inbound endpoints
 <a name="resolver-forwarding-inbound-queries-managing-viewing-status-outpost"></a>
 
-To view the status for an inbound endpoint, perform the following procedure.<a name="resolver-forwarding-inbound-queries-managing-viewing-status-outpost-procedure"></a>
+To view the status for an inbound endpoint, perform the following procedure.
+
+<a name="resolver-forwarding-inbound-queries-managing-viewing-status-outpost-procedure"></a>
 
 **To view the status for an inbound endpoint**
 
@@ -74,7 +78,9 @@ Resolver is deleting this endpoint and the associated network interfaces.
 To delete an inbound endpoint, perform the following procedure.
 
 **Important**
-If you delete an inbound endpoint, DNS queries from your network are no longer forwarded to VPC Resolver in the VPC that you specified in the endpoint. <a name="resolver-forwarding-inbound-queries-managing-deleting-outpost-procedure"></a>
+If you delete an inbound endpoint, DNS queries from your network are no longer forwarded to VPC Resolver in the VPC that you specified in the endpoint.
+
+<a name="resolver-forwarding-inbound-queries-managing-deleting-outpost-procedure"></a>
 
 **To delete an inbound endpoint**
 

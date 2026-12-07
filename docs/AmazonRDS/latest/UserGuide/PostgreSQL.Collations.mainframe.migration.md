@@ -12,7 +12,9 @@ The character mappings between EBCDIC code pages and Unicode code points are bas
 + [Unicode to EBCDIC collations table](#ebcdic-table) – Some mainframe data migration tools internally use LATIN1 or LATIN9 to encode and process data. Such tools use round-trip schemes to preserve data integrity and support reverse conversion. The collations in this table can be used by tools that process data using LATIN1 encoding, which doesn't require special handling.
 + [Unicode to LATIN9 collations table](#latin9-table) – You can use these collations in any RDS for PostgreSQL database.
 
-In the following table, you find collations available in RDS for PostgreSQL that map EBCDIC code pages to Unicode code points. We recommend that you use the collations in this table for application development that requires sorting based on the ordering of IBM code pages. <a name="ebcdic-table"></a>
+In the following table, you find collations available in RDS for PostgreSQL that map EBCDIC code pages to Unicode code points. We recommend that you use the collations in this table for application development that requires sorting based on the ordering of IBM code pages.
+
+<a name="ebcdic-table"></a>
 
 | PostgreSQL collation name | Description of code-page mapping and sort order |
 | --- | --- |
@@ -26,7 +28,9 @@ In the following table, you find collations available in RDS for PostgreSQL that
 | it-IT-cp280-x-icu | Unicode characters that directly map to IBM EBCDIC Code Page 280 (per conversion tables) are sorted in IBM CP 280 code point order |
 | nl-BE-cp500-x-icu | Unicode characters that directly map to IBM EBCDIC Code Page 500 (per conversion tables) are sorted in IBM CP 500 code point order |
 
-Amazon RDS provides a set of additional collations that sort Unicode code points that map to LATIN9 characters using the tables published by IBM, in the order of the original code points according to the EBCDIC code page of the source data. <a name="latin9-table"></a>
+Amazon RDS provides a set of additional collations that sort Unicode code points that map to LATIN9 characters using the tables published by IBM, in the order of the original code points according to the EBCDIC code page of the source data.
+
+<a name="latin9-table"></a>
 
 | PostgreSQL collation name | Description of code-page mapping and sort order |
 | --- | --- |

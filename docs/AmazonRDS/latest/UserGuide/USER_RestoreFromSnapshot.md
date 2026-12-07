@@ -3,6 +3,7 @@ source_url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_RestoreF
 ---
 
 # Restoring to a DB instance
+
 <a name="restore_snapshot"></a>
 
 This section shows how to restore to a DB instance. This page shows how to restore to an Amazon RDS DB instance from a DB snapshot.

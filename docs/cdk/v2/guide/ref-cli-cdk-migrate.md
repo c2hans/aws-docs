@@ -26,39 +26,53 @@ $ cdk migrate <options>
 For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
 
 ### Required options
-<a name="ref-cli-cdk-migrate-options-required"></a><a name="ref-cli-cdk-migrate-options-stack-name"></a>
+<a name="ref-cli-cdk-migrate-options-required"></a>
+
+<a name="ref-cli-cdk-migrate-options-stack-name"></a>
 
  `--stack-name <STRING>`
 The name of the AWS CloudFormation stack that will be created within the CDK app after migrating.
  *Required*: Yes
 
 ### Conditional options
-<a name="ref-cli-cdk-migrate-options-conditional"></a><a name="ref-cli-cdk-migrate-options-from-path"></a>
+<a name="ref-cli-cdk-migrate-options-conditional"></a>
+
+<a name="ref-cli-cdk-migrate-options-from-path"></a>
 
  `--from-path <PATH>`
 The path to the AWS CloudFormation template to migrate. Provide this option to specify a local template.
- *Required*: Conditional. Required if migrating from a local AWS CloudFormation template.<a name="ref-cli-cdk-migrate-options-from-scan"></a>
+ *Required*: Conditional. Required if migrating from a local AWS CloudFormation template.
+
+<a name="ref-cli-cdk-migrate-options-from-scan"></a>
 
  `--from-scan <STRING>`
 When migrating deployed resources from an AWS environment, use this option to specify whether a new scan should be started or if the AWS CDK CLI should use the last successful scan.
  *Required*: Conditional. Required when migrating from deployed AWS resources.
- *Accepted values*: `most-recent`, `new` <a name="ref-cli-cdk-migrate-options-from-stack"></a>
+ *Accepted values*: `most-recent`, `new`
+
+<a name="ref-cli-cdk-migrate-options-from-stack"></a>
 
  `--from-stack <BOOLEAN>`
 Provide this option to migrate from a deployed AWS CloudFormation stack. Use `--stack-name` to specify the name of the deployed AWS CloudFormation stack.
  *Required*: Conditional. Required if migrating from a deployed AWS CloudFormation stack.
 
 ### Optional options
-<a name="ref-cli-cdk-migrate-options-optional"></a><a name="ref-cli-cdk-migrate-options-account"></a>
+<a name="ref-cli-cdk-migrate-options-optional"></a>
+
+<a name="ref-cli-cdk-migrate-options-account"></a>
 
  `--account <STRING>`
 The account to retrieve the AWS CloudFormation stack template from.
  *Required*: No
- *Default*: The AWS CDK CLI obtains account information from default sources.<a name="ref-cli-cdk-migrate-options-compress"></a>
+ *Default*: The AWS CDK CLI obtains account information from default sources.
+
+<a name="ref-cli-cdk-migrate-options-compress"></a>
 
  `--compress <BOOLEAN>`
 Provide this option to compress the generated CDK project into a `ZIP` file.
- *Required*: No<a name="ref-cli-cdk-migrate-options-filter"></a>
+ *Required*: No
+
+<a name="ref-cli-cdk-migrate-options-filter"></a>
 
  `--filter <ARRAY>`
 Use when migrating deployed resources from an AWS account and AWS Region. This option specifies a filter to determine which deployed resources to migrate.
@@ -70,21 +84,29 @@ The following are accepted keys:
 +  `tag-value` – The value of a resource tag. For example, `tag-value="myTagValue"`.
 Provide multiple key-value pairs for `AND` conditional logic. The following example filters for any DynamoDB resource that is tagged with `myTagKey` as the tag key: `--filter resource-type-prefix="AWS::DynamoDB::", tag-key="myTagKey"`.
 Provide the `--filter` option multiple times in a single command for `OR` conditional logic. The following example filters for any resource that is a DynamoDB resource or is tagged with `myTagKey` as the tag key: `--filter resource-type-prefix="AWS::DynamoDB::" --filter tag-key="myTagKey"`.
- *Required*: No<a name="ref-cli-cdk-migrate-options-help"></a>
+ *Required*: No
+
+<a name="ref-cli-cdk-migrate-options-help"></a>
 
  `--help, -h <BOOLEAN>`
-Show command reference information for the `cdk migrate` command.<a name="ref-cli-cdk-migrate-options-language"></a>
+Show command reference information for the `cdk migrate` command.
+
+<a name="ref-cli-cdk-migrate-options-language"></a>
 
  `--language <STRING>`
 The programming language to use for the CDK project created during migration.
  *Required*: No
  *Valid values*: `typescript`, `python`, `java`, `csharp`, `go`.
- *Default*: `typescript` <a name="ref-cli-cdk-migrate-options-output-path"></a>
+ *Default*: `typescript`
+
+<a name="ref-cli-cdk-migrate-options-output-path"></a>
 
  `--output-path <PATH>`
 The output path for the migrated CDK project.
  *Required*: No
- *Default*: By default, the AWS CDK CLI will use your current working directory.<a name="ref-cli-cdk-migrate-options-region"></a>
+ *Default*: By default, the AWS CDK CLI will use your current working directory.
+
+<a name="ref-cli-cdk-migrate-options-region"></a>
 
  `--region <STRING>`
 The AWS Region to retrieve the AWS CloudFormation stack template from.

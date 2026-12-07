@@ -17,7 +17,9 @@ We recommend that you test any changes on a test DB cluster or DB instance befor
 + [Settings that don't apply to Amazon Aurora DB instances](#Aurora.Modifying.SettingsNotApplicable)
 
 ## Modifying the DB cluster by using the console, CLI, and API
-<a name="Aurora.Modifying.Cluster"></a><a name="modify_cluster"></a>
+<a name="Aurora.Modifying.Cluster"></a>
+
+<a name="modify_cluster"></a>
 
 You can modify a DB cluster using the AWS Management Console, the AWS CLI, or the RDS API.
 
@@ -83,7 +85,9 @@ To modify a DB cluster using the Amazon RDS API, call the [ModifyDBCluster](http
 Some settings only apply to DB instances. To change those settings, follow the instructions in [Modifying a DB instance in a DB cluster](#Aurora.Modifying.Instance).
 
 ## Modifying a DB instance in a DB cluster
-<a name="Aurora.Modifying.Instance"></a><a name="modify_instance"></a>
+<a name="Aurora.Modifying.Instance"></a>
+
+<a name="modify_instance"></a>
 
 You can modify a DB instance in a DB cluster using the AWS Management Console, the AWS CLI, or the RDS API.
 

@@ -4,10 +4,14 @@ source_url: https://docs.aws.amazon.com/cdk/v2/guide/how-tos.html
 
 # AWS CDK tutorials and examples
 
-This section contains tutorials and examples for the AWS Cloud Development Kit (AWS CDK).<a name="tutorials"></a>
+This section contains tutorials and examples for the AWS Cloud Development Kit (AWS CDK).
+
+<a name="tutorials"></a>
 
  **Tutorials**
-Tutorials provide you with step-by-step instructions that you can follow to implement a task using the AWS CDK.<a name="examples"></a>
+Tutorials provide you with step-by-step instructions that you can follow to implement a task using the AWS CDK.
+
+<a name="examples"></a>
 
  **Examples**
 Examples show and explain how specific tasks can be implemented using the AWS CDK. They do not provide direct step-by-step instructions for you to follow.

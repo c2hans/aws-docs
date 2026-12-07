@@ -104,7 +104,9 @@ This installs the current template version. To move a deployed stack to a newer 
 
 1. At the bottom of the page, select both acknowledgments, **I acknowledge that AWS CloudFormation might create IAM resources with custom names** and **I acknowledge that AWS CloudFormation might require the following capability: CAPABILITY\_AUTO\_EXPAND**, and choose **Create stack**.
 
-1. Wait for the stack's status to change from `CREATE_IN_PROGRESS`. `CREATE_COMPLETE` means the stack is ready: go on to checking the stack. `ROLLBACK_IN_PROGRESS`, `ROLLBACK_COMPLETE`, `ROLLBACK_FAILED` or `CREATE_FAILED` means the create failed: follow *If the stack fails*.<a name="real-time-data-integration-stack-fails"></a>
+1. Wait for the stack's status to change from `CREATE_IN_PROGRESS`. `CREATE_COMPLETE` means the stack is ready: go on to checking the stack. `ROLLBACK_IN_PROGRESS`, `ROLLBACK_COMPLETE`, `ROLLBACK_FAILED` or `CREATE_FAILED` means the create failed: follow *If the stack fails*.
+
+<a name="real-time-data-integration-stack-fails"></a>
 
 **If the stack fails**
 + Find the cause. In the CloudFormation console, open the stack's **Events** tab and find the oldest event whose status ends in `_FAILED`; the later ones only report that CloudFormation cancelled the rest. Or expand the block that follows, copy it, and paste it at the prompt, which prints the stack's status and that first failure:

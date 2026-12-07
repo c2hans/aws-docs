@@ -11,4 +11,4 @@ Looking for Amplify Hosting? See the [Amplify Hosting API Reference](https://doc
 
 Provides API operations to create and manage Amplify apps, environments, deployments, custom domains, integrations, and related resources.
 
-This document was last published on December 2, 2026.
+This document was last published on December 7, 2026.

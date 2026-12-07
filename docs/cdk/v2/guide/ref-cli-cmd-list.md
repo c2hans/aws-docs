@@ -14,7 +14,9 @@ $ cdk list <arguments> <options>
 ```
 
 ## Arguments
-<a name="ref-cli-cmd-list-args"></a><a name="ref-cli-cmd-list-args-stack-name"></a>
+<a name="ref-cli-cmd-list-args"></a>
+
+<a name="ref-cli-cmd-list-args-stack-name"></a>
 
  **CDK stack ID**
 The construct ID of the CDK stack from your app to perform this command against.
@@ -24,14 +26,20 @@ The construct ID of the CDK stack from your app to perform this command against.
 ## Options
 <a name="ref-cli-cmd-list-options"></a>
 
-For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).<a name="ref-cli-cmd-list-options-help"></a>
+For a list of global options that work with all CDK CLI commands, see [Global options](ref-cli-cmd.md#ref-cli-cmd-options).
+
+<a name="ref-cli-cmd-list-options-help"></a>
 
  `--help, -h <BOOLEAN>`
-Show command reference information for the `cdk list` command.<a name="ref-cli-cmd-list-options-long"></a>
+Show command reference information for the `cdk list` command.
+
+<a name="ref-cli-cmd-list-options-long"></a>
 
  `--long, -l <BOOLEAN>`
 Display AWS environment information for each stack.
- *Default value*: `false` <a name="ref-cli-cmd-list-options-show-dependencies"></a>
+ *Default value*: `false`
+
+<a name="ref-cli-cmd-list-options-show-dependencies"></a>
 
  `--show-dependencies, -d <BOOLEAN>`
 Display stack dependency information for each stack.

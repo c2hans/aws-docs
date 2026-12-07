@@ -11,7 +11,9 @@ For more information about managed policies and permissions for approval rule te
 ## Manage approval rule templates (console)
 <a name="how-to-manage-template-console"></a>
 
-You can view and manage your approval rule templates in the CodeCommit console.<a name="manage-template-console"></a>
+You can view and manage your approval rule templates in the CodeCommit console.
+
+<a name="manage-template-console"></a>
 
 ## To manage approval rule templates
 <a name="manage-template-console"></a>
@@ -36,7 +38,9 @@ You can manage your approval rule templates with the following AWS CLI commands:
 + [**update-approval-rule-template-name**](#update-template-name), to change the name of an approval rule template
 + [**update-approval-rule-template-description**](#update-template-description), to change the description of an approval rule template
 + [**list-repositories-for-approval-rule-template**](#list-associated-repositories), to view all repositories associated with an approval rule template
-+ [**list-associated-approval-rule-templates-for-repository**](#list-associated-templates), to view all approval rule templates associated with a repository<a name="list-templates"></a>
++ [**list-associated-approval-rule-templates-for-repository**](#list-associated-templates), to view all approval rule templates associated with a repository
+
+<a name="list-templates"></a>
 
 ## To list all approval rule templates in an AWS Region
 <a name="list-templates"></a>
@@ -56,7 +60,9 @@ You can manage your approval rule templates with the following AWS CLI commands:
            "1-approver-rule-for-all-pull-requests"
        ]
    }
-   ```<a name="get-template"></a>
+   ```
+
+<a name="get-template"></a>
 
 ## To get the content of an approval rule template
 <a name="get-template"></a>
@@ -82,7 +88,9 @@ You can manage your approval rule templates with the following AWS CLI commands:
            "approvalRuleTemplateDescription": "All pull requests must be approved by one developer on the team."
        }
    }
-   ```<a name="update-template-content"></a>
+   ```
+
+<a name="update-template-content"></a>
 
 ## To update the content of an approval rule template
 <a name="update-template-content"></a>
@@ -108,7 +116,9 @@ You can manage your approval rule templates with the following AWS CLI commands:
            "lastModifiedUser": "arn:aws:iam::123456789012:user/Li_Juan"
        }
    }
-   ```<a name="update-template-name"></a>
+   ```
+
+<a name="update-template-name"></a>
 
 ## To update the name of an approval rule template
 <a name="update-template-name"></a>
@@ -134,7 +144,9 @@ You can manage your approval rule templates with the following AWS CLI commands:
            "ruleContentSha256": "2f6c21a5cEXAMPLE"
        }
    }
-   ```<a name="update-template-description"></a>
+   ```
+
+<a name="update-template-description"></a>
 
 ## To update the description of an approval rule template
 <a name="update-template-description"></a>
@@ -160,7 +172,9 @@ You can manage your approval rule templates with the following AWS CLI commands:
            "lastModifiedUser": "arn:aws:iam::123456789012:user/Li_Juan"
        }
    }
-   ```<a name="list-associated-repositories"></a>
+   ```
+
+<a name="list-associated-repositories"></a>
 
 ## To list all repositories associated with a template
 <a name="list-associated-repositories"></a>
@@ -180,7 +194,9 @@ You can manage your approval rule templates with the following AWS CLI commands:
            "MyClonedRepo"
        ]
    }
-   ```<a name="list-associated-templates"></a>
+   ```
+
+<a name="list-associated-templates"></a>
 
 ## To list all templates associated with a repository
 <a name="list-associated-templates"></a>

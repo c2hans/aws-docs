@@ -3,6 +3,7 @@ source_url: https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/USER_Tagging.
 ---
 
 # Tagging Amazon RDS resources
+
 <a name="tagging"></a>
 
 An Amazon RDS tag is a name-value pair that you define and associate with an Amazon RDS resource such as a DB instance or DB snapshot. The name is referred to as the key. Optionally, you can supply a value for the key.

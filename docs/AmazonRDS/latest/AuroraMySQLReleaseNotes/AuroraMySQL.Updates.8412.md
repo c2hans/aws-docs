@@ -3,7 +3,10 @@ source_url: https://docs.aws.amazon.com/AmazonRDS/latest/AuroraMySQLReleaseNotes
 ---
 
 # Aurora MySQL 8.4.12
-<a name="8412"></a><a name="8.4.12"></a>
+
+<a name="8412"></a>
+
+<a name="8.4.12"></a>
 
 **Version:** 8.4.12
 

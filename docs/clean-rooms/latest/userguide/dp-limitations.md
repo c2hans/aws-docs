@@ -17,7 +17,16 @@ AWS Clean Rooms Differential Privacy doesn't address the following situations:
    The following SQL constructs are vulnerable to overflow errors:
 
 <table>
+<thead>
+  <tr><th>Category</th><th>SQL constructs vulnerable to overflow errors  in the Spark SQL analytics engine</th></tr>
+</thead>
 <tbody>
+  <tr><td>Aggregate functions</td><td> <ul><li> AVG </li><li> SUM/SUM_DISTINCT </li></ul> </td></tr>
+  <tr><td>Data type formatting functions</td><td> <ul><li> TO_TIMESTAMP </li><li> TO_DATE </li></ul> </td></tr>
+  <tr><td>Date and time functions</td><td> <ul><li> ADD_MONTHS </li><li> DATEADD </li><li> DATEDIFF </li></ul> </td></tr>
+  <tr><td>Math functions</td><td> <ul><li> +, -, *, / </li><li> POWER </li></ul> </td></tr>
+  <tr><td>String functions</td><td> <ul><li> || </li><li> CONCAT </li><li> REPEAT </li></ul> </td></tr>
+  <tr><td>Window functions</td><td> <ul><li> AVG </li><li> SUM </li></ul> </td></tr>
 </tbody>
 </table>
 

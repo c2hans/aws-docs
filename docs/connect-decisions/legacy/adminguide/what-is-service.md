@@ -24,7 +24,9 @@ Before you work with AWS Supply Chain, verify that your browser is supported usi
 | Safari | Safari 10 or later on macOS. |
 
 ## Languages supported by AWS Supply Chain
-<a name="supported-languages"></a><a name="supported-languages-admin-console"></a>
+<a name="supported-languages"></a>
+
+<a name="supported-languages-admin-console"></a>
 
 AWS Supply Chain supports the following languages:
 + English (US)

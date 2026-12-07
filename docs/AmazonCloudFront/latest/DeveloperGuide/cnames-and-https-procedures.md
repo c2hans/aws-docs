@@ -50,7 +50,9 @@ For more information about the AWS CLI, see the [AWS Command Line Interface User
 ## Update your CloudFront distribution
 <a name="cnames-and-https-updating-cloudfront"></a>
 
-To update settings for your distribution, perform the following procedure:<a name="cnames-and-https-updating-cloudfront-procedure"></a>
+To update settings for your distribution, perform the following procedure:
+
+<a name="cnames-and-https-updating-cloudfront-procedure"></a>
 
 **To configure your CloudFront distribution for alternate domain names**
 
