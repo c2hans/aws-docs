@@ -9,7 +9,7 @@ After you have ordered your AWS Outposts racks and they have been delivered, as 
 ## Second-generation AWS Outposts
 <a name="outpost-resolver-getting-started-second-gen"></a>
 
-For second-generation AWS Outposts, VPC Resolver is enabled by default, and you don't need to take any action to use it. To opt in to or opt out of VPC Resolver, contact [AWS Support](https://console.aws.amazon.com/support/home).
+By default, AWS doesn't set up VPC Resolver on second-generation AWS Outposts. To use VPC Resolver on a second-generation AWS Outposts, contact [AWS Support](https://console.aws.amazon.com/support/home). If your second-generation AWS Outposts already has VPC Resolver, it keeps it.
 
 ## First-generation AWS Outposts
 <a name="outpost-resolver-getting-started-first-gen"></a>

@@ -64,7 +64,7 @@ The following example shows a CDC record for an `INSERT` operation:
         "schema": "public",
         "table": "order_items",
         "db": "postgres",
-        "cluster": "kmabugltfmjdaj2siqr2qbxgju"
+        "cluster": "abc0def1baz2quux3quuxquux4"
     },
     "ts_ms": 1705318200125,
     "ts_ns": 1705318200125483291,
@@ -92,7 +92,7 @@ The following example shows a CDC record for an `UPDATE` operation:
         "schema": "public",
         "table": "order_items",
         "db": "postgres",
-        "cluster": "kmabugltfmjdaj2siqr2qbxgju"
+        "cluster": "abc0def1baz2quux3quuxquux4"
     },
     "ts_ms": 1705318300125,
     "ts_ns": 1705318300125483291,
@@ -120,7 +120,7 @@ For a `DELETE` on a table with a primary key, the `before` field contains the pr
         "schema": "public",
         "table": "order_items",
         "db": "postgres",
-        "cluster": "kmabugltfmjdaj2siqr2qbxgju"
+        "cluster": "abc0def1baz2quux3quuxquux4"
     },
     "ts_ms": 1705318400125,
     "ts_ns": 1705318400125483291,

@@ -83,7 +83,7 @@ Indicates whether deletion protection is enabled for this log group. When enable
 
 `FieldIndexPolicies`  <a name="cfn-logs-loggroup-fieldindexpolicies"></a>
 Creates or updates a *field index policy* for the specified log group. Only log groups in the Standard log class support field index policies. For more information about log classes, see [Log classes](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html).
-You can use field index policies to create *field indexes* on fields found in log events in the log group. Creating field indexes lowers the costs for CloudWatch Logs Insights queries that reference those field indexes, because these queries attempt to skip the processing of log events that are known to not match the indexed field. Good fields to index are fields that you often need to query for and fields that have high cardinality of values Common examples of indexes include request ID, session ID, userID, and instance IDs. For more information, see [Create field indexes to improve query performance and reduce costs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Field-Indexing.html).
+You can use field index policies to create *field indexes* on fields found in log events in the log group. Creating field indexes lowers the costs for CloudWatch Logs Insights queries that reference those field indexes, because these queries attempt to skip the processing of log events that are known to not match the indexed field. Good fields to index are fields that you often need to query for and fields that have high cardinality of values. Common examples of indexes include request ID, session ID, userID, and instance IDs. For more information, see [Create field indexes to improve query performance and reduce costs](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatchLogs-Field-Indexing.html).
 Currently, this array supports only one field index policy object.
 *Required*: No
 *Type*: Array of Object
@@ -101,9 +101,10 @@ Log group data is always encrypted in CloudWatch Logs. If you omit this key, the
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `LogGroupClass`  <a name="cfn-logs-loggroup-loggroupclass"></a>
-Specifies the log group class for this log group. There are two classes:
+Specifies the log group class for this log group. There are three classes:
 + The `Standard` log class supports all CloudWatch Logs features.
 + The `Infrequent Access` log class supports a subset of CloudWatch Logs features and incurs lower costs.
++ Use the `Delivery` log class only for delivering Lambda logs to store in Amazon S3 or Amazon Data Firehose. This log class doesn't offer rich CloudWatch Logs capabilities such as CloudWatch Logs Insights queries.
 For details about the features supported by each class, see [Log classes](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html)
 *Required*: No
 *Type*: String

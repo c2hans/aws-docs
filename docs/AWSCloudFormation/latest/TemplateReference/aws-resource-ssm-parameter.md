@@ -72,7 +72,7 @@ A regular expression used to validate the parameter value. For example, for `Str
 The data type of the parameter, such as `text`, `aws:ec2:image`, or `json`. The default is `text`. For the list of data types, see the `DataType` parameter of `PutParameter`.
 *Required*: No
 *Type*: String
-*Allowed values*: `text | aws:ec2:image`
+*Allowed values*: `text | aws:ec2:image | aws:region | aws:account:id | boolean | integer | float | binary | hostname | email | ipv4-address | ipv6-address | url | json | jsonc`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Description`  <a name="cfn-ssm-parameter-description"></a>

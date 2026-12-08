@@ -6,7 +6,62 @@ There are more AWS SDK examples available in the [AWS Doc SDK Examples](https://
 
 # Hello Athena
 
-The following code example shows how to get started using Athena.
+The following code examples show how to get started using Athena.
+
+------
+#### [ Java ]
+
+**SDK for Java 2.x**
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/athena#code-examples).
+
+```java
+public class HelloAthena {
+    private static final Logger logger = LoggerFactory.getLogger(HelloAthena.class);
+
+    public static void main(String[] args) {
+        listWorkGroups();
+    }
+
+    /**
+     * Lists all Athena workgroups using the async paginator.
+     */
+    public static void listWorkGroups() {
+        // The default client is sufficient for this simple example. See
+        // AthenaActions for an example of custom HTTP and timeout settings.
+        AthenaAsyncClient athenaAsyncClient = AthenaAsyncClient.create();
+
+        try {
+            logger.info("Listing Athena workgroups...");
+            ListWorkGroupsRequest request = ListWorkGroupsRequest.builder().build();
+            ListWorkGroupsPublisher paginator = athenaAsyncClient.listWorkGroupsPaginator(request);
+
+            List<WorkGroupSummary> allWorkGroups = new ArrayList<>();
+            CompletableFuture<Void> future = paginator.subscribe(response -> {
+                allWorkGroups.addAll(response.workGroups());
+            });
+            future.join();
+
+            for (WorkGroupSummary wg : allWorkGroups) {
+                logger.info("Workgroup: {} ({})", wg.name(), wg.stateAsString());
+            }
+            logger.info("Found {} workgroups.", allWorkGroups.size());
+
+        } catch (CompletionException e) {
+            Throwable cause = e.getCause();
+            if (cause instanceof InvalidRequestException) {
+                logger.error("Invalid request: {}", cause.getMessage());
+            } else {
+                logger.error("Error listing workgroups: {}", cause.getMessage());
+            }
+            throw e;
+        } finally {
+            // Closing the client also releases its underlying HTTP resources.
+            athenaAsyncClient.close();
+        }
+    }
+}
+```
++  For API details, see [ListWorkGroups](https://docs.aws.amazon.com/goto/SdkForJavaV2/athena-2017-05-18/ListWorkGroups) in *AWS SDK for Java 2.x API Reference*.
 
 ------
 #### [ Python ]

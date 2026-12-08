@@ -27,6 +27,7 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[Description](#cfn-bedrockagentcore-policyengine-description)" : {{String}},
       "[EncryptionKeyArn](#cfn-bedrockagentcore-policyengine-encryptionkeyarn)" : {{String}},
       "[Name](#cfn-bedrockagentcore-policyengine-name)" : {{String}},
+      "[PolicyInformationProviderConfiguration](#cfn-bedrockagentcore-policyengine-policyinformationproviderconfiguration)" : {{{{{Key}}: {{Value}}, ...}}},
       "[Tags](#cfn-bedrockagentcore-policyengine-tags)" : {{[ Tag, ... ]}}
     }
 }
@@ -41,6 +42,8 @@ Properties:
   [Description](#cfn-bedrockagentcore-policyengine-description): {{String}}
   [EncryptionKeyArn](#cfn-bedrockagentcore-policyengine-encryptionkeyarn): {{String}}
   [Name](#cfn-bedrockagentcore-policyengine-name): {{String}}
+  [PolicyInformationProviderConfiguration](#cfn-bedrockagentcore-policyengine-policyinformationproviderconfiguration): {{
+    {{Key}}: {{Value}}}}
   [Tags](#cfn-bedrockagentcore-policyengine-tags): {{
     - Tag}}
 ```
@@ -73,6 +76,12 @@ The customer-assigned immutable name for the policy engine. This human-readable 
 *Minimum*: `1`
 *Maximum*: `48`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
+`PolicyInformationProviderConfiguration`  <a name="cfn-bedrockagentcore-policyengine-policyinformationproviderconfiguration"></a>
+The guardrail providers registered on this policy engine, keyed by provider ID, including the built-in `BedrockGuardrails` provider.
+*Required*: No
+*Type*: [Object](aws-properties-bedrockagentcore-policyengine-policyinformationproviderconfiguration.md) of [PolicyInformationProviderConfiguration](aws-properties-bedrockagentcore-policyengine-policyinformationproviderconfiguration.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Tags`  <a name="cfn-bedrockagentcore-policyengine-tags"></a>
 The tags for the policy engine.

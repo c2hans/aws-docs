@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/aws-support/index.html
 title: 'AWS Support Documentation'
 canonical_url: https://docs.aws.amazon.com/aws-support/
 source: aws-documentation
-generated_on: 2026-12-07
+generated_on: 2026-12-08
 ---
 
 # AWS Support Documentation

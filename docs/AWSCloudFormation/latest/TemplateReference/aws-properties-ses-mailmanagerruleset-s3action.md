@@ -62,7 +62,7 @@ The bucket name of the S3 bucket to write to.
 *Type*: String
 *Pattern*: `^[a-zA-Z0-9.-]+$`
 *Minimum*: `1`
-*Maximum*: `62`
+*Maximum*: `63`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `S3Prefix`  <a name="cfn-ses-mailmanagerruleset-s3action-s3prefix"></a>

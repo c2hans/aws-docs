@@ -18,6 +18,46 @@ Each example includes a link to the complete source code, where you can find ins
 ## Actions
 <a name="actions"></a>
 
+### `bedrock`
+<a name="connect_Bedrock_cli_2_topic"></a>
+
+The following code example shows how to use `bedrock`.
+
+**AWS CLI**
+**Example 1: To give an app access to all Bedrock foundation models**
+The following `integration connect bedrock` example registers Amazon Bedrock as an integration with no model restriction, which allows all foundation models and inference profiles in any Region. Use this for models that are only offered through an inference profile, such as recent Anthropic Claude models.
+Your app gets `BEDROCK_REGION`.
+
+```
+aws amplifygen3 integration {{connect}} {{bedrock}} \
+    --name {{claude}} \
+    --app {{my-app}} \
+    --env {{preview}}
+```
+Output:
+
+```
+Created Bedrock integration 'claude'
+Connected to preview
+```
+**Example 2: To allow a single foundation model**
+The following `integration connect bedrock` example restricts the integration to one model. Your app also gets `BEDROCK_MODEL_ID`.
+
+```
+aws amplifygen3 integration {{connect}} {{bedrock}} \
+    --name {{claude}} \
+    --arn {{arn:aws:bedrock:us-west-2::foundation-model/anthropic.claude-3-sonnet-20240229-v1:0}} \
+    --app {{my-app}} \
+    --env {{preview}}
+```
+Output:
+
+```
+Created Bedrock integration 'claude'
+Connected to preview
+```
++  For API details, see [Bedrock](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/connect/bedrock.html) in *AWS CLI Command Reference*.
+
 ### `create-user`
 <a name="connect_CreateUser_cli_2_topic"></a>
 
@@ -47,6 +87,65 @@ Output:
 ```
 For more information, see [Add Users](https://docs.aws.amazon.com/connect/latest/adminguide/user-management.html) in the *Amazon Connect Administrator Guide*.
 +  For API details, see [CreateUser](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/connect/create-user.html) in *AWS CLI Command Reference*.
+
+### `custom`
+<a name="connect_Custom_cli_2_topic"></a>
+
+The following code example shows how to use `custom`.
+
+**AWS CLI**
+**Example 1: To pass your own variables to an app**
+The following `integration connect custom` example creates an integration that holds the environment variables your app needs to reach something the other integration types do not cover, such as a queue URL or a third-party service.
+A custom integration grants your app no AWS permissions.
+
+```
+aws amplifygen3 integration {{connect}} {{custom}} \
+    --name {{payments-api}} \
+    --integ-env-var {{PAYMENTS_URL=https://payments.example.com}} \
+    --app {{my-app}} \
+    --env {{preview}}
+```
+Output:
+
+```
+Created Custom integration 'payments-api'
+Connected to preview
+```
+**Example 2: To pass a secret variable**
+The following `integration connect custom` example stores a value as a secret, so later reads mask it.
+
+```
+aws amplifygen3 integration {{connect}} {{custom}} \
+    --name {{payments-api}} \
+    --integ-env-var {{PAYMENTS_URL=https://payments.example.com}} \
+    --integ-secret-env-var {{PAYMENTS_API_KEY}} \
+    --app {{my-app}} \
+    --env {{preview}}
+```
+Output:
+
+```
+Created Custom integration 'payments-api'
+Connected to preview
+```
+**Example 3: To record the AWS resource the variables refer to**
+The following `integration connect custom` example passes `--arn` to record which AWS resource the variables describe. Omit it for an integration with no AWS resource.
+
+```
+aws amplifygen3 integration {{connect}} {{custom}} \
+    --name {{order-queue}} \
+    --arn {{arn:aws:sqs:us-west-2:123456789012:orders}} \
+    --integ-env-var {{QUEUE_URL=https://sqs.us-west-2.amazonaws.com/123456789012/orders}} \
+    --app {{my-app}} \
+    --env {{preview}}
+```
+Output:
+
+```
+Created Custom integration 'order-queue'
+Connected to preview
+```
++  For API details, see [Custom](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/connect/custom.html) in *AWS CLI Command Reference*.
 
 ### `delete-user`
 <a name="connect_DeleteUser_cli_2_topic"></a>
@@ -185,6 +284,48 @@ Output:
 ```
 For more information, see [Manage Users](https://docs.aws.amazon.com/connect/latest/adminguide/manage-users.html) in the *Amazon Connect Administrator Guide*.
 +  For API details, see [DescribeUser](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/connect/describe-user.html) in *AWS CLI Command Reference*.
+
+### `dsql`
+<a name="connect_Dsql_cli_2_topic"></a>
+
+The following code example shows how to use `dsql`.
+
+**AWS CLI**
+**Example 1: To connect an Aurora DSQL cluster to an environment**
+The following `integration connect dsql` example registers an existing Aurora DSQL cluster and connects it to an app environment. The cluster must be in this account.
+Your app gets `PGHOST`, `PGUSER`, `PGDATABASE`, `PGPORT`, `PGSSLMODE`, `DSQL_REGION`, and `DSQL_ADMIN_USER`, and its IAM role is allowed to connect to the cluster. The variable names are the ones the standard Postgres client libraries read, so most drivers connect with no extra configuration.
+
+```
+aws amplifygen3 integration {{connect}} {{dsql}} \
+    --name {{app-db}} \
+    --arn {{arn:aws:dsql:us-west-2:123456789012:cluster/abc123}} \
+    --app {{my-app}} \
+    --env {{preview}}
+```
+Output:
+
+```
+Created DSQL integration 'app-db'
+Connected to preview
+```
+**Example 2: To connect as a specific Postgres role**
+The following `integration connect dsql` example connects as a role other than the default `admin` role.
+
+```
+aws amplifygen3 integration {{connect}} {{dsql}} \
+    --name {{app-db}} \
+    --arn {{arn:aws:dsql:us-west-2:123456789012:cluster/abc123}} \
+    --app {{my-app}} \
+    --env {{preview}} \
+    --database-user {{app_reader}}
+```
+Output:
+
+```
+Created DSQL integration 'app-db'
+Connected to preview
+```
++  For API details, see [Dsql](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/connect/dsql.html) in *AWS CLI Command Reference*.
 
 ### `get-contact-attributes`
 <a name="connect_GetContactAttributes_cli_2_topic"></a>
@@ -511,6 +652,49 @@ Output:
 ```
 For more information, see [Add Users](https://docs.aws.amazon.com/connect/latest/adminguide/user-management.html) in the *Amazon Connect Administrator Guide*.
 +  For API details, see [ListUsers](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/connect/list-users.html) in *AWS CLI Command Reference*.
+
+### `s3`
+<a name="connect_S3_cli_2_topic"></a>
+
+The following code example shows how to use `s3`.
+
+**AWS CLI**
+**Example 1: To connect an S3 bucket to an environment**
+The following `integration connect s3` example registers an existing bucket as an integration and connects it to an app environment. Your app gets `BUCKET_NAME` and `BUCKET_REGION`, and its IAM role is allowed to read, write, delete, and list the objects in the bucket.
+Identify the bucket with `--id` (its name) or `--arn`; one of them is required.
+
+```
+aws amplifygen3 integration {{connect}} {{s3}} \
+    --name {{uploads-bucket}} \
+    --id {{amzn-s3-demo-bucket}} \
+    --app {{my-app}} \
+    --env {{preview}}
+```
+Output:
+
+```
+Created S3 integration 'uploads-bucket'
+Connected to preview
+```
+**Example 2: To rename the variables your app receives**
+The following `integration connect s3` example adds a prefix, so the app receives `UPLOADS_BUCKET_NAME` and `UPLOADS_BUCKET_REGION` instead. Use this when an app connects to more than one bucket.
+
+```
+aws amplifygen3 integration {{connect}} {{s3}} \
+    --name {{uploads-bucket}} \
+    --arn {{arn:aws:s3:::amzn-s3-demo-bucket}} \
+    --app {{my-app}} \
+    --env {{preview}} \
+    --prefix {{UPLOADS}}
+```
+Output:
+
+```
+Created S3 integration 'uploads-bucket'
+Connected to preview
+```
+The app receives the variables the next time the environment is deployed.
++  For API details, see [S3](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/connect/s3.html) in *AWS CLI Command Reference*.
 
 ### `update-contact-attributes`
 <a name="connect_UpdateContactAttributes_cli_2_topic"></a>

@@ -41,6 +41,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 The POSIX group ID used for all file system operations using this access point.
 *Required*: Yes
 *Type*: String
+*Pattern*: `^[0-9]+$`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `SecondaryGids`  <a name="cfn-efs-accesspoint-posixuser-secondarygids"></a>
@@ -55,4 +56,5 @@ Secondary POSIX group IDs used for all file system operations using this access 
 The POSIX user ID used for all file system operations using this access point.
 *Required*: Yes
 *Type*: String
+*Pattern*: `^[0-9]+$`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)

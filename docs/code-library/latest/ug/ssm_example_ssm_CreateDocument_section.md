@@ -8,8 +8,9 @@ There are more AWS SDK examples available in the [AWS Doc SDK Examples](https://
 
 The following code examples show how to use `CreateDocument`.
 
-Action examples are code excerpts from larger programs and must be run in context. You can see this action in context in the following code example:
+Action examples are code excerpts from larger programs and must be run in context. You can see this action in context in the following code examples:
 +  [Learn the basics](ssm_example_ssm_Scenario_section.md)
++  [Share documents with organizations](ssm_example_ssm_ShareDocuments_Scenario_section.md)
 
 ------
 #### [ CLI ]

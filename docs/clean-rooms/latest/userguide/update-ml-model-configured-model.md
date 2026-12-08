@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/clean-rooms/latest/userguide/update-ml-m
 
 # Updating a configured lookalike model
 
-After you have associated a configured a lookalike model, you can update it to change information such as the name, metrics to share, or output Amazon S3 location.
+After you have associated a configured lookalike model, you can update it to change information such as the name, metrics to share, or output Amazon S3 location.
 
 **To update an associated configured lookalike model in AWS Clean Rooms**
 
@@ -24,7 +24,7 @@ After you have associated a configured a lookalike model, you can update it to c
 
 1. For **Metrics to share with other members**, choose whether you want the seed data provider in your collaboration to receive model metrics, including relevance scores.
 
-1. For **Lookalike segment destination location**, enter the Amazon S3 bucket where lookalike segment is exported. This bucket must be located in the same region as your other resources.
+1. For **Lookalike segment destination location**, enter the Amazon S3 bucket where lookalike segment is exported. This bucket must be located in the same Region as your other resources.
 
 1. For **Service access**, choose the **Existing service role name** that will be used to access this table.
 

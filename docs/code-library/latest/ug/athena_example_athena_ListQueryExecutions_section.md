@@ -44,6 +44,49 @@ For more information, see [Working with Query Results, Output Files, and Query H
 +  For API details, see [ListQueryExecutions](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/athena/list-query-executions.html) in *AWS CLI Command Reference*.
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/athena#code-examples).
+
+```java
+    /**
+     * Lists all query execution IDs for a workgroup using the async paginator.
+     *
+     * @param workGroupName the workgroup name
+     * @return a CompletableFuture with all query execution IDs
+     */
+    public CompletableFuture<List<String>> listQueryExecutionsAsync(String workGroupName) {
+        ListQueryExecutionsRequest request = ListQueryExecutionsRequest.builder()
+            .workGroup(workGroupName)
+            .build();
+
+        ListQueryExecutionsPublisher paginator = getAsyncClient().listQueryExecutionsPaginator(request);
+
+        List<String> allExecutionIds = new ArrayList<>();
+        CompletableFuture<Void> future = paginator.subscribe(response -> {
+            allExecutionIds.addAll(response.queryExecutionIds());
+        });
+
+        return future.thenApply(v -> allExecutionIds)
+            .whenComplete((ids, exception) -> {
+                if (exception != null) {
+                    Throwable cause = exception.getCause() != null ? exception.getCause() : exception;
+                    if (cause instanceof InvalidRequestException) {
+                        logger.error("Invalid request listing query executions: {}", cause.getMessage());
+                    } else {
+                        logger.error("Error listing query executions: {}", cause.getMessage());
+                    }
+                }
+                if (ids != null) {
+                    logger.info("Found {} query execution IDs.", ids.size());
+                }
+            });
+    }
+```
++  For API details, see [ListQueryExecutions](https://docs.aws.amazon.com/goto/SdkForJavaV2/athena-2017-05-18/ListQueryExecutions) in *AWS SDK for Java 2.x API Reference*.
+
+------
 #### [ Python ]
 
 **SDK for Python (Boto3)**

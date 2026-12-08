@@ -136,7 +136,7 @@ Some top-level domains have additional requirements:
 **.co.za domains**
 You don't need to get an authorization code to transfer a .co.za domain to Route 53.
 **.uk, .co.uk, .me.uk, and .org.uk domains**
-If you're transferring a .uk, .co.uk, .me.uk, or .org.uk domain to Route 53, you don't need to get an authorization code. Instead, use the method provided by your current domain registrar to update the value of the IPS tag for the domain to **GANDI**, all uppercase. (An IPS tag is required by Nominet, the registry for .uk domain names.) If your registrar doesn't provide a way to change the value of the IPS tag, [contact Nominet](https://www.nominet.uk/domain-support/online-services).
+If you're transferring a .uk, .co.uk, .me.uk, or .org.uk domain to Route 53, you don't need to get an authorization code. Instead, use the method provided by your current domain registrar to update the value of the IPS tag for the domain to **GANDI**, all uppercase. (An IPS tag is required by Nominet, the registry for .uk domain names.) If your registrar doesn't provide a way to change the value of the IPS tag, [contact Nominet](https://theukdomain.uk/domain-support/can-i-switch-registrar/).
 Note the following about changing the IPS tag:
 **You must request the transfer within five days**
 If you don't request the transfer within five days after you change the IPS tag, the tag changes back to the previous value. You must change the value of the IPS tag again, or the transfer request will fail.

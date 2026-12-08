@@ -128,7 +128,7 @@ The tags used to organize, track, or control access for this resource.
 *Pattern*: `^(?!aws:)[a-zA-Z+-=._:/]+$`
 *Minimum*: `1`
 *Maximum*: `256`
-*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `TemplateConfiguration`  <a name="cfn-wisdom-aiprompt-templateconfiguration"></a>
 The configuration of the prompt template for this AI Prompt.

@@ -6,8 +6,6 @@ source_url: https://docs.aws.amazon.com/clean-rooms/latest/userguide/security_ia
 
 Before you use IAM to manage access to AWS Clean Rooms, learn what IAM features are available to use with AWS Clean Rooms.
 
-**IAM features you can use with AWS Clean Rooms**
-
 | IAM feature | AWS Clean Rooms support |
 | --- | --- |
 | [Identity-based policies](#security_iam_service-with-iam-id-based-policies) |  Yes |

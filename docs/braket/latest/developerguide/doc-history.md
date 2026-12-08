@@ -6,11 +6,13 @@ source_url: https://docs.aws.amazon.com/braket/latest/developerguide/doc-history
 
 The following table describes the documentation releases for Amazon Braket.
 + **Latest API Reference update:** November 18, 2026
-+ **Latest documentation update:** November 18, 2026
++ **Latest documentation update:** December 7, 2026
 
 |  |  |  |
 | --- |--- |--- |
 |  **Change**  |  **Description**  |  **Date**  |
+| Python 3.10 container tags | Removed the Python 3.10 CUDA-Q and PyTorch container tags from [Troubleshooting Python 3.12 Upgrade](braket-troubleshooting-python312.md). | December 7, 2026 |
+| Rigetti Ankaa-3 device retirement | Removed support for the Rigetti Ankaa-3 device. Updated code examples to use the Rigetti Cepheus-1-108Q device. | November 20, 2026 |
 | Agents | Amazon Braket notebook instances now include the Kiro CLI, the `amazon-braket` skill, the AWS MCP Server, and the Jupyter MCP Server. For more information, see [Use agents in Amazon Braket notebook instances](braket-notebook-agents.md). | November 19, 2026 |
 | Added the `PAUSED` device status | Added documentation updates for the new `PAUSED` device status. | November 18, 2026 |
 | Updated the [ AmazonBraketServiceRolePolicy](security-iam-aws-managed-policies.md#about-amazonbraketservicerolepolicy) policy | Added the **"arn:aws:logs:\*:\*:log-group:/aws/braket"** log group ARN to the Amazon CloudWatch Logs statement. See [Amazon Braket updates to AWS managed policies](security-iam-aws-managed-policies.md#braket-aws-managed-policy-updates). | November 13, 2026 |

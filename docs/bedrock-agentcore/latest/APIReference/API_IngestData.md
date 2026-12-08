@@ -52,7 +52,7 @@ The request accepts the following data in JSON format.
 The identifier of the actor associated with this content. An actor represents an entity that participates in sessions and generates content.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 255.
-Pattern: `[a-zA-Z0-9][a-zA-Z0-9-_/]*(?::[a-zA-Z0-9-_/]+)*[a-zA-Z0-9-_/]*`
+Pattern: `[a-zA-Z0-9](?:(?::?[a-zA-Z0-9-_/])*:?[a-zA-Z0-9-_])?`
 Required: Yes
 
  ** [clientToken](#API_IngestData_RequestSyntax) **   <a name="BedrockAgentCore-IngestData-request-clientToken"></a>

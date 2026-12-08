@@ -27,6 +27,8 @@ Managed campaigns do not support the use of Spark SQL segments. You must use Cla
 1.  Choose the **Channel** for the main communication of the campaign. The supported channels include **Agent assisted voice**, **Automated voice**, **Email**, and **SMS**.
 ![The Channel selection interface showing options for Agent assisted voice, Automated voice, Email.](https://docs.aws.amazon.com/connect/latest/adminguide/images/how-to-create-campaigns-4.png)
 
+1. (Optional) In the **Flow logs** section, select **Enable flow logs** to log every block that the campaign flow runs to Amazon CloudWatch. For more information, see [Flow logs for outbound campaigns and journeys](contact-flow-logs.md#campaign-flow-logs).
+
 **Note**
  Recipients with incorrect or invalid endpoints are dropped from the communication. For example, for an Email campaign, a recipient with email address "jane.doe@abc\!com" is not valid and will not be processed.
 

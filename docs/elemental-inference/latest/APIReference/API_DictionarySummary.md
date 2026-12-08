@@ -24,7 +24,7 @@ Required: Yes
  ** language **   <a name="elementalinference-Type-DictionarySummary-language"></a>
 The language of the dictionary.
 Type: String
-Valid Values: `eng | fra | ita | deu | spa | por`
+Valid Values: `eng | fra | ita | deu | spa | por | ara`
 Required: Yes
 
  ** name **   <a name="elementalinference-Type-DictionarySummary-name"></a>

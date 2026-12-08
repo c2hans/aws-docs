@@ -161,6 +161,15 @@ The timestamp when the registry record was created.
 `CreatedBy`  <a name="CreatedBy-fn::getatt"></a>
 The ID of the AWS account that created the registry record.
 
+`QuarantinedAt`  <a name="QuarantinedAt-fn::getatt"></a>
+The timestamp when the workload was quarantined.
+
+`QuarantinedBy`  <a name="QuarantinedBy-fn::getatt"></a>
+The AWS account ID that quarantined the workload.
+
+`QuarantineStatus`  <a name="QuarantineStatus-fn::getatt"></a>
+The quarantine status of the workload that the record describes. Absent when the workload is not quarantined.
+
 `RecordArn`  <a name="RecordArn-fn::getatt"></a>
 The Amazon Resource Name (ARN) of the registry record.
 

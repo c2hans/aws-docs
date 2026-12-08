@@ -58,6 +58,60 @@ For more information, see [Running SQL Queries Using Amazon Athena](https://docs
 +  For API details, see [GetQueryExecution](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/athena/get-query-execution.html) in *AWS CLI Command Reference*.
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/athena#code-examples).
+
+```java
+    /**
+     * Waits for a query execution to complete by polling GetQueryExecution.
+     *
+     * @param queryExecutionId the query execution ID
+     * @return a CompletableFuture with the final GetQueryExecutionResponse
+     */
+    public CompletableFuture<GetQueryExecutionResponse> waitForQueryExecutionAsync(String queryExecutionId) {
+        return CompletableFuture.supplyAsync(() -> {
+            int maxAttempts = 60;
+            int sleepMillis = 2000;
+
+            for (int attempt = 0; attempt < maxAttempts; attempt++) {
+                try {
+                    GetQueryExecutionRequest request = GetQueryExecutionRequest.builder()
+                        .queryExecutionId(queryExecutionId)
+                        .build();
+
+                    GetQueryExecutionResponse response = getAsyncClient().getQueryExecution(request).join();
+                    QueryExecutionState state = response.queryExecution().status().state();
+
+                    if (state == QueryExecutionState.SUCCEEDED) {
+                        logger.info("Query {} succeeded.", queryExecutionId);
+                        return response;
+                    } else if (state == QueryExecutionState.FAILED || state == QueryExecutionState.CANCELLED) {
+                        String reason = response.queryExecution().status().stateChangeReason();
+                        throw new RuntimeException("Query " + state + ": " + reason);
+                    }
+
+                    logger.info("Query state: {}. Waiting...", state);
+                    Thread.sleep(sleepMillis);
+                } catch (InterruptedException e) {
+                    Thread.currentThread().interrupt();
+                    throw new RuntimeException("Interrupted while waiting for query", e);
+                } catch (CompletionException e) {
+                    Throwable cause = e.getCause() != null ? e.getCause() : e;
+                    if (cause instanceof InvalidRequestException) {
+                        logger.error("Invalid request polling query execution: {}", cause.getMessage());
+                    }
+                    throw e;
+                }
+            }
+            throw new RuntimeException("Query timed out after " + maxAttempts + " attempts.");
+        });
+    }
+```
++  For API details, see [GetQueryExecution](https://docs.aws.amazon.com/goto/SdkForJavaV2/athena-2017-05-18/GetQueryExecution) in *AWS SDK for Java 2.x API Reference*.
+
+------
 #### [ Python ]
 
 **SDK for Python (Boto3)**

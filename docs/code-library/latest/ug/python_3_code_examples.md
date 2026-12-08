@@ -82,6 +82,7 @@ Some services contain additional example categories that show how to leverage li
 + [Amazon RDS Data Service](python_3_rds-data_code_examples.md)
 + [Amazon Redshift](python_3_redshift_code_examples.md)
 + [Amazon Rekognition](python_3_rekognition_code_examples.md)
++ [AWS RAM](python_3_ram_code_examples.md)
 + [Amazon S3](python_3_s3_code_examples.md)
 + [Amazon S3 Control](python_3_s3-control_code_examples.md)
 + [S3 Directory Buckets](python_3_s3-directory-buckets_code_examples.md)

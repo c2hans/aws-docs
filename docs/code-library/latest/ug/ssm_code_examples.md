@@ -124,3 +124,4 @@ The following code examples show you how to use AWS Systems Manager with an AWS 
   + [Creating a container service for virtual machine instances](ssm_example_ecs_GettingStarted_018_section.md)
   + [Getting started with virtual machines](ssm_example_ec2_GettingStarted_013_section.md)
   + [Setting up systems management](ssm_example_iam_GettingStarted_046_section.md)
+  + [Share documents with organizations](ssm_example_ssm_ShareDocuments_Scenario_section.md)

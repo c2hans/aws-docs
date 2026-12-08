@@ -49,6 +49,10 @@ For information about the errors that are common to all actions, see [Common Err
 You do not have sufficient access to perform this action.
 HTTP Status Code: 403
 
+ ** ConflictException **
+The request could not be completed due to a conflict.
+HTTP Status Code: 409
+
  ** InternalServerErrorException **
 An internal server error occurred. This is a temporary condition and the request can be retried. If the problem persists, contact AWS Support.
 HTTP Status Code: 500

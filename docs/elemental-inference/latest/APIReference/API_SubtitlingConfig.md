@@ -10,9 +10,19 @@ A type of OutputConfig, used when the output in a feed is for the smart subtitli
 <a name="API_SubtitlingConfig_Contents"></a>
 
  ** language **   <a name="elementalinference-Type-SubtitlingConfig-language"></a>
-The language of the audio in the source media. Elemental Inference uses this setting to optimize transcription accuracy. Specify the language using an ISO 639-2/T three-letter code, optionally with a region subtag. Supported values: eng, eng-au, eng-gb, eng-us, fra, ita, deu, spa, por.
+The language of the audio in the source media. Elemental Inference uses this setting to optimize transcription accuracy. Specify the language using an ISO 639-2/T three-letter code, optionally with a region subtag. Supported values:
++ eng – English
++ eng-au – English (Australia)
++ eng-gb – English (United Kingdom)
++ eng-us – English (United States)
++ fra – French
++ ita – Italian
++ deu – German
++ spa – Spanish
++ por – Portuguese
++ ara – Arabic
 Type: String
-Valid Values: `eng | eng-au | eng-gb | eng-us | fra | ita | deu | spa | por`
+Valid Values: `eng | eng-au | eng-gb | eng-us | fra | ita | deu | spa | por | ara`
 Required: Yes
 
  ** aspectRatio **   <a name="elementalinference-Type-SubtitlingConfig-aspectRatio"></a>

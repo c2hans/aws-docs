@@ -40,14 +40,14 @@ All offering types discussed next are available in one-year and three-year terms
 **Offering Types**
 **No Upfront ** RI provides access to a reserved ElastiCache instance without requiring an upfront payment. Your *No Upfront* reserved ElastiCache instance bills a discounted hourly rate for every hour within the term, regardless of usage.
 
-**Partial Upfront** RI requires a part of the reserved ElasticCache instance to be paid upfront. The remaining hours in the term are billed at a discounted hourly rate, regardless of usage. This option is the replacement for the legacy *Heavy Utilization* option, which is explained in the next section.
+**Partial Upfront** RI requires a part of the reserved ElastiCache instance to be paid upfront. The remaining hours in the term are billed at a discounted hourly rate, regardless of usage. This option is the replacement for the legacy *Heavy Utilization* option, which is explained in the next section.
 
 **All Upfront** RI requires full payment to be made at the start of the RI term. You incur no other costs for the remainder of the term, regardless of the number of hours used.
 
 ## Size flexible reserved nodes
 <a name="reserved-nodes-size"></a>
 
-All reserved nodes are size flexible. When you purchase a reserved node, one thing that you specify is the node type, for example cache.r6g.xlarge. For more information, about node types, see [Amazon ElastiCache Pricing](https://aws.amazon.com/elasticache/pricing/ ).
+All reserved nodes are size flexible. When you purchase a reserved node, one thing that you specify is the node type, for example cache.r6g.xlarge. For more information about node types, see [Amazon ElastiCache Pricing](https://aws.amazon.com/elasticache/pricing/).
 
 If you have a node, and you need to scale it to larger capacity, your reserved node is automatically applied to your scaled node. That is, your reserved nodes are automatically applied to usage of any size in the same node family. Size-flexible reserved nodes are available for nodes with the same AWS Region. Size-flexible reserved nodes can only scale in their node families. For example, a reserved node for a cache.r6g.xlarge can apply to a cache.r6g.2xlarge, but not to a cache.r6gd.large, because cache.r6g and cache.r6gd are different node families.
 
@@ -70,7 +70,7 @@ You can compare usage for different reserved node sizes by using normalized unit
 | Node size | Normalized units with Redis OSS or Memcached | Normalized units with Valkey |
 | --- | --- | --- |
 | micro | 0.5 | 0.4 |
-| small | 1 | .8 |
+| small | 1 | 0.8 |
 | medium | 2 | 1.6 |
 | large | 4 | 3.2 |
 | xlarge | 8 | 6.4 |
@@ -84,11 +84,11 @@ You can compare usage for different reserved node sizes by using normalized unit
 | 24xlarge | 192 | 153.6 |
 | 48xlarge | 384 | 307.2 |
 
-For example, you purchase a cache.r6gd.xlarge reserved node, and you have two running cache.r6gd.large reserved nodes in your account in the same AWS Region. In this case, the billing benefit is applied in full to both nodes.
+For example, you purchase a cache.r6gd.xlarge reserved node, and you have two running cache.r6gd.large nodes in your account in the same AWS Region. In this case, the billing benefit is applied in full to both nodes.
 
 ![Region containing cache.r6gd.xlarge reserved node with two cache.r6gd.large nodes.](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/images/ri1.png)
 
-Alternatively, if you have one cache.r6gd.2xlarge instance running in your account in the same AWS Region, the billing benefit is applied to 50 percent of the usage of the reserved node.
+Alternatively, if you have one cache.r6gd.2xlarge instance running in your account in the same AWS Region, the billing benefit is applied to 50 percent of the usage of the cache.r6gd.2xlarge node.
 
 ![Diagram showing a cache.r6gd.2xlarge instance extending beyond the boundary of a cache.r6gd.xlarge reserved node in a Region.](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/images/ri2.png)
 
@@ -220,6 +220,12 @@ This operation produces output similar to the following (JSON format):
 ```
 
 To get pricing and other information about available reserved node offerings for Memcached, type the following command at a command prompt:
+
+```
+1. aws elasticache describe-reserved-cache-nodes-offerings --product-description memcached
+```
+
+This operation produces output similar to the following (JSON format):
 
 ```json
  {

@@ -16,6 +16,11 @@ To receive notifications of all source file changes to this specific documentati
 https://github.com/awsdocs/amazon-eks-user-guide/commits/mainline/latest/ug/automode/auto-change.adoc.atom
 ```
 
+## December 7, 2026
+<a name="_december_7_2026"></a>
+
+ **Feature**: On IPv6 clusters, EKS Auto Mode now sets the maximum number of Pods on each node to 110, regardless of instance type.
+
 ## November 23, 2026
 <a name="_november_23_2026"></a>
 

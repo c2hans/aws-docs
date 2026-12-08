@@ -74,7 +74,7 @@ The following examples show how to use the TwelveLabs Pegasus 1.5 model with dif
 
 The following examples show request formats for the TwelveLabs Pegasus 1.5 model.
 
-**Using base64 encoded video:**
+The following example uses a base64-encoded video:
 
 ```json
 {
@@ -87,7 +87,7 @@ The following examples show request formats for the TwelveLabs Pegasus 1.5 model
 }
 ```
 
-**Using S3 stored video:**
+The following example uses a video stored in Amazon S3:
 
 ```json
 {
@@ -104,7 +104,7 @@ The following examples show request formats for the TwelveLabs Pegasus 1.5 model
 }
 ```
 
-**Using structured output format:**
+The following example requests a structured output format:
 
 ```json
 {
@@ -133,7 +133,7 @@ The following examples show request formats for the TwelveLabs Pegasus 1.5 model
 }
 ```
 
-**Referring to an image from the prompt:**
+The following example refers to an image from the prompt:
 
 ```json
 {
@@ -157,7 +157,7 @@ The following examples show request formats for the TwelveLabs Pegasus 1.5 model
 }
 ```
 
-**Using time-based metadata (video segmentation):**
+The following example uses time-based metadata for video segmentation:
 
 ```json
 {
@@ -187,7 +187,7 @@ The following examples show request formats for the TwelveLabs Pegasus 1.5 model
 
 The following examples show response formats from the TwelveLabs Pegasus 1.5 model.
 
-**Standard response:**
+The following example shows a standard response:
 
 ```json
 {
@@ -196,7 +196,7 @@ The following examples show response formats from the TwelveLabs Pegasus 1.5 mod
 }
 ```
 
-**Response with structured output:**
+The following example shows a response with structured output:
 
 ```json
 {
@@ -205,7 +205,7 @@ The following examples show response formats from the TwelveLabs Pegasus 1.5 mod
 }
 ```
 
-**Response with time-based metadata:**
+The following example shows a response with time-based metadata:
 
 The following response corresponds to the single `segment_definitions` entry in the preceding request. Each segment carries the fields declared in that definition along with its time range, and no identifier field is present.
 
@@ -229,7 +229,7 @@ The following response corresponds to the single `segment_definitions` entry in 
 }
 ```
 
-**Response with time-based metadata and multiple definitions:**
+The following example shows a response with time-based metadata and multiple definitions:
 
 When the request supplies two or more `segment_definitions` entries, each segment additionally carries a `_definition_id` field holding the `id` of the definition that produced it. Use that field to correlate a segment back to its definition. The following response is for a request with the definitions `scenes` and `colors`.
 
@@ -270,7 +270,7 @@ When the request supplies two or more `segment_definitions` entries, each segmen
 **Note**
 The segment identifier is named `_definition_id`, not `id`. The `id` field appears only on the request side, in each `segment_definitions` entry. The response carries `_definition_id` only when the request supplies two or more definitions, so a parser should treat it as optional. This behavior is the same for `InvokeModel` and `InvokeModelWithResponseStream`; in the streaming case the `segments` array arrives in the final chunk.
 
-**Response when max tokens reached:**
+The following example shows a response when the maximum number of tokens is reached:
 
 ```json
 {

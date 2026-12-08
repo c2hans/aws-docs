@@ -22,11 +22,6 @@ source_url: https://docs.aws.amazon.com/connect-decisions/latest/adminguide/rele
 
  The insights listing page now opens pre-scoped to the records each user has access to, so planners see only their own insights on arrival.
 
-### Amazon Connect Decisions adds a daily adoption view in natural language
-<a name="release-notes-daily-adoption-view"></a>
-
- You can now ask for a daily breakdown of insights by status and by the person who acted on each one. This gives team leads visibility into how insights are being reviewed and resolved day to day, supporting adoption tracking and change management across planning teams.
-
 ## August 2026 Updates
 <a name="release-notes-august-2026"></a>
 

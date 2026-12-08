@@ -18,7 +18,9 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
-  "[RecoveryLatencyMode](#cfn-mediaconnect-routeroutput-fabricconfiguration-recoverylatencymode)" : {{String}}
+  "[RecoveryLatencyMode](#cfn-mediaconnect-routeroutput-fabricconfiguration-recoverylatencymode)" : {{String}},
+  "[SwitchingConfiguration](#cfn-mediaconnect-routeroutput-fabricconfiguration-switchingconfiguration)" : {{FabricSwitchingConfiguration}},
+  "[SwitchingMode](#cfn-mediaconnect-routeroutput-fabricconfiguration-switchingmode)" : {{String}}
 }
 ```
 
@@ -27,6 +29,9 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```yaml
   [RecoveryLatencyMode](#cfn-mediaconnect-routeroutput-fabricconfiguration-recoverylatencymode): {{String}}
+  [SwitchingConfiguration](#cfn-mediaconnect-routeroutput-fabricconfiguration-switchingconfiguration): {{
+    FabricSwitchingConfiguration}}
+  [SwitchingMode](#cfn-mediaconnect-routeroutput-fabricconfiguration-switchingmode): {{String}}
 ```
 
 ## Properties
@@ -39,4 +44,17 @@ The recovery latency mode for the router fabric connection. Valid values include
 *Required*: Yes
 *Type*: String
 *Allowed values*: `BALANCED | LOW_LATENCY`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`SwitchingConfiguration`  <a name="cfn-mediaconnect-routeroutput-fabricconfiguration-switchingconfiguration"></a>
+Property description not available.
+*Required*: No
+*Type*: [FabricSwitchingConfiguration](aws-properties-mediaconnect-routeroutput-fabricswitchingconfiguration.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`SwitchingMode`  <a name="cfn-mediaconnect-routeroutput-fabricconfiguration-switchingmode"></a>
+Property description not available.
+*Required*: No
+*Type*: String
+*Allowed values*: `IMMEDIATE | KEY_FRAME`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

@@ -30,6 +30,7 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[AgentRuntimeName](#cfn-bedrockagentcore-runtime-agentruntimename)" : {{String}},
       "[AuthorizerConfiguration](#cfn-bedrockagentcore-runtime-authorizerconfiguration)" : {{AuthorizerConfiguration}},
       "[CapacityProviderConfiguration](#cfn-bedrockagentcore-runtime-capacityproviderconfiguration)" : {{CapacityProviderConfiguration}},
+      "[CpuConfigurations](#cfn-bedrockagentcore-runtime-cpuconfigurations)" : {{[ CpuConfiguration, ... ]}},
       "[Description](#cfn-bedrockagentcore-runtime-description)" : {{String}},
       "[EnvironmentVariables](#cfn-bedrockagentcore-runtime-environmentvariables)" : {{{{{Key}}: {{Value}}, ...}}},
       "[FilesystemConfigurations](#cfn-bedrockagentcore-runtime-filesystemconfigurations)" : {{[ FilesystemConfiguration, ... ]}},
@@ -41,7 +42,8 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[RequestHeaderConfiguration](#cfn-bedrockagentcore-runtime-requestheaderconfiguration)" : {{RequestHeaderConfiguration}},
       "[ResourceConfigurations](#cfn-bedrockagentcore-runtime-resourceconfigurations)" : {{[ ResourceConfiguration, ... ]}},
       "[RoleArn](#cfn-bedrockagentcore-runtime-rolearn)" : {{String}},
-      "[Tags](#cfn-bedrockagentcore-runtime-tags)" : {{{{{Key}}: {{Value}}, ...}}}
+      "[Tags](#cfn-bedrockagentcore-runtime-tags)" : {{{{{Key}}: {{Value}}, ...}}},
+      "[WorkloadIdentityTemplateArn](#cfn-bedrockagentcore-runtime-workloadidentitytemplatearn)" : {{String}}
     }
 }
 ```
@@ -59,6 +61,8 @@ Properties:
     AuthorizerConfiguration}}
   [CapacityProviderConfiguration](#cfn-bedrockagentcore-runtime-capacityproviderconfiguration): {{
     CapacityProviderConfiguration}}
+  [CpuConfigurations](#cfn-bedrockagentcore-runtime-cpuconfigurations): {{
+    - CpuConfiguration}}
   [Description](#cfn-bedrockagentcore-runtime-description): {{String}}
   [EnvironmentVariables](#cfn-bedrockagentcore-runtime-environmentvariables): {{
     {{Key}}: {{Value}}}}
@@ -79,6 +83,7 @@ Properties:
   [RoleArn](#cfn-bedrockagentcore-runtime-rolearn): {{String}}
   [Tags](#cfn-bedrockagentcore-runtime-tags): {{
     {{Key}}: {{Value}}}}
+  [WorkloadIdentityTemplateArn](#cfn-bedrockagentcore-runtime-workloadidentitytemplatearn): {{String}}
 ```
 
 ## Properties
@@ -108,6 +113,14 @@ The capacity provider configuration for the AgentCore Runtime. Use a capacity pr
 *Required*: No
 *Type*: [CapacityProviderConfiguration](aws-properties-bedrockagentcore-runtime-capacityproviderconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`CpuConfigurations`  <a name="cfn-bedrockagentcore-runtime-cpuconfigurations"></a>
+Property description not available.
+*Required*: No
+*Type*: Array of [CpuConfiguration](aws-properties-bedrockagentcore-runtime-cpuconfiguration.md)
+*Minimum*: `0`
+*Maximum*: `1`
+*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `Description`  <a name="cfn-bedrockagentcore-runtime-description"></a>
 The description of the AgentCore Runtime.
@@ -195,6 +208,15 @@ The tags for the agent.
 *Pattern*: `^[a-zA-Z0-9\s._:/=+@-]*$`
 *Minimum*: `0`
 *Maximum*: `256`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`WorkloadIdentityTemplateArn`  <a name="cfn-bedrockagentcore-runtime-workloadidentitytemplatearn"></a>
+Property description not available.
+*Required*: No
+*Type*: String
+*Pattern*: `^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$`
+*Minimum*: `1`
+*Maximum*: `1011`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 ## Return values

@@ -27,6 +27,8 @@ You choose one of two deployment targets when you create the appliance:
 
 Both paths use nearly the same workflow. They differ in the appliance artifact (OVA/OVF or AMI) and the storage target.
 
+The deployment target doesn't limit which resources the appliance protects. An appliance on Amazon EC2 can back up and restore on-premises resources when it has network connectivity to them, for example over Direct Connect or a VPN. Backup and restore performance depends on the bandwidth of that connection.
+
 ## AWS managed software
 <a name="appliance-managed-software"></a>
 

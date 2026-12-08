@@ -4,17 +4,18 @@ source_url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API
 
 # StartOTelEnrichment
 
-Enables enrichment and PromQL access for CloudWatch vended metrics for [supported AWS resources](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/UsingResourceTagsForTelemetry.html) in the account. Once enabled, metrics that contain a resource identifier dimension (for example, EC2 `CPUUtilization` with an `InstanceId` dimension) are enriched with resource ARN and resource tag labels and become queryable using PromQL.
+Enables enrichment and PromQL access for CloudWatch vended metrics for [supported AWS resources](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/UsingResourceTagsForTelemetry.html) in the account. Once enabled, metrics that contain a resource identifier dimension (for example, EC2 `CPUUtilization` with an `InstanceId` dimension) are enriched with resource ARN labels and, optionally, resource tag labels, and become queryable using PromQL.
 
-Before calling this operation, you must enable resource tags on telemetry for your account. For more information, see [Enable resource tags on telemetry](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/EnableResourceTagsOnTelemetry.html).
+To include resource tag labels, you must also enable resource tags on telemetry for the account. For more information, see [Enable resource tags on telemetry](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/EnableResourceTagsOnTelemetry.html). If `EnableTagEnrichment` is `false`, enrichment reads no resource tags, so it does not require resource tags on telemetry.
 
-Optionally, `IncludeFilters` and `ExcludeFilters` limit enrichment to a subset of the account's metrics. These filters are stored only when this operation starts enrichment. Calling `StartOTelEnrichment` for an account where enrichment is already running has no effect and does not modify the filters that are applied. To change them, use [UpdateOTelEnrichment](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_UpdateOTelEnrichment.html).
+Optionally, `IncludeFilters` and `ExcludeFilters` limit enrichment to a subset of the account's metrics, and `EnableTagEnrichment` controls whether enriched metrics include resource tag labels. These settings are stored only when this operation starts enrichment. Calling `StartOTelEnrichment` for an account where enrichment is already running has no effect and does not modify the filters or the tag enrichment setting that are applied. To change them, use [UpdateOTelEnrichment](https://docs.aws.amazon.com/AmazonCloudWatch/latest/APIReference/API_UpdateOTelEnrichment.html).
 
 ## Request Syntax
 <a name="API_StartOTelEnrichment_RequestSyntax"></a>
 
 ```
 {
+   "EnableTagEnrichment": {{boolean}},
    "ExcludeFilters": [
       {
          "MetricNames": [ "{{string}}" ],
@@ -37,6 +38,12 @@ For information about the parameters that are common to all actions, see [Common
 
 The request accepts the following data in JSON format.
 
+ ** [EnableTagEnrichment](#API_StartOTelEnrichment_RequestSyntax) **   <a name="ACW-StartOTelEnrichment-request-EnableTagEnrichment"></a>
+Specifies whether enriched metrics include resource tag labels. If `true`, enriched metrics include resource tag labels. If `false`, they include resource ARN labels but no resource tag labels. If you omit this parameter, the default is `true`.
+When `EnableTagEnrichment` is `true`, enriched metrics that carry resource tag labels are charged at the OTel enrichment rate. For more information, see [Amazon CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/).
+Type: Boolean
+Required: No
+
  ** [ExcludeFilters](#API_StartOTelEnrichment_RequestSyntax) **   <a name="ACW-StartOTelEnrichment-request-ExcludeFilters"></a>
 The metric namespaces, and the metric names, to leave unenriched. If this parameter is omitted, nothing is excluded.
 Amazon CloudWatch applies `ExcludeFilters` after `IncludeFilters`, so a metric that both parameters match is not enriched.
@@ -58,6 +65,7 @@ Required: No
 ```
 {
    "CreatedAt": number,
+   "EnableTagEnrichment": boolean,
    "ExcludeFilters": [
       {
          "MetricNames": [ "string" ],
@@ -84,6 +92,10 @@ The following data is returned in JSON format by the service.
  ** [CreatedAt](#API_StartOTelEnrichment_ResponseSyntax) **   <a name="ACW-StartOTelEnrichment-response-CreatedAt"></a>
 The date and time that enrichment started for the account.
 Type: Timestamp
+
+ ** [EnableTagEnrichment](#API_StartOTelEnrichment_ResponseSyntax) **   <a name="ACW-StartOTelEnrichment-response-EnableTagEnrichment"></a>
+Specifies whether enriched metrics include resource tag labels for the account.
+Type: Boolean
 
  ** [ExcludeFilters](#API_StartOTelEnrichment_ResponseSyntax) **   <a name="ACW-StartOTelEnrichment-response-ExcludeFilters"></a>
 The exclude filters that are stored for the account.

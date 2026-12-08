@@ -8,3 +8,5 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 **Resource types**
 + [AWS::ConnectCampaignsV2::Campaign](aws-resource-connectcampaignsv2-campaign.md)
++ [AWS::ConnectCampaignsV2::InstanceIntegration](aws-resource-connectcampaignsv2-instanceintegration.md)
++ [AWS::ConnectCampaignsV2::InstanceOnboarding](aws-resource-connectcampaignsv2-instanceonboarding.md)

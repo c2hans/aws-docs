@@ -30,6 +30,52 @@ For more information, see [Managing Workgroups](https://docs.aws.amazon.com/athe
 +  For API details, see [CreateWorkGroup](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/athena/create-work-group.html) in *AWS CLI Command Reference*.
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/athena#code-examples).
+
+```java
+    /**
+     * Creates an Athena workgroup with the given S3 output location.
+     *
+     * @param workGroupName   the name of the workgroup
+     * @param description     the description
+     * @param s3OutputLocation the S3 output location for query results
+     * @return a CompletableFuture with the CreateWorkGroupResponse
+     */
+    public CompletableFuture<CreateWorkGroupResponse> createWorkGroupAsync(
+            String workGroupName, String description, String s3OutputLocation) {
+
+        CreateWorkGroupRequest request = CreateWorkGroupRequest.builder()
+            .name(workGroupName)
+            .description(description)
+            .configuration(WorkGroupConfiguration.builder()
+                .resultConfiguration(ResultConfiguration.builder()
+                    .outputLocation(s3OutputLocation)
+                    .build())
+                .enforceWorkGroupConfiguration(true)
+                .build())
+            .build();
+
+        return getAsyncClient().createWorkGroup(request)
+            .whenComplete((response, exception) -> {
+                if (exception != null) {
+                    Throwable cause = exception.getCause() != null ? exception.getCause() : exception;
+                    if (cause instanceof InvalidRequestException) {
+                        logger.error("Invalid request creating workgroup: {}", cause.getMessage());
+                    } else {
+                        logger.error("Error creating workgroup: {}", cause.getMessage());
+                    }
+                    throw new CompletionException(cause);
+                }
+                logger.info("Successfully created workgroup: {}", workGroupName);
+            });
+    }
+```
++  For API details, see [CreateWorkGroup](https://docs.aws.amazon.com/goto/SdkForJavaV2/athena-2017-05-18/CreateWorkGroup) in *AWS SDK for Java 2.x API Reference*.
+
+------
 #### [ Python ]
 
 **SDK for Python (Boto3)**

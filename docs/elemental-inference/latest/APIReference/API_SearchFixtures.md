@@ -66,9 +66,13 @@ Type: String
 Required: No
 
  ** [sport](#API_SearchFixtures_RequestSyntax) **   <a name="elementalinference-SearchFixtures-request-sport"></a>
-The sport to search for fixtures. Valid values: basketball (search for basketball fixtures), american-football (search for american-football fixtures).
+The sport to search for fixtures. Valid values:
++ basketball
++ american-football
++ ice-hockey
++ soccer
 Type: String
-Valid Values: `basketball | american-football`
+Valid Values: `basketball | american-football | ice-hockey | soccer`
 Required: Yes
 
  ** [startDate](#API_SearchFixtures_RequestSyntax) **   <a name="elementalinference-SearchFixtures-request-startDate"></a>

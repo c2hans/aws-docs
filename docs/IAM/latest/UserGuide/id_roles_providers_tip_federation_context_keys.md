@@ -6,11 +6,6 @@ source_url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_
 
 Trusted identity propagation (TIP) for IAM federation attaches identity context to role sessions created through SAML or OpenID Connect (OIDC) federation. The context identifies the end user, which can be a human user or workload, and the authenticating external identity provider. It can also include selected claims for the current federation session. AWS represents each value with a context key, such as `aws:OriginIdentity/Subject`. This page defines these keys and their value sources. It also explains which values are required or optional, how AWS preserves the context through supported workflows, and where customers can use or inspect the context.
 
-**Preview release**
-Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
-
-Role sessions that carry an agent or workload identity also have `aws:OriginIdentity/*` keys. Agent and workload identity is a separate feature from IAM federation: AWS Security Token Service (AWS STS) attaches the identity after an AWS service, such as Amazon Elastic Kubernetes Service (Amazon EKS), attests the workload. On these sessions, `aws:OriginIdentity/Issuer` is the ARN of the workload identity provider, not an OIDC issuer or a SAML signing-key hash, and `aws:OriginIdentity/SubjectType` is always `workload`. The session carries `aws:OriginIdentity/WorkloadIdentityTemplateArn` instead of `aws:OriginIdentity/FederatedProviderArn`. For these keys, see [Condition keys for agent and workload identity](workload-identity-condition-keys.md).
-
 For the shared TIP model and other ways to establish TIP context, see [Trusted identity propagation with IAM](id_roles_providers_tip.md). For IAM federation configuration procedures, see [Configure TIP for an IAM identity provider](id_roles_providers_tip_federation_configure.md). For Region and partition availability, see [Regional availability for TIP for IAM federation](id_roles_providers_tip_federation.md#id_roles_providers_tip_federation_regional_availability).
 
 ## Understand the context established through IAM federation
@@ -30,11 +25,6 @@ Values enter TIP context in three ways:
 + **AWS-derived values:** AWS derives Issuer and the identity provider account from the configured IAM identity provider used for federation. When that account belongs to an AWS organization, AWS derives the identity provider organization ID. AWS derives the identity store ARN from the associated IAM Identity Center instance.
 
 Every IAM federation session with TIP context contains Subject, Issuer, the federated provider ARN, and the identity provider account. Subject type and runtime claims are optional. The identity provider organization ID is present only when the identity provider account belongs to an AWS organization. Directory context is included only when group-based access is configured.
-
-**Preview release**
-Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
-
-An agent or workload identity session also contains Subject and Issuer, and for an account-level template, the identity provider account. It contains WorkloadIdentityTemplateArn instead of FederatedProviderArn.
 
 ## Identify the originator and identity provider
 <a name="id_roles_providers_tip_federation_context_keys_identify_the_originator_and_identity_provider"></a>

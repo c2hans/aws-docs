@@ -6,12 +6,12 @@ source_url: https://docs.aws.amazon.com/connect/latest/adminguide/real-time-data
 
 Each stack that the Salesforce CloudFormation template creates connects one Connect Customer instance to one Salesforce org. An org is one Salesforce environment, such as a production org or a sandbox. To connect more orgs or more instances, deploy one stack for each pair of instance and org. To use a second Region, deploy one stack for each instance in each Region.
 
-A gateway is associated with one instance and can't be shared between instances. To connect a second org, deploy a stack for it, as the following steps describe, so that org gets its own gateway, token refresh function and integration user. Every flow and AI agent that uses a gateway can reach every org that gateway has a target for, and a stack's token refresh function serves only that stack's own org.
+A gateway is associated with one instance and can't be shared between instances. To connect a second org, deploy a stack for it, as the following steps describe, so that org gets its own gateway, token refresh function, and integration user. Every flow and AI agent that uses a gateway can reach every org that gateway has a target for, and a stack's token refresh function serves only that stack's own org.
 
 ## Names that must be different in each stack
 <a name="real-time-data-integration-multiple-names"></a>
 
-Give each stack in an AWS account and Region its own name: it names the stack's gateway, Connect Customer integration, flows and views, and can't change later.
+Give each stack in an AWS account and Region its own name: it names the stack's gateway, Connect Customer integration, flows, and views, and can't change later.
 
 ## Connect several orgs to one instance
 <a name="real-time-data-integration-multiple-orgs"></a>
@@ -20,7 +20,7 @@ Each stack creates a guide flow that reads and writes one org. Your inbound flow
 
 1. In each org, create an integration user and an External Client App for this integration, as described in [Step 2: Create a Salesforce integration user and External Client App](real-time-data-integration-credentials.md). Store each org's client secret in its own AWS Secrets Manager secret, in the instance's AWS account and Region.
 
-1. Deploy the stack once for each org, into the same instance, with a different stack name and that org's `SalesforceMyDomainUrl`, `SalesforceClientId` and `SalesforceClientSecretArn`. For a sandbox org, use the sandbox's My Domain URL.
+1. Deploy the stack once for each org, into the same instance, with a different stack name and that org's `SalesforceMyDomainUrl`, `SalesforceClientId`, and `SalesforceClientSecretArn`. For a sandbox org, use the sandbox's My Domain URL.
 
 1. In your inbound flow, before the contact is transferred to a queue, add a branch for each org. Base the branch on something your own systems control, such as the number the customer dialed, the chat entry point, or a step where your system verified the caller, so that the customer can't choose the org. See [Security considerations](real-time-data-integration-security.md).
 
@@ -52,6 +52,12 @@ Every stack connected to one org draws on that org's daily API allocation, and s
 
 ## Security for several orgs on one instance
 <a name="real-time-data-integration-multiple-security"></a>
-+ **Who can edit flows can reach every org.** The **Flows - Edit** warning in [Security considerations](real-time-data-integration-security.md) covers every connected org.
-+ **Give each AI agent only its own org's tools.** When you add gateway tools to an AI agent, choose them from the integration for that agent's org.
-+ **Keep test and production apart.** Set up test and production as separate environments; see [Test and production environments](real-time-data-integration-test.md#real-time-data-integration-environments). If a test instance connects to a production org, the users of the test instance can read and change production records through the guide.
+
+Who can edit flows can reach every org
+The **Flows - Edit** warning in [Security considerations](real-time-data-integration-security.md) covers every connected org.
+
+Give each AI agent only its own org's tools
+When you add gateway tools to an AI agent, choose them from the integration for that agent's org.
+
+Keep test and production apart
+Set up test and production as separate environments; see [Test and production environments](real-time-data-integration-test.md#real-time-data-integration-environments). If a test instance connects to a production org, the users of the test instance can read and change production records through the guide.

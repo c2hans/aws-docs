@@ -26,6 +26,7 @@ The following code examples show you how to use Amazon Athena with an AWS softwa
   + [Learn Athena basics](athena_example_athena_Scenario_section.md)
   + [Actions](athena_code_examples_actions.md)
     + [`CreateNamedQuery`](athena_example_athena_CreateNamedQuery_section.md)
+    + [`CreatePreparedStatement`](athena_example_athena_CreatePreparedStatement_section.md)
     + [`CreateWorkGroup`](athena_example_athena_CreateWorkGroup_section.md)
     + [`DeleteNamedQuery`](athena_example_athena_DeleteNamedQuery_section.md)
     + [`DeleteWorkGroup`](athena_example_athena_DeleteWorkGroup_section.md)

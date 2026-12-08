@@ -10,9 +10,6 @@ The following image shows configuring a model algorithm as a step that happens a
 
 ![An overview of how to contribute a custom ML model.](https://docs.aws.amazon.com/clean-rooms/latest/userguide/images/bringMLModelCollaboration.png)
 
-------
-#### [ Console ]
-
 **To configure a custom ML model algorithm (console)**
 
 1. Sign in to the AWS Management Console and open the AWS Clean Rooms console at [https://console.aws.amazon.com/cleanrooms](https://console.aws.amazon.com/cleanrooms/home).
@@ -53,10 +50,7 @@ The following image shows configuring a model algorithm as a step that happens a
 
 1. Choose **Configure model algorithm**.
 
-------
-#### [ API ]
-
-To configure a custom ML model algorithm (API)
+**To configure a custom ML model algorithm (API)**
 
 1. Create a SageMaker AI compatible docker image. Clean Rooms ML only supports SageMaker AI compatible docker images.
 
@@ -90,5 +84,3 @@ To configure a custom ML model algorithm (API)
        roleArn='arn:aws:iam::{{account}}:{{role}}/{{role_name}}'
    )
    ```
-
-------

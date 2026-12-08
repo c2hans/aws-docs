@@ -5,7 +5,7 @@ source_url: https://docs.aws.amazon.com/clean-rooms/latest/userguide/edit-job-re
 # Editing default values for job results settings
 
 **Note**
-The **Results destination in Amazon S3** can't be within the same S3 bucket as any data source.
+The **Results destination in Amazon S3** can't be within the same Amazon S3 bucket as any data source.
 
 As a member who can receive results, you can edit the default values for job results settings in the AWS Clean Rooms console.
 

@@ -27,6 +27,42 @@ For more information, see [Managing Workgroups](https://docs.aws.amazon.com/athe
 +  For API details, see [DeleteWorkGroup](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/athena/delete-work-group.html) in *AWS CLI Command Reference*.
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/athena#code-examples).
+
+```java
+    /**
+     * Deletes an Athena workgroup.
+     *
+     * @param workGroupName the workgroup name
+     * @return a CompletableFuture with the DeleteWorkGroupResponse
+     */
+    public CompletableFuture<DeleteWorkGroupResponse> deleteWorkGroupAsync(String workGroupName) {
+        DeleteWorkGroupRequest request = DeleteWorkGroupRequest.builder()
+            .workGroup(workGroupName)
+            .recursiveDeleteOption(true)
+            .build();
+
+        return getAsyncClient().deleteWorkGroup(request)
+            .whenComplete((response, exception) -> {
+                if (exception != null) {
+                    Throwable cause = exception.getCause() != null ? exception.getCause() : exception;
+                    if (cause instanceof InvalidRequestException) {
+                        logger.error("Invalid request deleting workgroup: {}", cause.getMessage());
+                    } else {
+                        logger.error("Error deleting workgroup: {}", cause.getMessage());
+                    }
+                    throw new CompletionException(cause);
+                }
+                logger.info("Successfully deleted workgroup: {}", workGroupName);
+            });
+    }
+```
++  For API details, see [DeleteWorkGroup](https://docs.aws.amazon.com/goto/SdkForJavaV2/athena-2017-05-18/DeleteWorkGroup) in *AWS SDK for Java 2.x API Reference*.
+
+------
 #### [ Python ]
 
 **SDK for Python (Boto3)**

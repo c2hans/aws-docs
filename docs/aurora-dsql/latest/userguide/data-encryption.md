@@ -157,8 +157,8 @@ Before using an example key policy, replace the example principals with actual p
   "Resource": "*",
   "Condition": {
     "StringLike": {
-      "kms:EncryptionContext:aws:dsql:ClusterId": "w4abucpbwuxx",
-      "aws:SourceArn": "arn:aws:dsql:us-east-2:111122223333:cluster/w4abucpbwuxx"
+      "kms:EncryptionContext:aws:dsql:ClusterId": "w4abucpbwuxx6keexyl76lfy12",
+      "aws:SourceArn": "arn:aws:dsql:us-east-2:111122223333:cluster/w4abucpbwuxx6keexyl76lfy12"
     }
   }
 },
@@ -172,7 +172,7 @@ Before using an example key policy, replace the example principals with actual p
   "Resource": "*",
   "Condition": {
     "StringLike": {
-      "aws:SourceArn": "arn:aws:dsql:us-east-2:111122223333:cluster/w4abucpbwuxx"
+      "aws:SourceArn": "arn:aws:dsql:us-east-2:111122223333:cluster/w4abucpbwuxx6keexyl76lfy12"
     }
   }
 }
@@ -191,7 +191,7 @@ In its requests to AWS KMS, Aurora DSQL uses an encryption context with a key-va
 
 ```
 "encryptionContext": {
-  "aws:dsql:ClusterId": "w4abucpbwuxx"
+  "aws:dsql:ClusterId": "w4abucpbwuxx6keexyl76lfy12"
 },
 ```
 
@@ -226,7 +226,7 @@ The event that records the `GenerateDataKey` operation is similar to the followi
     "userAgent": "dsql.amazonaws.com",
     "requestParameters": {
         "encryptionContext": {
-            "aws:dsql:ClusterId": "w4abucpbwuxx"
+            "aws:dsql:ClusterId": "w4abucpbwuxx6keexyl76lfy12"
         },
         "keySpec": "AES_256",
         "keyId": "arn:aws:kms:us-east-1:982127530226:key/8b60dd9f-2ff8-4b1f-8a9c-bf570cbfdb5e"
@@ -275,7 +275,7 @@ The event that records the `Decrypt` operation is similar to the following examp
   "requestParameters": {
     "keyId": "arn:aws:kms:us-east-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab",
     "encryptionContext": {
-      "aws:dsql:ClusterId": "w4abucpbwuxx"
+      "aws:dsql:ClusterId": "w4abucpbwuxx6keexyl76lfy12"
     },
     "encryptionAlgorithm": "SYMMETRIC_DEFAULT"
   },
@@ -405,7 +405,7 @@ To update an encrypted cluster with the default AWS owned key
 
 ```bash,sh,zsh
 aws dsql update-cluster \
---identifier aiabtx6icfp6d53snkhseduiqq \
+--identifier abc0def1baz2quux3quuxquux4 \
 --kms-encryption-key "AWS_OWNED_KMS_KEY"
 ```
 
@@ -426,7 +426,7 @@ Update the encrypted cluster, as in the following example:
 
 ```bash,sh,zsh
 aws dsql update-cluster \
---identifier aiabtx6icfp6d53snkhseduiqq \
+--identifier abc0def1baz2quux3quuxquux4 \
 --kms-encryption-key arn:aws:kms:us-east-1:123456789012:key/abcd1234-abcd-1234-a123-ab1234a1b234
 ```
 

@@ -62,17 +62,17 @@ The following operating systems are supported. All versions are 64-bit.
 
 **Windows**
 + Windows Server 2016, 2019, 2022, and 2025, including Core editions
-+ Windows 11
++ Windows 11 (25H2 and later)
 
 **Linux**
-+ CentOS 7.0 to 7.9, 8.0, 8.3, 9.0
-+ Oracle Linux 7.0 to 7.7, 7.9, 8.0 to 8.10, 9.0 to 9.6
++ CentOS 9.0 (Stream)
++ Oracle Linux 8.0 to 8.10, 9.0 to 9.6
 + Red Hat Enterprise Linux (RHEL) 7.0 to 7.9, 8.0 to 8.10, 9.0 to 9.7, 10.0 to 10.1
 + Rocky Linux 8.x to 8.10, 9.0 to 9.7
 + AlmaLinux 8.10, 9.0 to 9.7
-+ SUSE Linux Enterprise Server (SLES) 11 SP4, 12 SP3 to SP5, 15 SP3 to SP7
-+ Ubuntu 14.04 to 24.04
-+ Debian 9.6, 10, 11.2, 12.x
++ SUSE Linux Enterprise Server (SLES) 15 SP7
++ Ubuntu 22.04, 24.04
++ Debian 12.x
 + Amazon Linux 2023
 
 ## Copy backups to AWS

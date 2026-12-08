@@ -6,6 +6,16 @@ source_url: https://docs.aws.amazon.com/connect/latest/adminguide/amazon-connect
 
 We recommend subscribing to the RSS feed so updates to these notes are delivered to your Inbox. Choose the **RSS** link (under the topic title **Release notes**), and then copy the URL (it ends with `doc-history.xml.rss`) into your RSS reader. For example, you can subscribe to an RSS feed in Outlook.
 
+## December 2026 Updates
+<a name="dec26-release-notes"></a>
+
+### Use Citrix UC SDK 4.1 for audio optimization in Citrix cloud desktops
+<a name="dec26-citrix-ucsdk-41"></a>
+
+Citrix has announced end of support for Unified Communications SDK (UC SDK) 3.1, which Connect Customer uses when `VDIPlatform` is `CITRIX`. For details, see [Supported UCSDK versions](https://docs.citrix.com/us/en/citrix-daas/multimedia/unified-communications-sdk-optimization.html#supported-ucsdk-versions) on the Citrix documentation website. UC SDK 3.1 continues to work after end of support, and `VDIPlatform=CITRIX` keeps working as it does today. You can switch `VDIPlatform` to `CITRIX_413` to use UC SDK 4.1. This is a configuration change in Connect Customer and doesn't require a Citrix upgrade.
+
+For more information, see [Optimize Connect Customer audio for Citrix cloud desktops](using-ccp-vdi-citrix-step-by-step.md).
+
 ## November 2026 Updates
 <a name="nov26-release-notes"></a>
 
@@ -22,6 +32,13 @@ To learn more and get started, see [step-by-step guides](embed-guides-customer-w
 Amazon Connect Customer now provides an AI-driven experience in the agent workspace, where AI agents organize what your human agents see around each customer problem as voice and chat conversations unfold. When a conversation covers several customer problems, contact center agents need to know where to look and what to do next, so the workspace lists each problem as it comes up, with the guidance, application, case, or customer profile the agent needs at each step.
 
 For more information, see [Set up the agentic layout](set-up-agentic-layout.md).
+
+### Connect Customer outbound campaigns and journeys now support flow logs
+<a name="nov26-campaign-flow-logs"></a>
+
+You can now turn on flow logs for outbound campaigns and journeys. Each log entry records a block that the campaign flow ran, its result, the recipient's customer profile, and the campaign and campaign run. In the guided campaign builder, select **Enable flow logs**. In a journey, add a **Set logging behavior** block to the flow. Connect Customer delivers the logs to the Amazon CloudWatch log group for your instance.
+
+For more information, see [Flow logs for outbound campaigns and journeys](contact-flow-logs.md#campaign-flow-logs).
 
 ### Amazon Connect Customer AI agents now fill in step-by-step guides
 <a name="nov26-guides-autofill"></a>
@@ -89,7 +106,7 @@ Available in all AWS Regions where the Connect Customer analytics data lake is o
 
 Connect Customer now publishes a time off event to EventBridge each time an agent's time off request changes status, so you can integrate Connect Customer scheduling with external HR systems. For example, you can route these events to a human resources system to drive a leave-approval workflow. Each event includes the request's status (one of AWAITING\_APPROVAL, APPROVED, REJECTED, or CANCELLED), the agent, the time off period, and related identifiers.
 
-For more information, see [Time off event stream](time-off-event-stream.md).
+For more information, see [Time-off event stream](time-off-event-stream.md).
 
 ### Connect Customer now automatically saves email drafts in the agent workspace
 <a name="oct26-email-drafts"></a>

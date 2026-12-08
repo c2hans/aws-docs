@@ -45,7 +45,7 @@ Required: No
  ** [language](#API_UpdateDictionary_RequestSyntax) **   <a name="elementalinference-UpdateDictionary-request-language"></a>
 A new language for the dictionary. If not specified, the language is not changed.
 Type: String
-Valid Values: `eng | fra | ita | deu | spa | por`
+Valid Values: `eng | fra | ita | deu | spa | por | ara`
 Required: No
 
  ** [name](#API_UpdateDictionary_RequestSyntax) **   <a name="elementalinference-UpdateDictionary-request-name"></a>
@@ -94,7 +94,7 @@ Pattern: `[a-zA-Z0-9]+`
  ** [language](#API_UpdateDictionary_ResponseSyntax) **   <a name="elementalinference-UpdateDictionary-response-language"></a>
 The updated or original language of the dictionary.
 Type: String
-Valid Values: `eng | fra | ita | deu | spa | por`
+Valid Values: `eng | fra | ita | deu | spa | por | ara`
 
  ** [name](#API_UpdateDictionary_ResponseSyntax) **   <a name="elementalinference-UpdateDictionary-response-name"></a>
 The updated or original name of the dictionary.

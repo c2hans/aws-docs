@@ -12,6 +12,7 @@ Returns the current status of vended metric enrichment for the account, includin
 ```
 {
    "CreatedAt": number,
+   "EnableTagEnrichment": boolean,
    "ExcludeFilters": [
       {
          "MetricNames": [ "string" ],
@@ -39,6 +40,10 @@ The following data is returned in JSON format by the service.
  ** [CreatedAt](#API_GetOTelEnrichment_ResponseSyntax) **   <a name="ACW-GetOTelEnrichment-response-CreatedAt"></a>
 The date and time that enrichment started for the account. This parameter is omitted when enrichment is stopped.
 Type: Timestamp
+
+ ** [EnableTagEnrichment](#API_GetOTelEnrichment_ResponseSyntax) **   <a name="ACW-GetOTelEnrichment-response-EnableTagEnrichment"></a>
+Specifies whether enriched metrics include resource tag labels for the account. This parameter is omitted when enrichment is stopped.
+Type: Boolean
 
  ** [ExcludeFilters](#API_GetOTelEnrichment_ResponseSyntax) **   <a name="ACW-GetOTelEnrichment-response-ExcludeFilters"></a>
 The metric namespaces, and the metric names, that are left unenriched. This parameter is omitted when enrichment is stopped, and when enrichment is running with no exclude filters, which means that nothing is excluded.

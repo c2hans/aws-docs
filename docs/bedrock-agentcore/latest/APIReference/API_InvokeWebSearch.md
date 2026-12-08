@@ -29,7 +29,10 @@ Content-type: application/json
       }
    },
    "maxResults": {{number}},
-   "searchQuery": "{{string}}"
+   "searchQuery": "{{string}}",
+   "userLocation": {
+      "country": "{{string}}"
+   }
 }
 ```
 
@@ -65,6 +68,12 @@ The text to search for.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 200.
 Required: Yes
+
+ ** [userLocation](#API_InvokeWebSearch_RequestSyntax) **   <a name="BedrockAgentCore-InvokeWebSearch-request-userLocation"></a>
+ `userLocation` may allow for Web Search results to be refined for that location. This is done by supplying a `country`. The field is optional.
+The value is checked against assigned ISO 3166-1 alpha-2 codes, so unassigned and user-assigned codes such as `UK` and `XK`, empty or whitespace-only values are rejected. An omitted value is treated as absent. Without location, as a fallback Web Search may use your query to localize results or default to `en_US`.
+Type: [WebSearchUserLocation](API_WebSearchUserLocation.md) object
+Required: No
 
 ## Response Syntax
 <a name="API_InvokeWebSearch_ResponseSyntax"></a>

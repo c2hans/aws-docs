@@ -13,6 +13,7 @@ The filters in the request completely replace the stored filters; they are not m
 
 ```
 {
+   "EnableTagEnrichment": {{boolean}},
    "ExcludeFilters": [
       {
          "MetricNames": [ "{{string}}" ],
@@ -35,6 +36,12 @@ For information about the parameters that are common to all actions, see [Common
 
 The request accepts the following data in JSON format.
 
+ ** [EnableTagEnrichment](#API_UpdateOTelEnrichment_RequestSyntax) **   <a name="ACW-UpdateOTelEnrichment-request-EnableTagEnrichment"></a>
+Specifies whether enriched metrics include resource tag labels. If `true`, enriched metrics include resource tag labels. If `false`, they include resource ARN labels but no resource tag labels. If you omit this parameter, the stored value is not changed. The operation also replaces the stored filters, so to change only this setting, specify the current `IncludeFilters` and `ExcludeFilters` in the same request.
+When `EnableTagEnrichment` is `true`, enriched metrics that carry resource tag labels are charged at the OTel enrichment rate. For more information, see [Amazon CloudWatch Pricing](https://aws.amazon.com/cloudwatch/pricing/).
+Type: Boolean
+Required: No
+
  ** [ExcludeFilters](#API_UpdateOTelEnrichment_RequestSyntax) **   <a name="ACW-UpdateOTelEnrichment-request-ExcludeFilters"></a>
 The metric namespaces, and the metric names, to leave unenriched. If this parameter is omitted, nothing is excluded.
 Amazon CloudWatch applies `ExcludeFilters` after `IncludeFilters`, so a metric that both parameters match is not enriched.
@@ -56,6 +63,7 @@ Required: No
 ```
 {
    "CreatedAt": number,
+   "EnableTagEnrichment": boolean,
    "ExcludeFilters": [
       {
          "MetricNames": [ "string" ],
@@ -82,6 +90,10 @@ The following data is returned in JSON format by the service.
  ** [CreatedAt](#API_UpdateOTelEnrichment_ResponseSyntax) **   <a name="ACW-UpdateOTelEnrichment-response-CreatedAt"></a>
 The date and time that enrichment started for the account.
 Type: Timestamp
+
+ ** [EnableTagEnrichment](#API_UpdateOTelEnrichment_ResponseSyntax) **   <a name="ACW-UpdateOTelEnrichment-response-EnableTagEnrichment"></a>
+Specifies whether enriched metrics include resource tag labels for the account after the update. If the request omits `EnableTagEnrichment`, this is the value that was already stored.
+Type: Boolean
 
  ** [ExcludeFilters](#API_UpdateOTelEnrichment_ResponseSyntax) **   <a name="ACW-UpdateOTelEnrichment-response-ExcludeFilters"></a>
 The exclude filters that are stored for the account after the replacement. This parameter is omitted when the request cleared the exclude filters, which means that nothing is excluded.

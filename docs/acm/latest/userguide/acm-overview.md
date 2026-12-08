@@ -34,6 +34,6 @@ To use an ACM certificate with Amazon CloudFront, you must request or import the
 ## Pricing for AWS Certificate Manager
 <a name="acm-billing"></a>
 
-You are not subject to an additional charge for SSL/TLS certificates that you manage with AWS Certificate Manager. You pay only for the AWS resources that you create to run your website or application. For the latest ACM pricing information, see the [AWS Certificate Manager Service Pricing](https://aws.amazon.com/certificate-manager/pricing/) page on the AWS website.
+Public SSL/TLS certificates from AWS Certificate Manager are available at no additional charge, whether you use them with services integrated with ACM, export them, or issue them through the ACME protocol. You pay for the AWS resources that you create to run your website or application. For the latest ACM pricing information, see the [AWS Certificate Manager Service Pricing](https://aws.amazon.com/certificate-manager/pricing/) page on the AWS website.
 
 ACM plans, which add organization-wide certificate management, have their own prices. For more information, see [ACM plans](acm-plans.md).

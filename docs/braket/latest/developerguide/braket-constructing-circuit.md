@@ -268,7 +268,7 @@ You can view the fidelity information on the **Devices** page of the Braket cons
 # Import the device module
 from braket.aws import AwsDevice
 
-device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3")
+device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q")
 
 # Specify the qubits
 a=10
@@ -457,8 +457,9 @@ The following example demonstrates how to allocate qubits explicitly.
 # Import the device module
 from braket.aws import AwsDevice
 
-device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3")
-circ = Circuit().h(0).cnot(0, 7)  # Indices of actual qubits in the QPU
+device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q")
+# Use the indices of physical qubits in the QPU.
+circ = Circuit().h(0).cnot(0, 9)
 
 # Set up S3 bucket (where results are stored)
 my_bucket = "amazon-braket-s3-demo-bucket" # The name of the bucket
@@ -488,7 +489,7 @@ If verbatim compilation is enabled for a circuit and run on a QPU that does not 
 ```python
 from braket.aws import AwsDevice
 from braket.device_schema.device_action_properties import DeviceActionType
-device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Ankaa-3")
+device = AwsDevice("arn:aws:braket:us-west-1::device/qpu/rigetti/Cepheus-1-108Q")
 device.properties.action[DeviceActionType.OPENQASM].supportedPragmas
 ```
 

@@ -27,6 +27,11 @@ The output config type that applies to the cropping feature.
 Type: [CroppingConfig](API_CroppingConfig.md) object
 Required: No
 
+ ** function **   <a name="elementalinference-Type-OutputConfig-function"></a>
+The output config type that applies to a function.
+Type: [FunctionConfig](API_FunctionConfig.md) object
+Required: No
+
  ** subtitling **   <a name="elementalinference-Type-OutputConfig-subtitling"></a>
 The output config type that applies to the smart subtitling feature.
 Type: [SubtitlingConfig](API_SubtitlingConfig.md) object

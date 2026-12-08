@@ -46,6 +46,41 @@ For more information, see [Managing Workgroups](https://docs.aws.amazon.com/athe
 +  For API details, see [GetWorkGroup](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/athena/get-work-group.html) in *AWS CLI Command Reference*.
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/athena#code-examples).
+
+```java
+    /**
+     * Gets details of an Athena workgroup.
+     *
+     * @param workGroupName the workgroup name
+     * @return a CompletableFuture with the GetWorkGroupResponse
+     */
+    public CompletableFuture<GetWorkGroupResponse> getWorkGroupAsync(String workGroupName) {
+        GetWorkGroupRequest request = GetWorkGroupRequest.builder()
+            .workGroup(workGroupName)
+            .build();
+
+        return getAsyncClient().getWorkGroup(request)
+            .whenComplete((response, exception) -> {
+                if (exception != null) {
+                    Throwable cause = exception.getCause() != null ? exception.getCause() : exception;
+                    if (cause instanceof InvalidRequestException) {
+                        logger.error("Invalid request getting workgroup: {}", cause.getMessage());
+                    } else {
+                        logger.error("Error getting workgroup: {}", cause.getMessage());
+                    }
+                    throw new CompletionException(cause);
+                }
+                logger.info("Successfully retrieved workgroup: {}", workGroupName);
+            });
+    }
+```
++  For API details, see [GetWorkGroup](https://docs.aws.amazon.com/goto/SdkForJavaV2/athena-2017-05-18/GetWorkGroup) in *AWS SDK for Java 2.x API Reference*.
+
+------
 #### [ Python ]
 
 **SDK for Python (Boto3)**

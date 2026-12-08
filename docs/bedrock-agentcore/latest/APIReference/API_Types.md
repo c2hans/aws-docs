@@ -303,3 +303,4 @@ The following data types are supported:
 +  [ViewPort](API_ViewPort.md)
 +  [WebSearchFilters](API_WebSearchFilters.md)
 +  [WebSearchResult](API_WebSearchResult.md)
++  [WebSearchUserLocation](API_WebSearchUserLocation.md)

@@ -28,7 +28,7 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[CreateTableDefaultPermissions](#cfn-lakeformation-datalakesettings-createtabledefaultpermissions)" : {{[ PrincipalPermissions, ... ]}},
       "[ExternalDataFilteringAllowList](#cfn-lakeformation-datalakesettings-externaldatafilteringallowlist)" : {{[ DataLakePrincipal, ... ]}},
       "[MutationType](#cfn-lakeformation-datalakesettings-mutationtype)" : {{String}},
-      "[Parameters](#cfn-lakeformation-datalakesettings-parameters)" : {{Json}},
+      "[Parameters](#cfn-lakeformation-datalakesettings-parameters)" : {{{{{Key}}: {{Value}}, ...}}},
       "[ReadOnlyAdmins](#cfn-lakeformation-datalakesettings-readonlyadmins)" : {{[ DataLakePrincipal, ... ]}},
       "[TrustedResourceOwners](#cfn-lakeformation-datalakesettings-trustedresourceowners)" : {{[ String, ... ]}}
     }
@@ -54,7 +54,8 @@ Properties:
   [ExternalDataFilteringAllowList](#cfn-lakeformation-datalakesettings-externaldatafilteringallowlist): {{
     - DataLakePrincipal}}
   [MutationType](#cfn-lakeformation-datalakesettings-mutationtype): {{String}}
-  [Parameters](#cfn-lakeformation-datalakesettings-parameters): {{Json}}
+  [Parameters](#cfn-lakeformation-datalakesettings-parameters): {{
+    {{Key}}: {{Value}}}}
   [ReadOnlyAdmins](#cfn-lakeformation-datalakesettings-readonlyadmins): {{
     - DataLakePrincipal}}
   [TrustedResourceOwners](#cfn-lakeformation-datalakesettings-trustedresourceowners): {{
@@ -128,7 +129,8 @@ If you choose `REPLACE`, your current data lake settings will be replaced with t
 `Parameters`  <a name="cfn-lakeformation-datalakesettings-parameters"></a>
 A key-value map that provides an additional configuration on your data lake. `CrossAccountVersion` is the key you can configure in the `Parameters` field. Accepted values for the `CrossAccountVersion` key are 1, 2, 3, and 4.
 *Required*: No
-*Type*: Json
+*Type*: Object of String
+*Pattern*: `.+`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `ReadOnlyAdmins`  <a name="cfn-lakeformation-datalakesettings-readonlyadmins"></a>
@@ -151,6 +153,15 @@ A list of the resource-owning account IDs that the caller's account can use to s
 
 ### Fn::GetAtt
 <a name="aws-resource-lakeformation-datalakesettings-return-values-fn--getatt"></a>
+
+####
+<a name="aws-resource-lakeformation-datalakesettings-return-values-fn--getatt-fn--getatt"></a>
+
+`CatalogId`  <a name="CatalogId-fn::getatt"></a>
+Property description not available.
+
+`UniqueId`  <a name="UniqueId-fn::getatt"></a>
+Property description not available.
 
 ## Examples
 <a name="aws-resource-lakeformation-datalakesettings--examples"></a>

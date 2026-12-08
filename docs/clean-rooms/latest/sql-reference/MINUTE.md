@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/clean-rooms/latest/sql-reference/MINUTE.
 
 # MINUTE function
 
-The MINUTE function is a time extraction function that takes a time or timestamp as input and returns the minute component (a value between 0 and 60).
+The MINUTE function is a time extraction function that takes a timestamp as input and returns the minute component (a value between 0 and 59).
 
 ## Syntax
 <a name="MINUTE-syntax"></a>
@@ -17,7 +17,7 @@ minute(timestamp)
 <a name="MINUTE-arguments"></a>
 
 *timestamp*
-A TIMESTAMP expression or a STRING of a valid timestamp format.
+A TIMESTAMP expression.
 
 ## Returns
 <a name="MINUTE-returns"></a>
@@ -27,9 +27,16 @@ The MINUTE function returns an INTEGER.
 ## Example
 <a name="MINUTE-example"></a>
 
-The following example extracts the minute component (`58`) from the input timestamp `'2009-07-30 12:58:59'`.
+The `impressions` table has `event_time` values of `2024-03-01 08:15:30`, `2024-03-15 13:45:00`, and `2024-03-20 23:59:59`. The following example returns the minute from each timestamp.
 
-```
-SELECT minute('2009-07-30 12:58:59');
- 58
+```sql
+SELECT user_id,
+    MINUTE(event_time) AS event_minute
+FROM impressions;
+
+user_id | event_minute
+--------+-------------
+u-100   | 15
+u-101   | 45
+u-103   | 59
 ```

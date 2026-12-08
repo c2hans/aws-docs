@@ -41,7 +41,7 @@ The key-value string map. The valid character set is `[a-zA-Z+-=._:/]`. The tag 
 *Pattern*: `^(?!aws:)[a-zA-Z+-=._:/]+$`
 *Minimum*: `1`
 *Maximum*: `128`
-*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Value`  <a name="cfn-wisdom-knowledgebase-tag-value"></a>
 The tag value can be up to 256 characters.
@@ -49,4 +49,4 @@ The tag value can be up to 256 characters.
 *Type*: String
 *Minimum*: `1`
 *Maximum*: `256`
-*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

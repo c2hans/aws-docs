@@ -40,9 +40,16 @@ Length Constraints: Minimum length of 0. Maximum length of 40960.
 Required: No
 
  ** [language](#API_CreateDictionary_RequestSyntax) **   <a name="elementalinference-CreateDictionary-request-language"></a>
-The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values: eng, fra, ita, deu, spa, por.
+The language of the dictionary entries. Specify the language using an ISO 639-2/T three-letter code. Supported values:
++ eng – English
++ fra – French
++ ita – Italian
++ deu – German
++ spa – Spanish
++ por – Portuguese
++ ara – Arabic
 Type: String
-Valid Values: `eng | fra | ita | deu | spa | por`
+Valid Values: `eng | fra | ita | deu | spa | por | ara`
 Required: Yes
 
  ** [name](#API_CreateDictionary_RequestSyntax) **   <a name="elementalinference-CreateDictionary-request-name"></a>
@@ -98,7 +105,7 @@ Pattern: `[a-zA-Z0-9]+`
  ** [language](#API_CreateDictionary_ResponseSyntax) **   <a name="elementalinference-CreateDictionary-response-language"></a>
 The language of the dictionary.
 Type: String
-Valid Values: `eng | fra | ita | deu | spa | por`
+Valid Values: `eng | fra | ita | deu | spa | por | ara`
 
  ** [name](#API_CreateDictionary_ResponseSyntax) **   <a name="elementalinference-CreateDictionary-response-name"></a>
 The name that you specified in the request.

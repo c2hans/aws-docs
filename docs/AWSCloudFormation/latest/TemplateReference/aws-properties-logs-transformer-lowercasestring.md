@@ -36,7 +36,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-logs-transformer-lowercasestring-properties"></a>
 
 `WithKeys`  <a name="cfn-logs-transformer-lowercasestring-withkeys"></a>
-The array caontaining the keys of the fields to convert to lowercase.
+The array containing the keys of the fields to convert to lowercase.
 *Required*: Yes
 *Type*: Array of String
 *Minimum*: `1`

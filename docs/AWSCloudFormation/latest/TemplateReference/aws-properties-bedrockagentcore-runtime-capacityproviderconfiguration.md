@@ -18,7 +18,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
-  "[CapacityProviderArn](#cfn-bedrockagentcore-runtime-capacityproviderconfiguration-capacityproviderarn)" : {{String}}
+  "[CapacityProviderArn](#cfn-bedrockagentcore-runtime-capacityproviderconfiguration-capacityproviderarn)" : {{String}},
+  "[OperatingSystemConfiguration](#cfn-bedrockagentcore-runtime-capacityproviderconfiguration-operatingsystemconfiguration)" : {{OperatingSystemConfiguration}}
 }
 ```
 
@@ -27,6 +28,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```yaml
   [CapacityProviderArn](#cfn-bedrockagentcore-runtime-capacityproviderconfiguration-capacityproviderarn): {{String}}
+  [OperatingSystemConfiguration](#cfn-bedrockagentcore-runtime-capacityproviderconfiguration-operatingsystemconfiguration): {{
+    OperatingSystemConfiguration}}
 ```
 
 ## Properties
@@ -38,4 +41,10 @@ Property description not available.
 *Type*: String
 *Pattern*: `^arn:aws(-[^:]+)?:bedrock-agentcore:[a-z0-9-]+:[0-9]{12}:capacity-provider/[a-zA-Z][a-zA-Z0-9_]{0,47}-[a-zA-Z0-9]{10}$`
 *Maximum*: `2048`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`OperatingSystemConfiguration`  <a name="cfn-bedrockagentcore-runtime-capacityproviderconfiguration-operatingsystemconfiguration"></a>
+Property description not available.
+*Required*: No
+*Type*: [OperatingSystemConfiguration](aws-properties-bedrockagentcore-runtime-operatingsystemconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

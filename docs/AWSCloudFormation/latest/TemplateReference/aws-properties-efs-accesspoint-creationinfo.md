@@ -45,12 +45,14 @@ To declare this entity in your CloudFormation template, use the following syntax
 Specifies the POSIX group ID to apply to the `RootDirectory`. Accepts values from 0 to 2^32 (4294967295).
 *Required*: Yes
 *Type*: String
+*Pattern*: `^[0-9]+$`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `OwnerUid`  <a name="cfn-efs-accesspoint-creationinfo-owneruid"></a>
 Specifies the POSIX user ID to apply to the `RootDirectory`. Accepts values from 0 to 2^32 (4294967295).
 *Required*: Yes
 *Type*: String
+*Pattern*: `^[0-9]+$`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `Permissions`  <a name="cfn-efs-accesspoint-creationinfo-permissions"></a>

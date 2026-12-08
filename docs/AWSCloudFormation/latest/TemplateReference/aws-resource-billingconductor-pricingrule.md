@@ -63,7 +63,7 @@ Properties:
 The seller of services provided by AWS, their affiliates, or third-party providers selling services via AWS Marketplace.
 *Required*: No
 *Type*: String
-*Allowed values*: `AWS | AWS Marketplace | AISPL`
+*Allowed values*: `AWS | AWS Marketplace | AISPL | China (Beijing) | China (Ningxia)`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `Description`  <a name="cfn-billingconductor-pricingrule-description"></a>

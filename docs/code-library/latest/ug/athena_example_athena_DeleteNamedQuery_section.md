@@ -28,6 +28,41 @@ For more information, see [Running SQL Queries Using Amazon Athena](https://docs
 +  For API details, see [DeleteNamedQuery](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/athena/delete-named-query.html) in *AWS CLI Command Reference*.
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/athena#code-examples).
+
+```java
+    /**
+     * Deletes a named query.
+     *
+     * @param namedQueryId the named query ID
+     * @return a CompletableFuture with the DeleteNamedQueryResponse
+     */
+    public CompletableFuture<DeleteNamedQueryResponse> deleteNamedQueryAsync(String namedQueryId) {
+        DeleteNamedQueryRequest request = DeleteNamedQueryRequest.builder()
+            .namedQueryId(namedQueryId)
+            .build();
+
+        return getAsyncClient().deleteNamedQuery(request)
+            .whenComplete((response, exception) -> {
+                if (exception != null) {
+                    Throwable cause = exception.getCause() != null ? exception.getCause() : exception;
+                    if (cause instanceof InvalidRequestException) {
+                        logger.error("Invalid request deleting named query: {}", cause.getMessage());
+                    } else {
+                        logger.error("Error deleting named query: {}", cause.getMessage());
+                    }
+                    throw new CompletionException(cause);
+                }
+                logger.info("Successfully deleted named query: {}", namedQueryId);
+            });
+    }
+```
++  For API details, see [DeleteNamedQuery](https://docs.aws.amazon.com/goto/SdkForJavaV2/athena-2017-05-18/DeleteNamedQuery) in *AWS SDK for Java 2.x API Reference*.
+
+------
 #### [ Python ]
 
 **SDK for Python (Boto3)**

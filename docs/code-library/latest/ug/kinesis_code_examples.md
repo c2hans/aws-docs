@@ -20,7 +20,7 @@ The following code examples show you how to use Amazon Kinesis with an AWS softw
 
 **Contents**
 + [Basics](kinesis_code_examples_basics.md)
-  + [Hello](kinesis_example_kinesis_Hello_section.md)
+  + [Hello Kinesis](kinesis_example_kinesis_Hello_section.md)
   + [Learn the basics](kinesis_example_kinesis_Scenario_GettingStarted_section.md)
   + [Actions](kinesis_code_examples_actions.md)
     + [`AddTagsToStream`](kinesis_example_kinesis_AddTagsToStream_section.md)

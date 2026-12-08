@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::Logs::AccountPolicy
 
-Creates or updates an account-level data protection policy or subscription filter policy that applies to all log groups or a subset of log groups in the account.
+Creates or updates an account-level data protection policy, subscription filter policy, or retention policy that applies to all log groups or a subset of log groups in the account.
 
  **Data protection policy**
 
@@ -62,6 +62,19 @@ You can create transformers only for the log groups in the Standard log class.
 You can have one account-level transformer policy that applies to all log groups in the account. Or you can create as many as 20 account-level transformer policies that are each scoped to a subset of log groups with the `selectionCriteria` parameter. If you have multiple account-level transformer policies with selection criteria, no two of them can use the same or overlapping log group name prefixes. For example, if you have one policy filtered to log groups that start with `my-log`, you can't have another field index policy filtered to `my-logpprod` or `my-logging`.
 
 You can also set up a transformer at the log-group level. For more information, see [AWS::Logs::Transformer](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-logs-transformer.html). If there is both a log-group level transformer created with `PutTransformer` and an account-level transformer that could apply to the same log group, the log group uses only the log-group level transformer. It ignores the account-level transformer.
+
+ **Retention policy**
+
+A retention policy sets the retention period for the log groups that it applies to. CloudWatch Logs deletes log events that are older than that retention period. A retention policy can apply to all log groups in the account, or to the log groups with names that start with a prefix that you specify in `SelectionCriteria`.
+
+**Important**
+An account-level retention policy replaces the retention period set on a log group, including when the log group's own retention period is longer. For example, if a log group is set to retain log events for 10 years and you create a retention policy that sets a 90-day retention period for that log group, CloudWatch Logs deletes the log events in that log group that are older than 90 days.
+
+Each account can have up to 20 account-level retention policies in each Region. Account-level retention policies require a minimum retention period of 30 days. Retention policies can apply to overlapping sets of log groups. When more than one policy applies to a log group, the policy with the longest retention period is used, and a policy that specifies `NEVER_EXPIRE` is treated as the longest retention period.
+
+A retention policy takes effect 24 hours after you create it. If you update a policy, the new retention period takes effect 24 hours after the update, and the previous retention period stays in effect until then.
+
+To create or update an account-level retention policy, you must have the `logs:PutAccountPolicy` and `logs:PutRetentionPolicy` permissions. To delete one, you must have the `logs:DeleteAccountPolicy` and `logs:DeleteRetentionPolicy` permissions. For more information, see [Set log data retention for your account with account-level retention policies](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Working-with-log-groups-and-streams.html#account-level-retention-policies).
 
 ## Syntax
 <a name="aws-resource-logs-accountpolicy-syntax"></a>
@@ -130,6 +143,12 @@ The following is an example of an index policy document that creates two indexes
  `"policyDocument": "{ \"Fields\": [ \"RequestId\", \"TransactionId\" ] }"`
  **Transformer policy**
 A transformer policy must include one JSON block with the array of processors and their configurations. For more information about available processors, see [ Processors that you can use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html#CloudWatch-Logs-Transformation-Processors).
+ **Retention policy**
+A retention policy must include the following attributes in a JSON block:
++ **retentionInDays** The number of days to retain log events. Valid values are 30, 60, 90, 120, 150, 180, 365, 400, 545, 731, 1096, 1827, 2192, 2557, 2922, 3288, and 3653. To retain log events indefinitely, specify the string `NEVER_EXPIRE`.
++ **enforcementMode** Specifies which log groups the policy applies to. Specify `RETROACTIVE` to apply the policy to every log group that matches the selection criteria, including log groups that existed before you created the policy. Specify `NEW_ONLY` to apply the policy only to log groups that are created after you create the policy.
+The following is an example of a retention policy document that retains log events for 90 days in all matching log groups, including existing ones.
+ `"policyDocument": "{ \"retentionInDays\": 90, \"enforcementMode\": \"RETROACTIVE\" }"`
 *Required*: Yes
 *Type*: String
 *Minimum*: `1`
@@ -164,6 +183,7 @@ Use this parameter to apply the new policy to a subset of log groups in the acco
 You need to specify `SelectionCriteria` only when you specify `SUBSCRIPTION_FILTER_POLICY`, `FIELD_INDEX_POLICY` or `TRANSFORMER_POLICY`for `PolicyType`.
 If `PolicyType` is `SUBSCRIPTION_FILTER_POLICY`, the only supported `SelectionCriteria` filter is `LogGroupName NOT IN []`
 If `PolicyType` is `FIELD_INDEX_POLICY` or `TRANSFORMER_POLICY`, the only supported `SelectionCriteria` filter is `LogGroupNamePrefix`
+If `PolicyType` is `RETENTION_POLICY`, `SelectionCriteria` is optional and the only supported filter is `LogGroupNamePrefix`, for example `LogGroupNamePrefix = "/aws/lambda"`. If you omit `SelectionCriteria`, the retention policy applies to all log groups in the account.
 The `SelectionCriteria` string can be up to 25KB in length. The length is determined by using its UTF-8 bytes.
 Using the `SelectionCriteria` parameter with `SUBSCRIPTION_FILTER_POLICY` is useful to help prevent infinite loops. For more information, see [Log recursion prevention](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/Subscriptions-recursion-prevention.html).
 *Required*: No
@@ -193,6 +213,7 @@ The account ID of the account where this policy was created. For example, `12345
 + [Create an account-level field index policy](#aws-resource-logs-accountpolicy--examples--Create_an_account-level_field_index_policy)
 + [Create an account-level data protection policy](#aws-resource-logs-accountpolicy--examples--Create_an_account-level_data_protection_policy)
 + [Create an account-level subscription filter policy](#aws-resource-logs-accountpolicy--examples--Create_an_account-level_subscription_filter_policy)
++ [Create an account-level retention policy](#aws-resource-logs-accountpolicy--examples--Create_an_account-level_retention_policy)
 
 ### Create an account-level field index policy
 <a name="aws-resource-logs-accountpolicy--examples--Create_an_account-level_field_index_policy"></a>
@@ -340,5 +361,45 @@ Resources:
       PolicyDocument: !Sub "{\"RoleArn\":\"arn:${AWS::Partition}:iam::${AWS::AccountId}:role/MyCWLtoKinesisRole\", \"DestinationArn\":\"arn:${AWS::Partition}:kinesis:${AWS::Region}:${AWS::AccountId}:stream/MyKinesisStream\", \"FilterPattern\": \"Test\", \"Distribution\": \"Random\"}"
       SelectionCriteria: !Sub "LogGroupName NOT IN [\"MyLogGroup\", \"MyAnotherLogGroup\"]"
       PolicyType: "SUBSCRIPTION_FILTER_POLICY"
+      Scope: "ALL"
+```
+
+### Create an account-level retention policy
+<a name="aws-resource-logs-accountpolicy--examples--Create_an_account-level_retention_policy"></a>
+
+The following example creates an account-level retention policy that retains log events for 90 days in every log group with a name that starts with `/aws/lambda`, including log groups that existed before the policy was created.
+
+#### JSON
+<a name="aws-resource-logs-accountpolicy--examples--Create_an_account-level_retention_policy--json"></a>
+
+```json
+{
+    "Resources": {
+        "RetentionAccountPolicy": {
+            "Type": "AWS::Logs::AccountPolicy",
+            "Properties": {
+                "PolicyName": "LambdaRetentionPolicy",
+                "PolicyDocument": "{\"retentionInDays\": 90, \"enforcementMode\": \"RETROACTIVE\"}",
+                "SelectionCriteria": "LogGroupNamePrefix = \"/aws/lambda\"",
+                "PolicyType": "RETENTION_POLICY",
+                "Scope": "ALL"
+            }
+        }
+    }
+}
+```
+
+#### YAML
+<a name="aws-resource-logs-accountpolicy--examples--Create_an_account-level_retention_policy--yaml"></a>
+
+```yaml
+Resources:
+  RetentionAccountPolicy:
+    Type: AWS::Logs::AccountPolicy
+    Properties:
+      PolicyName: "LambdaRetentionPolicy"
+      PolicyDocument: '{"retentionInDays": 90, "enforcementMode": "RETROACTIVE"}'
+      SelectionCriteria: 'LogGroupNamePrefix = "/aws/lambda"'
+      PolicyType: "RETENTION_POLICY"
       Scope: "ALL"
 ```

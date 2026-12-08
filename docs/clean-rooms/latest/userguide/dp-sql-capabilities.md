@@ -9,7 +9,7 @@ AWS Clean Rooms Differential Privacy uses a general-purpose query structure to s
 | Category | SQL constructs supported in the Spark analytics engine | Common table expressions (CTEs) | Final SELECT clause |
 | --- |--- |--- |--- |
 | Aggregate functions |  +  ANY\_VALUE function <br />+  APPROXIMATE PERCENTILE\_DISC function <br />+  AVG function <br />+  COUNT and COUNT DISTINCT functions <br />+  MAX function <br />+  MEDIAN function <br />+  MIN function <br />+  PERCENTILE\_CONT function <br />+  STDDEV\_SAMP and STDDEV\_POP functions <br />+  SUM and SUM DISTINCT functions <br />+  VAR\_SAMP and VAR\_POP functions   | Supported with the condition that CTEs using differential privacy protected tables must result in data with user-level records. You should write the SELECT expression in those CTEs using `SELECT userIdentifierColumn...' format. | Supported aggregations: AVG, COUNT, COUNT DISTINCT, STDDEV, and SUM. |
-| CTEs | WITH clause, WITH clause subquery | Supported with the condition that CTEs using differential privacy protected tables must result in data with user-level records. You should write the SELECT expression in those CTEs using `SELECT userIdentifierColumn...' format. | N/A |
+| CTEs | WITH clause, WITH clause subquery | Supported with the condition that CTEs using differential privacy protected tables must result in data with user-level records. You should write the SELECT expression in those CTEs using `SELECT userIdentifierColumn...' format. | Not applicable |
 | Subqueries |  +  SELECT <br />+  HAVING <br />+  JOIN <br />+  JOIN condition <br />+  FROM <br />+  WHERE   | You can have any subquery that doesn't reference differential privacy relations in these constructs. You can have any subquery that references differential privacy relations in a FROM and JOIN clause only. |
 | Join clauses |  +  INNER JOIN <br />+  LEFT JOIN <br />+  LEFT SEMI JOIN <br />+  LEFT ANTI JOIN <br />+  RIGHT JOIN <br />+  FULL JOIN <br />+  [JOIN] OR operator <br />+  CROSS JOIN   | Supported with the condition that only JOIN functions that are equi-joins on user identifier columns are supported and are mandatory when querying two or more tables with differential privacy turned on. Ensure that the mandatory equi-join conditions are correct. Confirm that the table owner has configured the same user identifier column in all tables so that the definition of a user remains consistent across tables.<br />CROSS JOIN functions are not supported when combining two or more relations with differential privacy turned on. |
 | Set operators | UNION, UNION ALL, INTERSECT, EXCEPT \| MINUS (these are synonyms) | UNION, UNION ALL, INTERSECT, EXCEPT \| MINUS (these are synonyms) | Not supported |
@@ -28,18 +28,20 @@ AWS Clean Rooms Differential Privacy uses a general-purpose query structure to s
 | Extended GROUP BY | GROUPING SETS, ROLLUP, CUBE | Not supported | Not supported |
 | Sort operation | ORDER BY | Supported with the condition that an ORDER BY clause is only supported in a window function's partition clause when querying tables with differential privacy turned on. | Supported |
 | Row limits | LIMIT, OFFSET | Not supported in CTEs using differential privacy protected tables | All are supported |
-| Table and column aliasing |   | Supported | Supported |
-| Math functions on aggregate functions |   | Supported | Supported |
-| Scalar functions within aggregate functions |   | Supported | Supported |
+| Table and column aliasing | Not applicable | Supported | Supported |
+| Math functions on aggregate functions | Not applicable | Supported | Supported |
+| Scalar functions within aggregate functions | Not applicable | Supported | Supported |
 
 ## Common alternatives for unsupported SQL constructs
 <a name="common-alternatives"></a>
+
+The following table lists common alternatives for unsupported SQL constructs.
 
 | Category | SQL construct | Alternative |
 | --- |--- |--- |
 | Window functions |  +  LISTAGG <br />+  PERCENTILE\_CONT <br />+  PERCENTILE\_DISC   | You can use the equivalent aggregate function with GROUP BY. |
 | Mathematical operator symbols |  +  $column \|\|/ 2 <br />+  $column \|/ 2 <br />+  $column ^ 2   |  +  CBRT <br />+  SQRT <br />+  POWER($column, 2)   |
 | Scalar functions |  +  SYSDATE <br />+  $column::integer <br />+  convert(type, $column)   |  +  CURRENT\_DATE <br />+  CAST $column AS integer <br />+  CAST $column AS type   |
-| Literals | INTERVAL ‘1 SECOND' | INTERVAL '1' SECOND |
+| Literals | INTERVAL '1 SECOND' | INTERVAL '1' SECOND |
 | Row limiting | TOP n | LIMIT n |
 | Join |  +  USING <br />+  NATURAL   | ON clause should explicitly contain a join criterion. |

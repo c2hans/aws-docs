@@ -23,10 +23,10 @@ Each example includes a link to the complete source code, where you can find ins
 ## Get started
 <a name="get_started"></a>
 
-### Hello
+### Hello Kinesis
 <a name="kinesis_Hello_python_3_topic"></a>
 
-The following code example shows how to get started using .
+The following code example shows how to get started using Kinesis.
 
 **SDK for Python (Boto3)**
  There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/python/example_code/kinesis#code-examples).

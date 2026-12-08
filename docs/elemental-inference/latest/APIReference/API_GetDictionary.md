@@ -69,7 +69,7 @@ Pattern: `[a-zA-Z0-9]+`
  ** [language](#API_GetDictionary_ResponseSyntax) **   <a name="elementalinference-GetDictionary-response-language"></a>
 The language of the dictionary.
 Type: String
-Valid Values: `eng | fra | ita | deu | spa | por`
+Valid Values: `eng | fra | ita | deu | spa | por | ara`
 
  ** [name](#API_GetDictionary_ResponseSyntax) **   <a name="elementalinference-GetDictionary-response-name"></a>
 The name of the dictionary.

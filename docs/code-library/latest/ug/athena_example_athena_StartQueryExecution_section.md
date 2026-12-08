@@ -68,6 +68,52 @@ For more information, see [Running SQL Queries Using Amazon Athena](https://docs
 +  For API details, see [StartQueryExecution](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/athena/start-query-execution.html) in *AWS CLI Command Reference*.
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/athena#code-examples).
+
+```java
+    /**
+     * Starts a query execution in a workgroup.
+     *
+     * @param queryString   the SQL query
+     * @param database      the database to run the query in, or null to omit
+     *                      the query execution context
+     * @param workGroupName the workgroup name
+     * @return a CompletableFuture with the StartQueryExecutionResponse
+     */
+    public CompletableFuture<StartQueryExecutionResponse> startQueryExecutionAsync(
+            String queryString, String database, String workGroupName) {
+
+        StartQueryExecutionRequest.Builder requestBuilder = StartQueryExecutionRequest.builder()
+            .queryString(queryString)
+            .workGroup(workGroupName);
+        if (database != null) {
+            requestBuilder.queryExecutionContext(QueryExecutionContext.builder()
+                .database(database)
+                .build());
+        }
+        StartQueryExecutionRequest request = requestBuilder.build();
+
+        return getAsyncClient().startQueryExecution(request)
+            .whenComplete((response, exception) -> {
+                if (exception != null) {
+                    Throwable cause = exception.getCause() != null ? exception.getCause() : exception;
+                    if (cause instanceof InvalidRequestException) {
+                        logger.error("Invalid request starting query execution: {}", cause.getMessage());
+                    } else {
+                        logger.error("Error starting query execution: {}", cause.getMessage());
+                    }
+                    throw new CompletionException(cause);
+                }
+                logger.info("Started query execution with ID: {}", response.queryExecutionId());
+            });
+    }
+```
++  For API details, see [StartQueryExecution](https://docs.aws.amazon.com/goto/SdkForJavaV2/athena-2017-05-18/StartQueryExecution) in *AWS SDK for Java 2.x API Reference*.
+
+------
 #### [ Python ]
 
 **SDK for Python (Boto3)**

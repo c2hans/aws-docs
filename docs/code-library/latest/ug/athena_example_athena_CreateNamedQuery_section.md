@@ -38,6 +38,52 @@ For more information, see [Running SQL Queries Using Amazon Athena](https://docs
 +  For API details, see [CreateNamedQuery](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/athena/create-named-query.html) in *AWS CLI Command Reference*.
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/athena#code-examples).
+
+```java
+    /**
+     * Creates a named query in a workgroup.
+     *
+     * @param queryName     the name of the query
+     * @param description   the description
+     * @param database      the database
+     * @param queryString   the SQL query string
+     * @param workGroupName the workgroup name
+     * @return a CompletableFuture with the CreateNamedQueryResponse
+     */
+    public CompletableFuture<CreateNamedQueryResponse> createNamedQueryAsync(
+            String queryName, String description, String database,
+            String queryString, String workGroupName) {
+
+        CreateNamedQueryRequest request = CreateNamedQueryRequest.builder()
+            .name(queryName)
+            .description(description)
+            .database(database)
+            .queryString(queryString)
+            .workGroup(workGroupName)
+            .build();
+
+        return getAsyncClient().createNamedQuery(request)
+            .whenComplete((response, exception) -> {
+                if (exception != null) {
+                    Throwable cause = exception.getCause() != null ? exception.getCause() : exception;
+                    if (cause instanceof InvalidRequestException) {
+                        logger.error("Invalid request creating named query: {}", cause.getMessage());
+                    } else {
+                        logger.error("Error creating named query: {}", cause.getMessage());
+                    }
+                    throw new CompletionException(cause);
+                }
+                logger.info("Successfully created named query: {} (ID: {})", queryName, response.namedQueryId());
+            });
+    }
+```
++  For API details, see [CreateNamedQuery](https://docs.aws.amazon.com/goto/SdkForJavaV2/athena-2017-05-18/CreateNamedQuery) in *AWS SDK for Java 2.x API Reference*.
+
+------
 #### [ Python ]
 
 **SDK for Python (Boto3)**

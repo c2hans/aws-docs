@@ -101,7 +101,7 @@ The source of the knowledge base content. Only set this argument for EXTERNAL or
 The tags used to organize, track, or control access for this resource.
 *Required*: No
 *Type*: Array of [Tag](aws-properties-wisdom-knowledgebase-tag.md)
-*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `VectorIngestionConfiguration`  <a name="cfn-wisdom-knowledgebase-vectoringestionconfiguration"></a>
 Contains details about how to ingest the documents in a data source.

@@ -6,15 +6,15 @@ source_url: https://docs.aws.amazon.com//solutions/deepracer-on-aws//index.html
 title: 'DeepRacer on AWS'
 canonical_url: https://docs.aws.amazon.com/solutions/deepracer-on-aws/
 source: aws-documentation
-generated_on: 2026-12-07
+generated_on: 2026-12-08
 ---
 
 # DeepRacer on AWS
 
 Developers of all skill levels can get hands on with machine learning through a 3D racing simulator and fully autonomous 1/18th scale race cars driven by reinforcement learning.
 
-- **Version**: 1.4.3
-- **Release**: 11/2026
+- **Version**: 1.4.4
+- **Release**: 12/2026
 - **Author**: AWS
 - **Est. deployment time**: 30 mins
 - **Estimated cost**: [See details](/solutions/latest/deepracer-on-aws/cost.html)

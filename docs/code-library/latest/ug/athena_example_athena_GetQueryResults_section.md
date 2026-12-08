@@ -311,6 +311,49 @@ For more information, see [Working with Query Results, Output Files, and Query H
 +  For API details, see [GetQueryResults](https://awscli.amazonaws.com/v2/documentation/api/latest/reference/athena/get-query-results.html) in *AWS CLI Command Reference*.
 
 ------
+#### [ Java ]
+
+**SDK for Java 2.x**
+ There's more on GitHub. Find the complete example and learn how to set up and run in the [AWS Code Examples Repository](https://github.com/awsdocs/aws-doc-sdk-examples/tree/main/javav2/example_code/athena#code-examples).
+
+```java
+    /**
+     * Gets all query result rows using the async paginator.
+     *
+     * @param queryExecutionId the query execution ID
+     * @return a CompletableFuture with all result rows
+     */
+    public CompletableFuture<List<Row>> getQueryResultsAsync(String queryExecutionId) {
+        GetQueryResultsRequest request = GetQueryResultsRequest.builder()
+            .queryExecutionId(queryExecutionId)
+            .build();
+
+        GetQueryResultsPublisher paginator = getAsyncClient().getQueryResultsPaginator(request);
+
+        List<Row> allRows = new ArrayList<>();
+        CompletableFuture<Void> future = paginator.subscribe(response -> {
+            allRows.addAll(response.resultSet().rows());
+        });
+
+        return future.thenApply(v -> allRows)
+            .whenComplete((rows, exception) -> {
+                if (exception != null) {
+                    Throwable cause = exception.getCause() != null ? exception.getCause() : exception;
+                    if (cause instanceof InvalidRequestException) {
+                        logger.error("Invalid request getting query results: {}", cause.getMessage());
+                    } else {
+                        logger.error("Error getting query results: {}", cause.getMessage());
+                    }
+                }
+                if (rows != null) {
+                    logger.info("Retrieved {} rows from query results.", rows.size());
+                }
+            });
+    }
+```
++  For API details, see [GetQueryResults](https://docs.aws.amazon.com/goto/SdkForJavaV2/athena-2017-05-18/GetQueryResults) in *AWS SDK for Java 2.x API Reference*.
+
+------
 #### [ Python ]
 
 **SDK for Python (Boto3)**

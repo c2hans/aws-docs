@@ -24,6 +24,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   "Properties" : {
       "[ConnectionName](#cfn-codeconnections-connection-connectionname)" : {{String}},
       "[HostArn](#cfn-codeconnections-connection-hostarn)" : {{String}},
+      "[ProviderEndpoint](#cfn-codeconnections-connection-providerendpoint)" : {{String}},
       "[ProviderType](#cfn-codeconnections-connection-providertype)" : {{String}},
       "[Tags](#cfn-codeconnections-connection-tags)" : {{[ Tag, ... ]}}
     }
@@ -38,6 +39,7 @@ Type: AWS::CodeConnections::Connection
 Properties:
   [ConnectionName](#cfn-codeconnections-connection-connectionname): {{String}}
   [HostArn](#cfn-codeconnections-connection-hostarn): {{String}}
+  [ProviderEndpoint](#cfn-codeconnections-connection-providerendpoint): {{String}}
   [ProviderType](#cfn-codeconnections-connection-providertype): {{String}}
   [Tags](#cfn-codeconnections-connection-tags): {{
     - Tag}}
@@ -61,6 +63,14 @@ The Amazon Resource Name (ARN) of the host associated with the connection.
 *Pattern*: `arn:aws(-[\w]+)*:.+:.+:[0-9]{12}:.+`
 *Minimum*: `0`
 *Maximum*: `256`
+*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
+`ProviderEndpoint`  <a name="cfn-codeconnections-connection-providerendpoint"></a>
+The endpoint of the ghe.com tenant where your organization resides. This value is populated only for a connection with a `ProviderType` of `GitHubEnterpriseCloudDataResidency`. It is empty for all other provider types.
+*Required*: No
+*Type*: String
+*Minimum*: `1`
+*Maximum*: `512`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `ProviderType`  <a name="cfn-codeconnections-connection-providertype"></a>

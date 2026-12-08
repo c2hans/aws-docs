@@ -20,6 +20,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 {
   "Type" : "AWS::Cognito::UserPoolIdentityProvider",
   "Properties" : {
+      "[AcrMapping](#cfn-cognito-userpoolidentityprovider-acrmapping)" : {{AcrMapping}},
       "[AttributeMapping](#cfn-cognito-userpoolidentityprovider-attributemapping)" : {{{{{Key}}: {{Value}}, ...}}},
       "[IdpIdentifiers](#cfn-cognito-userpoolidentityprovider-idpidentifiers)" : {{[ String, ... ]}},
       "[ProviderDetails](#cfn-cognito-userpoolidentityprovider-providerdetails)" : {{{{{Key}}: {{Value}}, ...}}},
@@ -36,6 +37,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```yaml
 Type: AWS::Cognito::UserPoolIdentityProvider
 Properties:
+  [AcrMapping](#cfn-cognito-userpoolidentityprovider-acrmapping): {{
+    AcrMapping}}
   [AttributeMapping](#cfn-cognito-userpoolidentityprovider-attributemapping): {{
     {{Key}}: {{Value}}}}
   [IdpIdentifiers](#cfn-cognito-userpoolidentityprovider-idpidentifiers): {{
@@ -49,6 +52,12 @@ Properties:
 
 ## Properties
 <a name="aws-resource-cognito-userpoolidentityprovider-properties"></a>
+
+`AcrMapping`  <a name="cfn-cognito-userpoolidentityprovider-acrmapping"></a>
+Property description not available.
+*Required*: No
+*Type*: [AcrMapping](aws-properties-cognito-userpoolidentityprovider-acrmapping.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `AttributeMapping`  <a name="cfn-cognito-userpoolidentityprovider-attributemapping"></a>
 A mapping of IdP attributes to standard and custom user pool attributes. Specify a user pool attribute as the key of the key-value pair, and the IdP attribute claim name as the value.

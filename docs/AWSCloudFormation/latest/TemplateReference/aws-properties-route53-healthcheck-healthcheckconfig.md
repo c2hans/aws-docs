@@ -142,7 +142,7 @@ Each health check source supports a limited number of active health checks. If y
 *Required*: No
 *Type*: String
 *Minimum*: `1`
-*Maximum*: `64`
+*Maximum*: `128`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `HealthThreshold`  <a name="cfn-route53-healthcheck-healthcheckconfig-healththreshold"></a>

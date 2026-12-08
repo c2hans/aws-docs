@@ -10,7 +10,7 @@ Protect Linux and Windows servers running on x64 platforms, whether bare metal o
 <a name="servers-supported-versions"></a>
 
 All supported servers are 64-bit.
-+ **Windows:** Windows Server 2016, 2019, 2022, 2025 (including Core editions); Windows 11.
++ **Windows:** Windows Server 2016, 2019, 2022, 2025 (including Core editions); Windows 11 (25H2 and later).
 + **Linux:** CentOS, Oracle Linux, RHEL, Rocky Linux, AlmaLinux, SLES, Ubuntu, Debian, and Amazon Linux 2023, across the qualified release ranges.
 
 ## Install the agent
