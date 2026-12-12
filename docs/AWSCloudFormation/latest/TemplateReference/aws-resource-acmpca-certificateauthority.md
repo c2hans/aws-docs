@@ -79,6 +79,10 @@ Type of the public key algorithm and size, in bits, of the key pair that your CA
 `KeyStorageSecurityStandard`  <a name="cfn-acmpca-certificateauthority-keystoragesecuritystandard"></a>
 Specifies a cryptographic key management compliance standard for handling and protecting CA keys.
 Default: FIPS\_140\_2\_LEVEL\_3\_OR\_HIGHER
+You can specify the following values:
++ `FIPS_140_2_LEVEL_3_OR_HIGHER` – The default value. Although the name of this value refers to FIPS 140-2, your CA private key is protected to the FIPS PUB 140-3 Level 3 standard.
++ `FIPS_140_2_LEVEL_2_OR_HIGHER` – You can also use this value in AWS Regions that support the default value.
++ `CCPC_LEVEL_1_OR_HIGHER` – You must use this value in AWS Regions that don't support the default value.
 Some AWS Regions don't support the default value. When you create a CA in these Regions, you must use `CCPC_LEVEL_1_OR_HIGHER` for the `KeyStorageSecurityStandard` parameter. If you don't, the operation returns an `InvalidArgsException` with this message: "A certificate authority cannot be created in this region with the specified security standard."
 For information about security standard support in different AWS Regions, see [Storage and security compliance of AWS Private CA private keys](https://docs.aws.amazon.com/privateca/latest/userguide/data-protection.html#private-keys).
 *Required*: No

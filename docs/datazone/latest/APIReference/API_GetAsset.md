@@ -86,6 +86,13 @@ Content-type: application/json
       "listingStatus": "string"
    },
    "name": "string",
+   "ownershipTransfer": {
+      "sourceProjectId": "string",
+      "startedAt": number,
+      "status": "string",
+      "targetProjectId": "string",
+      "updatedAt": number
+   },
    "owningProjectId": "string",
    "readOnlyFormsOutput": [
       {
@@ -173,6 +180,10 @@ Type: [AssetListingDetails](API_AssetListingDetails.md) object
 The name of the asset.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
+
+ ** [ownershipTransfer](#API_GetAsset_ResponseSyntax) **   <a name="datazone-GetAsset-response-ownershipTransfer"></a>
+The most recent ownership transfer of the asset. The response omits this member if the asset has never had an ownership transfer.
+Type: [AssetOwnershipTransfer](API_AssetOwnershipTransfer.md) object
 
  ** [owningProjectId](#API_GetAsset_ResponseSyntax) **   <a name="datazone-GetAsset-response-owningProjectId"></a>
 The ID of the project that owns the asset.

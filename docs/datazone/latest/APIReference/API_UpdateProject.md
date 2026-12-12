@@ -29,12 +29,14 @@ Content-type: application/json
    },
    "glossaryTerms": [ "{{string}}" ],
    "name": "{{string}}",
+   "projectProfileAction": "{{string}}",
    "projectProfileVersion": "{{string}}",
    "resourceTags": {
       "{{string}}" : "{{string}}"
    },
    "userParameters": [
       {
+         "environmentBlueprintId": "{{string}}",
          "environmentConfigurationName": "{{string}}",
          "environmentId": "{{string}}",
          "environmentParameters": [
@@ -105,6 +107,12 @@ Length Constraints: Minimum length of 1. Maximum length of 64.
 Pattern: `[\w -]+`
 Required: No
 
+ ** [projectProfileAction](#API_UpdateProject_RequestSyntax) **   <a name="datazone-UpdateProject-request-projectProfileAction"></a>
+The action to perform on the project profile of the project. Specify `DISASSOCIATE` to disassociate the project from its project profile.
+Type: String
+Valid Values: `DISASSOCIATE`
+Required: No
+
  ** [projectProfileVersion](#API_UpdateProject_RequestSyntax) **   <a name="datazone-UpdateProject-request-projectProfileVersion"></a>
 The project profile version to which the project should be updated. You can only specify the following string for this parameter: `latest`.
 Type: String
@@ -171,6 +179,7 @@ Content-type: application/json
    ],
    "userParameters": [
       {
+         "environmentBlueprintId": "string",
          "environmentConfigurationName": "string",
          "environmentId": "string",
          "environmentParameters": [

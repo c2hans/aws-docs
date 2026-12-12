@@ -80,7 +80,7 @@ myListenerRule:
          FixedResponseConfig:
            ContentType: text/plain
            MessageBody: "Hello world"
-           StatusCode: 200
+           StatusCode: "200"
       Conditions:
        - Field: path-pattern
          Values:
@@ -103,7 +103,7 @@ myListenerRule:
                     "FixedResponseConfig": {
                         "ContentType": "text/plain",
                         "MessageBody": "Hello world",
-                        "StatusCode": 200
+                        "StatusCode": "200"
                     }
                 }
             ],

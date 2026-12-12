@@ -389,9 +389,9 @@ All email comes from one of the following email addresses.
 
 | TLDs | Email address that authorization email comes from |
 | --- | --- |
-| .com.au and .net.au | One of the following email addresses:+  no-reply@ispapi.net (contains a link to http://transfers.ispapi.net) <br />+  icann-transfers@key-systems.net  |
+| .com.au and .net.au | One of the following email addresses:<br />+  no-reply@ispapi.net (contains a link to http://transfers.ispapi.net) <br />+  icann-transfers@key-systems.net  |
 | .fr | nic@nic.fr, if you're changing the registrant contact for a .fr domain name at the same time that you're transferring the domain. (The email is sent both to the current registrant contact and the new registrant contact.) |
-| All others | One of the following email addresses:+  noreply@registrar.amazon <br />+  noreply@domainnameverification.net <br />+  noreply@emailverification.info <br />+  icann-transfers@key-systems.net  |
+| All others | One of the following email addresses:<br />+  noreply@registrar.amazon <br />+  noreply@domainnameverification.net <br />+  noreply@emailverification.info <br />+  icann-transfers@key-systems.net  |
 
 To determine who the registrar is for your TLD, see [Domains that you can register with Amazon Route 53](registrar-tld-list.md).
 

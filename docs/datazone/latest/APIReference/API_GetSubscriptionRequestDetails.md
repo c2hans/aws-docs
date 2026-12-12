@@ -44,6 +44,10 @@ Content-type: application/json
    "createdAt": number,
    "createdBy": "string",
    "decisionComment": "string",
+   "defaultSubscribedLocation": {
+      "accountId": "string",
+      "region": "string"
+   },
    "domainId": "string",
    "existingSubscriptionId": "string",
    "id": "string",
@@ -96,6 +100,10 @@ Type: String
 The decision comment of the subscription request.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 4096.
+
+ ** [defaultSubscribedLocation](#API_GetSubscriptionRequestDetails_ResponseSyntax) **   <a name="datazone-GetSubscriptionRequestDetails-response-defaultSubscribedLocation"></a>
+The default location in which subscription grants for this subscription request are fulfilled.
+Type: [SubscribedLocation](API_SubscribedLocation.md) object
 
  ** [domainId](#API_GetSubscriptionRequestDetails_ResponseSyntax) **   <a name="datazone-GetSubscriptionRequestDetails-response-domainId"></a>
 The Amazon DataZone domain of the subscription request.

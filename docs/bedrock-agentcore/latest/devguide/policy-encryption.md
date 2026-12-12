@@ -109,7 +109,7 @@ For example, you can add `aws:SourceAccount` and `aws:SourceArn` conditions to t
     },
     "StringLike": {
       "aws:SourceArn": "arn:aws:bedrock-agentcore:us-east-1:111122223333:policy-engine/*",
-      "kms:EncryptionContext:aws:bedrock-agentcore-policy:policy-engine-arn": "arn:aws*:bedrock-agentcore:*:*:policy-engine/*"
+      "kms:EncryptionContext:aws:bedrock-agentcore-policy:policy-engine-arn": "arn:aws:bedrock-agentcore:us-east-1:111122223333:policy-engine/*"
     }
   }
 }
@@ -167,7 +167,7 @@ Replace the following values in the key policy:
           "kms:GrantConstraintType": "EncryptionContextSubset"
         },
         "StringLike": {
-          "kms:EncryptionContext:aws:bedrock-agentcore-policy:policy-engine-arn": "arn:aws*:bedrock-agentcore:*:*:policy-engine/*"
+          "kms:EncryptionContext:aws:bedrock-agentcore-policy:policy-engine-arn": "arn:aws:bedrock-agentcore:us-east-1:111122223333:policy-engine/*"
         },
         "ForAllValues:StringEquals": {
           "kms:GrantOperations": [
@@ -197,7 +197,7 @@ Replace the following values in the key policy:
           "kms:ViaService": "bedrock-agentcore.us-east-1.amazonaws.com"
         },
         "StringLike": {
-          "kms:EncryptionContext:aws:bedrock-agentcore-policy:policy-engine-arn": "arn:aws*:bedrock-agentcore:*:*:policy-engine/*"
+          "kms:EncryptionContext:aws:bedrock-agentcore-policy:policy-engine-arn": "arn:aws:bedrock-agentcore:us-east-1:111122223333:policy-engine/*"
         }
       }
     },

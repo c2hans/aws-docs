@@ -181,7 +181,7 @@ The limit on the number of requests per second was exceeded.
 The error message.
 HTTP Status Code: 429
 
- ** ValidationError **
+ ** ValidationException **
 The input does not satisfy the constraints specified by an AWS service.
 HTTP Status Code: 400
 

@@ -100,6 +100,11 @@ Valid range: 100 - 300 MiB/s
 Type: Integer
 Required: No
 
+ ** VolumePlacement ** (request), ** VolumePlacement ** (response)
+Reserved for future use.
+Type: [VolumePlacement](API_VolumePlacement.md) object
+Required: No
+
  ** VolumeSize ** (request), ** volumeSize ** (response)
 The size of the volume, in GiBs. You must specify either a snapshot ID or a volume size. If you specify a snapshot, the default is the snapshot size. You can specify a volume size that is equal to or larger than the snapshot size.
 The following are the supported sizes for each volume type:

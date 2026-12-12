@@ -8,7 +8,7 @@ source_url: https://docs.aws.amazon.com/athena/latest/ug/duckdb-quotas.html
 
 | Quota | Value |
 | --- | --- |
-|  On-demand DPUs per account  | The total Data Processing Units (DPUs) that running DuckDB queries and Apache Spark version 3.5 sessions in your account can use at the same time, per Region. Queries on Athena engine version 3 don't count toward this quota. The default quota depends on the Region:+  US East (N. Virginia), US West (Oregon), and Europe (Ireland): 120 DPUs <br />+  Asia Pacific (Tokyo) and US East (Ohio): 60 DPUs <br />Depending on account age and other factors, your account's quota might be different. To see the quota for your account, open the [Service Quotas console](https://console.aws.amazon.com/servicequotas/home?region=us-east-1#!/services/athena/quotas). |
+|  On-demand DPUs per account  | The total Data Processing Units (DPUs) that running DuckDB queries and Apache Spark version 3.5 sessions in your account can use at the same time, per Region. Queries on Athena engine version 3 don't count toward this quota. The default quota depends on the Region:<br />+  US East (N. Virginia), US West (Oregon), and Europe (Ireland): 120 DPUs <br />+  Asia Pacific (Tokyo) and US East (Ohio): 60 DPUs <br />Depending on account age and other factors, your account's quota might be different. To see the quota for your account, open the [Service Quotas console](https://console.aws.amazon.com/servicequotas/home?region=us-east-1#!/services/athena/quotas). |
 |  Query string length  |  262,144 bytes (UTF-8)  |
 |  Nested parentheses in one expression  |  Up to 45 levels  |
 |  Nested subqueries  |  Up to 20 levels  |

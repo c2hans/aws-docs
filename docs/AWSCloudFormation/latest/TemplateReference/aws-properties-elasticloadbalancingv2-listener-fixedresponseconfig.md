@@ -83,7 +83,7 @@ myHTTPListener:
         FixedResponseConfig:
           ContentType: text/plain
           MessageBody: "Hello world"
-          StatusCode: 200
+          StatusCode: "200"
 ```
 
 #### JSON
@@ -105,7 +105,7 @@ myHTTPListener:
                     "FixedResponseConfig": {
                         "ContentType": "text/plain",
                         "MessageBody": "Hello world",
-                        "StatusCode": 200
+                        "StatusCode": "200"
                     }
                 }
             ]

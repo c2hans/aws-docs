@@ -20,7 +20,7 @@ The table below lists the column names supported by the data entity:
 | order\_id<sup>2</sup> | string | Yes <sup>1</sup> | ID of parent order. |
 | order\_line\_id<sup>2</sup> | string | Yes | ID of parent order line. |
 | company\_id<sup>2</sup> | string | No | Company ID. |
-| status | string | No | Status of line, for example, submitted, or confirmed. The following are the reserved values for AWS Supply Chain.+  Can celled - Populated in SAP mapping. Also used for deleted. <br />+  Open - Not populated in SAP mapping. <br />+  Closed - Not populated in SAP mapping. <br />+  InTransit - Not populated in SAP mapping. <br />+  Confirmed - Not populated in SAP mapping.  Null is also an accepted value, or you can enter your own value.  |
+| status | string | No | Status of line, for example, submitted, or confirmed. The following are the reserved values for AWS Supply Chain.<br />+  Can celled - Populated in SAP mapping. Also used for deleted. <br />+  Open - Not populated in SAP mapping. <br />+  Closed - Not populated in SAP mapping. <br />+  InTransit - Not populated in SAP mapping. <br />+  Confirmed - Not populated in SAP mapping. <br /> Null is also an accepted value, or you can enter your own value.  |
 | schedule\_creation\_date | timestamp | No | Schedule creation date. |
 | product\_id<sup>2</sup> | string | Yes <sup>1</sup> | Product ID. |
 | external\_line\_number | string | No | External line number. |

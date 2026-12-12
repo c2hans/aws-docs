@@ -53,6 +53,10 @@ Content-type: application/json
 {
    "createdAt": number,
    "createdBy": "string",
+   "defaultSubscribedLocation": {
+      "accountId": "string",
+      "region": "string"
+   },
    "domainId": "string",
    "id": "string",
    "retainPermissions": boolean,
@@ -87,6 +91,10 @@ Type: Timestamp
  ** [createdBy](#API_RevokeSubscription_ResponseSyntax) **   <a name="datazone-RevokeSubscription-response-createdBy"></a>
 The identifier of the user who revoked the subscription.
 Type: String
+
+ ** [defaultSubscribedLocation](#API_RevokeSubscription_ResponseSyntax) **   <a name="datazone-RevokeSubscription-response-defaultSubscribedLocation"></a>
+The default location in which grants for this subscription are fulfilled.
+Type: [SubscribedLocation](API_SubscribedLocation.md) object
 
  ** [domainId](#API_RevokeSubscription_ResponseSyntax) **   <a name="datazone-RevokeSubscription-response-domainId"></a>
 The identifier of the Amazon DataZone domain where you want to revoke a subscription.

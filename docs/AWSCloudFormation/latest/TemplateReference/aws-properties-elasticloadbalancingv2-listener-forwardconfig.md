@@ -70,7 +70,9 @@ myTCPListener:
     Port: 80
     DefaultActions:
       - Type: forward
-        TargetGroupArn: !Ref myTargetGroup
+        ForwardConfig:
+          TargetGroups:
+            - TargetGroupArn: !Ref myTargetGroup
 ```
 
 #### JSON
@@ -89,8 +91,14 @@ myTCPListener:
             "DefaultActions": [
                 {
                     "Type": "forward",
-                    "TargetGroupArn": {
-                        "Ref": "myTargetGroup"
+                    "ForwardConfig": {
+                        "TargetGroups": [
+                            {
+                                "TargetGroupArn": {
+                                    "Ref": "myTargetGroup"
+                                }
+                            }
+                        ]
                     }
                 }
             ]

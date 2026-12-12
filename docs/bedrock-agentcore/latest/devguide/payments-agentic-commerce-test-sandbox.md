@@ -33,7 +33,7 @@ Don’t share keys, client secrets, tokens, or approval URLs.
 
 1. Create a payment auth for each payment service provider. For PayPal and Amazon Pay, set the environment to `SANDBOX`. For Amazon Pay, also set the region to `NA`. Stripe has no environment setting, because the `rk_test_` prefix sets test mode.
 
-1. Create one Payment Manager. To call the payment intent operations with your AWS credentials, for **Inbound auth**, choose **Use IAM username**.
+1. Create one Payment Manager. To call the payment intent operations with your AWS credentials, for **Inbound auth**, choose **Use IAM permissions**.
 
 1. For **Permissions**, choose **Create and use a new service role**. The console gives the role read access to each payment auth that you choose.
 

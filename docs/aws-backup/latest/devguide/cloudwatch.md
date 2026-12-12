@@ -99,7 +99,7 @@ AWS Backup publishes metrics for each backup appliance and its nodes to CloudWat
 
 An appliance that is disconnected or offline doesn't publish utilization metrics, and the most recent values become stale until it reconnects. Utilization metrics stop shortly after you delete an appliance.
 
-**Health metrics.** AWS Backup publishes the four health metrics together each time the health of an appliance or node changes. For what each health status means, see [Monitor appliance health](appliance-monitor.md). The metric for the current state is 1, and the other three are 0. To be notified of a problem, create an alarm on `HealthStatusCritical` or `HealthStatusWarning` greater than or equal to 1.
+**Health metrics.** AWS Backup publishes the four health metrics together each time the health of an appliance or node changes. For what each health status means, see [Monitoring backup appliance status and health](appliance-monitor.md). The metric for the current state is 1, and the other three are 0. To be notified of a problem, create an alarm on `HealthStatusCritical` or `HealthStatusWarning` greater than or equal to 1.
 
 | Metric | Dimension | Unit | Description |
 | --- | --- | --- | --- |

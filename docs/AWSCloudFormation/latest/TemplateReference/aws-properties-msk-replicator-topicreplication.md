@@ -82,7 +82,7 @@ Configuration for specifying replicated topic names will be the same as their co
 List of regular expression patterns indicating the topics that should not be replicated.
 *Required*: No
 *Type*: Array of String
-*Minimum*: `1`
+*Minimum*: `0`
 *Maximum*: `249 | 100`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 

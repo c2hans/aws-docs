@@ -60,7 +60,7 @@ source_url: https://docs.aws.amazon.com/drs/latest/userguide/drs-agent-release-n
 | 6.0.0 |  +   Miscellaneous bug fixes. <br />+   Fixed an issue preventing some services from correctly starting after a drill in CentOS 6.   | 12 April 2024 |
 | 5.37.0 |  +   Fixed issue preventing in-place agent upgrades from installations prior to v5.31.   | 30 March 2024 |
 | 5.32.0 |  +   Miscellaneous bug fixes.   | 11 March 2024 |
-| 5.31.0 |  +   Miscellaneous security enhancements. <br />+   Fixed issue that would lead to a BSOD in Windows Server if the Source Server was migrated to AWS with Application Migration Service. <br />+   Removed support for Windows Server 2008 R2 with the `AwsReplicationWindowsInstaller.exe` installer.   New agent installations and existing agent upgrades for Windows Server 2008 R2 should use `AwsReplicationWindowsLegacyInstaller.exe` going forward.   | 8 March 2024 |
+| 5.31.0 |  +   Miscellaneous security enhancements. <br />+   Fixed issue that would lead to a BSOD in Windows Server if the Source Server was migrated to AWS with Application Migration Service. <br />+   Removed support for Windows Server 2008 R2 with the `AwsReplicationWindowsInstaller.exe` installer. <br />  New agent installations and existing agent upgrades for Windows Server 2008 R2 should use `AwsReplicationWindowsLegacyInstaller.exe` going forward.   | 8 March 2024 |
 | 5.28.0 |  +   Fixed an issue preventing the unmounting of LVM devices on source servers after the AWS Replication Agent was installed.   | 27 February 2024 |
 | 5.26.1 |  +  Fixed issue preventing installation when CIFS mounts contained spaces on source servers.   | 21 February 2024 |
 | 5.26.0 |  +  Miscellaneous bug fixes.   | 18 February 2024 |

@@ -65,6 +65,17 @@ Type: String
 Pattern: `[a-zA-Z0-9_-]{1,36}`
 Required: No
 
+ ** subscribedLocation **   <a name="datazone-Type-SubscriptionGrantSummary-subscribedLocation"></a>
+The location in which the subscription grant is fulfilled.
+Type: [SubscribedLocation](API_SubscribedLocation.md) object
+Required: No
+
+ ** subscribedPrincipal **   <a name="datazone-Type-SubscriptionGrantSummary-subscribedPrincipal"></a>
+The principal that has the subscription grant.
+Type: [SubscribedPrincipal](API_SubscribedPrincipal.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
+Required: No
+
  ** subscriptionId **   <a name="datazone-Type-SubscriptionGrantSummary-subscriptionId"></a>
  *This member has been deprecated.*
 The ID of the subscription.

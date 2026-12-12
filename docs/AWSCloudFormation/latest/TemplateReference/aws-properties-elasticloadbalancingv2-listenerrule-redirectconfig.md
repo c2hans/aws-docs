@@ -100,7 +100,7 @@ The HTTP redirect code. The redirect is either permanent (HTTP 301) or temporary
 ## Examples
 <a name="aws-properties-elasticloadbalancingv2-listenerrule-redirectconfig--examples"></a>
 
-This example creates a listener rule with an action that redirects HTTPS requests on port 443. Use this rule with an HTTP listener. At least one of the following components must be modified (to avoid a redirect loop): protocol, hostname, port, or path. Components that are not modified retain their original values.
+This example creates a listener rule with an action that redirects HTTP requests to HTTPS on port 443. Use this rule with an HTTP listener. At least one of the following components must be modified (to avoid a redirect loop): protocol, hostname, port, or path. Components that are not modified retain their original values.
 
 ###
 <a name="aws-properties-elasticloadbalancingv2-listenerrule-redirectconfig--examples--"></a>
@@ -116,7 +116,7 @@ myRedirectListenerRule:
       - Type: redirect
         RedirectConfig:
           Protocol: HTTPS
-          Port: 443
+          Port: "443"
           Host: '#{host}'
           Path: /#{path}
           Query: '#{query}'
@@ -126,7 +126,7 @@ myRedirectListenerRule:
         Values:
           - /path
     ListenerArn: !Ref 'myHTTPListener'
-    Priority: '10'
+    Priority: 10
 ```
 
 #### JSON
@@ -134,7 +134,7 @@ myRedirectListenerRule:
 
 ```json
 {
-    "myHTTPSlistenerRule": {
+    "myRedirectListenerRule": {
         "Type": "AWS::ElasticLoadBalancingV2::ListenerRule",
         "Properties": {
             "Actions": [
@@ -142,7 +142,7 @@ myRedirectListenerRule:
                    "Type": "redirect",
                    "RedirectConfig": {
                        "Protocol": "HTTPS",
-                       "Port": 443,
+                       "Port": "443",
                        "Host": "#{host}",
                        "Path": "/#{path}",
                        "Query": "#{query}",
@@ -159,7 +159,7 @@ myRedirectListenerRule:
             "ListenerArn": {
                 "Ref": "myHTTPListener"
             },
-            "Priority": "10"
+            "Priority": 10
         }
     }
 }

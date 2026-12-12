@@ -205,7 +205,7 @@ The following are example events.
     "resourceArn": "arn:aws:service:us-west-2:1112233445566:resource-type/resource-id",
     "resourceType": "type",
     "state": "EXPIRED",
-    "statusMessage": "\"Backup job failed because there was a running job for the same resource.\"",
+    "statusMessage": "\"Backup job cannot start because another backup job for the same resource is already in progress.\"",
     "completionDate": "2020-07-29T13:02:15.234Z",
     "startBy": "2020-07-29T13:00:00Z",
     "percentDone": 0,

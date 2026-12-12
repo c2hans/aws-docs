@@ -22,6 +22,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   "Properties" : {
       "[AdditionalEncryptionContext](#cfn-rds-integration-additionalencryptioncontext)" : {{{{{Key}}: {{Value}}, ...}}},
       "[DataFilter](#cfn-rds-integration-datafilter)" : {{String}},
+      "[DataRules](#cfn-rds-integration-datarules)" : {{String}},
       "[Description](#cfn-rds-integration-description)" : {{String}},
       "[IntegrationName](#cfn-rds-integration-integrationname)" : {{String}},
       "[KMSKeyId](#cfn-rds-integration-kmskeyid)" : {{String}},
@@ -41,6 +42,7 @@ Properties:
   [AdditionalEncryptionContext](#cfn-rds-integration-additionalencryptioncontext): {{
     {{Key}}: {{Value}}}}
   [DataFilter](#cfn-rds-integration-datafilter): {{String}}
+  [DataRules](#cfn-rds-integration-datarules): {{String}}
   [Description](#cfn-rds-integration-description): {{String}}
   [IntegrationName](#cfn-rds-integration-integrationname): {{String}}
   [KMSKeyId](#cfn-rds-integration-kmskeyid): {{String}}
@@ -70,6 +72,14 @@ Data filters for the integration. These filters determine which tables from the 
 *Pattern*: `[a-zA-Z0-9_ "\\\-$,*.:?+\/]*`
 *Minimum*: `1`
 *Maximum*: `25600`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`DataRules`  <a name="cfn-rds-integration-datarules"></a>
+Data rules for the integration, provided as a JSON string.
+*Required*: No
+*Type*: String
+*Minimum*: `1`
+*Maximum*: `2097152`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Description`  <a name="cfn-rds-integration-description"></a>
@@ -143,6 +153,18 @@ The time when the integration was created, in Universal Coordinated Time (UTC).
 
 `IntegrationArn`  <a name="IntegrationArn-fn::getatt"></a>
 The ARN of the integration.
+
+`Statistics.ReplicationLagMilliseconds`  <a name="Statistics.ReplicationLagMilliseconds-fn::getatt"></a>
+The replication lag, in milliseconds, between the source and the Amazon S3 Tables target.
+
+`Statistics.TablesDropped`  <a name="Statistics.TablesDropped-fn::getatt"></a>
+The number of tables that the integration has dropped from replication.
+
+`Statistics.TablesErrored`  <a name="Statistics.TablesErrored-fn::getatt"></a>
+The number of tables that are in an error state.
+
+`Statistics.TablesReplicating`  <a name="Statistics.TablesReplicating-fn::getatt"></a>
+The number of tables that the integration is currently replicating.
 
 ## Examples
 <a name="aws-resource-rds-integration--examples"></a>

@@ -9,6 +9,12 @@ The environment configuration user parameters.
 ## Contents
 <a name="API_EnvironmentConfigurationUserParameter_Contents"></a>
 
+ ** environmentBlueprintId **   <a name="datazone-Type-EnvironmentConfigurationUserParameter-environmentBlueprintId"></a>
+The ID of the environment blueprint.
+Type: String
+Pattern: `[a-zA-Z0-9_-]{1,36}`
+Required: No
+
  ** environmentConfigurationName **   <a name="datazone-Type-EnvironmentConfigurationUserParameter-environmentConfigurationName"></a>
 The environment configuration name.
 Type: String

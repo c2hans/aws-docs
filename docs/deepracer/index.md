@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/deepracer/index.html
 title: 'AWS DeepRacer Documentation'
 canonical_url: https://docs.aws.amazon.com/deepracer/
 source: aws-documentation
-generated_on: 2026-12-10
+generated_on: 2026-12-12
 ---
 
 # AWS DeepRacer Documentation

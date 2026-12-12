@@ -40,6 +40,8 @@ To declare this entity in your CloudFormation template, use the following syntax
   "Type" : "AWS::IAM::OIDCProvider",
   "Properties" : {
       "[ClientIdList](#cfn-iam-oidcprovider-clientidlist)" : {{[ String, ... ]}},
+      "[ContextProvider](#cfn-iam-oidcprovider-contextprovider)" : {{ContextProvider}},
+      "[IdentityCenterInstanceArn](#cfn-iam-oidcprovider-identitycenterinstancearn)" : {{String}},
       "[Tags](#cfn-iam-oidcprovider-tags)" : {{[ Tag, ... ]}},
       "[ThumbprintList](#cfn-iam-oidcprovider-thumbprintlist)" : {{[ String, ... ]}},
       "[Url](#cfn-iam-oidcprovider-url)" : {{String}}
@@ -55,6 +57,9 @@ Type: AWS::IAM::OIDCProvider
 Properties:
   [ClientIdList](#cfn-iam-oidcprovider-clientidlist): {{
     - String}}
+  [ContextProvider](#cfn-iam-oidcprovider-contextprovider): {{
+    ContextProvider}}
+  [IdentityCenterInstanceArn](#cfn-iam-oidcprovider-identitycenterinstancearn): {{String}}
   [Tags](#cfn-iam-oidcprovider-tags): {{
     - Tag}}
   [ThumbprintList](#cfn-iam-oidcprovider-thumbprintlist): {{
@@ -71,6 +76,21 @@ A list of client IDs (also known as audiences) that are associated with the spec
 *Type*: Array of String
 *Minimum*: `1`
 *Maximum*: `255`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`ContextProvider`  <a name="cfn-iam-oidcprovider-contextprovider"></a>
+Contains the trusted identity propagation context provider configuration for a SAML or OpenID Connect (OIDC) identity provider. The context provider defines how the subject is derived and how keys from the external identity provider's assertion or token are mapped into trusted context keys.
+This data type is used as a request parameter in the [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html), [UpdateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateOpenIDConnectProvider.html), [CreateSAMLProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateSAMLProvider.html), and [UpdateSAMLProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateSAMLProvider.html) operations, and as a response element in the [GetOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetOpenIDConnectProvider.html) and [GetSAMLProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetSAMLProvider.html) operations.
+*Required*: No
+*Type*: [ContextProvider](aws-properties-iam-oidcprovider-contextprovider.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`IdentityCenterInstanceArn`  <a name="cfn-iam-oidcprovider-identitycenterinstancearn"></a>
+Property description not available.
+*Required*: No
+*Type*: String
+*Minimum*: `10`
+*Maximum*: `1224`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Tags`  <a name="cfn-iam-oidcprovider-tags"></a>
@@ -118,3 +138,6 @@ For more information about using the `Fn::GetAtt` intrinsic function, see [`Fn::
 
 `Arn`  <a name="Arn-fn::getatt"></a>
 Returns the Amazon Resource Name (ARN) for the specified `AWS::IAM::OIDCProvider` resource.
+
+`IdentityStoreArn`  <a name="IdentityStoreArn-fn::getatt"></a>
+Property description not available.

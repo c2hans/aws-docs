@@ -53,6 +53,11 @@ The timestamp of when the subscription was updated.
 Type: Timestamp
 Required: Yes
 
+ ** defaultSubscribedLocation **   <a name="datazone-Type-SubscriptionSummary-defaultSubscribedLocation"></a>
+The default location in which grants for this subscription are fulfilled.
+Type: [SubscribedLocation](API_SubscribedLocation.md) object
+Required: No
+
  ** retainPermissions **   <a name="datazone-Type-SubscriptionSummary-retainPermissions"></a>
 The retain permissions included in the subscription.
 Type: Boolean

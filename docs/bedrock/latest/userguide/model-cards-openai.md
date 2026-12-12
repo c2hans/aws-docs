@@ -10,6 +10,7 @@ The following OpenAI models are available in Amazon Bedrock:
 
 | **Model** | **Description** |
 | --- | --- |
+| [GPT-6.3 Astra](model-card-openai-gpt-6-3-astra.md) | The next generation of GPT-6.2 Astra, a frontier model for harder professional work, from complex coding to finance, law, and data analysis. |
 | [GPT-6.2 Astra](model-card-openai-gpt-6-2-astra.md) | The next generation of GPT-6 Astra, OpenAI's frontier model for complex, multistep projects such as coding in existing codebases and producing professional deliverables. Launches with an Ultrafast speed tier for latency-sensitive workloads. |
 | [GPT-6.2 Sol](model-card-openai-gpt-6-2-sol.md) | The next generation of GPT-6.1 Sol, a fast, versatile model for everyday coding, technical writing, and business-application automation. |
 | [GPT-6 Astra](model-card-openai-gpt-6-astra.md) | OpenAI's most capable model, built for complex reasoning, coding, computer use, research, and document creation. |

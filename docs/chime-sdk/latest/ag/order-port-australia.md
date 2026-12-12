@@ -9,8 +9,8 @@ The following tables list and describe the requirements for ordering and porting
 **Ordering phone numbers**
 
 - **Amazon Chime SDK SDK SIP media application dial-in**
-  - **Number types:** Local / **ID requirements:** Yes / **Acceptable ID types:** +  Business address <br />+  Proof of location Business addresses must have the same geographic zone as their corresponding phone numbers.
-  - **Number types:** Toll-free / **ID requirements:** Yes / **Acceptable ID types:** +  Business address International addresses accepted.
+  - **Number types:** Local / **ID requirements:** Yes / **Acceptable ID types:** +  Business address <br />+  Proof of location <br />Business addresses must have the same geographic zone as their corresponding phone numbers.
+  - **Number types:** Toll-free / **ID requirements:** Yes / **Acceptable ID types:** +  Business address <br />International addresses accepted.
 
 **Porting phone numbers**
 

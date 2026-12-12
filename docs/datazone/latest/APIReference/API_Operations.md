@@ -179,6 +179,7 @@ The following actions are supported:
 +  [UntagResource](API_UntagResource.md)
 +  [UpdateAccountPool](API_UpdateAccountPool.md)
 +  [UpdateAssetFilter](API_UpdateAssetFilter.md)
++  [UpdateAssetOwner](API_UpdateAssetOwner.md)
 +  [UpdateConnection](API_UpdateConnection.md)
 +  [UpdateDataSource](API_UpdateDataSource.md)
 +  [UpdateDesignation](API_UpdateDesignation.md)

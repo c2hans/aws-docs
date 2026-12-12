@@ -7,6 +7,7 @@ source_url: https://docs.aws.amazon.com/AL2/latest/relnotes/relnotes-al2-2026.ht
 The following are the release notes for Amazon Linux 2 for 2026.
 
 **Topics**
++ [2.0.20261211](relnotes-20261211.md)
 + [2.0.20261210](relnotes-20261210.md)
 + [2.0.20261209](relnotes-20261209.md)
 + [2.0.20261208](relnotes-20261208.md)

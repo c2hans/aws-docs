@@ -434,7 +434,7 @@ Before you begin, add an AWS Billing connector to the Payment Manager. For instr
 Set `paymentType` to `AWS_BILLING_X402` and `paymentInstrumentId` to `aws.agentcorepayments.awsbilling.v1`, and provide the following fields in `paymentInput.awsBillingX402`:
 +  `version` — The x402 protocol version of the seller’s `402` response, from its `x402Version` field, for example `"2"`. Required.
 +  `payload` — The seller’s x402 payment requirement for AWS Billing. Pass the entry in the `402` response’s `accepts` list whose `network` is `aws:base`, unchanged, as a JSON object. The entry must include the seller-signed quote token in `extra.quoteToken`. Any change to the quote token invalidates its signature. Required.
-+  `options.dpopJwk` — An ephemeral elliptic curve public key, in JSON Web Key (JWK) format, for Demonstrating Proof of Possession (DPoP), as defined in RFC 9449. When you provide it, the payment token is bound to this key. Supported curves are `P-256`, `P-384`, and `P-521`. Optional.
++  `options.dpopJwk` — An ephemeral elliptic curve public key, in JSON Web Key (JWK) format, for Demonstrating Proof of Possession (DPoP), as defined in RFC 9449. When you provide it, the payment token is bound to this key. Supported curves are `P-256`, `P-384`, and `P-521`. Include only the public key members `kty`, `crv`, `x`, and `y`. Keep the private key in your agent, and don’t include its `d` member. Optional.
 
 The response returns the following fields in `paymentOutput.awsBillingX402`:
 +  `version` — The x402 protocol version, the same value as the request’s `version`.

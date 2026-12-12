@@ -27,6 +27,10 @@ Content-type: application/json
       }
    ],
    "clientToken": "{{string}}",
+   "defaultSubscribedLocation": {
+      "accountId": "{{string}}",
+      "region": "{{string}}"
+   },
    "metadataForms": [
       {
          "content": "{{string}}",
@@ -77,6 +81,11 @@ A unique, case-sensitive identifier that is provided to ensure the idempotency o
 Type: String
 Required: No
 
+ ** [defaultSubscribedLocation](#API_CreateSubscriptionRequest_RequestSyntax) **   <a name="datazone-CreateSubscriptionRequest-request-defaultSubscribedLocation"></a>
+The default location in which subscription grants for this subscription request are fulfilled. If you don't specify a location, grants are fulfilled in place, in the same account and Region as the published resource.
+Type: [SubscribedLocation](API_SubscribedLocation.md) object
+Required: No
+
  ** [metadataForms](#API_CreateSubscriptionRequest_RequestSyntax) **   <a name="datazone-CreateSubscriptionRequest-request-metadataForms"></a>
 The metadata form included in the subscription request.
 Type: Array of [FormInput](API_FormInput.md) objects
@@ -111,6 +120,10 @@ Content-type: application/json
    "createdAt": number,
    "createdBy": "string",
    "decisionComment": "string",
+   "defaultSubscribedLocation": {
+      "accountId": "string",
+      "region": "string"
+   },
    "domainId": "string",
    "existingSubscriptionId": "string",
    "id": "string",
@@ -163,6 +176,10 @@ Type: String
 The decision comment of the subscription request.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 4096.
+
+ ** [defaultSubscribedLocation](#API_CreateSubscriptionRequest_ResponseSyntax) **   <a name="datazone-CreateSubscriptionRequest-response-defaultSubscribedLocation"></a>
+The default location in which subscription grants for this subscription request are fulfilled.
+Type: [SubscribedLocation](API_SubscribedLocation.md) object
 
  ** [domainId](#API_CreateSubscriptionRequest_ResponseSyntax) **   <a name="datazone-CreateSubscriptionRequest-response-domainId"></a>
 The ID of the Amazon DataZone domain in whcih the subscription request is created.

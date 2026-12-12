@@ -138,6 +138,11 @@ The Amazon EBS Provisioned Rate for Volume Initialization (volume initialization
 Type: Integer
 Required: No
 
+ ** volumePlacement **
+Reserved for future use.
+Type: [VolumePlacementResponse](API_VolumePlacementResponse.md) object
+Required: No
+
  ** volumeType **
 The volume type.
 Type: String

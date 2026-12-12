@@ -10,7 +10,7 @@ Lists subscription grants.
 <a name="API_ListSubscriptionGrants_RequestSyntax"></a>
 
 ```
-GET /v2/domains/{{domainIdentifier}}/subscription-grants?environmentId={{environmentId}}&maxResults={{maxResults}}&nextToken={{nextToken}}&owningGroupId={{owningGroupId}}&owningIamPrincipalArn={{owningIamPrincipalArn}}&owningProjectId={{owningProjectId}}&owningUserId={{owningUserId}}&sortBy={{sortBy}}&sortOrder={{sortOrder}}&subscribedListingId={{subscribedListingId}}&subscriptionId={{subscriptionId}}&subscriptionTargetId={{subscriptionTargetId}} HTTP/1.1
+GET /v2/domains/{{domainIdentifier}}/subscription-grants?environmentId={{environmentId}}&maxResults={{maxResults}}&nextToken={{nextToken}}&owningGroupId={{owningGroupId}}&owningIamPrincipalArn={{owningIamPrincipalArn}}&owningProjectId={{owningProjectId}}&owningUserId={{owningUserId}}&requesterId={{requesterId}}&sortBy={{sortBy}}&sortOrder={{sortOrder}}&subscribedListingId={{subscribedListingId}}&subscriptionId={{subscriptionId}}&subscriptionTargetId={{subscriptionTargetId}} HTTP/1.1
 ```
 
 ## URI Request Parameters
@@ -50,6 +50,10 @@ Pattern: `[a-zA-Z0-9_-]{1,36}`
 
  ** [owningUserId](#API_ListSubscriptionGrants_RequestSyntax) **   <a name="datazone-ListSubscriptionGrants-request-uri-owningUserId"></a>
 The ID of the owning user.
+Pattern: `([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}`
+
+ ** [requesterId](#API_ListSubscriptionGrants_RequestSyntax) **   <a name="datazone-ListSubscriptionGrants-request-uri-requesterId"></a>
+The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription grants that the caller submitted, either for themselves or on behalf of a group.
 Pattern: `([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}`
 
  ** [sortBy](#API_ListSubscriptionGrants_RequestSyntax) **   <a name="datazone-ListSubscriptionGrants-request-uri-sortBy"></a>
@@ -116,6 +120,11 @@ Content-type: application/json
          "grantedEntity": { ... },
          "id": "string",
          "status": "string",
+         "subscribedLocation": {
+            "accountId": "string",
+            "region": "string"
+         },
+         "subscribedPrincipal": { ... },
          "subscriptionId": "string",
          "subscriptionTargetId": "string",
          "updatedAt": number,

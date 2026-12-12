@@ -21,6 +21,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   "[AutoScalingConfiguration](#cfn-deadline-fleet-servicemanagedec2fleetconfiguration-autoscalingconfiguration)" : {{ServiceManagedEc2AutoScalingConfiguration}},
   "[InstanceCapabilities](#cfn-deadline-fleet-servicemanagedec2fleetconfiguration-instancecapabilities)" : {{ServiceManagedEc2InstanceCapabilities}},
   "[InstanceMarketOptions](#cfn-deadline-fleet-servicemanagedec2fleetconfiguration-instancemarketoptions)" : {{ServiceManagedEc2InstanceMarketOptions}},
+  "[MultiRegionConfiguration](#cfn-deadline-fleet-servicemanagedec2fleetconfiguration-multiregionconfiguration)" : {{MultiRegionConfiguration}},
   "[PersistentVolumeConfiguration](#cfn-deadline-fleet-servicemanagedec2fleetconfiguration-persistentvolumeconfiguration)" : {{PersistentVolumeConfiguration}},
   "[StorageProfileId](#cfn-deadline-fleet-servicemanagedec2fleetconfiguration-storageprofileid)" : {{String}},
   "[VpcConfiguration](#cfn-deadline-fleet-servicemanagedec2fleetconfiguration-vpcconfiguration)" : {{VpcConfiguration}}
@@ -37,6 +38,8 @@ To declare this entity in your CloudFormation template, use the following syntax
     ServiceManagedEc2InstanceCapabilities}}
   [InstanceMarketOptions](#cfn-deadline-fleet-servicemanagedec2fleetconfiguration-instancemarketoptions): {{
     ServiceManagedEc2InstanceMarketOptions}}
+  [MultiRegionConfiguration](#cfn-deadline-fleet-servicemanagedec2fleetconfiguration-multiregionconfiguration): {{
+    MultiRegionConfiguration}}
   [PersistentVolumeConfiguration](#cfn-deadline-fleet-servicemanagedec2fleetconfiguration-persistentvolumeconfiguration): {{
     PersistentVolumeConfiguration}}
   [StorageProfileId](#cfn-deadline-fleet-servicemanagedec2fleetconfiguration-storageprofileid): {{String}}
@@ -63,6 +66,12 @@ The instance capabilities for the service managed EC2 fleet.
 The instance market options for the service managed EC2 fleet.
 *Required*: Yes
 *Type*: [ServiceManagedEc2InstanceMarketOptions](aws-properties-deadline-fleet-servicemanagedec2instancemarketoptions.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`MultiRegionConfiguration`  <a name="cfn-deadline-fleet-servicemanagedec2fleetconfiguration-multiregionconfiguration"></a>
+Property description not available.
+*Required*: No
+*Type*: [MultiRegionConfiguration](aws-properties-deadline-fleet-multiregionconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `PersistentVolumeConfiguration`  <a name="cfn-deadline-fleet-servicemanagedec2fleetconfiguration-persistentvolumeconfiguration"></a>

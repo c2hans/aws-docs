@@ -43,6 +43,10 @@ Content-type: application/json
 {
    "createdAt": number,
    "createdBy": "string",
+   "defaultSubscribedLocation": {
+      "accountId": "string",
+      "region": "string"
+   },
    "domainId": "string",
    "id": "string",
    "retainPermissions": boolean,
@@ -77,6 +81,10 @@ Type: Timestamp
  ** [createdBy](#API_CancelSubscription_ResponseSyntax) **   <a name="datazone-CancelSubscription-response-createdBy"></a>
 Specifies the Amazon DataZone user who is cancelling the subscription.
 Type: String
+
+ ** [defaultSubscribedLocation](#API_CancelSubscription_ResponseSyntax) **   <a name="datazone-CancelSubscription-response-defaultSubscribedLocation"></a>
+The default location in which grants for this subscription are fulfilled.
+Type: [SubscribedLocation](API_SubscribedLocation.md) object
 
  ** [domainId](#API_CancelSubscription_ResponseSyntax) **   <a name="datazone-CancelSubscription-response-domainId"></a>
 The unique identifier of the Amazon DataZone domain where the subscription is being cancelled.

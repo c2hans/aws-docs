@@ -95,7 +95,7 @@ myTCPListener:
           TargetGroupArn: !Ref myTargetGroup
       ListenerAttributes:
         - Key: tcp.idle_timeout.seconds
-          Value: 500
+          Value: "500"
 ```
 
 #### JSON
@@ -122,7 +122,7 @@ myTCPListener:
             "ListenerAttributes": [
                 {
                     "Key": "tcp.idle_timeout.seconds",
-                    "Value": 500
+                    "Value": "500"
                 }
             ]
         }

@@ -43,6 +43,7 @@ The following data types are supported:
 +  [PathPatternConditionConfig](API_PathPatternConditionConfig.md)
 +  [QueryStringConditionConfig](API_QueryStringConditionConfig.md)
 +  [QueryStringKeyValuePair](API_QueryStringKeyValuePair.md)
++  [QuicCidEncryption](API_QuicCidEncryption.md)
 +  [RedirectActionConfig](API_RedirectActionConfig.md)
 +  [RevocationContent](API_RevocationContent.md)
 +  [RewriteConfig](API_RewriteConfig.md)

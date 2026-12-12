@@ -192,7 +192,7 @@ There are 4 ways to install the required Python dependencies.
         "Requirements":
         [
             "deadline-cloud-for-unreal-engine>=0.5.0",
-            "deadline[console]>=0.60.4,<0.61",
+            "deadline[console]>=0.61.0,<0.62",
             "typing_extensions>=4.14.1"
         ]
     }

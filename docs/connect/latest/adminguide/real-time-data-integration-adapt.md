@@ -126,7 +126,7 @@ The main view's keys:
 
 | Key | What it holds | Example path |
 | --- | --- | --- |
-| `R` | The Read the account module's result, in `compositeResponse`:+ `[0]`, the account with up to six of its other cases and its five newest contacts. Open cases come first, and then the newest.<br />+ `[1]`, the case in `foundCase`, which the module reads from the contact's persisted flow attributes, or its contact attributes.<br />+ `[2]`, the org's first 10 case statuses by sort order.<br />+ `[3]`, the account's open and closed case counts. | `$.R.compositeResponse[0].body.records[0].Name`, the account's name |
+| `R` | The Read the account module's result, in `compositeResponse`:<br />+ `[0]`, the account with up to six of its other cases and its five newest contacts. Open cases come first, and then the newest.<br />+ `[1]`, the case in `foundCase`, which the module reads from the contact's persisted flow attributes, or its contact attributes.<br />+ `[2]`, the org's first 10 case statuses by sort order.<br />+ `[3]`, the account's open and closed case counts. | `$.R.compositeResponse[0].body.records[0].Name`, the account's name |
 | `U` | Fixed values that the stack's guide sets on the account view: `Case` and `Kind` are `none`, `Status` and `Number` are empty, and `Comment` is `no`. The result of an Update case **Save** is in the case view's `U`. | `$.U.Kind`, which is `none` |
 | `NC` | The number of the case the agent just created, or `-` | `$.NC` |
 | `N` | The search note to show (`Note` and `Text`), and whether the search card opens expanded (`SO`) or collapsed (`SC`) | `$.N.Note`, such as `nocase` |

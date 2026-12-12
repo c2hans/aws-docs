@@ -18,6 +18,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
+  "[MultiRegionSettings](#cfn-deadline-queue-jobattachmentsettings-multiregionsettings)" : {{MultiRegionJobAttachmentSettings}},
   "[RootPrefix](#cfn-deadline-queue-jobattachmentsettings-rootprefix)" : {{String}},
   "[S3BucketName](#cfn-deadline-queue-jobattachmentsettings-s3bucketname)" : {{String}}
 }
@@ -27,12 +28,20 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-deadline-queue-jobattachmentsettings-syntax.yaml"></a>
 
 ```yaml
+  [MultiRegionSettings](#cfn-deadline-queue-jobattachmentsettings-multiregionsettings): {{
+    MultiRegionJobAttachmentSettings}}
   [RootPrefix](#cfn-deadline-queue-jobattachmentsettings-rootprefix): {{String}}
   [S3BucketName](#cfn-deadline-queue-jobattachmentsettings-s3bucketname): {{String}}
 ```
 
 ## Properties
 <a name="aws-properties-deadline-queue-jobattachmentsettings-properties"></a>
+
+`MultiRegionSettings`  <a name="cfn-deadline-queue-jobattachmentsettings-multiregionsettings"></a>
+Property description not available.
+*Required*: No
+*Type*: [MultiRegionJobAttachmentSettings](aws-properties-deadline-queue-multiregionjobattachmentsettings.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `RootPrefix`  <a name="cfn-deadline-queue-jobattachmentsettings-rootprefix"></a>
 The root prefix.

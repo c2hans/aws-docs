@@ -32,10 +32,10 @@ The `AWS/GatewayELB` namespace includes the following metrics for flows.
 
 | Metric | Description |
 | --- | --- |
-| ActiveFlowCount | The total number of concurrent flows (or connections) from clients to targets.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The most useful statistics are `Average`, `Maximum`, and `Minimum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
-| NewFlowCount | The total number of new flows (or connections) established from clients to targets in the time period.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
-| RejectedFlowCount | The total number of flows (or connections) rejected by the load balancer.<br />**Reporting criteria**: Always reported.<br />**Statistics**: The most useful statistics are `Average`, `Maximum`, and `Minimum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
-| RejectedFlowCount\_TCP | The number of TCP flows (or connections) rejected by the load balancer.<br />**Reporting criteria**: There is a nonzero value.<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| ActiveFlowCount | The total number of concurrent flows (or connections) from clients to targets.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The most useful statistics are `Average`, `Maximum`, and `Minimum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| NewFlowCount | The total number of new flows (or connections) established from clients to targets in the time period.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The most useful statistic is `Sum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| RejectedFlowCount | The total number of flows (or connections) rejected by the load balancer.<br />**Reporting criteria**: Always reported.<br />**Statistics**: The most useful statistics are `Average`, `Maximum`, and `Minimum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| RejectedFlowCount\_TCP | The number of TCP flows (or connections) rejected by the load balancer.<br />**Reporting criteria**: There is a nonzero value.<br />**Statistics**: The most useful statistic is `Sum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
 
 <a name="gwlb-throughput-metric-table"></a>
 
@@ -43,10 +43,10 @@ The `AWS/GatewayELB` namespace includes the following metrics for throughput.
 
 | Metric | Description |
 | --- | --- |
-| ProcessedBytes | The total number of bytes processed by the load balancer. This count includes traffic to and from targets, but not health check traffic.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
-| ProcessedPackets | The total number of packets processed by the load balancer. This count includes traffic to and from targets, including health check traffic.<br />**Reporting criteria**: Always reported.<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
-| PeakBytesPerSecond | The highest average bytes processed per second, calculated every 10 seconds during the sampling window. This metric does not include health check traffic.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Maximum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
-| PeakPacketsPerSecond | The highest average packet rate (packets processed per second), calculated every 10 seconds during the sampling window. This metric includes health check traffic.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Maximum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| ProcessedBytes | The total number of bytes processed by the load balancer. This count includes traffic to and from targets, but not health check traffic.<br />**Reporting criteria**: There is a nonzero value<br />**Statistics**: The most useful statistic is `Sum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| ProcessedPackets | The total number of packets processed by the load balancer. This count includes traffic to and from targets, including health check traffic.<br />**Reporting criteria**: Always reported.<br />**Statistics**: The most useful statistic is `Sum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| PeakBytesPerSecond | The highest average bytes processed per second, calculated every 10 seconds during the sampling window. This metric does not include health check traffic.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Maximum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| PeakPacketsPerSecond | The highest average packet rate (packets processed per second), calculated every 10 seconds during the sampling window. This metric includes health check traffic.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Maximum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
 
 <a name="gwlb-connection-reset-metric-table"></a>
 
@@ -54,10 +54,10 @@ The `AWS/GatewayELB` namespace includes the following metrics for connections an
 
 | Metric | Description |
 | --- | --- |
-| TCP\_ELB\_Reset\_Count | The total number of TCP reset (RST) packets generated by the Gateway Load Balancer when the TCP reset feature is active.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
-| TCP\_Client\_Reset\_Count | TCP Reset packets sent from a client (aka traffic source) and forwarded by Gateway Load Balancer to the target appliance.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
-| TCP\_Server\_Reset\_Count | TCP Reset packets sent from a server (aka traffic destination) and forwarded by Gateway Load Balancer to the target appliance.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
-| TCP\_Target\_Reset\_Count | TCP Reset packets sent from a target appliance and forwarded by Gateway Load Balancer. A reset sent by a client or server (`TCP_Client_Reset_Count`/`TCP_Server_Reset_Count`) that passes through the appliance is also counted in `TCP_Target_Reset_Count`.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| TCP\_ELB\_Reset\_Count | The total number of TCP reset (RST) packets generated by the Gateway Load Balancer when the TCP reset feature is active.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| TCP\_Client\_Reset\_Count | TCP Reset packets sent from a client (aka traffic source) and forwarded by Gateway Load Balancer to the target appliance.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| TCP\_Server\_Reset\_Count | TCP Reset packets sent from a server (aka traffic destination) and forwarded by Gateway Load Balancer to the target appliance.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| TCP\_Target\_Reset\_Count | TCP Reset packets sent from a target appliance and forwarded by Gateway Load Balancer. A reset sent by a client or server (`TCP_Client_Reset_Count`/`TCP_Server_Reset_Count`) that passes through the appliance is also counted in `TCP_Target_Reset_Count`.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
 
 <a name="gwlb-packet-drop-metric-table"></a>
 
@@ -65,10 +65,10 @@ The `AWS/GatewayELB` namespace includes the following metrics for packet drops.
 
 | Metric | Description |
 | --- | --- |
-| PacketsDroppedCount\_InvalidGeneveTunnel | When returning the packet back to GWLB, the target appliance is required to swap the GENEVE tunnel source and destination IP addresses, and use the correct GENEVE destination port (6081). If the packet is not compliant with the above guideline, GWLB will drop the packet, and increment this metric.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
-| PacketsDroppedCount\_InvalidGwlbEndpointId | The appliance is required to return the GwlbeEniId in the TLV when responding back to GWLB. If this TLV is missing, GWLB will drop the packet and increment this metric.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
-| PacketsDroppedCount\_InvalidGwlbFlowCookie | The appliance is required to return FlowCookie TLV as is when responding back to GWLB. This metric is incremented if the flow cookie for a given flow does not match.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
-| PacketsDroppedCount\_MissingFlowEntry | GWLB tracks a flow entry for each active flow that it processes. If the flow entry for a return-path packet is missing, GWLB will drop the packet and increment this metric. A flow entry can be missing if the flow has timed out, the packet does not belong to a known flow, or the flow was evicted due to system load.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| PacketsDroppedCount\_InvalidGeneveTunnel | When returning the packet back to GWLB, the target appliance is required to swap the GENEVE tunnel source and destination IP addresses, and use the correct GENEVE destination port (6081). If the packet is not compliant with the above guideline, GWLB will drop the packet, and increment this metric.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| PacketsDroppedCount\_InvalidGwlbEndpointId | The appliance is required to return the GwlbeEniId in the TLV when responding back to GWLB. If this TLV is missing, GWLB will drop the packet and increment this metric.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| PacketsDroppedCount\_InvalidGwlbFlowCookie | The appliance is required to return FlowCookie TLV as is when responding back to GWLB. This metric is incremented if the flow cookie for a given flow does not match.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
+| PacketsDroppedCount\_MissingFlowEntry | GWLB tracks a flow entry for each active flow that it processes. If the flow entry for a return-path packet is missing, GWLB will drop the packet and increment this metric. A flow entry can be missing if the flow has timed out, the packet does not belong to a known flow, or the flow was evicted due to system load.<br />**Reporting criteria**: Always reported<br />**Statistics**: The most useful statistic is `Sum`.<br />+  `LoadBalancer` <br />+  `AvailabilityZone`, `LoadBalancer`  |
 
 <a name="gwlb-lcu-metric-table"></a>
 
@@ -76,7 +76,7 @@ The `AWS/GatewayELB` namespace includes the following metrics for load balancer 
 
 | Metric | Description |
 | --- | --- |
-| ConsumedLCUs | The number of load balancer capacity units (LCU) used by your load balancer. You pay for the number of LCUs that you use per hour. For more information, see [Elastic Load Balancing Pricing](https://aws.amazon.com/elasticloadbalancing/pricing/).<br />**Reporting criteria**: Always reported<br />**Statistics**: All+  `LoadBalancer`  |
+| ConsumedLCUs | The number of load balancer capacity units (LCU) used by your load balancer. You pay for the number of LCUs that you use per hour. For more information, see [Elastic Load Balancing Pricing](https://aws.amazon.com/elasticloadbalancing/pricing/).<br />**Reporting criteria**: Always reported<br />**Statistics**: All<br />+  `LoadBalancer`  |
 
 <a name="gwlb-target-group-health-metric-table"></a>
 
@@ -84,8 +84,8 @@ The `AWS/GatewayELB` namespace includes the following metrics for target group h
 
 | Metric | Description |
 | --- | --- |
-| HealthyHostCount | The number of targets that are considered healthy.<br />**Reporting criteria**: Reported if health checks are enabled<br />**Statistics**: The most useful statistics are `Maximum` and `Minimum`.+  `LoadBalancer`, `TargetGroup` <br />+  `AvailabilityZone`, `LoadBalancer`, `TargetGroup`  |
-| UnHealthyHostCount | The number of targets that are considered unhealthy.<br />**Reporting criteria**: Reported if health checks are enabled<br />**Statistics**: The most useful statistics are `Maximum` and `Minimum`.+  `LoadBalancer`, `TargetGroup` <br />+  `AvailabilityZone`, `LoadBalancer`, `TargetGroup`  |
+| HealthyHostCount | The number of targets that are considered healthy.<br />**Reporting criteria**: Reported if health checks are enabled<br />**Statistics**: The most useful statistics are `Maximum` and `Minimum`.<br />+  `LoadBalancer`, `TargetGroup` <br />+  `AvailabilityZone`, `LoadBalancer`, `TargetGroup`  |
+| UnHealthyHostCount | The number of targets that are considered unhealthy.<br />**Reporting criteria**: Reported if health checks are enabled<br />**Statistics**: The most useful statistics are `Maximum` and `Minimum`.<br />+  `LoadBalancer`, `TargetGroup` <br />+  `AvailabilityZone`, `LoadBalancer`, `TargetGroup`  |
 
 ## Metric dimensions for Gateway Load Balancers
 <a name="metric-dimensions"></a>

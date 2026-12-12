@@ -45,12 +45,17 @@ The following table lists the models available in Amazon Bedrock that add a wate
 | OpenAI | GPT-6.1 Terra | Text | Off | OpenAI text verification |
 | OpenAI | GPT-6.2 Astra | Text | Off | OpenAI text verification |
 | OpenAI | GPT-6.2 Sol | Text | Off | OpenAI text verification |
+| xAI | Grok 4.3 § | Text | Off | xAI watermark detection |
+| xAI | Grok 4.6 § | Text | Off | xAI watermark detection |
+| xAI | Grok 4.7 § | Text | Off | xAI watermark detection |
 
 <a name="watermarking-sampling-note"></a>
 
 † When a request sets `temperature`, `top_p`, or `top_k` to a non-default value, output from this model doesn't reliably carry the watermark.
 
 ‡ This model doesn't support the watermark on the Ultrafast speed tier.
+
+§ Output from this model doesn't carry the watermark when a request sets `temperature` to `0`.
 
 ### Amazon Nova Sonic models
 <a name="watermarking-nova-sonic"></a>
@@ -148,6 +153,61 @@ curl -X POST "$OPENAI_BASE_URL/responses" \
   -d '{
     "model": "us.openai.gpt-5.6-sol",
     "input": "Write a product description for a reusable water bottle."
+  }'
+```
+
+### xAI Grok models
+<a name="watermarking-xai"></a>
+
+The xAI Grok models in the table add a text watermark to their output when your request turns it on. The watermark is off by default.
+
+xAI owns watermark detection, and grants access to it by application. AWS doesn't provide detection for these models. For more information about how the watermark works and how to apply for detection access, see [Output watermarking](https://docs.grok.com/developers/advanced-api-usage/watermarking) on the xAI website. The enablement steps on that page describe xAI's own console and don't apply to Amazon Bedrock. To turn on the watermark in Amazon Bedrock, use the `watermark` field as described in this section.
+
+To turn on the watermark, set the top-level `watermark` field to `true` in the request body. The field works with the Responses API and the Chat Completions API, and their streaming operations. To find the APIs, base URL, and model ID for a model on each endpoint, see its card in [Models at a glance](model-cards.md).
+
+| Field value | Result |
+| --- | --- |
+| true | The model adds the watermark to the text in its response. |
+| false, null, or no field | The model returns text without the watermark. |
+| Any value that isn't a Boolean, such as "true" or 1 | Amazon Bedrock rejects the request with a 400 error. |
+
+The response doesn't echo the `watermark` field back, and turning on the watermark doesn't change the format of the response.
+
+**Important**
+Output doesn't carry the watermark when a request sets `temperature` to `0`, even if the request sets `watermark` to `true`. The request still succeeds. If your application depends on the watermark, don't set `temperature` to `0`.
+
+#### Turn on the watermark with the OpenAI SDK
+<a name="watermarking-xai-sdk"></a>
+
+Because `watermark` isn't a standard field of the OpenAI APIs, pass it in the `extra_body` argument. The following example reads `OPENAI_BASE_URL` and `OPENAI_API_KEY` from your environment. To set these variables, see [Responses API](inference-responses-api.md).
+
+```python
+from openai import OpenAI
+
+# Reads OPENAI_BASE_URL and OPENAI_API_KEY from the environment.
+client = OpenAI()
+
+response = client.responses.create(
+    model="us.xai.grok-4.7",
+    input="Write a product description for a reusable water bottle.",
+    extra_body={"watermark": True},
+)
+print(response.output_text)
+```
+
+#### Turn on the watermark in an HTTP request
+<a name="watermarking-xai-http"></a>
+
+Add the field to the JSON body of the POST request for either supported API. The following example sends a Responses API request.
+
+```bash
+curl -X POST "$OPENAI_BASE_URL/responses" \
+  -H "Content-Type: application/json" \
+  -H "Authorization: Bearer $OPENAI_API_KEY" \
+  -d '{
+    "model": "us.xai.grok-4.7",
+    "input": "Write a product description for a reusable water bottle.",
+    "watermark": true
   }'
 ```
 

@@ -90,7 +90,7 @@ myLoadBalancer:
     "myLoadBalancer": {
         "Type": "AWS::ElasticLoadBalancingV2::LoadBalancer",
         "Properties": {
-            "Name": "my-alb",
+            "Name": "my-nlb",
             "Type": "network",
             "Scheme": "internal",
             "Subnets": [

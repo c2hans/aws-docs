@@ -1019,6 +1019,8 @@ The following data types are supported:
 +  [VolumeDetail](API_VolumeDetail.md)
 +  [VolumeFailoverInfo](API_VolumeFailoverInfo.md)
 +  [VolumeModification](API_VolumeModification.md)
++  [VolumePlacement](API_VolumePlacement.md)
++  [VolumePlacementResponse](API_VolumePlacementResponse.md)
 +  [VolumeRecycleBinInfo](API_VolumeRecycleBinInfo.md)
 +  [VolumeStatusAction](API_VolumeStatusAction.md)
 +  [VolumeStatusAttachmentStatus](API_VolumeStatusAttachmentStatus.md)

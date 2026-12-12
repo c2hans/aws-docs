@@ -143,6 +143,11 @@ Valid range: 100 - 300 MiB/s
 Type: Integer
 Required: No
 
+ **VolumePlacement**
+Reserved for future use.
+Type: [VolumePlacement](API_VolumePlacement.md) object
+Required: No
+
  **VolumeType**
 The volume type. This parameter can be one of the following values:
 + General Purpose SSD: `gp2` \| `gp3`
@@ -272,6 +277,10 @@ Type: String
  **volumeInitializationRate**
 The Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate) specified for the volume during creation, in MiB/s. If no volume initialization rate was specified, the value is `null`.
 Type: Integer
+
+ **volumePlacement**
+Reserved for future use.
+Type: [VolumePlacementResponse](API_VolumePlacementResponse.md) object
 
  **volumeType**
 The volume type.

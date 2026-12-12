@@ -274,6 +274,7 @@ You can specify tags for the following resources only:
 + Volumes
 + Spot Instance requests
 + Network interfaces
++ Secondary interfaces
 To tag a resource after it has been created, see [CreateTags](https://docs.aws.amazon.com/AWSEC2/latest/APIReference/API_CreateTags.html).
 Type: Array of [TagSpecification](API_TagSpecification.md) objects
 Required: No

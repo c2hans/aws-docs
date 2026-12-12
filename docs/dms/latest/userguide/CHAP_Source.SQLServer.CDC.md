@@ -127,9 +127,17 @@ Disk access to read changes from transactional log backup files
 Add or alter the publication which DMS uses
 Add articles to the publication
 
-1. Configure SQL Server distribution as described in [To set up distribution](#CHAP_Source.SQLServer.CDC.MSCDC.Setup).
+**Note**
+In this procedure, the user account that the AWS DMS endpoint uses for ongoing replication doesn't have the `sysadmin` role. A member of the `sysadmin` fixed server role must perform the steps in this procedure. They create the `awsdms` objects that the non-sysadmin user needs.
 
-1. Enable MS-REPLICATION on the source database. This can either be done manually or by running the task once as a sysadmin user.
+1. Confirm that the source database uses the `FULL` or `BULK_LOGGED` recovery model and has a full backup. For more information about the other ongoing-replication prerequisites, see [Prerequisites for using ongoing replication (CDC) from a SQL Server source](CHAP_Source.SQLServer.md#CHAP_Source.SQLServer.Prerequisites).
+
+1. As a `sysadmin`, configure the SQL Server distributor. For instructions on configuring the distributor, see [To set up distribution](#CHAP_Source.SQLServer.CDC.MSCDC.Setup). You can't enable MS-REPLICATION without a distributor. To check whether one is configured, run `EXEC sp_get_distributor`. A `NULL` `distribution` column means that it isn't.
+
+1. As a `sysadmin`, enable MS-REPLICATION (publishing) on the source database. Use one of the following methods:
+   + Run `EXEC sp_replicationdboption @dbname = N'{{source_db}}', @optname = N'publish', @value = N'true';`
+   + In SQL Server Management Studio, open the context (right-click) menu for the **Replication** folder, choose **Publisher Properties**, open the **Publication Databases** page, and select **Transactional** for the source database.
+   + Run the AWS DMS task once with a `sysadmin` endpoint user. AWS DMS enables publishing and creates its publication. After the task starts, change the endpoint to the non-sysadmin user that you configure in the following steps. This option requires the distributor from step 2. Without it, the task fails with SQL Server error 20028, `The Distributor has not been installed correctly`.
 
 1. Create the `awsdms` schema on the source database using the following script:
 
@@ -625,6 +633,9 @@ You should create the dmsnosysadmin user account with the same SID on each repli
    ```
    enableNonSysadminWrapper=true;
    ```
+
+**Note**
+AWS DMS requires the `awsdms` schema, functions, procedures, certificates, signatures, and grants that the preceding steps create, and the `enableNonSysadminWrapper` endpoint setting. AWS DMS checks for them when the task starts. If any are missing, the task fails with the message `wrapper artifact required for DBOWNER permission does not exist`.
 
 #### Setting up ongoing replication on a SQL Server in an availability group environment: Without sysadmin role
 <a name="CHAP_SupportScripts.SQLServer.ag"></a>

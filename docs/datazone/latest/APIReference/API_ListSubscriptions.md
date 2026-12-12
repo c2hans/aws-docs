@@ -10,7 +10,7 @@ Lists subscriptions in Amazon DataZone.
 <a name="API_ListSubscriptions_RequestSyntax"></a>
 
 ```
-GET /v2/domains/{{domainIdentifier}}/subscriptions?approverProjectId={{approverProjectId}}&maxResults={{maxResults}}&nextToken={{nextToken}}&owningGroupId={{owningGroupId}}&owningIamPrincipalArn={{owningIamPrincipalArn}}&owningProjectId={{owningProjectId}}&owningUserId={{owningUserId}}&sortBy={{sortBy}}&sortOrder={{sortOrder}}&status={{status}}&subscribedListingId={{subscribedListingId}}&subscriptionRequestIdentifier={{subscriptionRequestIdentifier}} HTTP/1.1
+GET /v2/domains/{{domainIdentifier}}/subscriptions?approverProjectId={{approverProjectId}}&maxResults={{maxResults}}&nextToken={{nextToken}}&owningGroupId={{owningGroupId}}&owningIamPrincipalArn={{owningIamPrincipalArn}}&owningProjectId={{owningProjectId}}&owningUserId={{owningUserId}}&requesterId={{requesterId}}&sortBy={{sortBy}}&sortOrder={{sortOrder}}&status={{status}}&subscribedListingId={{subscribedListingId}}&subscriptionRequestIdentifier={{subscriptionRequestIdentifier}} HTTP/1.1
 ```
 
 ## URI Request Parameters
@@ -52,6 +52,10 @@ Pattern: `[a-zA-Z0-9_-]{1,36}`
 The ID of the owning user.
 Pattern: `([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}`
 
+ ** [requesterId](#API_ListSubscriptions_RequestSyntax) **   <a name="datazone-ListSubscriptions-request-uri-requesterId"></a>
+The identifier of the user who submitted the originating subscription request. Use this parameter to list subscriptions that the caller submitted, either for themselves or on behalf of a group.
+Pattern: `([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}`
+
  ** [sortBy](#API_ListSubscriptions_RequestSyntax) **   <a name="datazone-ListSubscriptions-request-uri-sortBy"></a>
  *This parameter has been deprecated.*
 Specifies the way in which the results of this action are to be sorted.
@@ -91,6 +95,10 @@ Content-type: application/json
       {
          "createdAt": number,
          "createdBy": "string",
+         "defaultSubscribedLocation": {
+            "accountId": "string",
+            "region": "string"
+         },
          "domainId": "string",
          "id": "string",
          "retainPermissions": boolean,

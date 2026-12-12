@@ -143,7 +143,7 @@ myLoadBalancer:
             "LoadBalancerAttributes": [
                 {
                     "Key": "deletion_protection.enabled",
-                    "Value": true
+                    "Value": "true"
                 }
             ]
         }

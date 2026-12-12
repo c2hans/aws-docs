@@ -66,6 +66,11 @@ Type: String
 Length Constraints: Minimum length of 1. Maximum length of 4096.
 Required: No
 
+ ** defaultSubscribedLocation **   <a name="datazone-Type-SubscriptionRequestSummary-defaultSubscribedLocation"></a>
+The default location in which subscription grants for this subscription request are fulfilled.
+Type: [SubscribedLocation](API_SubscribedLocation.md) object
+Required: No
+
  ** existingSubscriptionId **   <a name="datazone-Type-SubscriptionRequestSummary-existingSubscriptionId"></a>
 The ID of the existing subscription.
 Type: String

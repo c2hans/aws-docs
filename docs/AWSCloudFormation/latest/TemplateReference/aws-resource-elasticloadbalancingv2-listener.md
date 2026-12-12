@@ -116,7 +116,11 @@ The protocol for connections from clients to the load balancer. For Application 
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `SslPolicy`  <a name="cfn-elasticloadbalancingv2-listener-sslpolicy"></a>
-[HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported. For more information, see [Security policies](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html) in the *Application Load Balancers Guide* and [Security policies](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html) in the *Network Load Balancers Guide*.
+[HTTPS and TLS listeners] The security policy that defines which protocols and ciphers are supported.
+We recommend `ELBSecurityPolicy-TLS13-1-2-Res-PQ-2025-09`, which supports TLS 1.3 and TLS 1.2 and offers hybrid post-quantum key exchange. For more information about post-quantum cryptography, see [Migrating to quantum-resistant cryptography](https://aws.amazon.com/security/post-quantum-cryptography/migrating-to-post-quantum-cryptography/) on the AWS website.
++ If you need a FIPS security policy, we recommend `ELBSecurityPolicy-TLS13-1-2-Res-FIPS-PQ-2025-09`.
++ [Application Load Balancers] If you need a CNSA 2.0 security policy, we recommend `ELBSecurityPolicy-TLS13-1-2-CNSA2-INTEROP2-FIPS-PQ-2026-07`.
+For more information, see [Security policies](https://docs.aws.amazon.com/elasticloadbalancing/latest/application/describe-ssl-policies.html) in the *Application Load Balancers Guide* and [Security policies](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/describe-ssl-policies.html) in the *Network Load Balancers Guide*.
 [HTTPS listeners] Updating the security policy can result in interruptions if the load balancer is handling a high volume of traffic. To decrease the possibility of an interruption if your load balancer is handling a high volume of traffic, create an additional load balancer or request an LCU reservation.
 *Required*: No
 *Type*: String
@@ -183,7 +187,7 @@ myHTTPlistener:
       - Type: redirect
         RedirectConfig:
           Protocol: HTTPS
-          Port: 443
+          Port: "443"
           Host: "#{host}"
           Path: "/#{path}"
           Query: "#{query}"
@@ -203,7 +207,7 @@ myHTTPlistener:
                     "Type": "redirect",
                     "RedirectConfig": {
                         "Protocol": "HTTPS",
-                        "Port": 443,
+                        "Port": "443",
                         "Host": "#{host}",
                         "Path": "/#{path}",
                         "Query": "#{query}",
@@ -448,7 +452,7 @@ myQUICListener:
 
 ```json
 {
-    "myUDPListener": {
+    "myQUICListener": {
         "Type": "AWS::ElasticLoadBalancingV2::Listener",
         "Properties": {
             "LoadBalancerArn": {

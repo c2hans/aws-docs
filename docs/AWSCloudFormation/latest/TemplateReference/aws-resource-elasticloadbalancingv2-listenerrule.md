@@ -206,12 +206,12 @@ myFixedResponseListenerRule:
        - Field: source-ip
          SourceIpConfig:
            Values:
-             - 192.168.1.0/24
-             - 10.0.0.0/16
+             - 203.0.113.0/24
+             - 198.51.100.0/24
      Actions:
        - Type: fixed-response
          FixedResponseConfig:
-           StatusCode: 403
+           StatusCode: "403"
            ContentType: text/plain
            MessageBody: "Access denied"
 ```
@@ -233,8 +233,8 @@ myFixedResponseListenerRule:
                     "Field": "source-ip",
                     "SourceIpConfig": {
                         "Values": [
-                            "192.168.1.0/24",
-                            "10.0.0.0/16"
+                            "203.0.113.0/24",
+                            "198.51.100.0/24"
                         ]
                     }
                 }
@@ -243,7 +243,7 @@ myFixedResponseListenerRule:
                 {
                     "Type": "fixed-response",
                     "FixedResponseConfig": {
-                        "StatusCode": 403,
+                        "StatusCode": "403",
                         "ContentType": "text/plain",
                         "MessageBody": "Access denied"
                     }

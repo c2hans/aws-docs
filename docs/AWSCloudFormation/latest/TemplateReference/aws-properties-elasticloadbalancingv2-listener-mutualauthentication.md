@@ -88,7 +88,7 @@ myHTTPSListener:
     Certificates:
       - CertificateArn: "arn:aws:acm:us-west-2:123456789012:certificate/88ca7932-756c-46f1-a70d-03fa7EXAMPLE"
     MutualAuthentication:
-      - Mode: verify
+        Mode: verify
         TrustStoreArn: !Ref myTrustStore
 ```
 
@@ -119,14 +119,12 @@ myHTTPSListener:
                     "CertificateArn": "arn:aws:acm:us-west-2:123456789012:certificate/88ca7932-756c-46f1-a70d-03fa7EXAMPLE"
                 }
             ],
-            "MutualAuthentication": [
-                {
-                    "Mode": "verify",
-                    "TrustStoreArn": {
-                        "Ref": "myTrustStore"
-                    }
+            "MutualAuthentication": {
+                "Mode": "verify",
+                "TrustStoreArn": {
+                    "Ref": "myTrustStore"
                 }
-            ]
+            }
         }
     }
 }

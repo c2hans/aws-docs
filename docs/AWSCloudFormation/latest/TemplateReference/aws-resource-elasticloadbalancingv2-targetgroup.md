@@ -419,10 +419,10 @@ myTargetGroup:
       Targets:
         - Id: !GetAtt Instance1.PrivateIp
           Port: 80
-          QuicServerId: 0xa1b2c3d4e5f65890
+          QuicServerId: "0xa1b2c3d4e5f65890"
         - Id: !GetAtt Instance2.PrivateIp
           Port: 80
-          QuicServerId: 0xa1b2c3d4e5f65899
+          QuicServerId: "0xa1b2c3d4e5f65899"
 ```
 
 #### JSON

@@ -10,7 +10,7 @@ Lists Amazon DataZone subscription requests.
 <a name="API_ListSubscriptionRequests_RequestSyntax"></a>
 
 ```
-GET /v2/domains/{{domainIdentifier}}/subscription-requests?approverProjectId={{approverProjectId}}&maxResults={{maxResults}}&nextToken={{nextToken}}&owningGroupId={{owningGroupId}}&owningIamPrincipalArn={{owningIamPrincipalArn}}&owningProjectId={{owningProjectId}}&owningUserId={{owningUserId}}&sortBy={{sortBy}}&sortOrder={{sortOrder}}&status={{status}}&subscribedListingId={{subscribedListingId}} HTTP/1.1
+GET /v2/domains/{{domainIdentifier}}/subscription-requests?approverProjectId={{approverProjectId}}&maxResults={{maxResults}}&nextToken={{nextToken}}&owningGroupId={{owningGroupId}}&owningIamPrincipalArn={{owningIamPrincipalArn}}&owningProjectId={{owningProjectId}}&owningUserId={{owningUserId}}&requesterId={{requesterId}}&sortBy={{sortBy}}&sortOrder={{sortOrder}}&status={{status}}&subscribedListingId={{subscribedListingId}} HTTP/1.1
 ```
 
 ## URI Request Parameters
@@ -52,6 +52,10 @@ Pattern: `[a-zA-Z0-9_-]{1,36}`
 The ID of the owning user.
 Pattern: `([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}`
 
+ ** [requesterId](#API_ListSubscriptionRequests_RequestSyntax) **   <a name="datazone-ListSubscriptionRequests-request-uri-requesterId"></a>
+The identifier of the user who submitted the originating subscription request. Use this parameter to list subscription requests that the caller submitted, either for themselves or on behalf of a group.
+Pattern: `([0-9a-f]{10}-|)[A-Fa-f0-9]{8}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{4}-[A-Fa-f0-9]{12}`
+
  ** [sortBy](#API_ListSubscriptionRequests_RequestSyntax) **   <a name="datazone-ListSubscriptionRequests-request-uri-sortBy"></a>
  *This parameter has been deprecated.*
 Specifies the way to sort the results of this action.
@@ -88,6 +92,10 @@ Content-type: application/json
          "createdAt": number,
          "createdBy": "string",
          "decisionComment": "string",
+         "defaultSubscribedLocation": {
+            "accountId": "string",
+            "region": "string"
+         },
          "domainId": "string",
          "existingSubscriptionId": "string",
          "id": "string",

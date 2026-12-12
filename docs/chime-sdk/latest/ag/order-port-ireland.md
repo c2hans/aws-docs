@@ -9,8 +9,8 @@ The following tables list and describe the requirements for ordering and porting
 **Ordering phone numbers**
 
 - **SIP Media Application Dial-In**
-  - **Number types:** Local / **ID requirements:** Yes / **Acceptable ID types:** +  Business address Business addresses must be located in the same geographic regions as their corresponding phone numbers.
-  - **Number types:** Universal access and VOIP prefixes: \+353 0818, \+353 076 / **ID requirements:** Yes / **Acceptable ID types:** +  Business address Address must be located in the country.
+  - **Number types:** Local / **ID requirements:** Yes / **Acceptable ID types:** +  Business address <br />Business addresses must be located in the same geographic regions as their corresponding phone numbers.
+  - **Number types:** Universal access and VOIP prefixes: \+353 0818, \+353 076 / **ID requirements:** Yes / **Acceptable ID types:** +  Business address <br />Address must be located in the country.
   - **Number types:** Toll-free / **ID requirements:** Yes / **Acceptable ID types:** Your business address and a copy of the business registration. A global address is acceptable.
 
 **Porting phone numbers**

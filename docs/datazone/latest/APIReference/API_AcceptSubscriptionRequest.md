@@ -77,6 +77,10 @@ Content-type: application/json
    "createdAt": number,
    "createdBy": "string",
    "decisionComment": "string",
+   "defaultSubscribedLocation": {
+      "accountId": "string",
+      "region": "string"
+   },
    "domainId": "string",
    "existingSubscriptionId": "string",
    "id": "string",
@@ -129,6 +133,10 @@ Type: String
 Specifies the reason for accepting the subscription request.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 4096.
+
+ ** [defaultSubscribedLocation](#API_AcceptSubscriptionRequest_ResponseSyntax) **   <a name="datazone-AcceptSubscriptionRequest-response-defaultSubscribedLocation"></a>
+The default location in which subscription grants for this subscription request are fulfilled.
+Type: [SubscribedLocation](API_SubscribedLocation.md) object
 
  ** [domainId](#API_AcceptSubscriptionRequest_ResponseSyntax) **   <a name="datazone-AcceptSubscriptionRequest-response-domainId"></a>
 The unique identifier of the Amazon DataZone domain where the specified subscription request was accepted.

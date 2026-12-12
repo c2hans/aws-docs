@@ -82,6 +82,11 @@ Required: No
 Type: String
 Required: No
 
+ ** QuicCidEncryption **
+The QUIC connection ID encryption settings for the target group. This appears only if QUIC connection ID encryption is enabled for the target group.
+Type: [QuicCidEncryption](API_QuicCidEncryption.md) object
+Required: No
+
  ** TargetControlPort **
 The port on which the target control agent and application load balancer exchange management traffic for the target optimizer feature.
 Type: Integer

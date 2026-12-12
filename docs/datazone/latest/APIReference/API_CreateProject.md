@@ -33,6 +33,7 @@ Content-type: application/json
    },
    "userParameters": [
       {
+         "environmentBlueprintId": "{{string}}",
          "environmentConfigurationName": "{{string}}",
          "environmentId": "{{string}}",
          "environmentParameters": [
@@ -176,6 +177,7 @@ Content-type: application/json
    ],
    "userParameters": [
       {
+         "environmentBlueprintId": "string",
          "environmentConfigurationName": "string",
          "environmentId": "string",
          "environmentParameters": [

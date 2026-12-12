@@ -131,7 +131,6 @@ An Amazon N2 certificate request must specify a `ValidationMethod` of `DNS`. Ama
 A request for a validity period longer than the maximum fails with a `ValidationException`.
 Algorithms supported for an N2 certificate request include:
 +  `RSA_2048`
-+  `EC_prime256v1`
 +  `EC_secp384r1`
 Type: String
 Valid Values: `N2_AMAZON_MANAGED | N2_SFG2_AMAZON_MANAGED`

@@ -53,7 +53,7 @@ The consumer group offset synchronization mode. With LEGACY, offsets are synchro
 List of regular expression patterns indicating the consumer groups that should not be replicated.
 *Required*: No
 *Type*: Array of String
-*Minimum*: `1`
+*Minimum*: `0`
 *Maximum*: `256 | 100`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 

@@ -39,9 +39,9 @@ You can build custom web browser client applications that support the following 
 + Print from sessions
 + Copy and paste
 + Stereo 2.0 audio playback
-+ Stereo 2.0 audio recording (on Windows servers)
++ Stereo 2.0 audio recording
 + Touchscreen
-+ Stylus (on Linux, Windows 10, and Windows Server 2019 servers)
++ Stylus
 + Multiple monitor support
 
 For more information about these features, see [Supported features](https://docs.aws.amazon.com/dcv/latest/userguide/client.html#client-features) in the *Amazon DCV User Guide*.

@@ -43,6 +43,10 @@ Content-type: application/json
 {
    "createdAt": number,
    "createdBy": "string",
+   "defaultSubscribedLocation": {
+      "accountId": "string",
+      "region": "string"
+   },
    "domainId": "string",
    "id": "string",
    "retainPermissions": boolean,
@@ -77,6 +81,10 @@ Type: Timestamp
  ** [createdBy](#API_GetSubscription_ResponseSyntax) **   <a name="datazone-GetSubscription-response-createdBy"></a>
 The Amazon DataZone user who created the subscription.
 Type: String
+
+ ** [defaultSubscribedLocation](#API_GetSubscription_ResponseSyntax) **   <a name="datazone-GetSubscription-response-defaultSubscribedLocation"></a>
+The default location in which grants for this subscription are fulfilled.
+Type: [SubscribedLocation](API_SubscribedLocation.md) object
 
  ** [domainId](#API_GetSubscription_ResponseSyntax) **   <a name="datazone-GetSubscription-response-domainId"></a>
 The ID of the Amazon DataZone domain in which the subscription exists.

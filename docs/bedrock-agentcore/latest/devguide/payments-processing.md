@@ -258,7 +258,7 @@ First, create the **Payment Manager** (common to all providers):
 
 1. Under **Permissions**, choose **Create and use a new service role**, or choose an existing role.
 
-1. Under **Inbound auth**, choose **Use IAM username**.
+1. Under **Inbound auth**, choose **Use IAM permissions**.
 
 1. Choose **Skip to review and create**.
 

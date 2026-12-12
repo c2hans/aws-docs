@@ -74,7 +74,9 @@ myListenerRule:
      - Field: source-ip
        SourceIpConfig:
         Values:
-         - 192.168.0.0/16
+         - 203.0.113.0/24
+    ListenerArn: !Ref myListener
+    Priority: 10
 ```
 
 #### JSON
@@ -98,11 +100,15 @@ myListenerRule:
                     "Field": "source-ip",
                     "SourceIpConfig": {
                         "Values": [
-                            "192.168.0.0/24"
+                            "203.0.113.0/24"
                         ]
                     }
                 }
-            ]
+            ],
+            "ListenerArn": {
+                "Ref": "myListener"
+            },
+            "Priority": 10
         }
     }
 }

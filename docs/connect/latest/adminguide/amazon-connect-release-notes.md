@@ -9,6 +9,15 @@ We recommend subscribing to the RSS feed so updates to these notes are delivered
 ## December 2026 Updates
 <a name="dec26-release-notes"></a>
 
+### Amazon Connect Customer now supports OAuth data requests in the agentic CX designer
+<a name="dec26-oauth-data-request"></a>
+
+With Connect Customer, you can now use an OAuth data request in the agentic CX designer to obtain an OAuth 2.0 access token and authenticate an External or MCP data request. This lets a conversational AI application call a protected API without hardcoding credentials.
+
+For more information, see [Data requests](https://docs.aws.amazon.com/connect/latest/adminguide/acxd-data-requests.html).
+
+Available in US East (N. Virginia), US West (Oregon), Asia Pacific (Tokyo), Asia Pacific (Seoul), Asia Pacific (Singapore), Asia Pacific (Sydney), Canada (Central), Europe (Frankfurt), and Europe (London).
+
 ### Use Citrix UC SDK 4.1 for audio optimization in Citrix cloud desktops
 <a name="dec26-citrix-ucsdk-41"></a>
 

@@ -20,6 +20,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
+  "[AutoAllowlist](#cfn-route53resolver-firewallrulegroup-firewallruletype-autoallowlist)" : {{AutoAllowlistConfig}},
   "[FirewallAdvancedContentCategory](#cfn-route53resolver-firewallrulegroup-firewallruletype-firewalladvancedcontentcategory)" : {{FirewallAdvancedContentCategoryConfig}},
   "[FirewallAdvancedThreatCategory](#cfn-route53resolver-firewallrulegroup-firewallruletype-firewalladvancedthreatcategory)" : {{FirewallAdvancedThreatCategoryConfig}},
   "[PartnerThreatProtection](#cfn-route53resolver-firewallrulegroup-firewallruletype-partnerthreatprotection)" : {{PartnerThreatProtectionConfig}}
@@ -30,6 +31,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-route53resolver-firewallrulegroup-firewallruletype-syntax.yaml"></a>
 
 ```yaml
+  [AutoAllowlist](#cfn-route53resolver-firewallrulegroup-firewallruletype-autoallowlist): {{
+    AutoAllowlistConfig}}
   [FirewallAdvancedContentCategory](#cfn-route53resolver-firewallrulegroup-firewallruletype-firewalladvancedcontentcategory): {{
     FirewallAdvancedContentCategoryConfig}}
   [FirewallAdvancedThreatCategory](#cfn-route53resolver-firewallrulegroup-firewallruletype-firewalladvancedthreatcategory): {{
@@ -40,6 +43,12 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ## Properties
 <a name="aws-properties-route53resolver-firewallrulegroup-firewallruletype-properties"></a>
+
+`AutoAllowlist`  <a name="cfn-route53resolver-firewallrulegroup-firewallruletype-autoallowlist"></a>
+Configures the rule as an AutoAllowlist rule, which observes the DNS traffic of the VPCs that use the rule group, through a rule group association or a Route 53 Profile, so that you can review the domains and allow them. See AutoAllowlistConfig.
+*Required*: No
+*Type*: [AutoAllowlistConfig](aws-properties-route53resolver-firewallrulegroup-autoallowlistconfig.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `FirewallAdvancedContentCategory`  <a name="cfn-route53resolver-firewallrulegroup-firewallruletype-firewalladvancedcontentcategory"></a>
 Configures the rule to match an AWS-managed content category (for example, `VIOLENCE_AND_HATE_SPEECH`). See FirewallAdvancedContentCategoryConfig.

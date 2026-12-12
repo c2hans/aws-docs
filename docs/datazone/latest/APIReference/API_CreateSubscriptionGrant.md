@@ -23,6 +23,11 @@ Content-type: application/json
    "clientToken": "{{string}}",
    "environmentIdentifier": "{{string}}",
    "grantedEntity": { ... },
+   "subscribedLocation": {
+      "accountId": "{{string}}",
+      "region": "{{string}}"
+   },
+   "subscribedPrincipal": { ... },
    "subscriptionTargetIdentifier": "{{string}}"
 }
 ```
@@ -63,6 +68,17 @@ The entity to which the subscription is to be granted.
 Type: [GrantedEntityInput](API_GrantedEntityInput.md) object
  **Note: **This object is a Union. Only one member of this object can be specified or returned.
 Required: Yes
+
+ ** [subscribedLocation](#API_CreateSubscriptionGrant_RequestSyntax) **   <a name="datazone-CreateSubscriptionGrant-request-subscribedLocation"></a>
+The location in which the subscription grant is fulfilled. If you don't specify a location, the grant is fulfilled in place, in the same account and Region as the published resource. If you specify a location, you must provide both the account ID and the Region.
+Type: [SubscribedLocation](API_SubscribedLocation.md) object
+Required: No
+
+ ** [subscribedPrincipal](#API_CreateSubscriptionGrant_RequestSyntax) **   <a name="datazone-CreateSubscriptionGrant-request-subscribedPrincipal"></a>
+The principal to which the subscription grant is given.
+Type: [SubscribedPrincipalInput](API_SubscribedPrincipalInput.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
+Required: No
 
  ** [subscriptionTargetIdentifier](#API_CreateSubscriptionGrant_RequestSyntax) **   <a name="datazone-CreateSubscriptionGrant-request-subscriptionTargetIdentifier"></a>
 The ID of the subscription target for which the subscription grant is created.
@@ -106,6 +122,11 @@ Content-type: application/json
    "grantedEntity": { ... },
    "id": "string",
    "status": "string",
+   "subscribedLocation": {
+      "accountId": "string",
+      "region": "string"
+   },
+   "subscribedPrincipal": { ... },
    "subscriptionId": "string",
    "subscriptionTargetId": "string",
    "updatedAt": number,
@@ -156,6 +177,15 @@ Pattern: `[a-zA-Z0-9_-]{1,36}`
 The status of the subscription grant.
 Type: String
 Valid Values: `PENDING | IN_PROGRESS | GRANT_FAILED | REVOKE_FAILED | GRANT_AND_REVOKE_FAILED | COMPLETED | INACCESSIBLE`
+
+ ** [subscribedLocation](#API_CreateSubscriptionGrant_ResponseSyntax) **   <a name="datazone-CreateSubscriptionGrant-response-subscribedLocation"></a>
+The location in which the subscription grant is fulfilled.
+Type: [SubscribedLocation](API_SubscribedLocation.md) object
+
+ ** [subscribedPrincipal](#API_CreateSubscriptionGrant_ResponseSyntax) **   <a name="datazone-CreateSubscriptionGrant-response-subscribedPrincipal"></a>
+The principal that has the subscription grant.
+Type: [SubscribedPrincipal](API_SubscribedPrincipal.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
 
  ** [subscriptionId](#API_CreateSubscriptionGrant_ResponseSyntax) **   <a name="datazone-CreateSubscriptionGrant-response-subscriptionId"></a>
  *This parameter has been deprecated.*

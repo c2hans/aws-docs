@@ -9,7 +9,7 @@ The following tables list and describe the requirements for ordering and porting
 **Ordering phone numbers**
 
 - **SIP Media Application Dial-In**
-  - **Number types:** Local / **ID requirements:** Yes / **Acceptable ID types:** +  Business address <br />+  Proof of location Business addresses must be located in the same geographic regions as their corresponding phone numbers.
+  - **Number types:** Local / **ID requirements:** Yes / **Acceptable ID types:** +  Business address <br />+  Proof of location <br />Business addresses must be located in the same geographic regions as their corresponding phone numbers.
   - **Number types:** National prefixes \+358 075 / **ID requirements:** No / **Acceptable ID types:** N/A
   - **Number types:** Toll-free / **ID requirements:** No / **Acceptable ID types:** N/A
 

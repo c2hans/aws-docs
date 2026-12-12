@@ -33,6 +33,8 @@ To declare this entity in your CloudFormation template, use the following syntax
   "Properties" : {
       "[AddPrivateKey](#cfn-iam-samlprovider-addprivatekey)" : {{String}},
       "[AssertionEncryptionMode](#cfn-iam-samlprovider-assertionencryptionmode)" : {{String}},
+      "[ContextProvider](#cfn-iam-samlprovider-contextprovider)" : {{ContextProvider}},
+      "[IdentityCenterInstanceArn](#cfn-iam-samlprovider-identitycenterinstancearn)" : {{String}},
       "[Name](#cfn-iam-samlprovider-name)" : {{String}},
       "[PrivateKeyList](#cfn-iam-samlprovider-privatekeylist)" : {{[ SAMLPrivateKey, ... ]}},
       "[RemovePrivateKey](#cfn-iam-samlprovider-removeprivatekey)" : {{String}},
@@ -50,6 +52,9 @@ Type: AWS::IAM::SAMLProvider
 Properties:
   [AddPrivateKey](#cfn-iam-samlprovider-addprivatekey): {{String}}
   [AssertionEncryptionMode](#cfn-iam-samlprovider-assertionencryptionmode): {{String}}
+  [ContextProvider](#cfn-iam-samlprovider-contextprovider): {{
+    ContextProvider}}
+  [IdentityCenterInstanceArn](#cfn-iam-samlprovider-identitycenterinstancearn): {{String}}
   [Name](#cfn-iam-samlprovider-name): {{String}}
   [PrivateKeyList](#cfn-iam-samlprovider-privatekeylist): {{
     - SAMLPrivateKey}}
@@ -76,6 +81,21 @@ Specifies the encryption setting for the SAML provider.
 *Required*: No
 *Type*: String
 *Allowed values*: `Allowed | Required`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`ContextProvider`  <a name="cfn-iam-samlprovider-contextprovider"></a>
+The trusted identity propagation context provider configuration to associate with the SAML provider. The context provider defines how the subject is derived and how keys from the provider's SAML assertion are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).
+*Required*: No
+*Type*: [ContextProvider](aws-properties-iam-samlprovider-contextprovider.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`IdentityCenterInstanceArn`  <a name="cfn-iam-samlprovider-identitycenterinstancearn"></a>
+The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider. If you specify this parameter, you must also specify `ContextProvider`.
+For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the *IAM Identity Center API Reference*.
+*Required*: No
+*Type*: String
+*Minimum*: `10`
+*Maximum*: `1224`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Name`  <a name="cfn-iam-samlprovider-name"></a>
@@ -143,6 +163,11 @@ For more information about using the `Fn::GetAtt` intrinsic function, see [`Fn::
 
 `Arn`  <a name="Arn-fn::getatt"></a>
 Returns the Amazon Resource Name (ARN) for the specified `AWS::IAM::SAMLProvider` resource.
+
+`IdentityStoreArn`  <a name="IdentityStoreArn-fn::getatt"></a>
+The Amazon Resource Name (ARN) of the identity store that is resolved from the associated IAM Identity Center instance.
+For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the *IAM Identity Center API Reference*.
+This element is returned only when an IAM Identity Center instance is associated with the SAML provider.
 
 `SamlProviderUUID`  <a name="SamlProviderUUID-fn::getatt"></a>
 The unique identifier assigned to the SAML provider.

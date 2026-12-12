@@ -10,4 +10,4 @@ The following tables list and describe the requirements for ordering phone numbe
 
 | Supported product types | Number types | ID requirements | Acceptable ID types |
 | --- | --- | --- | --- |
-| SIP Media Application Dial-In | Local | Yes | +  Business address Foreign address acceptable. |
+| SIP Media Application Dial-In | Local | Yes | +  Business address <br />Foreign address acceptable. |

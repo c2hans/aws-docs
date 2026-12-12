@@ -69,6 +69,11 @@ Content-type: application/json
    "grantedEntity": { ... },
    "id": "string",
    "status": "string",
+   "subscribedLocation": {
+      "accountId": "string",
+      "region": "string"
+   },
+   "subscribedPrincipal": { ... },
    "subscriptionId": "string",
    "subscriptionTargetId": "string",
    "updatedAt": number,
@@ -119,6 +124,15 @@ Pattern: `[a-zA-Z0-9_-]{1,36}`
 The status of the subscription grant that is deleted.
 Type: String
 Valid Values: `PENDING | IN_PROGRESS | GRANT_FAILED | REVOKE_FAILED | GRANT_AND_REVOKE_FAILED | COMPLETED | INACCESSIBLE`
+
+ ** [subscribedLocation](#API_DeleteSubscriptionGrant_ResponseSyntax) **   <a name="datazone-DeleteSubscriptionGrant-response-subscribedLocation"></a>
+The location in which the subscription grant is fulfilled.
+Type: [SubscribedLocation](API_SubscribedLocation.md) object
+
+ ** [subscribedPrincipal](#API_DeleteSubscriptionGrant_ResponseSyntax) **   <a name="datazone-DeleteSubscriptionGrant-response-subscribedPrincipal"></a>
+The principal that has the subscription grant.
+Type: [SubscribedPrincipal](API_SubscribedPrincipal.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
 
  ** [subscriptionId](#API_DeleteSubscriptionGrant_ResponseSyntax) **   <a name="datazone-DeleteSubscriptionGrant-response-subscriptionId"></a>
  *This parameter has been deprecated.*

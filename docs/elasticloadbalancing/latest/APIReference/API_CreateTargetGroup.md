@@ -100,6 +100,12 @@ Required: No
 Type: String
 Required: No
 
+ ** QuicCidEncryptionEnabled **
+Specifies whether to enable QUIC connection ID encryption for the target group. You can enable it only if the protocol is `QUIC` or `TCP_QUIC` and the IP address type is `ipv4`. The default is `false`.
+If you enable it, Elastic Load Balancing creates a secret in your AWS account that it manages for you in AWS Secrets Manager (Secrets Manager), and rotates the encryption keys automatically. Your targets read their keys from the secret and use them to encrypt the server ID and the nonce in the connection IDs that they generate. You can't enable or disable QUIC connection ID encryption after you create the target group. For more information, see [Encrypt QUIC connection IDs for your Network Load Balancer target groups](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/quic-cid-encryption.html).
+Type: Boolean
+Required: No
+
  **Tags.member.N**
 The tags to assign to the target group.
 Type: Array of [Tag](API_Tag.md) objects
