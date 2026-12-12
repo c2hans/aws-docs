@@ -18,6 +18,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
+  "[MaxSigninSessionDuration](#cfn-iam-user-loginprofile-maxsigninsessionduration)" : {{Integer}},
   "[Password](#cfn-iam-user-loginprofile-password)" : {{String}},
   "[PasswordResetRequired](#cfn-iam-user-loginprofile-passwordresetrequired)" : {{Boolean}}
 }
@@ -27,12 +28,23 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-iam-user-loginprofile-syntax.yaml"></a>
 
 ```yaml
+  [MaxSigninSessionDuration](#cfn-iam-user-loginprofile-maxsigninsessionduration): {{Integer}}
   [Password](#cfn-iam-user-loginprofile-password): {{String}}
   [PasswordResetRequired](#cfn-iam-user-loginprofile-passwordresetrequired): {{Boolean}}
 ```
 
 ## Properties
 <a name="aws-properties-iam-user-loginprofile-properties"></a>
+
+`MaxSigninSessionDuration`  <a name="cfn-iam-user-loginprofile-maxsigninsessionduration"></a>
+The maximum duration (in seconds) of an AWS Sign-In session that uses this login profile (the user name and password).
+This setting applies only to sessions created through OAuth-based flows (`signin:CreateOAuth2Token`). It does not affect AWS Management Console browser sessions or traditional STS sessions.
+If no value is configured, the existing sign-in session behavior applies.
+*Required*: No
+*Type*: Integer
+*Minimum*: `3600`
+*Maximum*: `7776000`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Password`  <a name="cfn-iam-user-loginprofile-password"></a>
 The user's password.

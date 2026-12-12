@@ -117,9 +117,12 @@ import { api } from 'cdk-blocks';
 
 // Subscribe to messages via API method
 const channel = await api.subscribeChat();
-channel.subscribe((msg) => {
+const subscription = channel.subscribe((msg) => {
   console.log(`${msg.user}: ${msg.text}`);
 });
+
+// Wait until the server confirms the subscription, so live messages are not missed
+await subscription.established;
 
 // Send a message
 await api.sendMessage('Hello, world!');

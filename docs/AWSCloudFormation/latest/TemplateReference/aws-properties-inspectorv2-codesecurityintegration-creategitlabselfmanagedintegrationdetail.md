@@ -19,7 +19,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```json
 {
   "[accessToken](#cfn-inspectorv2-codesecurityintegration-creategitlabselfmanagedintegrationdetail-accesstoken)" : {{String}},
-  "[instanceUrl](#cfn-inspectorv2-codesecurityintegration-creategitlabselfmanagedintegrationdetail-instanceurl)" : {{String}}
+  "[instanceUrl](#cfn-inspectorv2-codesecurityintegration-creategitlabselfmanagedintegrationdetail-instanceurl)" : {{String}},
+  "[vpcConfiguration](#cfn-inspectorv2-codesecurityintegration-creategitlabselfmanagedintegrationdetail-vpcconfiguration)" : {{CodeSecurityIntegrationVpcConfiguration}}
 }
 ```
 
@@ -29,6 +30,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```yaml
   [accessToken](#cfn-inspectorv2-codesecurityintegration-creategitlabselfmanagedintegrationdetail-accesstoken): {{String}}
   [instanceUrl](#cfn-inspectorv2-codesecurityintegration-creategitlabselfmanagedintegrationdetail-instanceurl): {{String}}
+  [vpcConfiguration](#cfn-inspectorv2-codesecurityintegration-creategitlabselfmanagedintegrationdetail-vpcconfiguration): {{
+    CodeSecurityIntegrationVpcConfiguration}}
 ```
 
 ## Properties
@@ -45,4 +48,10 @@ The URL of the self-managed GitLab instance.
 *Required*: Yes
 *Type*: String
 *Pattern*: `^https://[-a-zA-Z0-9()@:%_+.~#?&//=]{1,1024}$`
+*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
+`vpcConfiguration`  <a name="cfn-inspectorv2-codesecurityintegration-creategitlabselfmanagedintegrationdetail-vpcconfiguration"></a>
+Property description not available.
+*Required*: No
+*Type*: [CodeSecurityIntegrationVpcConfiguration](aws-properties-inspectorv2-codesecurityintegration-codesecurityintegrationvpcconfiguration.md)
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)

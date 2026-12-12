@@ -19,16 +19,6 @@ The port value for the MySQL data provider.
 Type: Integer
 Required: No
 
- ** S3AccessRoleArn **   <a name="DMS-Type-MySqlDataProviderSettings-S3AccessRoleArn"></a>
-The ARN for the role the application uses to access its Amazon S3 bucket.
-Type: String
-Required: No
-
- ** S3Path **   <a name="DMS-Type-MySqlDataProviderSettings-S3Path"></a>
-The path for the Amazon S3 bucket that the application uses for accessing the user-defined schema.
-Type: String
-Required: No
-
  ** ServerName **   <a name="DMS-Type-MySqlDataProviderSettings-ServerName"></a>
 The name of the MySQL server.
 Type: String

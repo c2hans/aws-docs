@@ -260,7 +260,7 @@ export class Notifications extends Scope {
       throw blocksError(NotificationsErrors.InvalidRecipient, 'The recipient is not an email address.');
     }
     const messageId = randomUUID();
-    // .bb-data/<fullId>/ belongs to this Block instance.
+    // .cdk-blocks/local/data/<fullId>/ belongs to this Block instance.
     const file = join(getMockDataDir(this), `${messageId}.json`);
     writeFileSync(file, JSON.stringify({ from: this.fromAddress, ...input, messageId }));
     console.log(`[mock] Email to ${input.to}: "${input.subject}"`);
@@ -269,7 +269,7 @@ export class Notifications extends Scope {
 }
 ```
 
-During local development, emails are logged to the console and saved as JSON files instead of being sent through Amazon SES. `getMockDataDir(this)` returns `.bb-data/<fullId>/` in the project folder and creates it. Pass `this`, not the parent scope, so each instance of the CDK Block gets its own folder.
+During local development, emails are logged to the console and saved as JSON files instead of being sent through Amazon SES. `getMockDataDir(this)` returns `.cdk-blocks/local/data/<fullId>/` in the project folder and creates it. Pass `this`, not the parent scope, so each instance of the CDK Block gets its own folder.
 
  `assertNotMockInDeployedEnv` makes the module throw if it loads in deployed compute. If the backend is ever bundled without the `aws-runtime` condition, it fails at load instead of running the local implementation.
 
@@ -450,7 +450,7 @@ Include a `README.md` with usage examples, API documentation, and information ab
 <a name="custom-bb-best-practices"></a>
 +  **Keep the interface identical** across entries. Consumers shouldn’t need to know which implementation is active. In the CDK entry, every runtime method is a `synthGuard` stub.
 +  **Document local implementation limitations**: If the local implementation doesn’t replicate all production behavior (such as DynamoDB query limits), document the differences.
-+  **Use `getMockDataDir(this)` ** for persistent local data. It follows the `.bb-data/<fullId>/` convention, where `fullId` joins the IDs of the CDK Block and its parent scopes with `-`.
++  **Use `getMockDataDir(this)` ** for persistent local data. It follows the `.cdk-blocks/local/data/<fullId>/` convention, where `fullId` joins the IDs of the CDK Block and its parent scopes with `-`.
 +  **Throw named errors** with `blocksError()` so callers can match them by name.
 +  **Minimize client middleware**: Only add it when a method returns a live object. Most CDK Blocks don’t need any.
 +  **Keep every entry**: Don’t drop an entry from the export map. The browser entry can be a stub that exports types and error names.

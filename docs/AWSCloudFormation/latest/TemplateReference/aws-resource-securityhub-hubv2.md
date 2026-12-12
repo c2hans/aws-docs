@@ -21,6 +21,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   "Type" : "AWS::SecurityHub::HubV2",
   "Properties" : {
       "[NetworkScanning](#cfn-securityhub-hubv2-networkscanning)" : {{NetworkScanning}},
+      "[SecurityHubPlan](#cfn-securityhub-hubv2-securityhubplan)" : {{String}},
       "[Tags](#cfn-securityhub-hubv2-tags)" : {{{{{Key}}: {{Value}}, ...}}}
     }
 }
@@ -34,6 +35,7 @@ Type: AWS::SecurityHub::HubV2
 Properties:
   [NetworkScanning](#cfn-securityhub-hubv2-networkscanning): {{
     NetworkScanning}}
+  [SecurityHubPlan](#cfn-securityhub-hubv2-securityhubplan): {{String}}
   [Tags](#cfn-securityhub-hubv2-tags): {{
     {{Key}}: {{Value}}}}
 ```
@@ -45,6 +47,13 @@ Properties:
 Property description not available.
 *Required*: No
 *Type*: [NetworkScanning](aws-properties-securityhub-hubv2-networkscanning.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`SecurityHubPlan`  <a name="cfn-securityhub-hubv2-securityhubplan"></a>
+Property description not available.
+*Required*: No
+*Type*: String
+*Allowed values*: `SECURITYHUB | SECURITYHUB_ESSENTIALS`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Tags`  <a name="cfn-securityhub-hubv2-tags"></a>

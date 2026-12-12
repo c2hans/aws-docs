@@ -15,7 +15,7 @@ If you experience unexpected issues when deploying an SSR app with Amplify Hosti
 + [My application's build output exceeds the maximum allowed size](#build-output-too-large)
 + [My build fails with an out of memory error](#out-of-memory)
 + [My application's HTTP response size is too large](#http-response-size-too-large)
-+ [How do I measure my compute app's start up time locally?](#out-of-memory)
++ [How do I measure my compute app's start up time locally?](#measure-compute-startup-time)
 + [My build fails with a deprecated Node.js version error](#nodejs-version)
 
 ## I need help using a framework adapter
@@ -128,7 +128,7 @@ For more information about Next.js cache configuration to improve build performa
 Currently, the maximum response size that Amplify supports for Next.js 12 and later apps using the Web Compute platform is 5.72 MB. Responses over that limit return 504 errors with no content to clients.
 
 ## How do I measure my compute app's start up time locally?
-<a name="out-of-memory"></a>
+<a name="measure-compute-startup-time"></a>
 
 Use the following instructions to determine the local initialization/start up time for your Next.js 12 or later Compute app. You can compare your app's performance locally vs. on Amplify Hosting and use the results to improve your app's performance.
 

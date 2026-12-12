@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/dms/latest/APIReference/API_DescribeConv
 
 Returns configuration parameters for a schema conversion project.
 
- **Required permissions:** `dms:DescribeConversionConfiguration`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html).
+ **Required permissions:** `dms:DescribeConversionConfiguration`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html).
 
 ## Request Syntax
 <a name="API_DescribeConversionConfiguration_RequestSyntax"></a>

@@ -49,6 +49,7 @@ Updates an existing procurement portal preference configuration. This operation 
    "TestEnvPreference": {
       "BuyerDomain": "{{string}}",
       "BuyerIdentifier": "{{string}}",
+      "EinvoiceDeliveryEmail": "{{string}}",
       "ProcurementPortalInstanceEndpoint": "{{string}}",
       "ProcurementPortalSharedSecret": "{{string}}",
       "SupplierDomain": "{{string}}",
@@ -72,10 +73,10 @@ Pattern: `\S+`
 Required: No
 
  ** [Contacts](#API_invoicing_PutProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_PutProcurementPortalPreference-request-Contacts"></a>
-Updated list of contact information for portal administrators and technical contacts.
+Updated list of contact information for portal administrators and technical contacts. Specify exactly one contact when `EinvoiceDeliveryEnabled` or `PurchaseOrderRetrievalEnabled` is `true`, for every procurement portal except `CUSTOM`. For a `CUSTOM` preference, omit this member.
 Type: Array of [Contact](API_invoicing_Contact.md) objects
-Array Members: Fixed number of 1 item.
-Required: Yes
+Array Members: Minimum number of 0 items. Maximum number of 1 item.
+Required: No
 
  ** [EinvoiceDeliveryEnabled](#API_invoicing_PutProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_PutProcurementPortalPreference-request-EinvoiceDeliveryEnabled"></a>
 Updated flag indicating whether e-invoice delivery is enabled for this procurement portal preference.
@@ -98,7 +99,7 @@ Type: [MarketplacePunchOutPreference](API_invoicing_MarketplacePunchOutPreferenc
 Required: No
 
  ** [ProcurementPortalInstanceEndpoint](#API_invoicing_PutProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_PutProcurementPortalPreference-request-ProcurementPortalInstanceEndpoint"></a>
-The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.
+The updated endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a `CUSTOM` preference.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `\S+`
@@ -112,14 +113,14 @@ Pattern: `arn:aws:invoicing::[0-9]{12}:procurement-portal-preference/[-a-zA-Z0-9
 Required: Yes
 
  ** [ProcurementPortalSharedSecret](#API_invoicing_PutProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_PutProcurementPortalPreference-request-ProcurementPortalSharedSecret"></a>
-The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest.
+The updated shared secret or authentication credential for the procurement portal. This value must be encrypted at rest. Not supported for a `CUSTOM` preference.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `\S+`
 Required: No
 
  ** [PurchaseOrderRetrievalEnabled](#API_invoicing_PutProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_PutProcurementPortalPreference-request-PurchaseOrderRetrievalEnabled"></a>
-Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference.
+Updated flag indicating whether purchase order retrieval is enabled for this procurement portal preference. Must be `false` for a `CUSTOM` preference.
 Type: Boolean
 Required: Yes
 
@@ -129,7 +130,7 @@ Type: [ProcurementPortalPreferenceSelector](API_invoicing_ProcurementPortalPrefe
 Required: No
 
  ** [TestEnvPreference](#API_invoicing_PutProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_PutProcurementPortalPreference-request-TestEnvPreference"></a>
-Updated configuration settings for the test environment of the procurement portal.
+Updated configuration settings for the test environment of the procurement portal. Not supported for a `CUSTOM` preference.
 Type: [TestEnvPreferenceInput](API_invoicing_TestEnvPreferenceInput.md) object
 Required: No
 

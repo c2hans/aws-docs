@@ -29,11 +29,20 @@ Valid Values: `NetworkID`
 Required: Yes
 
  ** SupplierIdentifier **   <a name="awscostmanagement-Type-invoicing_TestEnvPreferenceInput-SupplierIdentifier"></a>
-The unique identifier to use for the supplier in the test environment.
+Specifies the supplier identifier in the test environment. The value depends on the portal:
++ For Coupa, specify a free-form value.
++ For all other portals, use the exact `SupplierIdentifier` that `ListProcurementPortalSuppliers` returns for the test environment.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `\S+`
 Required: Yes
+
+ ** EinvoiceDeliveryEmail **   <a name="awscostmanagement-Type-invoicing_TestEnvPreferenceInput-EinvoiceDeliveryEmail"></a>
+The test environment email address that receives customer invoices for Zip.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1024.
+Pattern: `[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}`
+Required: No
 
  ** ProcurementPortalInstanceEndpoint **   <a name="awscostmanagement-Type-invoicing_TestEnvPreferenceInput-ProcurementPortalInstanceEndpoint"></a>
 The endpoint URL where e-invoices will be delivered in the test environment.

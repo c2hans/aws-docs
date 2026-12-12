@@ -19,7 +19,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```json
 {
   "[code](#cfn-inspectorv2-codesecurityintegration-updategithubintegrationdetail-code)" : {{String}},
-  "[installationId](#cfn-inspectorv2-codesecurityintegration-updategithubintegrationdetail-installationid)" : {{String}}
+  "[installationId](#cfn-inspectorv2-codesecurityintegration-updategithubintegrationdetail-installationid)" : {{String}},
+  "[stateToken](#cfn-inspectorv2-codesecurityintegration-updategithubintegrationdetail-statetoken)" : {{String}}
 }
 ```
 
@@ -29,6 +30,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```yaml
   [code](#cfn-inspectorv2-codesecurityintegration-updategithubintegrationdetail-code): {{String}}
   [installationId](#cfn-inspectorv2-codesecurityintegration-updategithubintegrationdetail-installationid): {{String}}
+  [stateToken](#cfn-inspectorv2-codesecurityintegration-updategithubintegrationdetail-statetoken): {{String}}
 ```
 
 ## Properties
@@ -46,6 +48,15 @@ The authorization code received from GitHub to update the integration.
 The installation ID of the GitHub App associated with the integration.
 *Required*: Yes
 *Type*: String
+*Minimum*: `1`
+*Maximum*: `1024`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`stateToken`  <a name="cfn-inspectorv2-codesecurityintegration-updategithubintegrationdetail-statetoken"></a>
+Property description not available.
+*Required*: No
+*Type*: String
+*Pattern*: `^[A-Za-z0-9_-]+$`
 *Minimum*: `1`
 *Maximum*: `1024`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

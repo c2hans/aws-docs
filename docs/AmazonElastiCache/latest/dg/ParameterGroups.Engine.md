@@ -299,30 +299,31 @@ Redis OSS 4.0.x default parameter groups
 
 **Parameters added in Redis OSS 4.0.10**
 
-|  Name  |  Details |  Description  |
-| --- |--- |--- |
-| **Async deletion parameters** |
-| --- |
-| lazyfree-lazy-eviction | Permitted values: yes/no<br />Default: no<br />Type: boolean<br />Modifiable: Yes<br />Changes take place: immediately | Performs an asynchronous delete on evictions. |
-| lazyfree-lazy-expire | Permitted values: yes/no<br />Default: no<br />Type: boolean<br />Modifiable: Yes<br />Changes take place: immediately | Performs an asynchronous delete on expired keys. |
-| lazyfree-lazy-server-del | Permitted values: yes/no<br />Default: no<br />Type: boolean<br />Modifiable: Yes<br />Changes take place: immediately | Performs an asynchronous delete for commands which update values. |
-| slave-lazy-flush | Permitted values: N/A<br />Default: no<br />Type: boolean<br />Modifiable: No<br />Changes take place: N/A | Performs an asynchronous flushDB during slave sync. |
-| **LFU parameters** |
-| --- |
-| lfu-log-factor | Permitted values: any integer > 0<br />Default: 10<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately | Set the log factor, which determines the number of key hits to saturate the key counter. |
-| lfu-decay-time | Permitted values: any integer<br />Default: 1<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately | The amount of time in minutes to decrement the key counter. |
-| **Active defragmentation parameters** |
-| --- |
-| activedefrag | Permitted values: yes/no<br />Default: no<br />Type: boolean<br />Modifiable: Yes<br />Changes take place: immediately | Enables active defragmentation.In Valkey and Redis OSS versions 7.0 and above, AWS may automatically perform defragmentation when operationally necessary, regardless of this setting. |
-| active-defrag-ignore-bytes | Permitted values: 10485760-104857600<br />Default: 104857600<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately | Minimum amount of fragmentation waste to start active defrag. |
-| active-defrag-threshold-lower | Permitted values: 1-100<br />Default: 10<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately | Minimum percentage of fragmentation to start active defrag. |
-| active-defrag-threshold-upper | Permitted values: 1-100<br />Default: 100<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately | Maximum percentage of fragmentation at which we use maximum effort. |
-| active-defrag-cycle-min | Permitted values: 1-75<br />Default: 25<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately | Minimal effort for defrag in CPU percentage. |
-| active-defrag-cycle-max | Permitted values: 1-75<br />Default: 75<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately | Maximal effort for defrag in CPU percentage. |
-| **Client output buffer parameters** |
-| --- |
-| client-query-buffer-limit | Permitted values: 1048576-1073741824<br />Default: 1073741824<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately | Max size of a single client query buffer. |
-| proto-max-bulk-len | Permitted values: 1048576-536870912<br />Default: 536870912<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately | Max size of a single element request. |
+<table>
+<thead>
+  <tr><th> Name </th><th> Details</th><th> Description </th></tr>
+</thead>
+<tbody>
+  <tr><th colspan="3"><b>Async deletion parameters</b></th></tr>
+  <tr><td><code>lazyfree-lazy-eviction</code></td><td>Permitted values: yes/no<br />Default: no<br />Type: boolean<br />Modifiable: Yes<br />Changes take place: immediately</td><td>Performs an asynchronous delete on evictions.</td></tr>
+  <tr><td><code>lazyfree-lazy-expire</code></td><td>Permitted values: yes/no<br />Default: no<br />Type: boolean<br />Modifiable: Yes<br />Changes take place: immediately</td><td>Performs an asynchronous delete on expired keys.</td></tr>
+  <tr><td><code>lazyfree-lazy-server-del</code></td><td>Permitted values: yes/no<br />Default: no<br />Type: boolean<br />Modifiable: Yes<br />Changes take place: immediately</td><td>Performs an asynchronous delete for commands which update values.</td></tr>
+  <tr><td><code>slave-lazy-flush</code></td><td>Permitted values: N/A<br />Default: no<br />Type: boolean<br />Modifiable: No<br />Changes take place: N/A</td><td>Performs an asynchronous flushDB during slave sync.</td></tr>
+  <tr><th colspan="3"><b>LFU parameters</b></th></tr>
+  <tr><td><code>lfu-log-factor</code></td><td>Permitted values: any integer &gt; 0<br />Default: 10<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately</td><td>Set the log factor, which determines the number of key hits to saturate the key counter.</td></tr>
+  <tr><td><code>lfu-decay-time</code></td><td>Permitted values: any integer<br />Default: 1<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately</td><td>The amount of time in minutes to decrement the key counter.</td></tr>
+  <tr><th colspan="3"><b>Active defragmentation parameters</b></th></tr>
+  <tr><td><code>activedefrag</code></td><td>Permitted values: yes/no<br />Default: no<br />Type: boolean<br />Modifiable: Yes<br />Changes take place: immediately</td><td>Enables active defragmentation.In Valkey and Redis OSS versions 7.0 and above, AWS may automatically perform defragmentation when operationally necessary, regardless of this setting.</td></tr>
+  <tr><td><code>active-defrag-ignore-bytes</code></td><td>Permitted values: 10485760-104857600<br />Default: 104857600<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately</td><td>Minimum amount of fragmentation waste to start active defrag.</td></tr>
+  <tr><td><code>active-defrag-threshold-lower</code></td><td>Permitted values: 1-100<br />Default: 10<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately</td><td>Minimum percentage of fragmentation to start active defrag.</td></tr>
+  <tr><td><code>active-defrag-threshold-upper</code></td><td>Permitted values: 1-100<br />Default: 100<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately</td><td>Maximum percentage of fragmentation at which we use maximum effort.</td></tr>
+  <tr><td><code>active-defrag-cycle-min</code></td><td>Permitted values: 1-75<br />Default: 25<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately</td><td>Minimal effort for defrag in CPU percentage.</td></tr>
+  <tr><td><code>active-defrag-cycle-max</code></td><td>Permitted values: 1-75<br />Default: 75<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately</td><td>Maximal effort for defrag in CPU percentage.</td></tr>
+  <tr><th colspan="3"><b>Client output buffer parameters</b></th></tr>
+  <tr><td><code>client-query-buffer-limit</code></td><td>Permitted values: 1048576-1073741824<br />Default: 1073741824<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately</td><td>Max size of a single client query buffer.</td></tr>
+  <tr><td><code>proto-max-bulk-len</code></td><td>Permitted values: 1048576-536870912<br />Default: 536870912<br />Type: integer<br />Modifiable: Yes<br />Changes take place: immediately</td><td>Max size of a single element request.</td></tr>
+</tbody>
+</table>
 
 ### Redis OSS 3.2.10 parameter changes
 <a name="ParameterGroups.Redis.3-2-10"></a>

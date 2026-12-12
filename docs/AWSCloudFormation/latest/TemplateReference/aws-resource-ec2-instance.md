@@ -155,7 +155,8 @@ This parameter is not supported by [DescribeImageAttribute](https://docs.aws.ama
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `AvailabilityZoneId`  <a name="cfn-ec2-instance-availabilityzoneid"></a>
-The ID of the Availability Zone of the EC2 Instance Connect Endpoint.
+The ID of the Availability Zone of the instance.
+On input, you can specify `AvailabilityZone` or `AvailabilityZoneId`, but not both. If you specify neither one, Amazon EC2 automatically selects an Availability Zone for you.
 *Required*: No
 *Type*: String
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)

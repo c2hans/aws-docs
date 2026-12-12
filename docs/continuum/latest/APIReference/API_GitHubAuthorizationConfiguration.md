@@ -10,19 +10,19 @@ Write-only OAuth credentials used to authorize a GitHub.com integration. Not sto
 <a name="API_GitHubAuthorizationConfiguration_Contents"></a>
 
  ** authorizationCode **   <a name="continuum-Type-GitHubAuthorizationConfiguration-authorizationCode"></a>
-An OAuth authorization code returned by the provider after the user authorizes.
+OAuth authorization code returned by GitHub after the user authorizes the application.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 512.
 Required: Yes
 
  ** state **   <a name="continuum-Type-GitHubAuthorizationConfiguration-state"></a>
-An opaque OAuth `state` value that binds the authorization callback to the request that started it.
+Opaque `state` echoed back by GitHub in its OAuth callback. Must match the state that StartIntegrationAuthorization returned to the same AWS account; the authorization request must have sent that call's codeChallenge. The state can be redeemed once.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1024.
 Required: Yes
 
  ** redirectUrl **   <a name="continuum-Type-GitHubAuthorizationConfiguration-redirectUrl"></a>
-The redirect Url.
+Optional redirect URL used to obtain the authorization code. Must match one of the redirect URLs registered on the GitHub App. If omitted, the App's default redirect URL is used. Not stored or returned.
 Type: String
 Length Constraints: Minimum length of 9. Maximum length of 2083.
 Pattern: `https://(.*)`

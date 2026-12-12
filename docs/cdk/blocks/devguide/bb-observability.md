@@ -39,7 +39,7 @@ For more information, see [bb-logger on GitHub](https://github.com/aws/cdk-block
 
 Distributed request tracing. Wrap operations in traced segments to visualize request flow across your application. Add searchable annotations for debugging and add metadata for detailed inspection.
 
-Locally, Tracer records traces to files in the `.bb-data/` directory for inspection. On AWS, it records segments in AWS X-Ray. Adding a `Tracer` turns on X-Ray active tracing for every compute Lambda function in the app, unless you set `enabled: false`. X-Ray bills per trace. Helper functions, such as database migrations, are not traced. Only Lambda functions are traced. API Gateway stage tracing is not turned on. Best for debugging latency issues and understanding request paths in production.
+Locally, Tracer records traces to files in the `.cdk-blocks/local/data/` directory for inspection. On AWS, it records segments in AWS X-Ray. Adding a `Tracer` turns on X-Ray active tracing for every compute Lambda function in the app, unless you set `enabled: false`. X-Ray bills per trace. Helper functions, such as database migrations, are not traced. Only Lambda functions are traced. API Gateway stage tracing is not turned on. Best for debugging latency issues and understanding request paths in production.
 
 For more information, see [bb-tracer on GitHub](https://github.com/aws/cdk-blocks/tree/main/packages/bb-tracer).
 

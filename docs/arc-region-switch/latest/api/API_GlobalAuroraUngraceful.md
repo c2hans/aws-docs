@@ -10,7 +10,8 @@ Configuration for an Aurora global database execution block in ungraceful mode.
 <a name="API_GlobalAuroraUngraceful_Contents"></a>
 
  ** ungraceful **   <a name="regionswitch-Type-GlobalAuroraUngraceful-ungraceful"></a>
-The ungraceful behavior. The only valid value is `failover`, which calls `FailoverGlobalCluster` with `AllowDataLoss` set to `true` and might cause data loss.
+The behavior that the execution block uses in ungraceful mode. The following value is valid:
++  `failover` - Calls `FailoverGlobalCluster` with `AllowDataLoss` set to `true`, which might cause data loss.
 Type: String
 Valid Values: `failover`
 Required: No

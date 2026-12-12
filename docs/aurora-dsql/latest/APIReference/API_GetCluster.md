@@ -10,7 +10,7 @@ Retrieves information about a cluster.
 <a name="API_GetCluster_RequestSyntax"></a>
 
 ```
-GET /cluster/{{identifier}} HTTP/1.1
+GET /cluster/{{identifier}}?include-deleted={{includeDeleted}} HTTP/1.1
 ```
 
 ## URI Request Parameters
@@ -22,6 +22,9 @@ The request uses the following URI parameters.
 The ID of the cluster to retrieve.
 Pattern: `[a-z0-9]{26}`
 Required: Yes
+
+ ** [includeDeleted](#API_GetCluster_RequestSyntax) **   <a name="auroradsql-GetCluster-request-uri-includeDeleted"></a>
+Specifies whether to return a deleted cluster that you can still recover. If `true`, a deleted cluster is returned with the status `DELETED` until its `recoverableUntil` time. If you omit this parameter or specify `false`, a deleted cluster isn't found.
 
 ## Request Body
 <a name="API_GetCluster_RequestBody"></a>
@@ -37,8 +40,10 @@ Content-type: application/json
 
 {
    "arn": "string",
+   "creationProgressPercent": number,
    "creationTime": number,
    "deletionProtectionEnabled": boolean,
+   "deletionTime": number,
    "encryptionDetails": {
       "encryptionStatus": "string",
       "encryptionType": "string",
@@ -55,7 +60,16 @@ Content-type: application/json
       "clusters": [ "string" ],
       "witnessRegion": "string"
    },
+   "recoveryDetails": {
+      "earliestRecoverableTime": number,
+      "recoverableUntil": number,
+      "recoveryPeriodInDays": number
+   },
+   "source": { ... },
    "status": "string",
+   "statusReason": {
+      "error": "string"
+   },
    "tags": {
       "string" : "string"
    }
@@ -74,6 +88,11 @@ The ARN of the retrieved cluster.
 Type: String
 Pattern: `arn:aws(-[^:]+)?:dsql:[a-z0-9-]{1,20}:[0-9]{12}:cluster/[a-z0-9]{26}`
 
+ ** [creationProgressPercent](#API_GetCluster_ResponseSyntax) **   <a name="auroradsql-GetCluster-response-creationProgressPercent"></a>
+The percentage of the cluster's data restored so far when you create the cluster from a source. Present only while a cluster that you create from a source is `CREATING`.
+Type: Integer
+Valid Range: Minimum value of 0. Maximum value of 100.
+
  ** [creationTime](#API_GetCluster_ResponseSyntax) **   <a name="auroradsql-GetCluster-response-creationTime"></a>
 The time of when the cluster was created.
 Type: Timestamp
@@ -81,6 +100,10 @@ Type: Timestamp
  ** [deletionProtectionEnabled](#API_GetCluster_ResponseSyntax) **   <a name="auroradsql-GetCluster-response-deletionProtectionEnabled"></a>
 Whether deletion protection is enabled in this cluster.
 Type: Boolean
+
+ ** [deletionTime](#API_GetCluster_ResponseSyntax) **   <a name="auroradsql-GetCluster-response-deletionTime"></a>
+The last point in time that Aurora DSQL keeps data for the cluster. It's close to the time when you deleted the cluster. Present only when the status is `DELETING` or `DELETED`.
+Type: Timestamp
 
  ** [encryptionDetails](#API_GetCluster_ResponseSyntax) **   <a name="auroradsql-GetCluster-response-encryptionDetails"></a>
 The current encryption configuration details for the cluster.
@@ -105,10 +128,23 @@ Array Members: Minimum number of 0 items. Maximum number of 20 items.
 Returns the current multi-Region cluster configuration, including witness region and linked cluster information.
 Type: [MultiRegionProperties](API_MultiRegionProperties.md) object
 
+ ** [recoveryDetails](#API_GetCluster_ResponseSyntax) **   <a name="auroradsql-GetCluster-response-recoveryDetails"></a>
+The point-in-time recovery settings and recovery window of the cluster.
+Type: [RecoveryDetails](API_RecoveryDetails.md) object
+
+ ** [source](#API_GetCluster_ResponseSyntax) **   <a name="auroradsql-GetCluster-response-source"></a>
+The source cluster that you created the cluster from. Absent if you created an empty cluster.
+Type: [ClusterSourceDetails](API_ClusterSourceDetails.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
+
  ** [status](#API_GetCluster_ResponseSyntax) **   <a name="auroradsql-GetCluster-response-status"></a>
 The status of the retrieved cluster.
 Type: String
 Valid Values: `CREATING | ACTIVE | IDLE | INACTIVE | UPDATING | DELETING | DELETED | FAILED | PENDING_SETUP | PENDING_DELETE`
+
+ ** [statusReason](#API_GetCluster_ResponseSyntax) **   <a name="auroradsql-GetCluster-response-statusReason"></a>
+The reason that the cluster is in its current status. Present only when the status is `FAILED`.
+Type: [ClusterStatusReason](API_ClusterStatusReason.md) object
 
  ** [tags](#API_GetCluster_ResponseSyntax) **   <a name="auroradsql-GetCluster-response-tags"></a>
 Map of tags.

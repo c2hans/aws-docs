@@ -47,6 +47,7 @@ Required: Yes
          }
       ],
       "CreateDate": number,
+      "EinvoiceDeliveryEmail": "string",
       "EinvoiceDeliveryEnabled": boolean,
       "EinvoiceDeliveryPreference": {
          "ConnectionTestingMethod": "string",
@@ -85,6 +86,7 @@ Required: Yes
       "TestEnvPreference": {
          "BuyerDomain": "string",
          "BuyerIdentifier": "string",
+         "EinvoiceDeliveryEmail": "string",
          "ProcurementPortalInstanceEndpoint": "string",
          "ProcurementPortalSharedSecret": "string",
          "PurchaseOrderRetrievalEndpoint": "string",

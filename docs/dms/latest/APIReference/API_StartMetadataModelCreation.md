@@ -20,7 +20,7 @@ After the creation completes successfully:
 + To evaluate conversion complexity, call [StartMetadataModelAssessment](https://docs.aws.amazon.com/dms/latest/APIReference/API_StartMetadataModelAssessment.html).
 + To convert to the target database format, call [StartMetadataModelConversion](https://docs.aws.amazon.com/dms/latest/APIReference/API_StartMetadataModelConversion.html).
 
- **Required permissions:** `dms:StartMetadataModelCreation`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html).
+ **Required permissions:** `dms:StartMetadataModelCreation`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html).
 
 ## Request Syntax
 <a name="API_StartMetadataModelCreation_RequestSyntax"></a>
@@ -94,6 +94,12 @@ For information about the errors that are common to all actions, see [Common Err
 
  ** AccessDeniedFault **
  AWS DMS was denied access to the endpoint. Check that the role is correctly configured.
+ ** message **
+
+HTTP Status Code: 400
+
+ ** KMSKeyNotAccessibleFault **
+ AWS DMS cannot access the KMS key.
  ** message **
 
 HTTP Status Code: 400

@@ -15,6 +15,12 @@ EKS Auto Mode resource optimization uses two Kubernetes resources in the `eks.am
 |  `ClusterResourceOptimizationPolicy`  |  `crop`  | Cluster | You. A policy turns on resource optimization and selects workloads. |
 |  `ResourceOptimization`  |  `ro`  | Namespace | Resource optimization, one for each workload that a policy selects. You read it, but you don’t create it. |
 
+This reference covers the following:
++  [ClusterResourceOptimizationPolicy](#auto-ro-reference-crop)
++  [ResourceOptimization](#auto-ro-reference-ro)
++  [Balanced profile](#auto-ro-reference-balanced)
++  [Workload annotations](#auto-ro-reference-annotations)
+
 ## ClusterResourceOptimizationPolicy
 <a name="auto-ro-reference-crop"></a>
 
@@ -22,6 +28,8 @@ A `ClusterResourceOptimizationPolicy` selects workloads and sets the mode and pr
 
 ### Example – ClusterResourceOptimizationPolicy
 <a name="auto-ro-reference-crop-example"></a>
+
+The following policy turns on resource optimization for the `web` and `api` workloads in the `search` team’s namespaces, in `Apply` mode with the `Balanced` profile:
 
 ```yaml
 apiVersion: eks.amazonaws.com/v1beta1
@@ -93,7 +101,7 @@ Resource optimization deletes the object when no valid policy selects the worklo
 ### Example – ResourceOptimization
 <a name="auto-ro-reference-ro-example"></a>
 
-The following object is for a Deployment named `checkout` with one container that declares requests of `cpu: 250m` and `memory: 256Mi` and limits of `cpu: 500m` and `memory: 512Mi`.
+The following object is for a Deployment named `checkout` with one container that declares requests of `cpu: 250m` and `memory: 256Mi` and limits of `cpu: 500m` and `memory: 512Mi`:
 
 ```yaml
 apiVersion: eks.amazonaws.com/v1beta1
@@ -202,6 +210,8 @@ The following table describes the `status` fields of a `ResourceOptimization` ob
 ### Recommendation phases
 <a name="auto-ro-reference-phases"></a>
 
+A recommendation’s `phase` is one of the following.
+
 | Phase | Meaning |
 | --- | --- |
 |  `Recommended`  | Resource optimization produced the recommendation and isn’t applying it. Either the mode is `Recommend`, or resource optimization can’t apply any value in it, for example because a HorizontalPodAutoscaler holds the resource or the container declares no request for it. |
@@ -212,7 +222,7 @@ The following table describes the `status` fields of a `ResourceOptimization` ob
 ### Conditions
 <a name="auto-ro-reference-ro-conditions"></a>
 
-Most conditions appear only in `Apply` mode, and only when they apply to the workload. For what to do about each one, see [Troubleshoot EKS Auto Mode resource optimization](auto-ro-troubleshoot.md).
+Most conditions appear only in `Apply` mode, and only when they apply to the workload. For what to do about each one, see [Troubleshooting EKS Auto Mode resource optimization](auto-ro-troubleshoot.md).
 
 | Condition | Reasons | Meaning |
 | --- | --- | --- |

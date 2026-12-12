@@ -6,10 +6,7 @@ source_url: https://docs.aws.amazon.com/dms/latest/APIReference/API_ModifyInstan
 
 Modifies the specified instance profile using the provided parameters.
 
- **Required permissions:** `dms:UpdateInstanceProfile`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html).
-
-**Note**
-All migration projects associated with the instance profile must be deleted or modified before you can modify the instance profile.
+ **Required permissions:** `dms:UpdateInstanceProfile`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html).
 
 ## Request Syntax
 <a name="API_ModifyInstanceProfile_RequestSyntax"></a>

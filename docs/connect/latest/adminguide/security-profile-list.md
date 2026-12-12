@@ -205,7 +205,7 @@ The following tables list:
 | Forecasting - View | Forecasting.View | [Review contact volume and average handle time forecasts](inspect-forecast.md). |
 | Forecasting - Edit | Forecasting.Edit |  [Create and edit contact volume and average handle time forecasts](create-forecasts.md).  |
 | Forecasting - Publish | Forecasting.Publish | [Publish a forecast in Connect Customer](publish-forecast.md). |
-| Capacity planning - View | Capacity.View | [Review capacity plan output in Connect Customer](capacity-planning-review-output.md). |
+| Capacity planning - View | Capacity.View | [Review Hiring plan output in Connect Customer](capacity-planning-review-output.md). |
 | Capacity planning - Edit | Capacity.Edit | [Create capacity planning scenarios in Connect Customer](capacity-planning-create-scenarios.md). |
 | Capacity planning - Publish | Capacity.Publish | [Publish a capacity plan in Connect Customer](publish-capacity-plan.md). |
 | Forecast and schedule interval - Edit and View | ForecastScheduleInterval.Edit <br />ForecastScheduleInterval.View |  [Set the forecast and schedule interval in Connect Customer](set-forecast-scheduling-interval.md).  |

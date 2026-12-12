@@ -26,6 +26,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 {
   "Type" : "AWS::CloudWatch::OTelEnrichment",
   "Properties" : {
+      "[EnableTagEnrichment](#cfn-cloudwatch-otelenrichment-enabletagenrichment)" : {{Boolean}},
       "[ExcludeFilters](#cfn-cloudwatch-otelenrichment-excludefilters)" : {{[ OTelEnrichmentMetricSelector, ... ]}},
       "[IncludeFilters](#cfn-cloudwatch-otelenrichment-includefilters)" : {{[ OTelEnrichmentMetricSelector, ... ]}}
     }
@@ -38,6 +39,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```yaml
 Type: AWS::CloudWatch::OTelEnrichment
 Properties:
+  [EnableTagEnrichment](#cfn-cloudwatch-otelenrichment-enabletagenrichment): {{Boolean}}
   [ExcludeFilters](#cfn-cloudwatch-otelenrichment-excludefilters): {{
     - OTelEnrichmentMetricSelector}}
   [IncludeFilters](#cfn-cloudwatch-otelenrichment-includefilters): {{
@@ -46,6 +48,12 @@ Properties:
 
 ## Properties
 <a name="aws-resource-cloudwatch-otelenrichment-properties"></a>
+
+`EnableTagEnrichment`  <a name="cfn-cloudwatch-otelenrichment-enabletagenrichment"></a>
+Specifies whether enriched metrics include resource tag labels. If true, enriched metrics include resource ARN and resource tag labels. If false, they include resource ARN labels but no resource tag labels. If you omit this property when you create the resource, the default is true. Removing this property from the template does not change the stored value; to change it, set it to true or false.
+*Required*: No
+*Type*: Boolean
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `ExcludeFilters`  <a name="cfn-cloudwatch-otelenrichment-excludefilters"></a>
 The metric namespaces, and the metric names, to leave unenriched. If this parameter is omitted, nothing is excluded.

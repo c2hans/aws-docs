@@ -6,6 +6,11 @@ source_url: https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_
 
 The following AWS services have confirmed support for recording trusted identity propagation (TIP) context in AWS CloudTrail.
 
+**Preview release**
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+This list covers services that record TIP context from IAM federation. For the AWS services that attest agents and workloads and deliver agent and workload identities, see [Use agent and workload identity with AWS services](workload-identity-use-aws-services.md).
+
 For CloudTrail event fields, request paths, recipient accounts, safeguards, and logging examples, see [Logging TIP activity with AWS CloudTrail](id_roles_providers_tip_cloudtrail.md).
 
 | AWS service |
@@ -90,6 +95,7 @@ For CloudTrail event fields, request paths, recipient accounts, safeguards, and 
 | Amazon Q Developer in chat applications |
 | Amazon Q in Connect |
 | Amazon RDS Data API |
+| Amazon Redshift |
 | Amazon Redshift Data API |
 | Amazon Redshift Serverless |
 | Amazon Rekognition |
@@ -102,6 +108,7 @@ For CloudTrail event fields, request paths, recipient accounts, safeguards, and 
 | Amazon S3 Tables |
 | Amazon S3 Vectors |
 | Amazon SageMaker AI geospatial capabilities |
+| Amazon SageMaker Unified Studio |
 | Amazon Security Lake |
 | Amazon Simple Notification Service (Amazon SNS) |
 | Amazon Simple Storage Service (Amazon S3) |
@@ -143,6 +150,7 @@ For CloudTrail event fields, request paths, recipient accounts, safeguards, and 
 | AWS CodeBuild |
 | AWS CodeCommit |
 | AWS CodeStar Notifications |
+| AWS Context |
 | AWS Control Catalog |
 | AWS Control Tower |
 | AWS Cost and Usage Report |
@@ -206,6 +214,7 @@ For CloudTrail event fields, request paths, recipient accounts, safeguards, and 
 | AWS Private CA Connector for Active Directory |
 | AWS Private CA Connector for SCEP |
 | AWS Proton |
+| AWS Quick |
 | AWS re:Post Private |
 | AWS Resilience Hub |
 | AWS Resource Access Manager (AWS RAM) |

@@ -22,7 +22,7 @@ Array Members: Minimum number of 1 item. Maximum number of 10 items.
 Required: Yes
 
  ** minDelayMinutesBetweenExecutions **   <a name="regionswitch-Type-Trigger-minDelayMinutesBetweenExecutions"></a>
-The minimum time, in minutes, that must elapse between automatic executions of the plan.
+The minimum time, in minutes, that must pass before this trigger can start an automatic execution. The delay counts from the start of the most recent execution of the plan in any of its AWS Regions, manual or automatic. If the delay hasn't passed, the trigger doesn't start an execution and doesn't try again later.
 Type: Integer
 Required: Yes
 

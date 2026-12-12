@@ -657,6 +657,7 @@ The following data types are supported:
 +  [OperatorRequest](API_OperatorRequest.md)
 +  [OperatorResponse](API_OperatorResponse.md)
 +  [OutpostLag](API_OutpostLag.md)
++  [OwnerOrganizationPath](API_OwnerOrganizationPath.md)
 +  [PacketHeaderStatement](API_PacketHeaderStatement.md)
 +  [PacketHeaderStatementRequest](API_PacketHeaderStatementRequest.md)
 +  [PathComponent](API_PathComponent.md)

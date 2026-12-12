@@ -130,3 +130,5 @@ An appliance that is disconnected or offline doesn't publish utilization metrics
 <a name="cloudwatch-best-effort-delivery"></a>
 
 AWS Backup delivers CloudWatch metrics on a best-effort basis and does not guarantee their completeness or timeliness. The data point for a particular event might be delivered with a timestamp that is later than when the event was processed. A data point for a given period might be delayed before it is available through CloudWatch, or it might not be delivered at all. CloudWatch metrics give you a near-real-time view of your backup, copy, and restore activity. They are not intended to be a complete accounting of all jobs or recovery points.
+
+For a complete record of your jobs, use the [ListBackupJobs](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_ListBackupJobs.html), [ListCopyJobs](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_ListCopyJobs.html), and [ListRestoreJobs](https://docs.aws.amazon.com/aws-backup/latest/APIReference/API_ListRestoreJobs.html) APIs.

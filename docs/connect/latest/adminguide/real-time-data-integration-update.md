@@ -330,22 +330,28 @@ if [[ "$action" == set ]]; then
       # Offer the same AI agent's latest version, so Enter keeps the admin's choice of agent.
       if [[ "$current_id" == "$knowledge_id" ]]; then mine=Knowledge offer=knowledge; else mine=Account offer=account; fi
       newest=$(latest "$mine")
-      if [[ -z "$current_version" || "$newest" == None || "$current_version" != "$newest" ]]; then
+      if [[ "$current_version" == "\$LATEST" ]]; then
+        echo "That is $(output "${mine}AgentName") at its latest version (\$LATEST). This script associates its published"
+        echo "version ${newest/None/none} with the security profile, so it offers that version."
+      elif [[ -z "$current_version" || "$newest" == None || "$current_version" != "$newest" ]]; then
         echo "That is $(output "${mine}AgentName") version ${current_version:-none}, but its latest version is ${newest/None/none}:"
         echo "self-service contacts don't get this update's AI agent until the default names the latest version."
       fi ;;
     *) offer=keep
-       # Another AI agent: check that it and its version still exist; if not, offer the knowledge agent
+       # Another AI agent: check that it and its version still exist; if not, offer the knowledge agent. A default that
+       # names its latest version, $LATEST, needs only the AI agent: $LATEST has no version number to look up.
        if ! aws qconnect get-ai-agent --region "$region" --assistant-id "$assistant_id" --ai-agent-id "$current_id" \
            > /dev/null 2>&1; then
          echo "That AI agent no longer exists on the assistant."
          offer=knowledge
-       elif [[ -n "$current_version" && $(aws qconnect list-ai-agent-versions --region "$region" --assistant-id "$assistant_id" \
+       elif [[ -n "$current_version" && "$current_version" != "\$LATEST" \
+           && $(aws qconnect list-ai-agent-versions --region "$region" --assistant-id "$assistant_id" \
            --ai-agent-id "$current_id" --query "length(aiAgentVersionSummaries[?versionNumber==\`$current_version\`])" \
            --output text 2> /dev/null || echo 0) == 0 ]]; then
          echo "That AI agent has no version $current_version on the assistant."
          offer=knowledge
        else
+         [[ "$current_version" != "\$LATEST" ]] || echo "The default uses that AI agent's latest version (\$LATEST)."
          echo "That AI agent is not one of this stack's. Setting knowledge or account moves every self-service flow"
          echo "on this assistant, your own included, to that AI agent. Type keep to leave it as it is."
        fi ;;
@@ -602,6 +608,28 @@ A failed upgrade rolls back to the previous version and shows `UPDATE_ROLLBACK_C
 <a name="real-time-data-integration-release-notes"></a>
 
 These notes list each version's changes. A stack's `TemplateVersion` output shows the version it runs.
+
+**1.6.0, guide views in dark mode**
+
+Version 1.6.0 makes the following changes:
++ The guide's views follow the agent's **Theme mode** setting, which sets light or dark mode, in the same way as the agent workspace's own panels. Agents choose the setting from the drop-down menu on the agent workspace's header bar.
++ In dark mode, the cards in the views, their borders, and their text use the workspace's dark colors. In earlier versions, the cards stayed white.
++ The status icons on the case rows and in the case view use new colors that keep enough contrast in both modes.
++ Each case's status appears as a word next to its icon, and the word names the status. The word no longer uses the icon's color, so it stays readable in both modes.
++ The change affects the views and two of the guide's steps, Account view and Find the customer. The stack creates these steps as flow modules, which pass the status icons to the views.
+
+If you customized the stack, review these items:
++ If you copied the Account view step module or the Find the customer step module from an earlier version, your copy passes the earlier status icons. Those icons have less contrast in dark mode. For instructions on updating your copies to get the new icons, see [Update your copies, flows, and AI agents after an upgrade](#real-time-data-integration-update-copies).
+
+**1.5.0, typed values kept after a refused case and a Self service default at another AI agent's latest version kept**
+
+Version 1.5.0 makes these changes:
++ The **Create case** form on the screen that says the guide couldn't create a case now opens with what the agent typed. The agent can correct the form instead of typing the case again. This changes the Account view step and the Find the customer step. In both steps, **Case not created** comes after the account view's **Create case** card. It keeps the subject, the description, the details the customer gave, and the comment. In the Find the customer step, **Customer created**, after **New customer**, keeps the first case's subject and description. **Priority** still opens at its default.
++ The console steps script offers **keep** when the **Self service** default names the latest version, `$LATEST`, of an AI agent outside the stack. It offers **keep** only when the assistant still has that AI agent. The upgrade script answers the prompt with Enter, so it keeps that default.
+
+If you customized the stack:
++ If you copied the Account view or Find the customer step module from 1.4.0, your copy passes no typed values to **Case not created**. Its form still opens empty. To get the change, update your copy in place from the upgraded step module. Then move its alias. For instructions on updating a copy, see [Update your copies, flows, and AI agents after an upgrade](#real-time-data-integration-update-copies).
++ If your **Self service** default named an AI agent outside the stack at `$LATEST`, the upgrade script before 1.5.0 replaced it with the knowledge agent. If it did, set your default again. For instructions on setting the default, see [Update your copies, flows, and AI agents after an upgrade](#real-time-data-integration-update-copies).
 
 **1.4.0, guide steps you can replace and the guide's state off the contact record**
 

@@ -10,7 +10,7 @@ Details for a GitHub.com integration.
 <a name="API_GitHubDetails_Contents"></a>
 
  ** organizationName **   <a name="continuum-Type-GitHubDetails-organizationName"></a>
-The organization Name.
+The name of the GitHub organization associated with the integration.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 39.
 Pattern: `[a-zA-Z0-9]([a-zA-Z0-9\-]*[a-zA-Z0-9])?`

@@ -6,7 +6,11 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::SageMaker::Project
 
-Creates a machine learning (ML) project that can contain one or more templates that set up an ML pipeline from training to deploying an approved model.
+Creates a machine learning (ML) project. You can create the following types of projects:
++ `CLASSIC` - A project that contains one or more templates that set up an ML pipeline from training to deploying an approved model. To create a `CLASSIC` project, specify `ServiceCatalogProvisioningDetails` or `TemplateProviders`.
++ `STANDARD` - A project that SageMaker sets up with an AWS CodeCommit repository and a leaderboard. To create a `STANDARD` project, specify `ProjectConfig`.
+
+`STANDARD` projects are available only in the US East (N. Virginia) and US West (Oregon) Regions.
 
 ## Syntax
 <a name="aws-resource-sagemaker-project-syntax"></a>

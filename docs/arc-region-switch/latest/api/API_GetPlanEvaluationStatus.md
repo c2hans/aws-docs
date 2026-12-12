@@ -6,6 +6,8 @@ source_url: https://docs.aws.amazon.com/arc-region-switch/latest/api/API_GetPlan
 
 Retrieves the evaluation status of a Region switch plan. The evaluation status provides information about the last time the plan was evaluated and any warnings or issues detected.
 
+Call this operation in one of the plan's AWS Regions. Other Regions don't evaluate the plan.
+
 ## Request Syntax
 <a name="API_GetPlanEvaluationStatus_RequestSyntax"></a>
 

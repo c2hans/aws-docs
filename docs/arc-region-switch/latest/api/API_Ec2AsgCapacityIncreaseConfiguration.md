@@ -22,7 +22,7 @@ Valid Values: `sampledMaxInLast24Hours | autoscalingMaxInLast24Hours`
 Required: No
 
  ** targetPercent **   <a name="regionswitch-Type-Ec2AsgCapacityIncreaseConfiguration-targetPercent"></a>
-The target percentage that you specify for EC2 Auto Scaling groups. The default is 100.
+The target percentage that you specify for Amazon Elastic Compute Cloud (Amazon EC2) Auto Scaling groups. The default is 100.
 Type: Integer
 Required: No
 

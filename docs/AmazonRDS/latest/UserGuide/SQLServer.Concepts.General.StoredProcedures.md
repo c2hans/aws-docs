@@ -44,10 +44,6 @@ Following, you can find a list of the Amazon RDS functions and stored procedures
   - **Procedure or function:** `rds_gather_file_details` / **Where it's used:** [Listing files on the RDS DB instance](Appendix.SQLServer.Options.S3-integration.using.listing-files.md)
   - **Procedure or function:** `rds_upload_to_s3` / **Where it's used:** [Uploading files from a SQL Server DB instance to an Amazon S3 bucket](Appendix.SQLServer.Options.S3-integration.using.md#Appendix.SQLServer.Options.S3-integration.using.upload)
 
-- **Microsoft Distributed Transaction Coordinator (MSDTC)**
-  - **Procedure or function:** `rds_msdtc_transaction_tracing`
-  - **Where it's used:** [Using transaction tracing](Appendix.SQLServer.Options.MSDTC.md#MSDTC.Tracing)
-
 - **SQL Server Audit**
   - **Procedure or function:** `rds_fn_get_audit_file`
   - **Where it's used:** [Viewing audit logs](Appendix.SQLServer.Options.Audit.AuditRecords.md)

@@ -45,5 +45,5 @@ The credential provider. This field contains the specific configuration for the 
 The type of credential provider. This field specifies which authentication method the gateway uses.
 *Required*: Yes
 *Type*: String
-*Allowed values*: `GATEWAY_IAM_ROLE | OAUTH | API_KEY | CALLER_IAM_CREDENTIALS | JWT_PASSTHROUGH`
+*Allowed values*: `GATEWAY_IAM_ROLE | OAUTH | API_KEY | CALLER_IAM_CREDENTIALS | JWT_PASSTHROUGH | JWT_SVID`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

@@ -216,11 +216,11 @@ The following example uses the `aws:SourceArn` and `aws:SourceAccount` global co
       },
       "Action": "sts:AssumeRole",
       "Condition": {
-        "StringLike": {
-          "aws:SourceArn": "arn:aws:rds:{{Region}}:{{my-123456789012}}:db:{{dbname}}"
+        "ArnEquals": {
+          "aws:SourceArn": "arn:aws:rds:{{us-east-1}}:{{123456789012}}:db:{{dbname}}"
         },
         "StringEquals": {
-          "aws:SourceAccount": "{{my-123456789012}}"
+          "aws:SourceAccount": "{{123456789012}}"
         }
       }
     }

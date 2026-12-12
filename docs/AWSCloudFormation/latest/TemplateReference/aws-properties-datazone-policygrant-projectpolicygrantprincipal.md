@@ -20,7 +20,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 {
   "[ProjectDesignation](#cfn-datazone-policygrant-projectpolicygrantprincipal-projectdesignation)" : {{String}},
   "[ProjectGrantFilter](#cfn-datazone-policygrant-projectpolicygrantprincipal-projectgrantfilter)" : {{ProjectGrantFilter}},
-  "[ProjectIdentifier](#cfn-datazone-policygrant-projectpolicygrantprincipal-projectidentifier)" : {{String}}
+  "[ProjectIdentifier](#cfn-datazone-policygrant-projectpolicygrantprincipal-projectidentifier)" : {{String}},
+  "[UserCreatedDesignationId](#cfn-datazone-policygrant-projectpolicygrantprincipal-usercreateddesignationid)" : {{String}}
 }
 ```
 
@@ -32,6 +33,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   [ProjectGrantFilter](#cfn-datazone-policygrant-projectpolicygrantprincipal-projectgrantfilter): {{
     ProjectGrantFilter}}
   [ProjectIdentifier](#cfn-datazone-policygrant-projectpolicygrantprincipal-projectidentifier): {{String}}
+  [UserCreatedDesignationId](#cfn-datazone-policygrant-projectpolicygrantprincipal-usercreateddesignationid): {{String}}
 ```
 
 ## Properties
@@ -52,6 +54,13 @@ The project grant filter of the project policy grant principal.
 
 `ProjectIdentifier`  <a name="cfn-datazone-policygrant-projectpolicygrantprincipal-projectidentifier"></a>
 The project ID of the project policy grant principal.
+*Required*: No
+*Type*: String
+*Pattern*: `^[a-zA-Z0-9_-]{1,36}$`
+*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
+`UserCreatedDesignationId`  <a name="cfn-datazone-policygrant-projectpolicygrantprincipal-usercreateddesignationid"></a>
+Property description not available.
 *Required*: No
 *Type*: String
 *Pattern*: `^[a-zA-Z0-9_-]{1,36}$`

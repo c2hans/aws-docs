@@ -75,7 +75,7 @@ Length Constraints: Minimum length of 1. Maximum length of 64.
 Pattern: `[a-z0-9-]+`
 
  ** [integrationType](#API_GetIntegration_ResponseSyntax) **   <a name="continuum-GetIntegration-response-integrationType"></a>
-The integration Type.
+The immutable provider type for the integration.
 Type: String
 Valid Values: `GITHUB | GITLAB | S3`
 

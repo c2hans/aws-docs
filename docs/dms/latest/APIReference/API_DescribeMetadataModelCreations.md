@@ -8,7 +8,7 @@ Returns a paginated list of metadata model creation requests for a migration pro
 
 To cancel a queued or in-progress request, call [CancelMetadataModelCreation](https://docs.aws.amazon.com/dms/latest/APIReference/API_CancelMetadataModelCreation.html).
 
- **Required permissions:** `dms:DescribeMetadataModelCreations`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html).
+ **Required permissions:** `dms:DescribeMetadataModelCreations`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html).
 
 ## Request Syntax
 <a name="API_DescribeMetadataModelCreations_RequestSyntax"></a>

@@ -10,6 +10,7 @@ The following actions are supported by AWS Invoicing:
 +  [CreateProcurementPortalPreference](API_invoicing_CreateProcurementPortalPreference.md)
 +  [DeleteInvoiceUnit](API_invoicing_DeleteInvoiceUnit.md)
 +  [DeleteProcurementPortalPreference](API_invoicing_DeleteProcurementPortalPreference.md)
++  [GetEinvoiceDocument](API_invoicing_GetEinvoiceDocument.md)
 +  [GetInvoicePDF](API_invoicing_GetInvoicePDF.md)
 +  [GetInvoiceUnit](API_invoicing_GetInvoiceUnit.md)
 +  [GetProcurementPortalPreference](API_invoicing_GetProcurementPortalPreference.md)

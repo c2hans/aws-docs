@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/dms/latest/APIReference/API_DescribeExte
 
 Returns a paginated list of extension pack installation requests for a migration project, initiated by [StartExtensionPackAssociation](https://docs.aws.amazon.com/dms/latest/APIReference/API_StartExtensionPackAssociation.html).
 
- **Required permissions:** `dms:ListExtensionPacks`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html).
+ **Required permissions:** `dms:ListExtensionPacks`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html).
 
 ## Request Syntax
 <a name="API_DescribeExtensionPackAssociations_RequestSyntax"></a>
@@ -109,6 +109,12 @@ Type: Array of [SchemaConversionRequest](API_SchemaConversionRequest.md) objects
 <a name="API_DescribeExtensionPackAssociations_Errors"></a>
 
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
+
+ ** ResourceNotFoundFault **
+The resource could not be found.
+ ** message **
+
+HTTP Status Code: 400
 
 ## Examples
 <a name="API_DescribeExtensionPackAssociations_Examples"></a>

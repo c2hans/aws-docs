@@ -108,7 +108,7 @@ Specifies the log group class for this log group. There are three classes:
 For details about the features supported by each class, see [Log classes](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch_Logs_Log_Classes.html)
 *Required*: No
 *Type*: String
-*Allowed values*: `STANDARD | INFREQUENT_ACCESS | DELIVERY`
+*Allowed values*: `STANDARD | INFREQUENT_ACCESS | DELIVERY | ESSENTIALS`
 *Update requires*: Updates are not supported.
 
 `LogGroupName`  <a name="cfn-logs-loggroup-loggroupname"></a>
@@ -163,6 +163,13 @@ For more information about using the `Fn::GetAtt` intrinsic function, see [`Fn::
 
 `Arn`  <a name="Arn-fn::getatt"></a>
 The ARN of the log group, such as `arn:aws:logs:us-west-1:123456789012:log-group:/mystack-testgroup-12ABC1AB12A1:*`
+
+`LogGroupArn`  <a name="LogGroupArn-fn::getatt"></a>
+The Amazon Resource Name (ARN) of the log group. This version of the ARN doesn't include a trailing `:*` after the log group name.
+Use this version to refer to the ARN in the following situations:
++ In the `logGroupIdentifier` input field in many CloudWatch Logs APIs.
++ In the `resourceArn` field in tagging APIs
++ In IAM policies, when specifying permissions for [TagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_TagResource.html), [UntagResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_UntagResource.html), and [ListTagsForResource](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_ListTagsForResource.html).
 
 ## Examples
 <a name="aws-resource-logs-loggroup--examples"></a>

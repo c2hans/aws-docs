@@ -39,6 +39,7 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[IdTokenValidity](#cfn-cognito-userpoolclient-idtokenvalidity)" : {{Integer}},
       "[LogoutURLs](#cfn-cognito-userpoolclient-logouturls)" : {{[ String, ... ]}},
       "[PreventUserExistenceErrors](#cfn-cognito-userpoolclient-preventuserexistenceerrors)" : {{String}},
+      "[PublishSecretsInAWSSecretsManager](#cfn-cognito-userpoolclient-publishsecretsinawssecretsmanager)" : {{Boolean}},
       "[ReadAttributes](#cfn-cognito-userpoolclient-readattributes)" : {{[ String, ... ]}},
       "[RefreshTokenRotation](#cfn-cognito-userpoolclient-refreshtokenrotation)" : {{RefreshTokenRotation}},
       "[RefreshTokenValidity](#cfn-cognito-userpoolclient-refreshtokenvalidity)" : {{Integer}},
@@ -78,6 +79,7 @@ Properties:
   [LogoutURLs](#cfn-cognito-userpoolclient-logouturls): {{
     - String}}
   [PreventUserExistenceErrors](#cfn-cognito-userpoolclient-preventuserexistenceerrors): {{String}}
+  [PublishSecretsInAWSSecretsManager](#cfn-cognito-userpoolclient-publishsecretsinawssecretsmanager): {{Boolean}}
   [ReadAttributes](#cfn-cognito-userpoolclient-readattributes): {{
     - String}}
   [RefreshTokenRotation](#cfn-cognito-userpoolclient-refreshtokenrotation): {{
@@ -254,6 +256,13 @@ Defaults to `LEGACY` when you don't provide a value.
 *Allowed values*: `LEGACY | ENABLED`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
+`PublishSecretsInAWSSecretsManager`  <a name="cfn-cognito-userpoolclient-publishsecretsinawssecretsmanager"></a>
+Specifies whether Amazon Cognito stores and manages this app client's secret in [AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html) instead of returning the plaintext value. Applies only when `GenerateSecret` is `true`. When you set this parameter to `true`, the response returns `ClientSecretArn` instead of `ClientSecret`. Amazon Cognito starts the first rotation of the secret right away, and then rotates the secret every 7 days by default. You can change the rotation schedule in Secrets Manager.
+Defaults to `false`. If you don't set this parameter, Amazon Cognito doesn't manage the secret in Secrets Manager and returns the plaintext `ClientSecret` value. The Amazon Cognito console turns on this option by default when it creates an app client with a generated client secret.
+*Required*: No
+*Type*: Boolean
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
 `ReadAttributes`  <a name="cfn-cognito-userpoolclient-readattributes"></a>
 The list of user attributes that you want your app client to have read access to. After your user authenticates in your app, their access token authorizes them to read their own attribute value for any attribute in this list. An example of this kind of activity is when your user selects a link to view their profile information.
 When you don't specify the `ReadAttributes` for your app client, your app can read the values of `email_verified`, `phone_number_verified`, and the Standard attributes of your user pool. When your user pool app client has read access to these default attributes, `ReadAttributes` doesn't return any information. Amazon Cognito only populates `ReadAttributes` in the API response if you have specified your own custom set of read attributes.
@@ -326,6 +335,9 @@ For more information about using the `Ref` function, see [`Ref`](https://docs.aw
 
 `ClientId`  <a name="ClientId-fn::getatt"></a>
 The ID of the app client, for example `1example23456789`.
+
+`ClientSecretArn`  <a name="ClientSecretArn-fn::getatt"></a>
+The Amazon Resource Name (ARN) of the [AWS Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/intro.html) secret that stores this app client's secret, when Amazon Cognito manages the secret in Secrets Manager. Retrieve the secret from Secrets Manager by this ARN. The `SecretString` value is a JSON object with `userPoolId`, `userPoolClientId`, and `clientSecretValue` fields. Use `clientSecretValue` as the app client secret. Amazon Cognito returns this ARN instead of `ClientSecret` for app clients whose secret it manages in Secrets Manager.
 
 ## Examples
 <a name="aws-resource-cognito-userpoolclient--examples"></a>

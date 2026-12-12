@@ -41,7 +41,9 @@ The name of the CloudWatch alarm associated with the condition.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Condition`  <a name="cfn-arcregionswitch-plan-triggercondition-condition"></a>
-The condition that must be met. Valid values include `green` and `red`.
+The condition that must be met. The following values are valid:
++ `green` - The alarm is in the `OK` state.
++ `red` - The alarm is in the `ALARM` state.
 *Required*: Yes
 *Type*: String
 *Allowed values*: `red | green`

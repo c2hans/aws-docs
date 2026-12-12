@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/dms/latest/APIReference/API_DescribeMeta
 
 Returns a paginated list of metadata model export requests for a migration project, initiated by [StartMetadataModelExportToTarget](https://docs.aws.amazon.com/dms/latest/APIReference/API_StartMetadataModelExportToTarget.html).
 
- **Required permissions:** `dms:ListMetadataModelExports`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html).
+ **Required permissions:** `dms:ListMetadataModelExports`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html).
 
 ## Request Syntax
 <a name="API_DescribeMetadataModelExportsToTarget_RequestSyntax"></a>

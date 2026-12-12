@@ -183,7 +183,7 @@ If you experience unexpected issues when deploying a Classic (Next.js 11 only) S
 + [I get a 404 error after deploying my SSR site](#404-error)
 + [My application is missing the rewrite rule for CloudFront SSR distributions](#cloudfront-rewrite-rule-missing)
 + [My application is too large to deploy](#app-too-large-to-deploy)
-+ [My build fails with an out of memory error](#out-of-memory)
++ [My build fails with an out of memory error](#out-of-memory-classic)
 + [My application has both SSR and SSG branches](#ssr-and-ssg-branches)
 + [My application stores static files in a folder with a reserved path](#amplify-reserved-path)
 + [My application has reached a CloudFront limit](#cloudfront-distribution-limit)
@@ -236,7 +236,7 @@ When you deploy an SSR app, Amplify creates a rewrite rule for your CloudFront S
 
 To view or edit an app's rewrite and redirect rules in the Amplify console, in the navigation pane, choose **App settings**, then **Rewrites and redirects**. The following screenshot shows an example of the rewrite rules that Amplify creates for you when you deploy an SSR app. Notice that in this example, a CloudFront rewrite rule exists.
 
-![The Rewrites and redirects page for an SSR app.](https://docs.aws.amazon.com/amplify/hosting/userguide/images/amplify-ssr-troubleshooting1.png)
+![The Rewrites and redirects page for an SSR app, showing the CloudFront rewrite rule that Amplify creates.](https://docs.aws.amazon.com/amplify/hosting/userguide/images/amplify-ssr-troubleshooting1.png)
 
 #### My application is too large to deploy
 <a name="app-too-large-to-deploy"></a>
@@ -256,7 +256,7 @@ module.exports = {
 ```
 
 #### My build fails with an out of memory error
-<a name="out-of-memory"></a>
+<a name="out-of-memory-classic"></a>
 
 Next.js enables you to cache build artifacts to improve performance on subsequent builds. In addition, Amplify's AWS CodeBuild container compresses and uploads this cache to Amazon S3, on your behalf, to improve subsequent build performance. This could cause your build to fail with an out of memory error.
 

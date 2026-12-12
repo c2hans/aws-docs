@@ -8,6 +8,8 @@ source_url: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/
 
 Creates a procurement portal preference configuration for e-invoice delivery and purchase order retrieval. This preference defines how invoices are delivered to a procurement portal and how purchase orders are retrieved.
 
+A `CUSTOM` preference doesn't connect to a procurement portal. When AWS issues an e-invoice that matches the preference, AWS sends an `Einvoice Issued` event to the default Amazon EventBridge event bus in your account in the US East (N. Virginia) Region. A `CUSTOM` preference supports e-invoice delivery only. Some required members don't apply to `CUSTOM` and take placeholder values, as described for each member. A `CUSTOM` preference doesn't support Marketplace PunchOut. If you set `MarketplacePunchOutEnabled` to `true` or specify `MarketplacePunchOutPreference`, the request fails with a `ValidationException`.
+
 ## Request Syntax
 <a name="API_invoicing_CreateProcurementPortalPreference_RequestSyntax"></a>
 
@@ -22,6 +24,7 @@ Creates a procurement portal preference configuration for e-invoice delivery and
          "Name": "{{string}}"
       }
    ],
+   "EinvoiceDeliveryEmail": "{{string}}",
    "EinvoiceDeliveryEnabled": {{boolean}},
    "EinvoiceDeliveryPreference": {
       "ConnectionTestingMethod": "{{string}}",
@@ -59,6 +62,7 @@ Creates a procurement portal preference configuration for e-invoice delivery and
    "TestEnvPreference": {
       "BuyerDomain": "{{string}}",
       "BuyerIdentifier": "{{string}}",
+      "EinvoiceDeliveryEmail": "{{string}}",
       "ProcurementPortalInstanceEndpoint": "{{string}}",
       "ProcurementPortalSharedSecret": "{{string}}",
       "SupplierDomain": "{{string}}",
@@ -75,13 +79,13 @@ For information about the parameters that are common to all actions, see [Common
 The request accepts the following data in JSON format.
 
  ** [BuyerDomain](#API_invoicing_CreateProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_CreateProcurementPortalPreference-request-BuyerDomain"></a>
-The domain identifier for the buyer in the procurement portal.
+The domain identifier for the buyer in the procurement portal. For a `CUSTOM` preference, this is a placeholder. Set it to `NetworkID`.
 Type: String
 Valid Values: `NetworkID`
 Required: Yes
 
  ** [BuyerIdentifier](#API_invoicing_CreateProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_CreateProcurementPortalPreference-request-BuyerIdentifier"></a>
-The unique identifier for the buyer in the procurement portal.
+The unique identifier for the buyer in the procurement portal. For a `CUSTOM` preference, specify a label of your choice, without spaces.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `\S+`
@@ -95,13 +99,20 @@ Pattern: `\S+`
 Required: No
 
  ** [Contacts](#API_invoicing_CreateProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_CreateProcurementPortalPreference-request-Contacts"></a>
-List of contact information for portal administrators and technical contacts responsible for the e-invoice integration.
+List of contact information for portal administrators and technical contacts responsible for the e-invoice integration. Specify exactly one contact when `EinvoiceDeliveryEnabled` or `PurchaseOrderRetrievalEnabled` is `true`, for every procurement portal except `CUSTOM`. For a `CUSTOM` preference, omit this member.
 Type: Array of [Contact](API_invoicing_Contact.md) objects
-Array Members: Fixed number of 1 item.
-Required: Yes
+Array Members: Minimum number of 0 items. Maximum number of 1 item.
+Required: No
+
+ ** [EinvoiceDeliveryEmail](#API_invoicing_CreateProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_CreateProcurementPortalPreference-request-EinvoiceDeliveryEmail"></a>
+The production email address that receives customer invoices for Zip.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1024.
+Pattern: `[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}`
+Required: No
 
  ** [EinvoiceDeliveryEnabled](#API_invoicing_CreateProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_CreateProcurementPortalPreference-request-EinvoiceDeliveryEnabled"></a>
-Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable.
+Indicates whether e-invoice delivery is enabled for this procurement portal preference. Set to true to enable e-invoice delivery, false to disable. A `CUSTOM` preference sends events only when this is `true`.
 Type: Boolean
 Required: Yes
 
@@ -121,27 +132,30 @@ Type: [MarketplacePunchOutPreference](API_invoicing_MarketplacePunchOutPreferenc
 Required: No
 
  ** [ProcurementPortalInstanceEndpoint](#API_invoicing_CreateProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_CreateProcurementPortalPreference-request-ProcurementPortalInstanceEndpoint"></a>
-The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL.
+The endpoint URL where e-invoices will be delivered to the procurement portal. Must be a valid HTTPS URL. Not supported for a `CUSTOM` preference.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `\S+`
 Required: No
 
  ** [ProcurementPortalName](#API_invoicing_CreateProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_CreateProcurementPortalPreference-request-ProcurementPortalName"></a>
-The name of the procurement portal.
+The name of the procurement portal. Valid values:
++  `SAP_BUSINESS_NETWORK`: Deliver e-invoices to SAP Business Network.
++  `COUPA`: Deliver e-invoices to Coupa.
++  `CUSTOM`: Receive an Amazon EventBridge event for each matching e-invoice instead of delivering e-invoices to a procurement portal. After you create the preference, AWS sends one test event with the e-invoice ID `TEST-EINVOICE`.
 Type: String
-Valid Values: `SAP_BUSINESS_NETWORK | COUPA`
+Valid Values: `SAP_BUSINESS_NETWORK | COUPA | ZIP | CUSTOM`
 Required: Yes
 
  ** [ProcurementPortalSharedSecret](#API_invoicing_CreateProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_CreateProcurementPortalPreference-request-ProcurementPortalSharedSecret"></a>
-The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest.
+The shared secret or authentication credential used to establish secure communication with the procurement portal. This value must be encrypted at rest. Not supported for a `CUSTOM` preference.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `\S+`
 Required: No
 
  ** [PurchaseOrderRetrievalEnabled](#API_invoicing_CreateProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_CreateProcurementPortalPreference-request-PurchaseOrderRetrievalEnabled"></a>
-Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable.
+Indicates whether purchase order retrieval is enabled for this procurement portal preference. Set to true to enable PO retrieval, false to disable. Must be `false` for a `CUSTOM` preference.
 Type: Boolean
 Required: Yes
 
@@ -157,20 +171,23 @@ Type: [ProcurementPortalPreferenceSelector](API_invoicing_ProcurementPortalPrefe
 Required: No
 
  ** [SupplierDomain](#API_invoicing_CreateProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_CreateProcurementPortalPreference-request-SupplierDomain"></a>
-The domain identifier for the supplier in the procurement portal.
+The domain identifier for the supplier in the procurement portal. For a `CUSTOM` preference, this is a placeholder. Set it to `NetworkID`.
 Type: String
 Valid Values: `NetworkID`
 Required: Yes
 
  ** [SupplierIdentifier](#API_invoicing_CreateProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_CreateProcurementPortalPreference-request-SupplierIdentifier"></a>
-The unique identifier for the supplier in the procurement portal.
+Specifies the supplier identifier in the procurement portal. The value depends on the portal:
++ For Coupa, specify a free-form value.
++ For `CUSTOM`, this is a placeholder. Set it to `AWS`.
++ For all other portals, call `ListProcurementPortals` to get the portal identifier, and then call `ListProcurementPortalSuppliers`. Use the exact `SupplierIdentifier` that the operation returns for the appropriate environment.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `\S+`
 Required: Yes
 
  ** [TestEnvPreference](#API_invoicing_CreateProcurementPortalPreference_RequestSyntax) **   <a name="awscostmanagement-invoicing_CreateProcurementPortalPreference-request-TestEnvPreference"></a>
-Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment.
+Configuration settings for the test environment of the procurement portal. Includes test credentials and endpoints that are used for validation before production deployment. Not supported for a `CUSTOM` preference.
 Type: [TestEnvPreferenceInput](API_invoicing_TestEnvPreferenceInput.md) object
 Required: No
 

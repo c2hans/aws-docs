@@ -25,5 +25,6 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 + [AWS::CloudFormation::Stack](aws-resource-cloudformation-stack.md)
 + [AWS::CloudFormation::StackSet](aws-resource-cloudformation-stackset.md)
 + [AWS::CloudFormation::TypeActivation](aws-resource-cloudformation-typeactivation.md)
++ [AWS::CloudFormation::TypePolicy](aws-resource-cloudformation-typepolicy.md)
 + [AWS::CloudFormation::WaitCondition](aws-resource-cloudformation-waitcondition.md)
 + [AWS::CloudFormation::WaitConditionHandle](aws-resource-cloudformation-waitconditionhandle.md)

@@ -12,7 +12,7 @@ If the extension pack already exists, the operation reinstalls it. To ensure com
 
 To check the status of the request, call [DescribeExtensionPackAssociations](https://docs.aws.amazon.com/dms/latest/APIReference/API_DescribeExtensionPackAssociations.html) using the returned `RequestIdentifier` as a filter.
 
- **Required permissions:** `dms:AssociateExtensionPack`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html).
+ **Required permissions:** `dms:AssociateExtensionPack`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html).
 
 ## Request Syntax
 <a name="API_StartExtensionPackAssociation_RequestSyntax"></a>

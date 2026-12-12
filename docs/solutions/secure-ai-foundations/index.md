@@ -6,15 +6,15 @@ source_url: https://docs.aws.amazon.com//solutions/secure-ai-foundations//index.
 title: 'Secure AI Foundations'
 canonical_url: https://docs.aws.amazon.com/solutions/secure-ai-foundations/
 source: aws-documentation
-generated_on: 2026-12-08
+generated_on: 2026-12-10
 ---
 
 # Secure AI Foundations
 
 Rapidly deploy and manage sophisticated data and AI foundations on AWS
 
-- **Version**: 1.10.1
-- **Released**: 11/2026
+- **Version**: 1.11.0
+- **Released**: 12/2026
 - **Author**: AWS
 - **Estimated cost**: [See details](/solutions/latest/secure-ai-foundations/cost.html)
 

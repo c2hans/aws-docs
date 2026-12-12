@@ -18,7 +18,7 @@ Required: Yes
  ** PortalName **   <a name="awscostmanagement-Type-invoicing_ProcurementPortal-PortalName"></a>
 The name of the procurement portal.
 Type: String
-Valid Values: `SAP_BUSINESS_NETWORK | COUPA`
+Valid Values: `SAP_BUSINESS_NETWORK | COUPA | ZIP | CUSTOM`
 Required: Yes
 
  ** DefaultFeatureConfigurations **   <a name="awscostmanagement-Type-invoicing_ProcurementPortal-DefaultFeatureConfigurations"></a>

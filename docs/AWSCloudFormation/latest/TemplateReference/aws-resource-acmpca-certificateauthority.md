@@ -27,6 +27,7 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[KeyAlgorithm](#cfn-acmpca-certificateauthority-keyalgorithm)" : {{String}},
       "[KeyStorageSecurityStandard](#cfn-acmpca-certificateauthority-keystoragesecuritystandard)" : {{String}},
       "[RevocationConfiguration](#cfn-acmpca-certificateauthority-revocationconfiguration)" : {{RevocationConfiguration}},
+      "[ServiceAffiliation](#cfn-acmpca-certificateauthority-serviceaffiliation)" : {{ServiceAffiliation}},
       "[SigningAlgorithm](#cfn-acmpca-certificateauthority-signingalgorithm)" : {{String}},
       "[Subject](#cfn-acmpca-certificateauthority-subject)" : {{Subject}},
       "[Tags](#cfn-acmpca-certificateauthority-tags)" : {{[ Tag, ... ]}},
@@ -48,6 +49,8 @@ Properties:
   [KeyStorageSecurityStandard](#cfn-acmpca-certificateauthority-keystoragesecuritystandard): {{String}}
   [RevocationConfiguration](#cfn-acmpca-certificateauthority-revocationconfiguration): {{
     RevocationConfiguration}}
+  [ServiceAffiliation](#cfn-acmpca-certificateauthority-serviceaffiliation): {{
+    ServiceAffiliation}}
   [SigningAlgorithm](#cfn-acmpca-certificateauthority-signingalgorithm): {{String}}
   [Subject](#cfn-acmpca-certificateauthority-subject): {{
     Subject}}
@@ -88,6 +91,12 @@ Information about the Online Certificate Status Protocol (OCSP) configuration or
 *Required*: No
 *Type*: [RevocationConfiguration](aws-properties-acmpca-certificateauthority-revocationconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`ServiceAffiliation`  <a name="cfn-acmpca-certificateauthority-serviceaffiliation"></a>
+Service-affiliation details for the CA. Present only when the CA is service-affiliated.
+*Required*: No
+*Type*: [ServiceAffiliation](aws-properties-acmpca-certificateauthority-serviceaffiliation.md)
+*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `SigningAlgorithm`  <a name="cfn-acmpca-certificateauthority-signingalgorithm"></a>
 Name of the algorithm your private CA uses to sign certificate requests.

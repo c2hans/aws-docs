@@ -183,7 +183,7 @@ Constraints: For a public health check (`EndpointType` of `PUBLIC`, the default)
 +  [RFC 5735, Special Use IPv4 Addresses](https://tools.ietf.org/html/rfc5735)
 +  [RFC 6598, IANA-Reserved IPv4 Prefix for Shared Address Space](https://tools.ietf.org/html/rfc6598)
 +  [RFC 5156, Special-Use IPv6 Addresses](https://tools.ietf.org/html/rfc5156)
-For a private endpoint health check (`EndpointType` of `PRIVATE`), if you specify `IPAddress`, it must be a private IPv4 or IPv6 address. Route 53 sends health checks to it from the health check source that you specify in `HealthCheckSourceId`.
+For a private endpoint health check (`EndpointType` of `PRIVATE`), if you specify `IPAddress`, you can't specify an IPv4 address in `0.0.0.0/8`, `127.0.0.0/8`, `169.254.0.0/16`, or `224.0.0.0/4`. You also can't specify a link-local, loopback, multicast, or unspecified IPv6 address, an IPv4-mapped or IPv4-compatible IPv6 address, or an address in `fd00:ec2::/32`. You can specify a unique local IPv6 address (`fc00::/7`) that is outside `fd00:ec2::/32`. To specify an IPv6 address, the subnets of the health check source must have an IPv6 CIDR block. Route 53 sends health checks to the IP address from the health check source that you specify in `HealthCheckSourceId`.
 When the value of `Type` is `CALCULATED` or `CLOUDWATCH_METRIC`, omit `IPAddress`.
 *Required*: No
 *Type*: String

@@ -34,7 +34,7 @@ Key Pattern: `[a-z]{2}-[a-z-]+-\d+`
 Required: No
 
  ** targetPercent **   <a name="regionswitch-Type-EksResourceScalingConfiguration-targetPercent"></a>
-The target percentage for the configuration. The default is 100.
+Specifies the percentage of the source Region's replica count that the execution block scales the resources to. The default value is 100.
 Type: Integer
 Valid Range: Minimum value of 1.
 Required: No

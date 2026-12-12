@@ -25,6 +25,7 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[CustomLaunchTemplate](#cfn-pcs-computenodegroup-customlaunchtemplate)" : {{CustomLaunchTemplate}},
       "[IamInstanceProfileArn](#cfn-pcs-computenodegroup-iaminstanceprofilearn)" : {{String}},
       "[InstanceConfigs](#cfn-pcs-computenodegroup-instanceconfigs)" : {{[ InstanceConfig, ... ]}},
+      "[InstanceHealthChecks](#cfn-pcs-computenodegroup-instancehealthchecks)" : {{InstanceHealthChecks}},
       "[LaunchTemplateMode](#cfn-pcs-computenodegroup-launchtemplatemode)" : {{String}},
       "[Name](#cfn-pcs-computenodegroup-name)" : {{String}},
       "[NodeLifecycleActions](#cfn-pcs-computenodegroup-nodelifecycleactions)" : {{NodeLifecycleActions}},
@@ -53,6 +54,8 @@ Properties:
   [IamInstanceProfileArn](#cfn-pcs-computenodegroup-iaminstanceprofilearn): {{String}}
   [InstanceConfigs](#cfn-pcs-computenodegroup-instanceconfigs): {{
     - InstanceConfig}}
+  [InstanceHealthChecks](#cfn-pcs-computenodegroup-instancehealthchecks): {{
+    InstanceHealthChecks}}
   [LaunchTemplateMode](#cfn-pcs-computenodegroup-launchtemplatemode): {{String}}
   [Name](#cfn-pcs-computenodegroup-name): {{String}}
   [NodeLifecycleActions](#cfn-pcs-computenodegroup-nodelifecycleactions): {{
@@ -106,6 +109,14 @@ A list of EC2 instance configurations that AWS PCS can provision in the compute 
 *Required*: Yes
 *Type*: Array of [InstanceConfig](aws-properties-pcs-computenodegroup-instanceconfig.md)
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
+`InstanceHealthChecks`  <a name="cfn-pcs-computenodegroup-instancehealthchecks"></a>
+The instance health check settings for the compute node group. Instance health checks detect faults on instances in the compute node group and respond with the repair action that you choose. You can configure health monitoring, deep health checks, or both. You can't specify an empty object. Instance health checks require Slurm version 26.05 or later.
+When you update this property, the settings that you specify replace all of the current instance health check settings of the compute node group. Include every setting that you want to keep. If you omit `HealthMonitoring` or `DeepHealthChecks`, that check is turned off. You can also turn off a check: set `HealthMonitoring.Mode` or `DeepHealthChecks.OnStart.Profile` to `NONE` and omit its `RepairAction`. When you change these settings, AWS PCS drains and replaces the instances in the compute node group.
+If you remove this property from the template, AWS PCS turns off each check that the previous template specified. If the previous template specified `HealthMonitoring`, the compute node group then reports `Mode` as `NONE`. If it specified `DeepHealthChecks`, the compute node group reports `Profile` as `NONE`.
+*Required*: No
+*Type*: [InstanceHealthChecks](aws-properties-pcs-computenodegroup-instancehealthchecks.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `LaunchTemplateMode`  <a name="cfn-pcs-computenodegroup-launchtemplatemode"></a>
 Specifies whether the compute node group uses a custom launch template or a launch template that AWS PCS manages. The default value is `CUSTOM`. Valid values:

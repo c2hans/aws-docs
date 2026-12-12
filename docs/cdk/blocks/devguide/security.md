@@ -107,7 +107,7 @@ CDK Blocks encrypt stored data at rest as follows:
 All communication between your application and AWS services uses TLS. API Gateway endpoints use HTTPS exclusively.
 
  **Local development**
-During local development, data is stored unencrypted in the `.bb-data/` directory on your machine. This includes the values of `Secret` and secret `AppSetting` Blocks. This directory should be added to `.gitignore` (which CDK Blocks does by default) and should not contain production data.
+During local development, data is stored unencrypted in the `.cdk-blocks/local/data/` directory on your machine. This includes the values of `Secret` and secret `AppSetting` Blocks. This directory should be added to `.gitignore` (which CDK Blocks does by default) and should not contain production data.
 
 ## Network security
 <a name="security-network"></a>

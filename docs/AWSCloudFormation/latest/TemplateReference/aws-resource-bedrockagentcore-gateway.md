@@ -37,7 +37,8 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[ProtocolType](#cfn-bedrockagentcore-gateway-protocoltype)" : {{}},
       "[RoleArn](#cfn-bedrockagentcore-gateway-rolearn)" : {{String}},
       "[Tags](#cfn-bedrockagentcore-gateway-tags)" : {{{{{Key}}: {{Value}}, ...}}},
-      "[WafConfiguration](#cfn-bedrockagentcore-gateway-wafconfiguration)" : {{WafConfiguration}}
+      "[WafConfiguration](#cfn-bedrockagentcore-gateway-wafconfiguration)" : {{WafConfiguration}},
+      "[WorkloadIdentityTemplateArn](#cfn-bedrockagentcore-gateway-workloadidentitytemplatearn)" : {{String}}
     }
 }
 ```
@@ -70,6 +71,7 @@ Properties:
     {{Key}}: {{Value}}}}
   [WafConfiguration](#cfn-bedrockagentcore-gateway-wafconfiguration): {{
     WafConfiguration}}
+  [WorkloadIdentityTemplateArn](#cfn-bedrockagentcore-gateway-workloadidentitytemplatearn): {{String}}
 ```
 
 ## Properties
@@ -175,6 +177,15 @@ The AWS WAF configuration for the gateway. This configuration controls how the g
 *Type*: [WafConfiguration](aws-properties-bedrockagentcore-gateway-wafconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
+`WorkloadIdentityTemplateArn`  <a name="cfn-bedrockagentcore-gateway-workloadidentitytemplatearn"></a>
+The Amazon Resource Name (ARN) of the IAM workload identity template for the gateway. The template defines the workload identity format of the gateway and grants permission for the gateway to render the workload identity.
+*Required*: No
+*Type*: String
+*Pattern*: `^arn:aws(-[^:]+)?:iam::([0-9]{12}|o-[a-z0-9]{10,32}):workload-identity-template/[a-zA-Z0-9_+=,.@/-]+$`
+*Minimum*: `1`
+*Maximum*: `1011`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
 ## Return values
 <a name="aws-resource-bedrockagentcore-gateway-return-values"></a>
 
@@ -198,7 +209,7 @@ For more information about using the `Fn::GetAtt` intrinsic function, see [`Fn::
 <a name="aws-resource-bedrockagentcore-gateway-return-values-fn--getatt-fn--getatt"></a>
 
 `CreatedAt`  <a name="CreatedAt-fn::getatt"></a>
-The date and time at which the target was created.
+The timestamp when the gateway was created.
 
 `GatewayArn`  <a name="GatewayArn-fn::getatt"></a>
 The Amazon Resource Name (ARN) of the gateway target.
@@ -216,7 +227,7 @@ The status for the gateway.
 The status reasons for the target status.
 
 `UpdatedAt`  <a name="UpdatedAt-fn::getatt"></a>
-The date and time at which the target was updated.
+The timestamp when the gateway was last updated.
 
 `WebAclArn`  <a name="WebAclArn-fn::getatt"></a>
 Property description not available.

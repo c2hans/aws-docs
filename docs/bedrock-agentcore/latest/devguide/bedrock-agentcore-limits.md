@@ -286,7 +286,7 @@ Amazon Bedrock AgentCore Gateway has the following service quotas. You can reque
 | tool-call/tool-list rate at account level | 2,000 transactions per second | Yes |
 | tool-call/tool-list concurrent connections at gateway level | 10,000 concurrent connections | Yes |
 | tool-call/tool-list concurrent connections at account level | 10,000 concurrent connections | Yes |
-| Search-based tool-call rate | 25 transactions per minute | Yes |
+| Search-based tool-call rate | 25 transactions per minute | No |
 | Maximum tool-call/tool-list/tool-search payload size | 6 MB | Yes |
 | Rate of Web Search Tool requests | 10 transactions per second | Yes |
 | Rate of Web Answer requests | 10 transactions per second | Yes |

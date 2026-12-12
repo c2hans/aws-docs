@@ -20,6 +20,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 {
   "Type" : "AWS::RolesAnywhere::TrustAnchor",
   "Properties" : {
+      "[AliasName](#cfn-rolesanywhere-trustanchor-aliasname)" : {{String}},
       "[CrlDpRevocationEnabled](#cfn-rolesanywhere-trustanchor-crldprevocationenabled)" : {{Boolean}},
       "[Enabled](#cfn-rolesanywhere-trustanchor-enabled)" : {{Boolean}},
       "[Name](#cfn-rolesanywhere-trustanchor-name)" : {{String}},
@@ -36,6 +37,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```yaml
 Type: AWS::RolesAnywhere::TrustAnchor
 Properties:
+  [AliasName](#cfn-rolesanywhere-trustanchor-aliasname): {{String}}
   [CrlDpRevocationEnabled](#cfn-rolesanywhere-trustanchor-crldprevocationenabled): {{Boolean}}
   [Enabled](#cfn-rolesanywhere-trustanchor-enabled): {{Boolean}}
   [Name](#cfn-rolesanywhere-trustanchor-name): {{String}}
@@ -49,6 +51,15 @@ Properties:
 
 ## Properties
 <a name="aws-resource-rolesanywhere-trustanchor-properties"></a>
+
+`AliasName`  <a name="cfn-rolesanywhere-trustanchor-aliasname"></a>
+The alias of the trust anchor. Present only if the trust anchor has an alias.
+*Required*: No
+*Type*: String
+*Pattern*: `^(?!.*//)([A-Za-z]([A-Za-z0-9_/-]*[A-Za-z0-9_-])?)?$`
+*Minimum*: `1`
+*Maximum*: `256`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `CrlDpRevocationEnabled`  <a name="cfn-rolesanywhere-trustanchor-crldprevocationenabled"></a>
 Specifies whether the trust anchor checks certificate revocation status against CRL distribution points.
@@ -110,6 +121,10 @@ For more information about using the `Fn::GetAtt` intrinsic function, see [`Fn::
 
 ####
 <a name="aws-resource-rolesanywhere-trustanchor-return-values-fn--getatt-fn--getatt"></a>
+
+`AliasArn`  <a name="AliasArn-fn::getatt"></a>
+The alias ARN of the trust anchor, in the form `arn:partition:rolesanywhere:region:account:alias/trust-anchor/alias-name`. Present only if the trust anchor has an alias.
+You can use the alias ARN in place of the resource ID or ARN in the request parameters whose descriptions say that they accept an alias ARN. Don't use the alias ARN in AWS Identity and Access Management (IAM) policies. A policy statement that names an alias ARN doesn't apply to the resource that holds the alias. Write policies with the ARN that contains the resource ID instead.
 
 `TrustAnchorArn`  <a name="TrustAnchorArn-fn::getatt"></a>
 The ARN of the trust anchor.

@@ -6,15 +6,15 @@ source_url: https://docs.aws.amazon.com//solutions/innovation-sandbox-on-aws//in
 title: 'Innovation Sandbox on AWS'
 canonical_url: https://docs.aws.amazon.com/solutions/innovation-sandbox-on-aws/
 source: aws-documentation
-generated_on: 2026-12-07
+generated_on: 2026-12-11
 ---
 
 # Innovation Sandbox on AWS
 
 Accelerate cloud and AI innovation with automated, secure, and cost-controlled sandbox environments
 
-- **Version**: 1.4.0
-- **Release**: 11/2026
+- **Version**: 1.4.1
+- **Release**: 12/2026
 - **Author**: AWS
 - **Est. deployment time**: 60 mins
 - **Estimated cost**: [See details](/solutions/latest/innovation-sandbox-on-aws/cost.html)

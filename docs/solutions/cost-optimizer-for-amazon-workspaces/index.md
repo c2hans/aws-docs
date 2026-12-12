@@ -6,14 +6,14 @@ source_url: https://docs.aws.amazon.com//solutions/cost-optimizer-for-amazon-wor
 title: 'Cost Optimizer for Amazon WorkSpaces'
 canonical_url: https://docs.aws.amazon.com/solutions/cost-optimizer-for-amazon-workspaces/
 source: aws-documentation
-generated_on: 2026-12-08
+generated_on: 2026-12-10
 ---
 
 # Cost Optimizer for Amazon WorkSpaces
 
 Monitor Amazon WorkSpaces usage and optimize costs
 
-- **Version**: 2.9.16
+- **Version**: 2.9.17
 - **Released**: 12/2026
 - **Author**: AWS
 - **Est. deployment time**: 5-15 mins

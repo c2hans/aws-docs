@@ -23,4 +23,4 @@ When the preview finishes, the console does the following:
 + It saves the results to your output location.
 + If any feature's results couldn't be read, or saving fails, it shows **Results not saved**, and reopening the preview later won't show them. To save results, choose **Run again**.
 
-**Run again** runs the same clip again and is charged again. If the new run saves its results, they replace the earlier ones. For charges, see [Pricing](playground-pricing.md). To reopen a saved preview later, see [Viewing job results](playground-job-details.md).
+**Run again** runs the same clip again and is charged again. If the new run saves its results, they replace the earlier ones. For charges, see [Elemental Inference playground pricing](playground-pricing.md). To reopen a saved preview later, see [Viewing job results](playground-job-details.md).

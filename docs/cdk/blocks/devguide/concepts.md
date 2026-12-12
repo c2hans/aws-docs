@@ -38,7 +38,7 @@ const users = new KVStore(scope, 'users', {});   // Full ID: my-app-users
 const sessions = new KVStore(scope, 'sessions', {}); // Full ID: my-app-sessions
 ```
 
-In a deployed app, the full ID also starts with the stack name, for example `my-stack-my-app-users`. Resource names and the local `.bb-data/` folders are derived from it, so scopes keep resource names unique and predictable across your application.
+In a deployed app, the full ID also starts with the stack name, for example `my-stack-my-app-users`. Resource names and the local `.cdk-blocks/local/data/` folders are derived from it, so scopes keep resource names unique and predictable across your application.
 
 **Warning**
 Renaming a CDK Block ID (the second argument to the constructor) or its scope changes its full ID. On the next deployment, the CDK Block gets a new, empty AWS resource, and your app no longer sees the old data. What happens to the old resource depends on the removal policy. With `BlocksPresets.production`, stateful resources such as `KVStore`, `Database`, and `FileBucket` use a `RETAIN` policy, so the old resource is removed from the stack but kept in your account. With `BlocksPresets.sandbox`, the old resource is deleted along with its data. Always treat CDK Block IDs as immutable once deployed.
@@ -186,7 +186,7 @@ When you run `npm run dev`, CDK Blocks starts your entire application locally:
 + The application runs on `http://localhost:3000` with hot reload
 + No AWS account, no internet connection, and no cloud costs required
 
-Local data persists in a `.bb-data/` directory at your project root. Each CDK Block gets its own subdirectory.
+Local data persists in a `.cdk-blocks/local/data/` directory at your project root. Each CDK Block gets its own subdirectory.
 
 ## Sandbox deployments
 <a name="concepts-sandbox"></a>

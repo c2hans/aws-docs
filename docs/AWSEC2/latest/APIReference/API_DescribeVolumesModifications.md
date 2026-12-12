@@ -23,12 +23,12 @@ The filters.
 +  `modification-state` - The current modification state (modifying \| optimizing \| completed \| failed).
 +  `original-iops` - The original IOPS rate of the volume.
 +  `original-size` - The original size of the volume, in GiB.
-+  `original-volume-type` - The original volume type of the volume (standard \| io1 \| io2 \| gp2 \| sc1 \| st1).
++  `original-volume-type` - The original volume type of the volume (standard \| io1 \| io2 \| io2a \| gp2 \| gp3 \| gp3a \| sc1 \| st1).
 +  `originalMultiAttachEnabled` - Indicates whether Multi-Attach support was enabled (true \| false).
 +  `start-time` - The modification start time.
 +  `target-iops` - The target IOPS rate of the volume.
 +  `target-size` - The target size of the volume, in GiB.
-+  `target-volume-type` - The target volume type of the volume (standard \| io1 \| io2 \| gp2 \| sc1 \| st1).
++  `target-volume-type` - The target volume type of the volume (standard \| io1 \| io2 \| io2a \| gp2 \| gp3 \| gp3a \| sc1 \| st1).
 +  `targetMultiAttachEnabled` - Indicates whether Multi-Attach support is to be enabled (true \| false).
 +  `volume-id` - The ID of the volume.
 Type: Array of [Filter](API_Filter.md) objects

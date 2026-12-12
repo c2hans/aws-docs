@@ -15,7 +15,9 @@ Type: String
 Required: Yes
 
  ** condition **   <a name="regionswitch-Type-TriggerCondition-condition"></a>
-The condition that must be met. Valid values include `green` and `red`.
+The condition that must be met. The following values are valid:
++  `green` - The alarm is in the `OK` state.
++  `red` - The alarm is in the `ALARM` state.
 Type: String
 Valid Values: `red | green`
 Required: Yes

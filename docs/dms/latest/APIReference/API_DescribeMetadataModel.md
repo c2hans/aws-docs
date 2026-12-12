@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/dms/latest/APIReference/API_DescribeMeta
 
 Gets detailed information about the specified metadata model, including its definition and corresponding converted objects in the target database if applicable.
 
- **Required permissions:** `dms:DescribeMetadataModel`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html).
+ **Required permissions:** `dms:DescribeMetadataModel`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html).
 
 ## Request Syntax
 <a name="API_DescribeMetadataModel_RequestSyntax"></a>

@@ -177,6 +177,12 @@ As a **root** user:
 
 ------
 
+For Linux worker hosts, you use the `--allow-shutdown` option to give the worker agent user permission to run one command as the `root` user: the system shutdown command `/usr/sbin/shutdown now`. The worker agent user has no other `root` permissions.
+
+Don't grant the worker agent user more than this. For example, don't add the user to the `sudo` or `wheel` group, and don't create a sudoers rule that allows it to run `ALL` commands as `root`.
+
+The worker agent runs jobs on behalf of your queue users, so limiting the agent to shutdown keeps a clear boundary between those jobs and the rest of the host. To list the sudo permissions of the worker agent user, run `sudo -l -U deadline-worker-agent`.
+
 When the worker agent stops, the worker's status changes to `STOPPED` and you stop incurring the Deadline Cloud charge for that worker. For more information, see [Worker states and lifecycle](worker-states.md) and [Charges for workers](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/cost-management.html#worker-charges) in the *Deadline Cloud User Guide*.
 
 ## Create job users and groups
@@ -220,7 +226,7 @@ Commands should be run as the root user.
   ```bash
   sudo -u {{jobRunAsUser}} aws configure set default.region {{aws-region}}
   ```
-+ The worker agent user must be able to run `sudo` commands as the `jobRunAsUser`. Run the following command to open an editor to create a new sudoers rule:
++ The worker agent user must be able to run `sudo` commands as the `jobRunAsUser`, and only as that user. Run the following command to open an editor to create a new sudoers rule:
 
   ```bash
   visudo -f /etc/sudoers.d/deadline-worker-job-user
@@ -231,8 +237,11 @@ Commands should be run as the root user.
   ```bash
   # Allows the Deadline Cloud worker agent OS user to run commands
    # as the queue OS user without requiring a password.
+   # This rule does not grant root access.
   deadline-worker-agent ALL=(jobRunAsUser) NOPASSWD:ALL
   ```
+
+  Name each `jobRunAsUser` in the parentheses, and separate multiple users with commas. Don't use `ALL` or `root` as the target user. The only `root` permission that the worker agent user needs is the shutdown command that the `--allow-shutdown` option configures. For more information, see [Configure the Deadline Cloud worker agent](#worker-agent-config).
 
 The following diagram illustrates the relationship between the agent user and the `jobRunAsUser` users and groups for queues associated with the fleet.
 

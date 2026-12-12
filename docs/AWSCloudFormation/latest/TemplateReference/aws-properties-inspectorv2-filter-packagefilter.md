@@ -22,7 +22,10 @@ To declare this entity in your CloudFormation template, use the following syntax
   "[Epoch](#cfn-inspectorv2-filter-packagefilter-epoch)" : {{NumberFilter}},
   "[FilePath](#cfn-inspectorv2-filter-packagefilter-filepath)" : {{StringFilter}},
   "[Name](#cfn-inspectorv2-filter-packagefilter-name)" : {{StringFilter}},
+  "[PurlQualifier](#cfn-inspectorv2-filter-packagefilter-purlqualifier)" : {{PurlQualifierFilter}},
   "[Release](#cfn-inspectorv2-filter-packagefilter-release)" : {{StringFilter}},
+  "[RuntimeReachability](#cfn-inspectorv2-filter-packagefilter-runtimereachability)" : {{RuntimeReachabilityFilter}},
+  "[RuntimeReachabilityReason](#cfn-inspectorv2-filter-packagefilter-runtimereachabilityreason)" : {{RuntimeReachabilityReasonFilter}},
   "[SourceLambdaLayerArn](#cfn-inspectorv2-filter-packagefilter-sourcelambdalayerarn)" : {{StringFilter}},
   "[SourceLayerHash](#cfn-inspectorv2-filter-packagefilter-sourcelayerhash)" : {{StringFilter}},
   "[Version](#cfn-inspectorv2-filter-packagefilter-version)" : {{StringFilter}}
@@ -41,8 +44,14 @@ To declare this entity in your CloudFormation template, use the following syntax
     StringFilter}}
   [Name](#cfn-inspectorv2-filter-packagefilter-name): {{
     StringFilter}}
+  [PurlQualifier](#cfn-inspectorv2-filter-packagefilter-purlqualifier): {{
+    PurlQualifierFilter}}
   [Release](#cfn-inspectorv2-filter-packagefilter-release): {{
     StringFilter}}
+  [RuntimeReachability](#cfn-inspectorv2-filter-packagefilter-runtimereachability): {{
+    RuntimeReachabilityFilter}}
+  [RuntimeReachabilityReason](#cfn-inspectorv2-filter-packagefilter-runtimereachabilityreason): {{
+    RuntimeReachabilityReasonFilter}}
   [SourceLambdaLayerArn](#cfn-inspectorv2-filter-packagefilter-sourcelambdalayerarn): {{
     StringFilter}}
   [SourceLayerHash](#cfn-inspectorv2-filter-packagefilter-sourcelayerhash): {{
@@ -78,10 +87,28 @@ An object that contains details on the name of the package to filter on.
 *Type*: [StringFilter](aws-properties-inspectorv2-filter-stringfilter.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
+`PurlQualifier`  <a name="cfn-inspectorv2-filter-packagefilter-purlqualifier"></a>
+Property description not available.
+*Required*: No
+*Type*: [PurlQualifierFilter](aws-properties-inspectorv2-filter-purlqualifierfilter.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
 `Release`  <a name="cfn-inspectorv2-filter-packagefilter-release"></a>
 An object that contains details on the package release to filter on.
 *Required*: No
 *Type*: [StringFilter](aws-properties-inspectorv2-filter-stringfilter.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`RuntimeReachability`  <a name="cfn-inspectorv2-filter-packagefilter-runtimereachability"></a>
+Property description not available.
+*Required*: No
+*Type*: [RuntimeReachabilityFilter](aws-properties-inspectorv2-filter-runtimereachabilityfilter.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`RuntimeReachabilityReason`  <a name="cfn-inspectorv2-filter-packagefilter-runtimereachabilityreason"></a>
+Property description not available.
+*Required*: No
+*Type*: [RuntimeReachabilityReasonFilter](aws-properties-inspectorv2-filter-runtimereachabilityreasonfilter.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `SourceLambdaLayerArn`  <a name="cfn-inspectorv2-filter-packagefilter-sourcelambdalayerarn"></a>

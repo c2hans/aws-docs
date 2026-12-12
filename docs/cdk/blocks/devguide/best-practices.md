@@ -124,13 +124,13 @@ await store.put(itemId, data);
 | --- | --- | --- |
 |  `KVStore`  | Local filesystem store |  `query()`, `scan()`, `getBatch()`, and index reads are eventually consistent. `get()` is strongly consistent by default. |
 |  `Database`  | PGlite (embedded PostgreSQL), one statement or transaction at a time | Concurrent transactions on Aurora DSQL can fail at commit, which local runs don’t reproduce. An `aurora` cluster at `minCapacity: 0` takes about 20 seconds to resume |
-|  `Auth`  | Local user pool in `.bb-data/`. Social, SAML, and OIDC providers on the default store can’t sign in | Sessions and users are not portable between local and deployed environments. Cognito sends codes by email |
+|  `Auth`  | Local user pool in `.cdk-blocks/local/data/`. Social, SAML, and OIDC providers on the default store can’t sign in | Sessions and users are not portable between local and deployed environments. Cognito sends codes by email |
 |  `Realtime`  | Local WebSocket server | API Gateway WebSocket has connection limits and message size limits |
 
- **Clear local data when needed.** Delete the `.bb-data/` directory to reset all local state:
+ **Clear local data when needed.** Delete the `.cdk-blocks/local/data/` directory to reset all local state:
 
 ```bash
-rm -rf .bb-data
+rm -rf .cdk-blocks/local/data
 ```
 
 ## Testing

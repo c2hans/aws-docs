@@ -20,6 +20,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 {
   "Type" : "AWS::RolesAnywhere::CRL",
   "Properties" : {
+      "[AliasName](#cfn-rolesanywhere-crl-aliasname)" : {{String}},
       "[CrlData](#cfn-rolesanywhere-crl-crldata)" : {{String}},
       "[Enabled](#cfn-rolesanywhere-crl-enabled)" : {{Boolean}},
       "[Name](#cfn-rolesanywhere-crl-name)" : {{String}},
@@ -35,6 +36,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```yaml
 Type: AWS::RolesAnywhere::CRL
 Properties:
+  [AliasName](#cfn-rolesanywhere-crl-aliasname): {{String}}
   [CrlData](#cfn-rolesanywhere-crl-crldata): {{String}}
   [Enabled](#cfn-rolesanywhere-crl-enabled): {{Boolean}}
   [Name](#cfn-rolesanywhere-crl-name): {{String}}
@@ -45,6 +47,15 @@ Properties:
 
 ## Properties
 <a name="aws-resource-rolesanywhere-crl-properties"></a>
+
+`AliasName`  <a name="cfn-rolesanywhere-crl-aliasname"></a>
+Property description not available.
+*Required*: No
+*Type*: String
+*Pattern*: `^(?!.*//)([A-Za-z]([A-Za-z0-9_/-]*[A-Za-z0-9_-])?)?$`
+*Minimum*: `1`
+*Maximum*: `256`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `CrlData`  <a name="cfn-rolesanywhere-crl-crldata"></a>
 The x509 v3 specified certificate revocation list (CRL).
@@ -99,6 +110,9 @@ For more information about using the `Fn::GetAtt` intrinsic function, see [`Fn::
 
 ####
 <a name="aws-resource-rolesanywhere-crl-return-values-fn--getatt-fn--getatt"></a>
+
+`AliasArn`  <a name="AliasArn-fn::getatt"></a>
+Property description not available.
 
 `CrlId`  <a name="CrlId-fn::getatt"></a>
 The unique primary identifier of the Crl

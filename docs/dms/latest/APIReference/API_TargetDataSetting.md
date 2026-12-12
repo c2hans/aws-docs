@@ -12,7 +12,7 @@ Defines settings for a target data provider for a data migration.
  ** TablePreparationMode **   <a name="DMS-Type-TargetDataSetting-TablePreparationMode"></a>
 This setting determines how DMS handles the target tables before starting a data migration, either by leaving them untouched, dropping and recreating them, or truncating the existing data in the target tables.
 Type: String
-Valid Values: `drop-tables-on-target | truncate | do-nothing`
+Valid Values: `do-nothing | truncate | drop-tables-on-target`
 Required: No
 
 ## See Also

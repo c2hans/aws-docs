@@ -53,5 +53,16 @@ Manage versions: [ListTypeVersions](API_ListTypeVersions.md) \| [SetTypeDefaultV
 Monitor results: [GetHookResult](API_GetHookResult.md) \| [ListHookResults](API_ListHookResults.md)
 Register privately: [DescribeTypeRegistration](API_DescribeTypeRegistration.md) \| [DeregisterType](API_DeregisterType.md) \| [ListTypeRegistrations](API_ListTypeRegistrations.md) \| [RegisterType](API_RegisterType.md)
 Publish: [DescribePublisher](API_DescribePublisher.md) \| [PublishType](API_PublishType.md) \| [RegisterPublisher](API_RegisterPublisher.md) \| [TestType](API_TestType.md)
+Share within your organization: [DeleteTypePolicy](API_DeleteTypePolicy.md) \| [GetTypePolicy](API_GetTypePolicy.md) \| [PutTypePolicy](API_PutTypePolicy.md)
 
-This document was last published on December 8, 2026.
+ **Resource type sharing actions**
+The management account of an organization in AWS Organizations can share private resource types. It shares the types that it registers. Other accounts can then use them. To share a type, attach a type policy to it. A type policy uses the IAM JSON policy format. The policy can allow or deny access. It can target the whole organization. It can target organizational units (OUs). It can target single accounts. You can share only resource types (`RESOURCE`). You can share types only within your own organization. You can share a type only in the Region where you create its policy.
+Allowed accounts can use the type in their templates. They refer to it by its type name. They don't need to register or activate it. They can describe the type with [DescribeType](API_DescribeType.md). They can ask for a registered version by `VersionId`. Each statement's `Resource` must be the unversioned ARN of the type. Don't add a version ID or a trailing wildcard.
+Before you share a type, review these security notes:
++ The type's registered execution role isn't shared. In a member account, the type's handlers get AWS credentials from the stack operation's `RoleARN` parameter. The caller sets this service role. Without a `RoleARN`, the handlers get no AWS credentials. CloudFormation doesn't pass the caller's credentials to them.
++ The management account can register the type with a logging configuration. If it does, CloudFormation sends handler logs to its log group. These logs come from stack operations in member accounts. They can include resource property values.
++ A member account might have its own private type with the same name. A public or AWS type might also share the name. In either case, CloudFormation uses that type instead of the shared type. To prevent this, deny `cloudformation:RegisterType` for those accounts. Use IAM policies or service control policies (SCPs).
++ Monitor AWS CloudTrail in the management account. Watch for `PutTypePolicy` and `DeleteTypePolicy` events. These events show changes to which accounts can use your types. A member account can run a successful `DescribeType` call on a shared type. CloudFormation also delivers that event to the management account.
+ [DeleteTypePolicy](API_DeleteTypePolicy.md) \| [GetTypePolicy](API_GetTypePolicy.md) \| [PutTypePolicy](API_PutTypePolicy.md)
+
+This document was last published on December 10, 2026.

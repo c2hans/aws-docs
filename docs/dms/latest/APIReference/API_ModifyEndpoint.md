@@ -977,6 +977,10 @@ The resource could not be found.
 
 HTTP Status Code: 400
 
+ ** S3AccessDeniedFault **
+Insufficient privileges are preventing access to an Amazon S3 object.
+HTTP Status Code: 400
+
 ## Examples
 <a name="API_ModifyEndpoint_Examples"></a>
 

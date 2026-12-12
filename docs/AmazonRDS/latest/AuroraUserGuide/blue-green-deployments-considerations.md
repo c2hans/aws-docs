@@ -36,10 +36,10 @@ The following general limitations apply to blue/green deployments:
 + The resources in the blue environment and green environment must be in the same AWS account.
 + If you use Amazon RDS Proxy, you must register your blue cluster with the proxy before creating a blue/green deployment. If a blue/green deployment already exists for a given blue cluster, registering that blue cluster to Amazon RDS Proxy will be blocked.
 + Amazon RDS Proxy with blue/green deployments is not supported for Aurora Global Databases.
++ You can create a blue/green deployment with CloudFormation by using the [AWS::RDS::Deployment](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-resource-rds-deployment.html) resource. You can't switch over a blue/green deployment with CloudFormation. To switch over, use the AWS Management Console, the AWS CLI, or the RDS API. After switchover, the DB cluster that your stack manages has the settings of the green environment, such as a different engine version. CloudFormation reports the stack as drifted until you update the template to match the new production DB cluster.
 + Blue/green deployments aren't supported for the following features:
   + Cross-Region read replicas
   + Aurora Serverless v1 DB clusters
-  + CloudFormation
   + Capacity Reservations
 
     You can't specify a Capacity Reservation when you create a blue/green deployment, and the DB instances in the green environment don't draw from a reservation. For more information about Capacity Reservations, see [Amazon Aurora On-Demand Capacity Reservations](capacity-reservations.md).
@@ -65,7 +65,7 @@ The following limitations apply to Aurora MySQL blue/green deployments:
 
 The following limitations apply to Aurora PostgreSQL blue/green deployments.
 + [Unlogged](https://www.postgresql.org/docs/16/sql-createtable.html#SQL-CREATETABLE-UNLOGGED) tables aren't replicated to the green environment unless the `rds.logically_replicate_unlogged_tables` parameter is set to `1` on the blue DB cluster. Don't modify this parameter value after you create a blue/green deployment to avoid possible replication errors on unlogged tables.
-+ The blue DB cluster can't be a logical source (publisher) or replica (subscriber).
++ The blue DB cluster can't be a self-managed logical source (publisher) or replica (subscriber).
 + If the blue DB cluster is configured as the foreign server of a foreign data wrapper (FDW) extension, you must use the cluster endpoint name instead of IP addresses. This allows the configuration to remain functional after switchover.
 + In a blue/green deployment, each database requires a logical replication slot. As the number of databases grows, resource overhead increases and can potentially lead to replication lag, especially if the DB cluster isn't sufficiently scaled. The impact depends on factors such as database workload and the number of connections. To mitigate this, consider scaling up your DB instance class or reducing the number of databases on the source cluster.
 + Blue/green deployments are supported for Babelfish for Aurora PostgreSQL only for version 15.7 and higher 15 versions, and 16.3 and higher 16 versions.

@@ -33,7 +33,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-arcregionswitch-plan-globalauroraungraceful-properties"></a>
 
 `Ungraceful`  <a name="cfn-arcregionswitch-plan-globalauroraungraceful-ungraceful"></a>
-The ungraceful behavior. The only valid value is `failover`, which calls `FailoverGlobalCluster` with `AllowDataLoss` set to `true` and might cause data loss.
+The behavior that the execution block uses in ungraceful mode. The following value is valid:
++ `failover` - Calls `FailoverGlobalCluster` with `AllowDataLoss` set to `true`, which might cause data loss.
 *Required*: No
 *Type*: String
 *Allowed values*: `failover`

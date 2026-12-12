@@ -10,7 +10,7 @@ Configuration for Amazon Aurora global databases used in a Region switch plan.
 <a name="API_GlobalAuroraConfiguration_Contents"></a>
 
  ** behavior **   <a name="regionswitch-Type-GlobalAuroraConfiguration-behavior"></a>
-The default behavior for the Aurora global database execution block. Valid values:
+The default behavior for the Aurora global database execution block. The following values are valid:
 +  `switchoverOnly` - Calls `SwitchoverGlobalCluster` for a zero-data-loss switchover during graceful execution.
 +  `failover` - Calls `FailoverGlobalCluster` with `AllowDataLoss` set to `true`. This operation might cause data loss, including during graceful execution.
 Type: String

@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::QuickSight::Space SpaceResource
 
-<a name="aws-properties-quicksight-space-spaceresource-description"></a>The `SpaceResource` property type specifies Property description not available. for an [AWS::QuickSight::Space](aws-resource-quicksight-space.md).
+An Amazon QuickSight resource in the space.
 
 ## Syntax
 <a name="aws-properties-quicksight-space-spaceresource-syntax"></a>
@@ -35,13 +35,18 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-quicksight-space-spaceresource-properties"></a>
 
 `ResourceArn`  <a name="cfn-quicksight-space-spaceresource-resourcearn"></a>
-Property description not available.
+The Amazon Resource Name (ARN) of the Amazon QuickSight resource. The ARN must identify a resource of the type that you specify in `ResourceType`, and that resource must be in the same AWS account and AWS Region as the space.
 *Required*: Yes
 *Type*: String
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `ResourceType`  <a name="cfn-quicksight-space-spaceresource-resourcetype"></a>
-Property description not available.
+The type of Amazon QuickSight resource. Valid values:
++ `TOPIC` — A QuickSight topic.
++ `DASHBOARD` — A QuickSight dashboard.
++ `KNOWLEDGE_BASE` — A QuickSight knowledge base.
++ `ACTION_CONNECTOR` — A QuickSight action connector.
++ `DATA_SET` — A QuickSight dataset.
 *Required*: Yes
 *Type*: String
 *Allowed values*: `TOPIC | DASHBOARD | KNOWLEDGE_BASE | ACTION_CONNECTOR | DATA_SET`

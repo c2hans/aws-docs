@@ -8,6 +8,9 @@ Generates (or retrieves) IdentityID. Supplying multiple logins will create an im
 
 This is a public API. You do not need any credentials to call this API.
 
+**Note**
+Amazon Cognito doesn't evaluate identity-based AWS Identity and Access Management (IAM) policies in requests for this API operation. This is a public API that doesn't require signed requests, so a request has no IAM principal for an identity-based policy to apply to. For this operation, you can't use IAM credentials to authorize requests, and you can't grant IAM permissions in identity-based policies. VPC endpoint policies and resource control policies (RCPs) still apply to requests for this API operation.
+
 ## Request Syntax
 <a name="API_GetId_RequestSyntax"></a>
 

@@ -339,7 +339,7 @@ If you use a customer managed key, the key policy must grant both the Amazon Ath
         "kms:Decrypt",
         "kms:DescribeKey"
       ],
-      "Resource": "arn:aws:kms:<REGION>:<ACCOUNT>:key/<KEY_ID>",
+      "Resource": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/<KEY_ID>",
       "Condition": {
         "StringEquals": {
           "aws:SourceAccount": "<ACCOUNT>"
@@ -354,10 +354,9 @@ If you use a customer managed key, the key policy must grant both the Amazon Ath
       },
       "Action": [
         "kms:GenerateDataKey",
-        "kms:Decrypt",
-        "kms:DescribeKey"
+        "kms:Decrypt"
       ],
-      "Resource": "arn:aws:kms:<REGION>:<ACCOUNT>:key/<KEY_ID>",
+      "Resource": "arn:aws:kms:{{us-east-1}}:{{111122223333}}:key/<KEY_ID>",
       "Condition": {
         "StringLike": {
           "kms:EncryptionContext:aws:s3:arn": "arn:aws:s3tables:<REGION>:<ACCOUNT>:bucket/aws-athena/*"

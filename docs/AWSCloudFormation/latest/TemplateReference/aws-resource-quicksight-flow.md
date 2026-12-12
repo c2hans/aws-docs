@@ -24,7 +24,8 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[Description](#cfn-quicksight-flow-description)" : {{String}},
       "[FlowDefinition](#cfn-quicksight-flow-flowdefinition)" : {{}},
       "[Name](#cfn-quicksight-flow-name)" : {{String}},
-      "[Permissions](#cfn-quicksight-flow-permissions)" : {{[ Permission, ... ]}}
+      "[Permissions](#cfn-quicksight-flow-permissions)" : {{[ Permission, ... ]}},
+      "[Tags](#cfn-quicksight-flow-tags)" : {{[ FlowTag, ... ]}}
     }
 }
 ```
@@ -42,6 +43,8 @@ Properties:
   [Name](#cfn-quicksight-flow-name): {{String}}
   [Permissions](#cfn-quicksight-flow-permissions): {{
     - Permission}}
+  [Tags](#cfn-quicksight-flow-tags): {{
+    - FlowTag}}
 ```
 
 ## Properties
@@ -84,6 +87,13 @@ The display name of the flow.
 Property description not available.
 *Required*: No
 *Type*: Array of [Permission](aws-properties-quicksight-flow-permission.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`Tags`  <a name="cfn-quicksight-flow-tags"></a>
+Property description not available.
+*Required*: No
+*Type*: Array of [FlowTag](aws-properties-quicksight-flow-flowtag.md)
+*Maximum*: `200`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 ## Return values

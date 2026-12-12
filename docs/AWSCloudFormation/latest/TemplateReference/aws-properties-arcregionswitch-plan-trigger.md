@@ -63,7 +63,7 @@ The description for a trigger.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `MinDelayMinutesBetweenExecutions`  <a name="cfn-arcregionswitch-plan-trigger-mindelayminutesbetweenexecutions"></a>
-The minimum time, in minutes, that must elapse between automatic executions of the plan.
+The minimum time, in minutes, that must pass before this trigger can start an automatic execution. The delay counts from the start of the most recent execution of the plan in any of its AWS Regions, manual or automatic. If the delay hasn't passed, the trigger doesn't start an execution and doesn't try again later.
 *Required*: Yes
 *Type*: Number
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

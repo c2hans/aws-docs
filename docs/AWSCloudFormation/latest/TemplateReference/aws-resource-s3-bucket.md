@@ -173,7 +173,9 @@ Describes the cross-origin access configuration for objects in an Amazon S3 buck
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `DefaultStorageClass`  <a name="cfn-s3-bucket-defaultstorageclass"></a>
-Property description not available.
+The default storage class that Amazon S3 applies to new objects that are uploaded to this general purpose bucket. Amazon S3 uses the bucket default storage class for every new object that is written to the bucket without the `x-amz-storage-class` request header. By default, a general purpose bucket uses `STANDARD`.
+The bucket default storage class applies only to objects that are written after you set it. Amazon S3 doesn't change the storage class of objects that are already in the bucket. To move existing objects to `INTELLIGENT_TIERING`, add an S3 Lifecycle configuration that transitions them. For more information, see [Setting the default storage class for a bucket](https://docs.aws.amazon.com/AmazonS3/latest/userguide/bucket-default-storage-class.html) in the *Amazon S3 User Guide*.
+Valid values: `STANDARD` \| `INTELLIGENT_TIERING`
 *Required*: No
 *Type*: String
 *Allowed values*: `STANDARD | INTELLIGENT_TIERING`

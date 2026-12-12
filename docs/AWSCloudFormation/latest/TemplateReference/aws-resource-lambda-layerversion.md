@@ -6,7 +6,10 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::Lambda::LayerVersion
 
-The `AWS::Lambda::LayerVersion` resource creates a [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) from a ZIP archive.
+The `AWS::Lambda::LayerVersion` resource creates a version of a [Lambda layer](https://docs.aws.amazon.com/lambda/latest/dg/configuration-layers.html) from a ZIP archive.
+
+**Note**
+To tag the layer and control access to it and its versions with attribute-based access control (ABAC), use the [`AWS::Lambda::Layer`](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-resource-lambda-layer.html) resource. Deleting an `AWS::Lambda::Layer` resource deletes the layer and all of its versions, including versions whose `AWS::Lambda::LayerVersion` resource has a retain policy.
 
 ## Syntax
 <a name="aws-resource-lambda-layerversion-syntax"></a>
@@ -81,12 +84,12 @@ The description of the version.
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `LayerName`  <a name="cfn-lambda-layerversion-layername"></a>
-The name or Amazon Resource Name (ARN) of the layer.
+The name or Amazon Resource Name (ARN) of the layer. If you specify only the layer name, it is limited to 140 characters in length.
 *Required*: No
 *Type*: String
-*Pattern*: `(arn:[a-zA-Z0-9-]+:lambda:[a-zA-Z0-9-]+:\d{12}:layer:[a-zA-Z0-9-_]+)|[a-zA-Z0-9-_]+`
+*Pattern*: `(arn:(aws[a-zA-Z-]*)?:lambda:(eusc-)?[a-z]{2}((-gov)|(-iso([a-z]?)))?-[a-z]+-\d{1}:\d{12}:layer:[a-zA-Z0-9-_]{1,140}|[a-zA-Z0-9-_]{1,140})`
 *Minimum*: `1`
-*Maximum*: `140`
+*Maximum*: `2048`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `LicenseInfo`  <a name="cfn-lambda-layerversion-licenseinfo"></a>
@@ -125,7 +128,7 @@ The ARN of the layer version.
 ### Layer Version
 <a name="aws-resource-lambda-layerversion--examples--Layer_Version"></a>
 
-Create a layer named `my-layer`.
+Publish a version of a layer named `my-layer`.
 
 #### JSON
 <a name="aws-resource-lambda-layerversion--examples--Layer_Version--json"></a>

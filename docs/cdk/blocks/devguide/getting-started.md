@@ -96,8 +96,8 @@ npm run dev
 In your web browser, navigate to `http://localhost:3000`. You see a todo application with authentication, CRUD operations, priorities, and sorting.
 
 All CDK Blocks are running with local implementations:
-+  `KVStore` uses file-backed storage in `.bb-data/` for structured data
-+  `Auth` runs a local user pool in `.bb-data/` and prints sign-up codes in the terminal instead of sending email
++  `KVStore` uses file-backed storage in `.cdk-blocks/local/data/` for structured data
++  `Auth` runs a local user pool in `.cdk-blocks/local/data/` and prints sign-up codes in the terminal instead of sending email
 +  `Realtime` runs a local WebSocket server for pub/sub channels
 +  `ApiNamespace` routes calls through a local HTTP server
 
@@ -151,7 +151,7 @@ const todosChannel = (userSub: string) => encodeURIComponent(userSub);
 
 This code creates three CDK Blocks:
 +  `new Auth(scope, 'auth', {…​})` creates email and password sign-in, where users sign in with their email address. Sign-up confirms the address with a 6-digit code. Locally, `codeDelivery` prints the code in the terminal. On AWS, this provisions an Amazon Cognito user pool, which emails the code. The line `export const authApi = auth.createApi();` exposes the sign-up and sign-in API that the frontend uses. Exporting the `auth` instance itself would expose nothing.
-+  `new KVStore(scope, 'todos', {…​})` creates structured data storage with a Zod schema for validation. The `key` option keys each todo by user and todo ID, so the API can list one user’s todos. The `version` field supports optimistic locking. Locally, this is a file-backed store in the `.bb-data/` directory. On AWS, this provisions a DynamoDB table.
++  `new KVStore(scope, 'todos', {…​})` creates structured data storage with a Zod schema for validation. The `key` option keys each todo by user and todo ID, so the API can list one user’s todos. The `version` field supports optimistic locking. Locally, this is a file-backed store in the `.cdk-blocks/local/data/` directory. On AWS, this provisions a DynamoDB table.
 +  `new Realtime(scope, 'live', {…​})` creates a pub/sub namespace named `todos`. The API publishes an event to it whenever a todo changes, so your other open tabs reload their lists. Each user has their own channel. The `todosChannel` helper encodes the user ID, so a user ID can’t add `/` segments that place one user’s channel under another’s. Locally, this runs a WebSocket server inside the development server. On AWS, this provisions an Amazon API Gateway WebSocket API and a DynamoDB table for connections.
 
 The API methods use these CDK Blocks. This listing is shortened. The template also defines `updatePriority` and `deleteTodo`.

@@ -48,11 +48,13 @@ Type: Boolean
 Required: No
 
  **Iops**
-The number of I/O operations per second (IOPS) to provision for the volume. Required for `io1` and `io2` volumes. Optional for `gp3` volumes. Omit for all other volume types.
+The number of I/O operations per second (IOPS) to provision for the volume. Required for `io1`, `io2`, and `io2a` volumes. Optional for `gp3` and `gp3a` volumes. Omit for all other volume types.
 Valid ranges:
 + gp3: `3,000 `(*default*)` - 80,000` IOPS
++ gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
 + io1: `100 - 64,000` IOPS
 + io2: `100 - 256,000` IOPS
++ io2a: `100 - 256,000` IOPS
  [ Instances built on the Nitro System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.
 Type: Integer
 Required: No
@@ -69,7 +71,7 @@ Type: String
 Required: No
 
  **MultiAttachEnabled**
-Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 [Instances built on the Nitro System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) in the same Availability Zone. This parameter is supported with `io1` and `io2` volumes only. For more information, see [ Amazon EBS Multi-Attach](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html) in the *Amazon EBS User Guide*.
+Indicates whether to enable Amazon EBS Multi-Attach. If you enable Multi-Attach, you can attach the volume to up to 16 [Instances built on the Nitro System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) in the same Availability Zone. This parameter is supported with `io1`, `io2`, and `io2a` volumes only. For more information, see [ Amazon EBS Multi-Attach](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-volumes-multi.html) in the *Amazon EBS User Guide*.
 Type: Boolean
 Required: No
 
@@ -94,8 +96,10 @@ The size of the volume, in GiBs. You must specify either a snapshot ID or a volu
 Valid sizes:
 + gp2: `1 - 16,384` GiB
 + gp3: `1 - 65,536` GiB
++ gp3a: `1 - 65,536` GiB
 + io1: `4 - 16,384` GiB
 + io2: `4 - 65,536` GiB
++ io2a: `4 - 65,536` GiB
 + st1 and sc1: `125 - 16,384` GiB
 + standard: `1 - 1024` GiB
 Type: Integer
@@ -112,7 +116,7 @@ Type: Array of [TagSpecification](API_TagSpecification.md) objects
 Required: No
 
  **Throughput**
-The throughput to provision for the volume, in MiB/s. Supported for `gp3` volumes only. Omit for all other volume types.
+The throughput to provision for the volume, in MiB/s. Supported for `gp3` and `gp3a` volumes only. Omit for all other volume types.
 Valid Range: `125 - 2000` MiB/s
 Type: Integer
 Required: No
@@ -142,7 +146,9 @@ Required: No
  **VolumeType**
 The volume type. This parameter can be one of the following values:
 + General Purpose SSD: `gp2` \| `gp3`
++ General Purpose Adaptive SSD: `gp3a`
 + Provisioned IOPS SSD: `io1` \| `io2`
++ Provisioned IOPS Adaptive SSD: `io2a`
 + Throughput Optimized HDD: `st1`
 + Cold HDD: `sc1`
 + Magnetic: `standard`
@@ -185,7 +191,7 @@ Indicates whether the volume was created using fast snapshot restore.
 Type: Boolean
 
  **iops**
-The number of I/O operations per second (IOPS). For `gp3`, `io1`, and `io2` volumes, this represents the number of IOPS that are provisioned for the volume. For `gp2` volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.
+The number of I/O operations per second (IOPS). For `gp3`, `gp3a`, `io1`, `io2`, and `io2a` volumes, this represents the number of IOPS that are provisioned for the volume. For `gp2` volumes, this represents the baseline performance of the volume and the rate at which the volume accumulates I/O credits for bursting.
 Type: Integer
 
  **kmsKeyId**

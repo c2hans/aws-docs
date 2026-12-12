@@ -57,8 +57,6 @@ To view the status for Resolver on Outpost, perform the following procedure.
 
 1. On the navigation bar, choose the Region where your AWS Outposts is located.
 
-1. Select the checkmark next to the VPC Resolver that is in operational state and choose **View details**.
-
 1. The **Status** column in the **Resolver on Outpost** page, contains one of the following values:
 **Creating**
 The Resolver on Outpost is in the process of being created.
@@ -111,4 +109,4 @@ To delete a Resolver on Outpost, perform the following procedure.
 
 1. Select the check box next to the VPC Resolver that is in operational state and choose **Delete**.
 
-1. In the **Delete VPC Resolver** dialog box, enter **delete** in the text box, and choose **Delete**.
+1. In the **Delete Resolver** dialog box, enter **delete** in the text box, and choose **Delete**.

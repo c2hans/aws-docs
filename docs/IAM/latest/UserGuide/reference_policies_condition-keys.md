@@ -25,9 +25,9 @@ If you use condition keys that are available only in some circumstances, you can
 **Important**
 To compare your condition against a request context with multiple key values, you must use the `ForAllValues` or `ForAnyValue` set operators. Use set operators only with multivalued condition keys. Do not use set operators with single-valued condition keys. For more information, see [Set operators for multivalued context keys](reference_policies_condition-single-vs-multi-valued-context-keys.md#reference_policies_condition-multi-valued-context-keys).
 
-| Properties of the principal | Properties of a role session | Properties of the network | Properties of the resource | Properties of the request |
-| --- | --- | --- | --- | --- |
-| `aws:PrincipalArn`<br />`aws:PrincipalAccount`<br />`aws:PrincipalOrgPaths`<br />`aws:PrincipalOrgID`<br />`aws:PrincipalTag/*tag-key*`<br />`aws:PrincipalIsAWSService`<br />`aws:PrincipalServiceName`<br />`aws:PrincipalServiceNamesList`<br />`aws:PrincipalType`<br />`aws:userid`<br />`aws:username` | `aws:AssumedRoot`<br />`aws:FederatedProvider`<br />`aws:CrossPartitionSourceRegion`<br />`aws:TokenIssueTime`<br />`aws:SignInSessionArn`<br />`aws:MultiFactorAuthAge`<br />`aws:MultiFactorAuthPresent`<br />`aws:ChatbotSourceArn`<br />`aws:Ec2InstanceSourceVpc`<br />`aws:Ec2InstanceSourcePrivateIPv4`<br />`aws:SourceIdentity`<br />`aws:ViaCustomerDomain`<br />`ec2:RoleDelivery`<br />`ec2:SourceInstanceArn`<br />`glue:RoleAssumedBy`<br />`glue:CredentialIssuingService`<br />`codebuild:BuildArn`<br />`codebuild:ProjectArn`<br />`lambda:SourceFunctionArn`<br />`ssm:SourceInstanceArn`<br />`identitystore:UserId` | `aws:SourceIp`<br />`aws:SourceVpc`<br />`aws:SourceVpcArn`<br />`aws:SourceVpce`<br />`aws:VpceAccount`<br />`aws:VpceOrgID`<br />`aws:VpceOrgPaths`<br />`aws:VpcSourceIp` | `aws:ResourceAccount`<br />`aws:ResourceOrgID`<br />`aws:ResourceOrgPaths`<br />`aws:ResourceTag/*tag-key*` | `aws:CalledVia`<br />`aws:CalledViaFirst`<br />`aws:CalledViaLast`<br />`aws:CalledViaAWSMCP`<br />`aws:ViaAWSService`<br />`aws:ViaAWSMCPService`<br />`aws:CurrentTime`<br />`aws:EpochTime`<br />`aws:referer`<br />`aws:RequestedRegion`<br />`aws:RequestTag/*tag-key*`<br />`aws:TagKeys`<br />`aws:SecureTransport`<br />`aws:SourceAccount`<br />`aws:SourceArn`<br />`aws:SourceOrgID`<br />`aws:SourceOrgPaths`<br />`aws:UserAgent`<br />`aws:IsMcpServiceAction` |
+| Properties of the principal | Properties of a role session | Properties of the network | Properties of the resource | Properties of the request | Properties of an agent or workload identity |
+| --- | --- | --- | --- | --- | --- |
+| `aws:PrincipalArn`<br />`aws:PrincipalAccount`<br />`aws:PrincipalOrgPaths`<br />`aws:PrincipalOrgID`<br />`aws:PrincipalTag/*tag-key*`<br />`aws:PrincipalIsAWSService`<br />`aws:PrincipalServiceName`<br />`aws:PrincipalServiceNamesList`<br />`aws:PrincipalType`<br />`aws:userid`<br />`aws:username` | `aws:AssumedRoot`<br />`aws:FederatedProvider`<br />`aws:CrossPartitionSourceRegion`<br />`aws:TokenIssueTime`<br />`aws:SignInSessionArn`<br />`aws:MultiFactorAuthAge`<br />`aws:MultiFactorAuthPresent`<br />`aws:ChatbotSourceArn`<br />`aws:Ec2InstanceSourceVpc`<br />`aws:Ec2InstanceSourcePrivateIPv4`<br />`aws:SourceIdentity`<br />`aws:ViaCustomerDomain`<br />`ec2:RoleDelivery`<br />`ec2:SourceInstanceArn`<br />`glue:RoleAssumedBy`<br />`glue:CredentialIssuingService`<br />`codebuild:BuildArn`<br />`codebuild:ProjectArn`<br />`lambda:SourceFunctionArn`<br />`ssm:SourceInstanceArn`<br />`identitystore:UserId` | `aws:SourceIp`<br />`aws:SourceVpc`<br />`aws:SourceVpcArn`<br />`aws:SourceVpce`<br />`aws:VpceAccount`<br />`aws:VpceOrgID`<br />`aws:VpceOrgPaths`<br />`aws:VpcSourceIp` | `aws:ResourceAccount`<br />`aws:ResourceOrgID`<br />`aws:ResourceOrgPaths`<br />`aws:ResourceTag/*tag-key*` | `aws:CalledVia`<br />`aws:CalledViaFirst`<br />`aws:CalledViaLast`<br />`aws:CalledViaAWSMCP`<br />`aws:ViaAWSService`<br />`aws:ViaAWSMCPService`<br />`aws:CurrentTime`<br />`aws:EpochTime`<br />`aws:referer`<br />`aws:RequestedRegion`<br />`aws:RequestTag/*tag-key*`<br />`aws:TagKeys`<br />`aws:SecureTransport`<br />`aws:SourceAccount`<br />`aws:SourceArn`<br />`aws:SourceOrgID`<br />`aws:SourceOrgPaths`<br />`aws:UserAgent`<br />`aws:IsMcpServiceAction` | `aws:OriginIdentity/Subject`<br />`aws:OriginIdentity/SubjectType`<br />`aws:OriginIdentity/Issuer`<br />`aws:OriginIdentity/WorkloadIdentityTemplateArn`<br />`aws:OriginIdentity/IssuedFor`<br />`aws:OriginIdentity/IdentityProviderAccount`<br />`aws:OriginIdentity/IdentityProviderOrgID`<br />`aws:WorkloadAttestation/<tier>/<provider>/<key>` |
 
 ## Sensitive condition keys
 <a name="condition-keys-sensitive"></a>
@@ -1028,6 +1028,86 @@ Use this key to compare IAM Identity Center workforce identity in the signed req
 + **Example value** – 94482488-3041-7026-18f3-be45837cd0e4
 
 You can find the UserId of a user in IAM Identity Center by making a request to the [GetUserId](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_GetUserId.html) API using the AWS CLI, AWS API, or AWS SDK.
+
+## Properties of an agent or workload identity
+<a name="condition-keys-agent-workload-identity-properties"></a>
+
+**Preview release**
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
+These keys are present on role sessions that carry an agent or workload identity. For details, see [Condition keys for agent and workload identity](workload-identity-condition-keys.md).
+
+### aws:OriginIdentity/Subject
+<a name="condition-keys-originidentity-subject"></a>
+
+Use this key to compare the identifier of the identity that started the call chain with the identifier that you specify in the policy. Always use it together with `aws:OriginIdentity/Issuer`.
++ **Availability** – Present in the request context when the role session carries an agent or workload identity or a propagated user identity.
++ **Data type** – String
++ **Value type** – Single-valued
++ **Example value** – `spiffe://corp.example.com/retail-payments/eks/prod-cluster-1/ns/payments/sa/checkout`
+
+### aws:OriginIdentity/SubjectType
+<a name="condition-keys-originidentity-subjecttype"></a>
+
+Use this key to check whether the origin identity is a workload or a user.
++ **Availability** – Always present, with the value `workload`, when the role session carries an agent or workload identity. Optional for a trusted identity propagation session from IAM federation.
++ **Data type** – String
++ **Value type** – Single-valued
++ **Values** – `workload` \| `user`
+
+### aws:OriginIdentity/Issuer
+<a name="condition-keys-originidentity-issuer"></a>
+
+For an agent or workload identity session, the value is the ARN of the workload identity provider. For a trusted identity propagation session from IAM federation, see [TIP context keys and runtime claims for IAM federation](id_roles_providers_tip_federation_context_keys.md).
+
+Use string condition operators, such as `StringEquals` or `StringLike`, with this key, including for workload identity provider ARNs. The value isn't always an ARN, and a statement that uses an ARN condition operator might not take effect when it isn't.
++ **Availability** – Present when `aws:OriginIdentity/Subject` is present.
++ **Data type** – String
++ **Value type** – Single-valued
++ **Example value** – `arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/corp-example-prod`
+
+### aws:OriginIdentity/WorkloadIdentityTemplateArn
+<a name="condition-keys-originidentity-templatearn"></a>
+
+The ARN of the template that built the identity of a workload origin. Agent and workload identity sessions carry this key instead of `aws:OriginIdentity/FederatedProviderArn`.
++ **Availability** – Present when the role session carries an agent or workload identity. Absent for a propagated user identity.
++ **Data type** – ARN
++ **Value type** – Single-valued
+
+### aws:OriginIdentity/IssuedFor
+<a name="condition-keys-originidentity-issuedfor"></a>
+
+The member account that used an organization-level template. Use this key to tell one member account's use of a shared template from another's.
++ **Availability** – Present when the role session carries an agent or workload identity that was created from an organization-level template. Absent for an account-level template.
++ **Data type** – String
++ **Value type** – Single-valued
++ **Example value** – `111122223333`
+
+### aws:OriginIdentity/IdentityProviderAccount
+<a name="condition-keys-originidentity-idpaccount"></a>
+
+The AWS account where the identity provider that issued the origin identity is configured. Use this key to anchor a policy on the account that configured the provider, instead of the account of the calling role, which role chaining changes.
++ **Availability** – Present when the role session carries an agent or workload identity created from an account-level resource, or a propagated user identity from IAM federation. Absent for an organization-level template.
++ **Data type** – String
++ **Value type** – Single-valued
++ **Example value** – `111122223333`
+
+### aws:OriginIdentity/IdentityProviderOrgID
+<a name="condition-keys-originidentity-idporgid"></a>
+
+The organization of `aws:OriginIdentity/IdentityProviderAccount`. Use this key to trust every account in that organization, which `aws:OriginIdentity/IdentityProviderAccount` alone can't express. When this key is absent, `StringEquals` evaluates as false and `StringNotEquals` as true, so an Allow on `StringEquals` doesn't admit the session and a Deny on `StringNotEquals` refuses it. Add `"Null": { "aws:OriginIdentity/IdentityProviderOrgID": "false" }` to keep such a Deny off sessions that don't carry the key.
++ **Availability** – Present when `aws:OriginIdentity/IdentityProviderAccount` is present and that account is in an organization. Absent, never blank, when it isn't.
++ **Data type** – String
++ **Value type** – Single-valued
++ **Example value** – `o-a1b2c3d4e5`
+
+### aws:WorkloadAttestation/<tier>/<provider>/<key>
+<a name="condition-keys-workloadattestation"></a>
+
+A fact about the workload reported by the service that attested it. Available in attestation policies and role trust policies. For the keys available, see [Condition keys for agent and workload identity](workload-identity-condition-keys.md).
++ **Data type** – String
++ **Value type** – Single-valued
++ **Example key** – `aws:WorkloadAttestation/aws/eks/Namespace`
 
 ## Properties of the network
 <a name="condition-keys-network-properties"></a>

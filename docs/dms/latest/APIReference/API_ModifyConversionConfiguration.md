@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/dms/latest/APIReference/API_ModifyConver
 
 Modifies the specified schema conversion configuration using the provided parameters.
 
- **Required permissions:** `dms:UpdateConversionConfiguration`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html).
+ **Required permissions:** `dms:UpdateConversionConfiguration`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html).
 
 ## Request Syntax
 <a name="API_ModifyConversionConfiguration_RequestSyntax"></a>
@@ -71,6 +71,12 @@ HTTP Status Code: 400
 
  ** ResourceNotFoundFault **
 The resource could not be found.
+ ** message **
+
+HTTP Status Code: 400
+
+ ** ResourceQuotaExceededFault **
+The quota for this resource quota has been exceeded.
  ** message **
 
 HTTP Status Code: 400

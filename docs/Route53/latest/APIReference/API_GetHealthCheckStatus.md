@@ -24,6 +24,7 @@ The request uses the following URI parameters.
  ** [HealthCheckId](#API_GetHealthCheckStatus_RequestSyntax) **   <a name="Route53-GetHealthCheckStatus-request-uri-HealthCheckId"></a>
 The ID for the health check that you want the current status for. When you created the health check, `CreateHealthCheck` returned the ID in the response, in the `HealthCheckId` element.
 If you want to check the status of a calculated health check, you must use the Amazon Route 53 console or the CloudWatch console. You can't use `GetHealthCheckStatus` to get the status of a calculated health check.
+If you want to check the status of a private endpoint health check (a health check whose `EndpointType` is `PRIVATE`), you must use the Amazon Route 53 console or the `HealthCheckStatus` metric in the CloudWatch console. You can't use `GetHealthCheckStatus` to get the status of a private endpoint health check.
 Length Constraints: Maximum length of 64.
 Required: Yes
 

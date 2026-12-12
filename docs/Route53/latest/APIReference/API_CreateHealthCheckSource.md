@@ -4,13 +4,15 @@ source_url: https://docs.aws.amazon.com/Route53/latest/APIReference/API_CreateHe
 
 # CreateHealthCheckSource
 
-Creates a health check source, which defines the virtual private cloud (VPC), subnets, and security groups from which Route 53 sends private endpoint health check requests. To use this operation, you must have the `route53:CreateHealthCheckSource` permission. You must also have permission to create a service-linked role.
+Creates a health check source that Amazon Route 53 uses to check the health of private endpoints, such as internal load balancers. Your endpoints don't need to be reachable from the internet. Route 53 sends the health check requests from network interfaces that it creates in your virtual private cloud (VPC).
 
 Specify a VPC, one subnet in each Availability Zone that Route 53 uses for private endpoint health checks in the AWS Region, and one or more security groups for each subnet. The security groups must allow outbound traffic to the endpoints that you want to check.
 
 Route 53 creates a health check source asynchronously, and the initial `HealthCheckSourceStatus` is `CREATE_PENDING`. Call `GetHealthCheckSource` until the status is `CREATE_COMPLETED` before you create health checks that use the source. You can't change the configuration of a health check source after you create it.
 
 If AWS Identity and Access Management (IAM) is still deleting the Route 53 service-linked role for your account, the request fails with `InvalidInput`. Retry after the deletion completes.
+
+To use this operation, you must have the `route53:CreateHealthCheckSource` permission and the IAM `iam:CreateServiceLinkedRole` permission.
 
 ## Request Syntax
 <a name="API_CreateHealthCheckSource_RequestSyntax"></a>
@@ -134,7 +136,7 @@ The VPC ID that you specified either isn't a valid ID or the current account is 
 HTTP Status Code: 400
 
  ** TooManyHealthCheckSources **
-You can't create this health check source because the current account has reached its maximum number of health check sources. The maximum includes every health check source that hasn't reached `DELETE_COMPLETED` status, including a health check source with a status of `CREATE_FAILED`.
+You can't create this health check source because the current account has reached its maximum number of health check sources. The maximum includes every health check source whose deletion hasn't completed, including a health check source with a status of `CREATE_FAILED`.
 For information about default limits, see [Limits](https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/DNSLimitations.html) in the *Amazon Route 53 Developer Guide*.
 For information about how to get the current limit for an account, see [GetAccountLimit](https://docs.aws.amazon.com/Route53/latest/APIReference/API_GetAccountLimit.html). To request a higher limit, [create a case](http://aws.amazon.com/route53-request) with the AWS Support Center.
 HTTP Status Code: 400

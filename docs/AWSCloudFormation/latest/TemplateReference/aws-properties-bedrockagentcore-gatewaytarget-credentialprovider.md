@@ -20,7 +20,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 {
   "[ApiKeyCredentialProvider](#cfn-bedrockagentcore-gatewaytarget-credentialprovider-apikeycredentialprovider)" : {{ApiKeyCredentialProvider}},
   "[IamCredentialProvider](#cfn-bedrockagentcore-gatewaytarget-credentialprovider-iamcredentialprovider)" : {{IamCredentialProvider}},
-  "[OauthCredentialProvider](#cfn-bedrockagentcore-gatewaytarget-credentialprovider-oauthcredentialprovider)" : {{OAuthCredentialProvider}}
+  "[OauthCredentialProvider](#cfn-bedrockagentcore-gatewaytarget-credentialprovider-oauthcredentialprovider)" : {{OAuthCredentialProvider}},
+  "[SvidCredentialProvider](#cfn-bedrockagentcore-gatewaytarget-credentialprovider-svidcredentialprovider)" : {{SvidCredentialProvider}}
 }
 ```
 
@@ -34,6 +35,8 @@ To declare this entity in your CloudFormation template, use the following syntax
     IamCredentialProvider}}
   [OauthCredentialProvider](#cfn-bedrockagentcore-gatewaytarget-credentialprovider-oauthcredentialprovider): {{
     OAuthCredentialProvider}}
+  [SvidCredentialProvider](#cfn-bedrockagentcore-gatewaytarget-credentialprovider-svidcredentialprovider): {{
+    SvidCredentialProvider}}
 ```
 
 ## Properties
@@ -55,4 +58,10 @@ The IAM credential provider. This provider uses IAM authentication with SigV4 si
 The OAuth credential provider. This provider uses OAuth authentication to access the target endpoint.
 *Required*: No
 *Type*: [OAuthCredentialProvider](aws-properties-bedrockagentcore-gatewaytarget-oauthcredentialprovider.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`SvidCredentialProvider`  <a name="cfn-bedrockagentcore-gatewaytarget-credentialprovider-svidcredentialprovider"></a>
+The JSON Web Token SVID (JWT-SVID) credential provider. This provider uses a JWT-SVID to authenticate with the target endpoint.
+*Required*: No
+*Type*: [SvidCredentialProvider](aws-properties-bedrockagentcore-gatewaytarget-svidcredentialprovider.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

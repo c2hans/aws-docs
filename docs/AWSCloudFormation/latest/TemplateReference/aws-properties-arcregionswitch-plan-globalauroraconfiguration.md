@@ -48,7 +48,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-arcregionswitch-plan-globalauroraconfiguration-properties"></a>
 
 `Behavior`  <a name="cfn-arcregionswitch-plan-globalauroraconfiguration-behavior"></a>
-The default behavior for the Aurora global database execution block. Valid values:
+The default behavior for the Aurora global database execution block. The following values are valid:
 + `switchoverOnly` - Calls `SwitchoverGlobalCluster` for a zero-data-loss switchover during graceful execution.
 + `failover` - Calls `FailoverGlobalCluster` with `AllowDataLoss` set to `true`. This operation might cause data loss, including during graceful execution.
 *Required*: Yes

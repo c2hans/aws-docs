@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/dms/latest/APIReference/API_DeleteDataPr
 
 Deletes the specified data provider.
 
- **Required permissions:** `dms:DeleteDataProvider`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html).
+ **Required permissions:** `dms:DeleteDataProvider`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html).
 
 **Note**
 All migration projects associated with the data provider must be deleted or modified before you can delete the data provider.

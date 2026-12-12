@@ -8,7 +8,7 @@ Queues an import of metadata models (database objects such as tables, views, and
 
 To check the status of the import request, call [DescribeMetadataModelImports](https://docs.aws.amazon.com/dms/latest/APIReference/API_DescribeMetadataModelImports.html) using the returned `RequestIdentifier` as a filter.
 
- **Required permissions:** `dms:StartMetadataModelImport`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html).
+ **Required permissions:** `dms:StartMetadataModelImport`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html).
 
 ## Request Syntax
 <a name="API_StartMetadataModelImport_RequestSyntax"></a>

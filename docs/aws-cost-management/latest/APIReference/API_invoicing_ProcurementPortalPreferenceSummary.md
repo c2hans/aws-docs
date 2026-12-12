@@ -46,7 +46,7 @@ Required: Yes
  ** ProcurementPortalName **   <a name="awscostmanagement-Type-invoicing_ProcurementPortalPreferenceSummary-ProcurementPortalName"></a>
 The name of the procurement portal.
 Type: String
-Valid Values: `SAP_BUSINESS_NETWORK | COUPA`
+Valid Values: `SAP_BUSINESS_NETWORK | COUPA | ZIP | CUSTOM`
 Required: Yes
 
  ** ProcurementPortalPreferenceArn **   <a name="awscostmanagement-Type-invoicing_ProcurementPortalPreferenceSummary-ProcurementPortalPreferenceArn"></a>
@@ -68,7 +68,7 @@ Valid Values: `NetworkID`
 Required: Yes
 
  ** SupplierIdentifier **   <a name="awscostmanagement-Type-invoicing_ProcurementPortalPreferenceSummary-SupplierIdentifier"></a>
-The unique identifier for the supplier in the procurement portal.
+The supplier identifier in the procurement portal.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `\S+`

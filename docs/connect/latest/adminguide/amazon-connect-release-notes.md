@@ -19,6 +19,17 @@ For more information, see [Optimize Connect Customer audio for Citrix cloud desk
 ## November 2026 Updates
 <a name="nov26-release-notes"></a>
 
+### Amazon Connect Customer adds Claude Haiku 5.5 and Claude Sonnet 5.5 to the agentic CX designer
+<a name="nov26-acxd-claude-5-5-models"></a>
+
+Amazon Connect Customer now lets you choose Anthropic's Claude Haiku 5.5 and Claude Sonnet 5.5 models in the agentic CX designer. Builders pick a large language model for each AI-powered step of a conversation, matching the model to the work that step does. Select either model for Generative Journey, Live Sync, Generative text, Split, and Transform nodes, and for an LLM Judge in a guardrail.
+
+For example, a team can run a claims Generative Journey that calls several tools in sequence on Claude Sonnet 5.5. The same team can use Claude Haiku 5.5 for a Generative text node that summarizes the conversation before an escalation.
+
+For more information about choosing a model, see [LLM model selection](acxd-generative-journey.md#acxd-generative-journey-model).
+
+You can use these models in the following AWS Regions: US East (N. Virginia), US West (Oregon), Asia Pacific (Tokyo), Asia Pacific (Seoul), Asia Pacific (Singapore), Asia Pacific (Sydney), Canada (Central), Europe (Frankfurt), and Europe (London).
+
 ### Amazon Connect Customer now supports embedding step-by-step guides on customer-facing websites
 <a name="nov26-embed-guides-customer-website"></a>
 
@@ -39,6 +50,13 @@ For more information, see [Set up the agentic layout](set-up-agentic-layout.md).
 You can now turn on flow logs for outbound campaigns and journeys. Each log entry records a block that the campaign flow ran, its result, the recipient's customer profile, and the campaign and campaign run. In the guided campaign builder, select **Enable flow logs**. In a journey, add a **Set logging behavior** block to the flow. Connect Customer delivers the logs to the Amazon CloudWatch log group for your instance.
 
 For more information, see [Flow logs for outbound campaigns and journeys](contact-flow-logs.md#campaign-flow-logs).
+
+### Amazon Connect Customer agentic CX designer adds conditional logic guardrails
+<a name="nov26-acxd-conditional-guardrails"></a>
+
+With Connect Customer, guardrail rules in the agentic CX designer can now use conditional logic as a detection method. A conditional logic rule checks context variables and system variables instead of the text of a message, by using the same IF statements as a Split node. You can enforce deterministic policies, such as redirecting your customers to authentication before the application handles a request, without adding the check to every flow.
+
+For more information about conditional logic, see [Conditional logic rules](https://docs.aws.amazon.com/connect/latest/adminguide/acxd-guardrails.html#acxd-guardrails-detection-conditional).
 
 ### Amazon Connect Customer AI agents now fill in step-by-step guides
 <a name="nov26-guides-autofill"></a>

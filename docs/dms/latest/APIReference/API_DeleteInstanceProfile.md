@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/dms/latest/APIReference/API_DeleteInstan
 
 Deletes the specified instance profile.
 
- **Required permissions:** `dms:DeleteInstanceProfile`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html).
+ **Required permissions:** `dms:DeleteInstanceProfile`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html).
 
 **Note**
 All migration projects associated with the instance profile must be deleted or modified before you can delete the instance profile.

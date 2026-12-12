@@ -10,7 +10,7 @@ Contains metadata for a supplier configured within a procurement portal.
 <a name="API_invoicing_ProcurementPortalSupplier_Contents"></a>
 
  ** SupplierIdentifier **   <a name="awscostmanagement-Type-invoicing_ProcurementPortalSupplier-SupplierIdentifier"></a>
-The unique identifier of the supplier within the procurement portal.
+The allowlisted supplier identifier in the procurement portal. Use this exact value as the `SupplierIdentifier` when you create the procurement portal preference.
 Type: String
 Length Constraints: Minimum length of 1.
 Required: Yes

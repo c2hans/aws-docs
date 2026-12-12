@@ -6,6 +6,18 @@ source_url: https://docs.aws.amazon.com/connect-decisions/latest/adminguide/rele
 
  We recommend subscribing to the RSS feed so updates to these notes are delivered to you automatically. Choose the RSS button at the top of this page and copy the feed URL into your RSS reader. For example, you can subscribe to an RSS feed in Outlook.
 
+## December 2026 Updates
+<a name="release-notes-december-2026"></a>
+
+### Amazon Connect Decisions adds custom domains and network access control
+<a name="release-notes-custom-domains-and-network-access-control"></a>
+
+ Administrators can now control who can reach their Amazon Connect Decisions instance and which URL they use to get there. You configure both under Network settings in the console.
+
+ With IP-based access restriction, you can limit access to trusted IP ranges, such as your corporate offices, VPN egress points, and plant networks. The check runs before the sign-in page loads, so Amazon Connect Decisions blocks requests from outside your approved ranges. You can update the ranges yourself whenever your network changes, without contacting AWS. Each instance has its own settings, so you can apply different policies to each instance.
+
+ With custom domain mapping, you can serve your instance from your own domain, such as `decisions.example.com`, instead of the default `*.scn.global.on.aws` URL. To set it up, create a CNAME record with your DNS provider, then register the domain under Network settings. You need one TLS certificate that covers all custom domains for the instance. For more information, see [Configuring custom domains and network access control](configuring-custom-domains-and-network-access-control.html) in the Administrator Guide.
+
 ## October 2026 Updates
 <a name="release-notes-october-2026"></a>
 

@@ -8,3 +8,4 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 **Resource types**
 + [AWS::DSQL::Cluster](aws-resource-dsql-cluster.md)
++ [AWS::DSQL::Stream](aws-resource-dsql-stream.md)

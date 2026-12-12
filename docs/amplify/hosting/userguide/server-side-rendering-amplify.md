@@ -39,7 +39,7 @@ You can deploy the following frameworks to Amplify Hosting with minimal configur
 + [Deploying an SSR app to Amplify](#deploy-ssr-framework-app)
 + [SSR supported features](ssr-supported-features.md)
 + [Troubleshooting SSR deployments](troubleshooting-ssr-deployment.md)
-+ [Advanced: Open source adapters](advanced-open-source-adapters.md)
++ [Advanced: Open-source adapters](advanced-open-source-adapters.md)
 
 ## Deploying an SSR app to Amplify
 <a name="deploy-ssr-framework-app"></a>

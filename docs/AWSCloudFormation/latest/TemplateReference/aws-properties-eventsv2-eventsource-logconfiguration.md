@@ -35,14 +35,18 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-eventsv2-eventsource-logconfiguration-properties"></a>
 
 `IncludePayload`  <a name="cfn-eventsv2-eventsource-logconfiguration-includepayload"></a>
-Whether the event payload is included in emitted log records: FULL includes it in every emitted record, and ON\_ERROR\_ONLY includes it only in error records. The default is ON\_ERROR\_ONLY.
+Specifies whether the webhook request payload is included in emitted log records.
+Valid values: - FULL - The payload is included in every emitted record. - ON\_ERROR\_ONLY - The payload is included only in error records.
+If you do not specify a value, EventBridge uses ON\_ERROR\_ONLY.
 *Required*: No
 *Type*: String
 *Allowed values*: `FULL | ON_ERROR_ONLY`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Level`  <a name="cfn-eventsv2-eventsource-logconfiguration-level"></a>
-The minimum log level: OFF (no logging), ERROR, or INFO. Records below this level are not emitted. The default is OFF.
+The minimum level of the log records EventBridge emits.
+Valid values: - OFF - No log records are emitted. - ERROR - Only error records are emitted. - INFO - Error and informational records are emitted.
+If you do not specify a level, EventBridge uses OFF.
 *Required*: No
 *Type*: String
 *Allowed values*: `OFF | ERROR | INFO`

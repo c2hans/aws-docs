@@ -35,7 +35,9 @@ Pattern: `[\w-]+:[0-9a-f-]+`
 Required: Yes
 
  ** [IdentityProviderName](#API_SetPrincipalTagAttributeMap_RequestSyntax) **   <a name="CognitoIdentity-SetPrincipalTagAttributeMap-request-IdentityProviderName"></a>
-The provider name you want to use for attribute mappings.
+The identity provider whose principal-tag attribute mappings you want to set.
+For an AWS Identity and Access Management (IAM) OpenID Connect (OIDC) provider, specify its full Amazon Resource Name (ARN), for example `arn:aws:iam::111122223333:oidc-provider/login.example.com`. Do not use the provider hostname or token issuer URL for this parameter.
+Specifies the provider for principal-tag mappings and does not change the provider key used in the `Logins` map.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 128.
 Required: Yes

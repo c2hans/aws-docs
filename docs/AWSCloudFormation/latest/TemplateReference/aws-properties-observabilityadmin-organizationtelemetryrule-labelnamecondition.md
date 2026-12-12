@@ -36,7 +36,7 @@ To declare this entity in your CloudFormation template, use the following syntax
  The label name to match, supporting alphanumeric characters, underscores, hyphens, and colons.
 *Required*: No
 *Type*: String
-*Pattern*: `^[0-9A-Za-z_\-:]+$`
+*Pattern*: `^[0-9A-Za-z_\-:.]+$`
 *Minimum*: `1`
 *Maximum*: `1024`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

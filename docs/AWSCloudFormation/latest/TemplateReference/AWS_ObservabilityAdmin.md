@@ -7,6 +7,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 # CloudWatch Observability Admin
 
 **Resource types**
++ [AWS::ObservabilityAdmin::Connector](aws-resource-observabilityadmin-connector.md)
 + [AWS::ObservabilityAdmin::DatasetIntegration](aws-resource-observabilityadmin-datasetintegration.md)
 + [AWS::ObservabilityAdmin::OrganizationCentralizationRule](aws-resource-observabilityadmin-organizationcentralizationrule.md)
 + [AWS::ObservabilityAdmin::OrganizationTelemetryRule](aws-resource-observabilityadmin-organizationtelemetryrule.md)

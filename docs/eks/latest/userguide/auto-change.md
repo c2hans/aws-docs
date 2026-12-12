@@ -46,7 +46,7 @@ Resource optimization requires Kubernetes version 1.36 or later and is available
 + Asia Pacific (Seoul) (`ap-northeast-2`)
 + Asia Pacific (Tokyo) (`ap-northeast-1`)
 
-For more information, see [Rightsize workloads with resource optimization](auto-resource-optimization.md) and [Turn on and configure EKS Auto Mode resource optimization](auto-ro-enable.md).
+For more information, see [Rightsizing workloads with resource optimization](auto-resource-optimization.md) and [Turning on and configuring EKS Auto Mode resource optimization](auto-ro-enable.md).
 
 ## November 9, 2026
 <a name="_november_9_2026"></a>

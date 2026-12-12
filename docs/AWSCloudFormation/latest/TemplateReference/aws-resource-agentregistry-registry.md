@@ -86,7 +86,7 @@ You can't delete a registry while auto-detection is enabled. Before you delete t
 The source from which the registry detects resources. The only supported value is `ORGANIZATION`, which detects resources from all member accounts of an AWS organization. You must specify this property together with `AutoDetectionEnabled`.
 *Required*: No
 *Type*: String
-*Allowed values*: `ORGANIZATION`
+*Allowed values*: `ORGANIZATION | ACCOUNT`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `CustomMetadataSchemaConfiguration`  <a name="cfn-agentregistry-registry-custommetadataschemaconfiguration"></a>

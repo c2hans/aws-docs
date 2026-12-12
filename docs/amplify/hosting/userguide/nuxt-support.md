@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/amplify/hosting/userguide/nuxt-support.h
 
 # Amplify support for Nuxt.js
 
-Nuxt is a framework for creating full stack web applications with Vue.js.
+Nuxt is a framework for creating full-stack web applications with Vue.js.
 
 **Adapter**
 You can deploy a Nuxt.js application to Amplify using a preset adapter with zero configuration. For more information about the adapter, see the [Nuxt documentation](https://nuxt.com/deploy/aws-amplify).

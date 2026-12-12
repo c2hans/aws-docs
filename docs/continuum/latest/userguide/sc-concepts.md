@@ -139,7 +139,7 @@ Continuum for software supply chain identifies a package by an ecosystem, a name
 
 A package URL (purl) identifies a package, such as `pkg:npm/lodash@4.17.21`, which identifies version 4.17.21 of the `lodash` package in the npm ecosystem. In a decision response, the `canonicalPurl` field is the package URL that Continuum for software supply chain evaluated, as the service accepted it. It is not a normalized rewrite.
 
-npm package names are case-sensitive, following the purl specification. Continuum for software supply chain accepts mixed-case names, such as `pkg:npm/JSONStream@1.3.5`, and treats `JSONStream` and `jsonstream` as different packages. Your rules and exceptions use the name as it appears in the registry.
+npm package names are case-sensitive, following the [purl specification](https://github.com/package-url/purl-spec) on the GitHub website. Continuum for software supply chain accepts mixed-case names, such as `pkg:npm/JSONStream@1.3.5`, and treats `JSONStream` and `jsonstream` as different packages. Your rules and exceptions use the name as it appears in the registry.
 
 ### Versions and version ranges
 <a name="sc-concepts-package-identity-versions"></a>

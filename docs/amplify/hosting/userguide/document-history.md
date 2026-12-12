@@ -7,10 +7,11 @@ source_url: https://docs.aws.amazon.com/amplify/hosting/userguide/document-histo
 # Document history for AWS Amplify
 
 The following table describes the important changes to the documentation since the last release of AWS Amplify.
-+ **Latest documentation update: **May 4, 2026
++ **Latest documentation update: **December 7, 2026
 
 | Change | Description | Date |
 | --- | --- | --- |
+| Added ISR topic | Added [Incremental Static Regeneration (ISR) and data revalidation for Next.js apps](https://docs.aws.amazon.com/amplify/hosting/userguide/nextjs-isr.html), which describes support for time-based ISR. | December 7, 2026 |
 | Added Node.js 24 support | Added Node.js 24 to the list of supported runtimes for SSR applications and updated the SSR deployment specification. | May 4, 2026 |
 | Updates to Node.js supported versions | Updated information about Node.js supported versions in [Deploying server-side rendered applications with Amplify Hosting](https://docs.aws.amazon.com/amplify/hosting/userguide/server-side-rendering-amplify.html). | September 8, 2025 |
 | Updated Build settings and configuration chapter | Updated the [Managing the build configuration for an Amplify application](build-settings-configuration.md) chapter to describe the new configurable build instance type feature that enables you to choose an instance type that provides your application with the CPU, memory, and disk space resources that it requires. | May 28, 2025 |

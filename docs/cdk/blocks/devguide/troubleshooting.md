@@ -31,10 +31,10 @@ npm run dev:stop -- --port 3002
 
  **Symptom:** Local development behaves unexpectedly, returns old data, or throws deserialization errors.
 
- **Solution:** Delete the `.bb-data/` directory to reset all local state:
+ **Solution:** Delete the `.cdk-blocks/local/data/` directory to reset all local state:
 
 ```bash
-rm -rf .bb-data
+rm -rf .cdk-blocks/local/data
 npm run dev
 ```
 

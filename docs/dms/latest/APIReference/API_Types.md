@@ -115,7 +115,6 @@ The following data types are supported:
 +  [StatementProperties](API_StatementProperties.md)
 +  [Subnet](API_Subnet.md)
 +  [SupportedEndpointType](API_SupportedEndpointType.md)
-+  [SybaseAseDataProviderSettings](API_SybaseAseDataProviderSettings.md)
 +  [SybaseSettings](API_SybaseSettings.md)
 +  [TableStatistics](API_TableStatistics.md)
 +  [TableToReload](API_TableToReload.md)

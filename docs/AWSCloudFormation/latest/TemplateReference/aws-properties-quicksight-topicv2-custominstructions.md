@@ -38,5 +38,5 @@ Property description not available.
 *Required*: Yes
 *Type*: String
 *Minimum*: `0`
-*Maximum*: `5000`
+*Maximum*: `50000`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

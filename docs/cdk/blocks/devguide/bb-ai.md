@@ -30,6 +30,6 @@ For more information, see [bb-agent on GitHub](https://github.com/aws/cdk-blocks
 
 Semantic document retrieval. Point it at a folder of documents and query with natural language to get the most relevant chunks ranked by relevance. Use it to build RAG (Retrieval-Augmented Generation) pipelines or contextual search features.
 
-Locally, KnowledgeBase builds a text index over your documents in the `.bb-data/` directory, so retrieval works offline. On AWS, it provisions an Amazon Bedrock knowledge base with automatic document ingestion, chunking, and embedding. Vectors are stored in Amazon S3 Vectors. Documents are embedded with Amazon Titan Text Embeddings V2 (1024 dimensions by default) and split with semantic chunking unless you choose another `chunking` strategy. On AWS, the source can also be an `s3://` URI. Local development accepts only a local folder.
+Locally, KnowledgeBase builds a text index over your documents in the `.cdk-blocks/local/data/` directory, so retrieval works offline. On AWS, it provisions an Amazon Bedrock knowledge base with automatic document ingestion, chunking, and embedding. Vectors are stored in Amazon S3 Vectors. Documents are embedded with Amazon Titan Text Embeddings V2 (1024 dimensions by default) and split with semantic chunking unless you choose another `chunking` strategy. On AWS, the source can also be an `s3://` URI. Local development accepts only a local folder.
 
 For more information, see [bb-knowledge-base on GitHub](https://github.com/aws/cdk-blocks/tree/main/packages/bb-knowledge-base).

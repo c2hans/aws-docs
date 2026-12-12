@@ -23,7 +23,8 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[Designation](#cfn-datazone-projectmembership-designation)" : {{String}},
       "[DomainIdentifier](#cfn-datazone-projectmembership-domainidentifier)" : {{String}},
       "[Member](#cfn-datazone-projectmembership-member)" : {{Member}},
-      "[ProjectIdentifier](#cfn-datazone-projectmembership-projectidentifier)" : {{String}}
+      "[ProjectIdentifier](#cfn-datazone-projectmembership-projectidentifier)" : {{String}},
+      "[UserCreatedDesignationId](#cfn-datazone-projectmembership-usercreateddesignationid)" : {{String}}
     }
 }
 ```
@@ -39,6 +40,7 @@ Properties:
   [Member](#cfn-datazone-projectmembership-member): {{
     Member}}
   [ProjectIdentifier](#cfn-datazone-projectmembership-projectidentifier): {{String}}
+  [UserCreatedDesignationId](#cfn-datazone-projectmembership-usercreateddesignationid): {{String}}
 ```
 
 ## Properties
@@ -70,6 +72,13 @@ The ID of the project for which this project membership was created.
 *Type*: String
 *Pattern*: `^[a-zA-Z0-9_-]{1,36}$`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
+`UserCreatedDesignationId`  <a name="cfn-datazone-projectmembership-usercreateddesignationid"></a>
+The ID of the user-created designation to assign to this member when creating the project. Required when `designation` is `USER_CREATED_DESIGNATION`; must not be provided otherwise.
+*Required*: No
+*Type*: String
+*Pattern*: `^[a-zA-Z0-9_-]{1,36}$`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 ## Return values
 <a name="aws-resource-datazone-projectmembership-return-values"></a>

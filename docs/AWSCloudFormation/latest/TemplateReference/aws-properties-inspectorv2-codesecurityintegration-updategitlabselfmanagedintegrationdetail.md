@@ -18,7 +18,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
-  "[authCode](#cfn-inspectorv2-codesecurityintegration-updategitlabselfmanagedintegrationdetail-authcode)" : {{String}}
+  "[authCode](#cfn-inspectorv2-codesecurityintegration-updategitlabselfmanagedintegrationdetail-authcode)" : {{String}},
+  "[stateToken](#cfn-inspectorv2-codesecurityintegration-updategitlabselfmanagedintegrationdetail-statetoken)" : {{String}}
 }
 ```
 
@@ -27,6 +28,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```yaml
   [authCode](#cfn-inspectorv2-codesecurityintegration-updategitlabselfmanagedintegrationdetail-authcode): {{String}}
+  [stateToken](#cfn-inspectorv2-codesecurityintegration-updategitlabselfmanagedintegrationdetail-statetoken): {{String}}
 ```
 
 ## Properties
@@ -36,6 +38,15 @@ To declare this entity in your CloudFormation template, use the following syntax
 The authorization code received from the self-managed GitLab instance to update the integration.
 *Required*: Yes
 *Type*: String
+*Minimum*: `1`
+*Maximum*: `1024`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`stateToken`  <a name="cfn-inspectorv2-codesecurityintegration-updategitlabselfmanagedintegrationdetail-statetoken"></a>
+Property description not available.
+*Required*: No
+*Type*: String
+*Pattern*: `^[A-Za-z0-9_-]+$`
 *Minimum*: `1`
 *Maximum*: `1024`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

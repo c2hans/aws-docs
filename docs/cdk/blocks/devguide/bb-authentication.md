@@ -26,7 +26,7 @@ For a workforce identity provider, prefer a `store: 'builtin'` Block: it creates
 
 The `createApi()` method returns the sign-in API that the `Authenticator` UI component and your own forms call. Export its result to expose that API, for example `export const authApi = auth.createApi();`. Exporting the CDK Block instance itself exposes nothing.
 
-With `store: 'cognito'`, the default, users are records in an Amazon Cognito user pool. Locally, the CDK Block runs a user pool in `.bb-data/`, so sign-up, sign-in, password reset, MFA, and passkeys work without AWS calls, and verification codes go to the optional `codeDelivery` callback instead of email. On AWS, Cognito sends the codes. Its default email sender sends at most 50 emails a day, so before launch, set the `email` option to send through your own Amazon Simple Email Service (Amazon SES) identity.
+With `store: 'cognito'`, the default, users are records in an Amazon Cognito user pool. Locally, the CDK Block runs a user pool in `.cdk-blocks/local/data/`, so sign-up, sign-in, password reset, MFA, and passkeys work without AWS calls, and verification codes go to the optional `codeDelivery` callback instead of email. On AWS, Cognito sends the codes. Its default email sender sends at most 50 emails a day, so before launch, set the `email` option to send through your own Amazon Simple Email Service (Amazon SES) identity.
 
 With `store: 'builtin'`, there is no user pool. Your backend verifies each sign-in and the CDK Block keeps only its sessions. A CDK Block holds one kind of user, so an app with both kinds uses two `Auth` Blocks.
 

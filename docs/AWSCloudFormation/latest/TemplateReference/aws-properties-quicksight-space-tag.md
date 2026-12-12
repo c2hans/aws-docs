@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::QuickSight::Space Tag
 
-<a name="aws-properties-quicksight-space-tag-description"></a>The `Tag` property type specifies Property description not available. for an [AWS::QuickSight::Space](aws-resource-quicksight-space.md).
+A key-value pair to associate with the space resource.
 
 ## Syntax
 <a name="aws-properties-quicksight-space-tag-syntax"></a>
@@ -35,7 +35,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-quicksight-space-tag-properties"></a>
 
 `Key`  <a name="cfn-quicksight-space-tag-key"></a>
-Property description not available.
+The key in the key-value tag pair. Tag keys are case sensitive and must be unique for the resource.
 *Required*: Yes
 *Type*: String
 *Minimum*: `1`
@@ -43,7 +43,7 @@ Property description not available.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Value`  <a name="cfn-quicksight-space-tag-value"></a>
-Property description not available.
+The value in the key-value tag pair. Tag values are case sensitive and can be empty strings.
 *Required*: Yes
 *Type*: String
 *Minimum*: `0`

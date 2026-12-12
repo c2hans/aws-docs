@@ -19,6 +19,9 @@ Content-type: application/json
       "externalId": "{{string}}",
       "roleArn": "{{string}}"
    },
+   "tags": {
+      "{{string}}" : "{{string}}"
+   },
    "type": "{{string}}"
 }
 ```
@@ -45,6 +48,14 @@ The kubernetes Cluster Role.
 Type: [KubernetesClusterRoleConfiguration](API_KubernetesClusterRoleConfiguration.md) object
 Required: No
 
+ ** [tags](#API_CreateCollector_RequestSyntax) **   <a name="continuum-CreateCollector-request-tags"></a>
+The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 `aws:cloudformation:` tags when a CloudFormation stack creates it.
+Type: String to string map
+Map Entries: Minimum number of 0 items. Maximum number of 53 items.
+Key Length Constraints: Minimum length of 1. Maximum length of 128.
+Value Length Constraints: Minimum length of 0. Maximum length of 256.
+Required: No
+
  ** [type](#API_CreateCollector_RequestSyntax) **   <a name="continuum-CreateCollector-request-type"></a>
 The type.
 Type: String
@@ -63,6 +74,9 @@ Content-type: application/json
    "collectorId": "string",
    "createdAt": "string",
    "status": "string",
+   "tags": {
+      "string" : "string"
+   },
    "type": "string"
 }
 ```
@@ -94,6 +108,13 @@ Type: Timestamp
 The current status of the resource.
 Type: String
 Valid Values: `ACTIVE | PENDING_DELETION`
+
+ ** [tags](#API_CreateCollector_ResponseSyntax) **   <a name="continuum-CreateCollector-response-tags"></a>
+The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 `aws:cloudformation:` tags when a CloudFormation stack creates it.
+Type: String to string map
+Map Entries: Minimum number of 0 items. Maximum number of 53 items.
+Key Length Constraints: Minimum length of 1. Maximum length of 128.
+Value Length Constraints: Minimum length of 0. Maximum length of 256.
 
  ** [type](#API_CreateCollector_ResponseSyntax) **   <a name="continuum-CreateCollector-response-type"></a>
 The type.

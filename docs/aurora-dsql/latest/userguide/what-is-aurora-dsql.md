@@ -86,10 +86,12 @@ You can create Aurora DSQL multi-Region clusters in the following AWS Regions. C
 #### Asia Pacific Regions
 <a name="aurora-dsql-asia-pacific-regions"></a>
 + Asia Pacific (Hong Kong)
++ Asia Pacific (Melbourne)
 + Asia Pacific (Mumbai)
 + Asia Pacific (Osaka)
 + Asia Pacific (Seoul)
 + Asia Pacific (Singapore)
++ Asia Pacific (Sydney)
 + Asia Pacific (Tokyo)
 
 #### European Regions

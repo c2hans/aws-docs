@@ -28,6 +28,8 @@ To declare this entity in your CloudFormation template, use the following syntax
   "[KmsKeyArn](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-kmskeyarn)" : {{String}},
   "[MasterSecretArn](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-mastersecretarn)" : {{String}},
   "[MasterSecretKmsKeyArn](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-mastersecretkmskeyarn)" : {{String}},
+  "[PermissionsBoundaryArn](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-permissionsboundaryarn)" : {{String}},
+  "[RoleArn](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-rolearn)" : {{String}},
   "[RotationLambdaName](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-rotationlambdaname)" : {{String}},
   "[RotationType](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-rotationtype)" : {{String}},
   "[Runtime](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-runtime)" : {{String}},
@@ -46,6 +48,8 @@ To declare this entity in your CloudFormation template, use the following syntax
   [KmsKeyArn](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-kmskeyarn): {{String}}
   [MasterSecretArn](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-mastersecretarn): {{String}}
   [MasterSecretKmsKeyArn](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-mastersecretkmskeyarn): {{String}}
+  [PermissionsBoundaryArn](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-permissionsboundaryarn): {{String}}
+  [RoleArn](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-rolearn): {{String}}
   [RotationLambdaName](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-rotationlambdaname): {{String}}
   [RotationType](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-rotationtype): {{String}}
   [Runtime](#cfn-secretsmanager-rotationschedule-hostedrotationlambda-runtime): {{String}}
@@ -82,6 +86,18 @@ You can specify `MasterSecretArn` or `SuperuserSecretArn` but not both. They rep
 `MasterSecretKmsKeyArn`  <a name="cfn-secretsmanager-rotationschedule-hostedrotationlambda-mastersecretkmskeyarn"></a>
 The ARN of the KMS key that Secrets Manager used to encrypt the superuser secret, if you use the [alternating users strategy](https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets_strategies.html#rotating-secrets-two-users) and the superuser secret is encrypted with a customer managed key. You don't need to specify this property if the superuser secret is encrypted using the key `aws/secretsmanager`. CloudFormation grants the execution role for the Lambda rotation function `Decrypt`, `DescribeKey`, and `GenerateDataKey` permission to the key in this property. For more information, see [Lambda rotation function execution role permissions for Secrets Manager](https://docs.aws.amazon.com/secretsmanager/latest/userguide/rotating-secrets-required-permissions-function.html).
 You can specify `MasterSecretKmsKeyArn` or `SuperuserSecretKmsKeyArn` but not both. They represent the same superuser secret KMS key.
+*Required*: No
+*Type*: String
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`PermissionsBoundaryArn`  <a name="cfn-secretsmanager-rotationschedule-hostedrotationlambda-permissionsboundaryarn"></a>
+Property description not available.
+*Required*: No
+*Type*: String
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`RoleArn`  <a name="cfn-secretsmanager-rotationschedule-hostedrotationlambda-rolearn"></a>
+Property description not available.
 *Required*: No
 *Type*: String
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

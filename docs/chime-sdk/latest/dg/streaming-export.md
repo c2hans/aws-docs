@@ -44,11 +44,11 @@ You can configure an `AppInstance` to receive data, such as messages and channel
   <tr><th><code>DataType</code></th><th>Event types generated</th><th></th></tr>
 </thead>
 <tbody>
-  <tr><td rowspan="4"> <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ChannelMessage.html">https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ChannelMessage.html</a> </td><td><code>CREATE_CHANNEL_MESSAGE</code></td><td></td></tr>
+  <tr><td rowspan="4"> <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ChannelMessage.html">ChannelMessage</a> </td><td><code>CREATE_CHANNEL_MESSAGE</code></td><td></td></tr>
   <tr><td><code>REDACT_CHANNEL_MESSAGE</code></td><td></td></tr>
   <tr><td><code>UPDATE_CHANNEL_MESSAGE</code></td><td></td></tr>
   <tr><td><code>DELETE_CHANNEL_MESSAGE</code></td><td></td></tr>
-  <tr><td rowspan="12"> <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_Channel.html">https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_Channel.html</a> </td><td><code>CREATE_CHANNEL</code></td><td></td></tr>
+  <tr><td rowspan="12"> <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_Channel.html">Channel</a> </td><td><code>CREATE_CHANNEL</code></td><td></td></tr>
   <tr><td><code>CREATE_SUB_CHANNEL</code></td><td></td></tr>
   <tr><td><code>UPDATE_CHANNEL</code></td><td></td></tr>
   <tr><td><code>DELETE_CHANNEL</code></td><td></td></tr>
@@ -75,25 +75,25 @@ Kinesis outputs records in JSON format with the following fields: `EventType` an
   <tr><th>EventType</th><th>Payload format</th><th></th></tr>
 </thead>
 <tbody>
-  <tr><td><code>CREATE_CHANNEL_MESSAGE</code></td><td rowspan="4"> <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ChannelMessage.html">https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ChannelMessage.html</a> </td><td></td></tr>
+  <tr><td><code>CREATE_CHANNEL_MESSAGE</code></td><td rowspan="4"> <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ChannelMessage.html">Channel message</a> </td><td></td></tr>
   <tr><td><code>REDACT_CHANNEL_MESSAGE</code></td><td></td></tr>
   <tr><td><code>UPDATE_CHANNEL_MESSAGE</code></td><td></td></tr>
   <tr><td><code>DELETE_CHANNEL_MESSAGE</code></td><td></td></tr>
   <tr><td></td><td></td><td></td></tr>
-  <tr><td><code>CREATE_CHANNEL</code></td><td rowspan="4"> <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_Channel.html">https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_Channel.html</a> </td><td></td></tr>
+  <tr><td><code>CREATE_CHANNEL</code></td><td rowspan="4"> <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_Channel.html">Channel</a> </td><td></td></tr>
   <tr><td><code>UPDATE_CHANNEL</code></td><td></td></tr>
   <tr><td><code>DELETE_CHANNEL</code></td><td></td></tr>
   <tr><td><code>UPDATE_CHANNEL_EXPIRATION_SETTINGS</code></td><td></td></tr>
   <tr><td></td><td></td><td></td></tr>
-  <tr><td><code>CREATE_CHANNEL_MEMBERSHIP</code></td><td rowspan="2"> <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ChannelMembership.html">https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ChannelMembership.html</a> </td><td></td></tr>
+  <tr><td><code>CREATE_CHANNEL_MEMBERSHIP</code></td><td rowspan="2"> <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ChannelMembership.html">ChannelMembership</a> </td><td></td></tr>
   <tr><td><code>DELETE_CHANNEL_MEMBERSHIP</code></td><td></td></tr>
   <tr><td></td><td></td><td></td></tr>
-  <tr><td><code>CREATE_CHANNEL_BAN</code></td><td rowspan="2"> <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ChannelBan.html">https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ChannelBan.html</a> </td><td></td></tr>
+  <tr><td><code>CREATE_CHANNEL_BAN</code></td><td rowspan="2"> <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ChannelBan.html">ChannelBan</a> </td><td></td></tr>
   <tr><td><code>DELETE_CHANNEL_BAN</code></td><td></td></tr>
   <tr><td></td><td></td><td></td></tr>
-  <tr><td><code>CREATE_CHANNEL_MODERATOR</code></td><td rowspan="2"> <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ChannelModerator.html">https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ChannelModerator.html</a> </td><td></td></tr>
+  <tr><td><code>CREATE_CHANNEL_MODERATOR</code></td><td rowspan="2"> <a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ChannelModerator.html">ChannelModerator</a> </td><td></td></tr>
   <tr><td><code>DELETE_CHANNEL_MODERATOR</code></td><td></td></tr>
-  <tr><td><code>CREATE_SUB_CHANNEL</code></td><td rowspan="2"><a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ListSubChannels.html#API_messaging-chime_ListSubChannels_RequestSyntax">https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ListSubChannels.html#API_messaging-chime_ListSubChannels_RequestSyntax</a><br /><a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_SubChannelSummary.html#chimesdk-Type-messaging-chime_SubChannelSummary-SubChannelId">https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_SubChannelSummary.html#chimesdk-Type-messaging-chime_SubChannelSummary-SubChannelId</a></td><td></td></tr>
+  <tr><td><code>CREATE_SUB_CHANNEL</code></td><td rowspan="2"><a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_ListSubChannels.html#API_messaging-chime_ListSubChannels_RequestSyntax">channelARN</a><br /><a href="https://docs.aws.amazon.com/chime-sdk/latest/APIReference/API_messaging-chime_SubChannelSummary.html#chimesdk-Type-messaging-chime_SubChannelSummary-SubChannelId">SubChannelId</a></td><td></td></tr>
   <tr><td><code>DELETE_SUB_CHANNEL</code></td><td></td></tr>
 </tbody>
 </table>

@@ -8,13 +8,13 @@ source_url: https://docs.aws.amazon.com/amplify/hosting/userguide/get-started-as
 
 Use the following instructions to deploy an Astro.js application to Amplify Hosting. You can use an existing application, or create a starter application using one of the official examples that Astro provides. To create a starter application, see [Use a theme or starter template](https://docs.astro.build/en/install-and-setup/#use-a-theme-or-starter-template) in the *Astro documentation*.
 
-To deploy an Astro site with SSR to Amplify Hosting, you must add an adapter to your application. We do not maintain an Amplify owned adapter for the Astro framework. This tutorial uses the `astro-aws-amplify` adapter that was created by a member of the community. This adapter is available at [github.com/alexnguyennz/astro-aws-amplify](https://github.com/alexnguyennz/astro-aws-amplify) on the GitHub website. AWS does not maintain this adapter.
+To deploy an Astro site with SSR to Amplify Hosting, you must add an adapter to your application. We do not maintain an Amplify owned adapter for the Astro framework. This tutorial uses the `astro-aws-amplify` adapter that was created by a member of the community. This adapter is available at [astro-aws-amplify](https://github.com/alexnguyennz/astro-aws-amplify) on the GitHub website. AWS does not maintain this adapter.
 
 **To deploy an Astro app to Amplify Hosting**
 
 1. On your local computer, navigate to the Astro application to deploy.
 
-1. To install the adapter, open a terminal window and run the following command. This example uses the community adapter available at [github.com/alexnguyennz/astro-aws-amplify](https://github.com/alexnguyennz/astro-aws-amplify). You can replace {{astro-aws-amplify}} with the name of the adapter that you are using.
+1. To install the adapter, open a terminal window and run the following command. This example uses the community adapter available at [astro-aws-amplify](https://github.com/alexnguyennz/astro-aws-amplify). You can replace {{astro-aws-amplify}} with the name of the adapter that you are using.
 
    ```
    npm install {{astro-aws-amplify}}

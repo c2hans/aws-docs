@@ -4,11 +4,11 @@ source_url: https://docs.aws.amazon.com/Route53/latest/APIReference/API_DeleteHe
 
 # DeleteHealthCheckSource
 
-Deletes a health check source. Before you delete a health check source, delete or update any health checks that reference it. Otherwise, the request fails with `InvalidInput`. The request also fails with `InvalidInput` if the status of the health check source is `CREATE_PENDING` or `CREATE_IN_PROGRESS`. Wait until the status is `CREATE_COMPLETED` or `CREATE_FAILED`, and then try again.
+Deletes a health check source. Before you delete a health check source, delete or update any health checks that reference it. If you don't, the request fails with `InvalidInput`. If the status of the health check source is `CREATE_PENDING` or `CREATE_IN_PROGRESS`, the request fails with `PriorRequestNotComplete`. Wait until the status is `CREATE_COMPLETED` or `CREATE_FAILED`, and then try again.
 
 Route 53 deletes a health check source asynchronously, and the initial `HealthCheckSourceStatus` is `DELETE_PENDING`. Call `GetHealthCheckSource` to track progress. After the deletion completes, `GetHealthCheckSource` returns `NoSuchHealthCheckSource` and the health check source no longer appears in the results of `ListHealthCheckSources`. If you delete a health check source that is already deleted, the request fails with `NoSuchHealthCheckSource`.
 
-To use this operation, you must have the `route53:DeleteHealthCheckSource` permission. You must also have permission to create a service-linked role.
+To use this operation, you must have the `route53:DeleteHealthCheckSource` permission and the AWS Identity and Access Management (IAM) `iam:CreateServiceLinkedRole` permission.
 
 ## Request Syntax
 <a name="API_DeleteHealthCheckSource_RequestSyntax"></a>
@@ -81,7 +81,7 @@ No health check source exists with the specified ID. Verify that the ID is corre
 HTTP Status Code: 404
 
  ** PriorRequestNotComplete **
-If Amazon Route 53 can't process a request before the next request arrives, it will reject subsequent requests for the same hosted zone and return an `HTTP 400 error` (`Bad request`). If Route 53 returns this error repeatedly for the same request, we recommend that you wait, in intervals of increasing duration, before you try the request again.
+If Amazon Route 53 can't process a request before the next request arrives, it will reject subsequent requests for the same resource, such as a hosted zone or a health check source, and return an `HTTP 400 error` (`Bad request`). If Route 53 returns this error repeatedly for the same request, we recommend that you wait, in intervals of increasing duration, before you try the request again.
 HTTP Status Code: 400
 
 ## See Also

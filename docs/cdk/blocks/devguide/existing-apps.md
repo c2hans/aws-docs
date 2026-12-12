@@ -32,7 +32,7 @@ The command looks for `amplify/backend.ts`. When it finds that file, it treats t
 |  `amplify/blocks.ts`  | A new file that adds the CDK Blocks backend to your Amplify backend. |
 |  `amplify/backend.ts`  | Exports `backend` and calls `initBlocks(backend)` at the end of the file. If the command can’t change the file, it writes the lines to `amplify/blocks-manual-patch.txt` for you to add. |
 |  `package.json`  | Adds `cdk-blocks` to `workspaces`, adds dependencies, and adds the scripts in the next section. Existing scripts with the same name are kept. |
-|  `.gitignore`  | Adds the local data directory `.bb-data/` and other CDK Blocks entries. |
+|  `.gitignore`  | Adds `.cdk-blocks/local/`, which holds the local data, and other CDK Blocks entries. |
 |  `amplify.yml`  | Adds `export NODE_OPTIONS="--conditions=cdk"` before `npx ampx pipeline-deploy`. If the file doesn’t exist, the command creates one. Check its `frontend` settings, such as `baseDirectory`, against your build. |
 
 The two lines added to `amplify/backend.ts` are:

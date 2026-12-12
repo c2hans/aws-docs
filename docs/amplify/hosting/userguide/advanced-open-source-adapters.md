@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/amplify/hosting/userguide/advanced-open-
 
 **Looking for the latest AWS Amplify?** We recommend using the latest AWS Amplify for new web app deployments. To get started, see the [AWS Amplify User Guide](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html).
 
-# Advanced: Open source adapters
+# Advanced: Open-source adapters
 
 Framework authors can use the file system based deployment specification to develop open source build adapters customized for their specific frameworks. These adapters will transform an app's build output into a deployment bundle that conforms to Amplify Hosting’s expected directory structure. This deployment bundle will include all the necessary files and assets to host an app, including runtime configuration, such as routing rules.
 

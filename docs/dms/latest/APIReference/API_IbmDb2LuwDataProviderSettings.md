@@ -29,16 +29,6 @@ The port value for the DB2 LUW data provider.
 Type: Integer
 Required: No
 
- ** S3AccessRoleArn **   <a name="DMS-Type-IbmDb2LuwDataProviderSettings-S3AccessRoleArn"></a>
-The ARN for the role the application uses to access its Amazon S3 bucket.
-Type: String
-Required: No
-
- ** S3Path **   <a name="DMS-Type-IbmDb2LuwDataProviderSettings-S3Path"></a>
-The path for the Amazon S3 bucket that the application uses for accessing the user-defined schema.
-Type: String
-Required: No
-
  ** SecurityMechanism **   <a name="DMS-Type-IbmDb2LuwDataProviderSettings-SecurityMechanism"></a>
  The security mechanism used for authenticating the connection to the IBM DB2 LUW database server. You can provide an integer value corresponding to a specific security mechanism, or leave this parameter empty to use the default behavior.
 Type: Integer

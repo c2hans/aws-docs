@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::QuickSight::RefreshSchedule RefreshOnDay
 
-The day that you want yout dataset to refresh.
+The day that you want your dataset to refresh.
 
 ## Syntax
 <a name="aws-properties-quicksight-refreshschedule-refreshonday-syntax"></a>

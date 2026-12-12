@@ -10,7 +10,10 @@ Represents a workflow in a Region switch plan. A workflow defines a sequence of 
 <a name="API_Workflow_Contents"></a>
 
  ** workflowTargetAction **   <a name="regionswitch-Type-Workflow-workflowTargetAction"></a>
-The action that the workflow performs. Valid values include `activate` and `deactivate`.
+The action that the workflow performs. The following values are valid:
++  `activate` - The workflow activates the target Region.
++  `deactivate` - The workflow deactivates the target Region.
++  `postRecovery` - The workflow runs after a recovery, in the Region that you recovered from, to prepare for future Regional events.
 Type: String
 Valid Values: `activate | deactivate | postRecovery`
 Required: Yes

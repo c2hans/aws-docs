@@ -21,6 +21,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   "[Accounting](#cfn-pcs-cluster-slurmconfiguration-accounting)" : {{Accounting}},
   "[AuthKey](#cfn-pcs-cluster-slurmconfiguration-authkey)" : {{AuthKey}},
   "[CgroupCustomSettings](#cfn-pcs-cluster-slurmconfiguration-cgroupcustomsettings)" : {{[ CgroupCustomSetting, ... ]}},
+  "[JobSubmitPlugins](#cfn-pcs-cluster-slurmconfiguration-jobsubmitplugins)" : {{[ JobSubmitPlugin, ... ]}},
   "[JwtAuth](#cfn-pcs-cluster-slurmconfiguration-jwtauth)" : {{JwtAuth}},
   "[ScaleDownIdleTimeInSeconds](#cfn-pcs-cluster-slurmconfiguration-scaledownidletimeinseconds)" : {{Integer}},
   "[SlurmCustomSettings](#cfn-pcs-cluster-slurmconfiguration-slurmcustomsettings)" : {{[ SlurmCustomSetting, ... ]}},
@@ -39,6 +40,8 @@ To declare this entity in your CloudFormation template, use the following syntax
     AuthKey}}
   [CgroupCustomSettings](#cfn-pcs-cluster-slurmconfiguration-cgroupcustomsettings): {{
     - CgroupCustomSetting}}
+  [JobSubmitPlugins](#cfn-pcs-cluster-slurmconfiguration-jobsubmitplugins): {{
+    - JobSubmitPlugin}}
   [JwtAuth](#cfn-pcs-cluster-slurmconfiguration-jwtauth): {{
     JwtAuth}}
   [ScaleDownIdleTimeInSeconds](#cfn-pcs-cluster-slurmconfiguration-scaledownidletimeinseconds): {{Integer}}
@@ -69,6 +72,13 @@ The shared Slurm key for authentication, also known as the **cluster secret**.
 Additional Cgroup-specific configuration that directly maps to Cgroup settings.
 *Required*: No
 *Type*: Array of [CgroupCustomSetting](aws-properties-pcs-cluster-cgroupcustomsetting.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`JobSubmitPlugins`  <a name="cfn-pcs-cluster-slurmconfiguration-jobsubmitplugins"></a>
+The job submit plugins to run on the cluster controller. Use job submit plugins to execute custom scripts during job submission and job modification to validate or modify the job's configuration. Custom scripts can accept or reject jobs based on their configuration or modify the configuration before job execution.
+*Required*: No
+*Type*: Array of [JobSubmitPlugin](aws-properties-pcs-cluster-jobsubmitplugin.md)
+*Maximum*: `1`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `JwtAuth`  <a name="cfn-pcs-cluster-slurmconfiguration-jwtauth"></a>

@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::QuickSight::Space
 
-<a name="aws-resource-quicksight-space-description"></a>The `AWS::QuickSight::Space` resource Property description not available. for QuickSight.
+Creates a space in Amazon QuickSight that organizes resources such as dashboards, topics, knowledge bases, action connectors, and datasets, and grants principals access to them.
 
 ## Syntax
 <a name="aws-resource-quicksight-space-syntax"></a>
@@ -53,7 +53,7 @@ Properties:
 <a name="aws-resource-quicksight-space-properties"></a>
 
 `AwsAccountId`  <a name="cfn-quicksight-space-awsaccountid"></a>
-Property description not available.
+The ID of the AWS account that contains the space.
 *Required*: Yes
 *Type*: String
 *Pattern*: `^[0-9]{12}$`
@@ -78,19 +78,19 @@ The display name of the space.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Permissions`  <a name="cfn-quicksight-space-permissions"></a>
-Property description not available.
+The permissions that grant principals access to the space.
 *Required*: No
 *Type*: Array of [ResourcePermission](aws-properties-quicksight-space-resourcepermission.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Resources`  <a name="cfn-quicksight-space-resources"></a>
-The resources in the space.
+The Amazon QuickSight resources in the space.
 *Required*: No
 *Type*: Array of [SpaceResource](aws-properties-quicksight-space-spaceresource.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `SpaceId`  <a name="cfn-quicksight-space-spaceid"></a>
-The ID of the space.
+The ID of the space. This ID is unique per AWS Region for each AWS account, and you can't change it after you create the space.
 *Required*: Yes
 *Type*: String
 *Minimum*: `1`
@@ -98,7 +98,7 @@ The ID of the space.
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `Tags`  <a name="cfn-quicksight-space-tags"></a>
-Property description not available.
+The tags to assign to the space.
 *Required*: No
 *Type*: Array of [Tag](aws-properties-quicksight-space-tag.md)
 *Maximum*: `200`

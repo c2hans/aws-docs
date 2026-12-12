@@ -37,7 +37,7 @@ Required: Yes
 The request accepts the following data in JSON format.
 
  ** [providerConfiguration](#API_UpdateIntegration_RequestSyntax) **   <a name="continuum-UpdateIntegration-request-providerConfiguration"></a>
-The provider Configuration.
+Provider-specific changes to apply. The union member must match the integration's provider type, and only S3 integrations can be updated.
 Type: [UpdateProviderConfiguration](API_UpdateProviderConfiguration.md) object
  **Note: **This object is a Union. Only one member of this object can be specified or returned.
 Required: Yes
@@ -72,7 +72,7 @@ The timestamp when the resource was created.
 Type: Timestamp
 
  ** [integrationArn](#API_UpdateIntegration_ResponseSyntax) **   <a name="continuum-UpdateIntegration-response-integrationArn"></a>
-ARN of a Continuum integration, of the form arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}.
+ARN of a Continuum integration, of the form `arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}`.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1011.
 Pattern: `arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9-]+`
@@ -84,7 +84,7 @@ Length Constraints: Minimum length of 1. Maximum length of 64.
 Pattern: `[a-z0-9-]+`
 
  ** [integrationType](#API_UpdateIntegration_ResponseSyntax) **   <a name="continuum-UpdateIntegration-response-integrationType"></a>
-The integration Type.
+The immutable provider type for the integration.
 Type: String
 Valid Values: `GITHUB | GITLAB | S3`
 

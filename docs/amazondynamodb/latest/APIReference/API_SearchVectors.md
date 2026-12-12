@@ -127,8 +127,17 @@ Valid Values: `INDEXES | TOTAL | NONE`
 Required: No
 
  ** [SearchConditionExpression](#API_SearchVectors_RequestSyntax) **   <a name="DDB-SearchVectors-request-SearchConditionExpression"></a>
-A condition expression used to filter the vector search results. The expression can reference attributes defined in the vector index search schema, including `HASH` and `INLINE_FILTER` key elements.
-The `HASH` and `INLINE_FILTER` attributes support only the equality operator (`=`). You can reference only top-level attributes from the search schema.
+A condition expression used to filter the vector search results. `SearchVectors` applies the filter as it searches the index, so the search considers only matching items and returns up to `TopK` results. The expression can reference only top-level attributes defined in the vector index search schema, including `HASH` and `INLINE_FILTER` key elements.
+Compare each attribute with expression attribute values (`:value`). A condition cannot compare two attributes. The values in an `IN` list and the two bounds of a `BETWEEN` must also be expression attribute values. Each value must have the type that the search schema declares for the attribute.
+If the search schema defines a `HASH` attribute, the expression must contain exactly one condition on that attribute, and the condition must use the equality operator (`=`). Join that condition to the rest of the expression with `AND`. The condition cannot appear inside an `OR` or a `NOT`.
+ `INLINE_FILTER` attributes support the following:
++ The `=`, `<>`, and `IN` operators on String, Number, and Binary attributes. An `IN` list accepts 1 to 100 values.
++ The `<`, `<=`, `>`, `>=`, and `BETWEEN` operators on Number attributes only.
++ The `AND`, `OR`, and `NOT` logical operators, and parentheses for grouping.
++ The `attribute_exists` and `attribute_not_exists` functions. Other functions, such as `begins_with`, `contains`, and `size`, are not supported.
+An `=`, range, `BETWEEN`, or `IN` condition does not match an item that does not have the attribute. A `<>` condition matches such an item. To exclude items that do not have the attribute, add an `attribute_exists` condition, for example `Brand <> :b AND attribute_exists(Brand)`. `NOT` returns the opposite of the condition that it contains. For example, `NOT Price > :p` matches an item that does not have `Price`.
+Number values are compared as 64-bit IEEE 754 floating-point values.
+For more information, see [SearchConditionExpression reference for vector indexes](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/VectorSearchFilterReference.html) in the *Amazon DynamoDB Developer Guide*.
 Type: String
 Required: No
 

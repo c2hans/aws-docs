@@ -36,7 +36,7 @@ Length Constraints: Minimum length of 1. Maximum length of 255.
 Required: No
 
  ** [providerType](#API_StartIntegrationAuthorization_RequestSyntax) **   <a name="continuum-StartIntegrationAuthorization-request-providerType"></a>
-The provider Type.
+Provider to authorize.
 Type: String
 Valid Values: `GITHUB`
 Required: Yes
@@ -64,7 +64,7 @@ If the action is successful, the service sends back an HTTP 201 response.
 The following data is returned in JSON format by the service.
 
  ** [codeChallenge](#API_StartIntegrationAuthorization_ResponseSyntax) **   <a name="continuum-StartIntegrationAuthorization-response-codeChallenge"></a>
-The code Challenge.
+PKCE code challenge to send as the OAuth `code_challenge` parameter.
 Type: String
 Length Constraints: Minimum length of 43. Maximum length of 128.
 Pattern: `[A-Za-z0-9_-]+`
@@ -75,7 +75,7 @@ Type: String
 Valid Values: `S256`
 
  ** [expiresAt](#API_StartIntegrationAuthorization_ResponseSyntax) **   <a name="continuum-StartIntegrationAuthorization-response-expiresAt"></a>
-The expires At.
+Time after which CreateIntegration no longer accepts this authorization. Uses the same date-time wire format as every other Continuum integration timestamp.
 Type: Timestamp
 
  ** [state](#API_StartIntegrationAuthorization_ResponseSyntax) **   <a name="continuum-StartIntegrationAuthorization-response-state"></a>
@@ -105,6 +105,16 @@ An unexpected error occurred on the server. Try the request again.
  ** message **
 Error description.
 HTTP Status Code: 500
+
+ ** ServiceQuotaExceededException **
+The request would exceed a service quota. Request a quota increase or reduce your usage, then try again.
+ ** message **
+Error description.
+ ** quotaCode **
+Code identifying the quota that would be exceeded.
+ ** serviceCode **
+Code identifying the service that owns the quota.
+HTTP Status Code: 402
 
  ** ThrottlingException **
 The request was denied due to request throttling.

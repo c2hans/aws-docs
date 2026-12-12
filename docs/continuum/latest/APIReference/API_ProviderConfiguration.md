@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/continuum/latest/APIReference/API_Provid
 
 # ProviderConfiguration
 
-The provider Configuration.
+Provider-specific configuration for a Continuum integration. Exactly one member is set.
 
 ## Contents
 <a name="API_ProviderConfiguration_Contents"></a>

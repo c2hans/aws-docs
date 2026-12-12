@@ -75,14 +75,16 @@ npm run dev:stop -- --port 3001
 ### Where local state lives
 <a name="local-development-state"></a>
 
-CDK Blocks that persist data write to a `.bb-data/` directory in the directory where you start the dev server, which is your project root. Most CDK Block instances get their own subdirectory, named after the CDK Block’s full ID: its scope ID joined to its parent scope IDs with `-`. For example, `new KVStore(new Scope('my-app'), 'orders')` writes to `.bb-data/my-app-orders/`. `AppSetting` and `Secret` values share one file, `.bb-data/settings.json`.
+CDK Blocks that persist data write to a `.cdk-blocks/local/data/` directory in the directory where you start the dev server, which is your project root. Most CDK Block instances get their own subdirectory, named after the CDK Block’s full ID: its scope ID joined to its parent scope IDs with `-`. For example, `new KVStore(new Scope('my-app'), 'orders')` writes to `.cdk-blocks/local/data/my-app-orders/`. `AppSetting` and `Secret` values share one file, `.cdk-blocks/local/data/settings.json`.
+
+Projects created before version 1.0.0 kept this data in `.bb-data/`. The first time a CDK Block uses its local store, it copies its data from there into `.cdk-blocks/local/data/` and leaves `.bb-data/` in place.
 
 This has three practical benefits:
 + Data persists across restarts. Stop and restart the dev server, and your users, files, and table rows are still there.
 + You can inspect the state directly. The data is stored as plain files, so you can open your `EmailClient` outbox or a `KVStore’s contents in your editor.
-+ You can reset at any time. Delete `.bb-data/`, or a single CDK Block’s subdirectory, to start from a clean state.
++ You can reset at any time. Delete `.cdk-blocks/local/data/`, or a single CDK Block’s subdirectory, to start from a clean state.
 
-Keep `.bb-data/` out of version control. Scaffolded CDK Blocks applications add it to `.gitignore` for you.
+Keep `.cdk-blocks/local/data/` out of version control. Scaffolded CDK Blocks applications add it to `.gitignore` for you.
 
 ## What each Block maps to locally
 <a name="local-development-block-mapping"></a>
@@ -91,21 +93,21 @@ Every CDK Block exposes the same typed API locally and on AWS. The following tab
 
 | Block | Locally | On AWS  |
 | --- | --- | --- |
-|  `Auth`  | A local user pool in `.bb-data/`. Sign-up, sign-in, password reset, MFA, and passkey flows work without any AWS calls, and verification codes go to the `codeDelivery` callback. On a `store: 'builtin'` Block, a `type: 'oidc'` provider talks to the real identity provider, so register the local callback URL `http://localhost:3000/aws-blocks/auth/callback` with it. A `stubIdp()` provider signs in test users offline without credentials. Social, SAML, and OIDC providers on the default store need a deployed user pool, so their sign-in is unavailable under `npm run dev`  | An Amazon Cognito user pool with your configured options, or no user pool with `store: 'builtin'`. `stubIdp()` providers work in sandbox deployments only, and synth fails if any other deployment uses one |
-|  `KVStore`  | File-backed store in `.bb-data/` with the same key and index query semantics. The dev server keeps the store in memory and reads its file only when it creates the store, so another process that uses the same `.bb-data/` directory, such as a second dev server or a script, does not see its writes and can overwrite them | DynamoDB table, with Global Secondary Indexes for its `indexes`  |
-|  `Database`  | PGlite, an embedded WebAssembly PostgreSQL engine, running in-process with data in `.bb-data/` and one schema per CDK Block. Supports migrations, transactions, and Row Level Security. A `dsql` cluster also enforces Amazon Aurora DSQL’s SQL rules and transaction limits, so unsupported SQL fails locally instead of at deploy time | Aurora DSQL, or Aurora PostgreSQL Serverless v2 for an `aurora` cluster |
-|  `FileBucket`  | A directory in `.bb-data/`, mirroring S3 API behavior including presigned upload/download URLs | S3 bucket |
+|  `Auth`  | A local user pool in `.cdk-blocks/local/data/`. Sign-up, sign-in, password reset, MFA, and passkey flows work without any AWS calls, and verification codes go to the `codeDelivery` callback. On a `store: 'builtin'` Block, a `type: 'oidc'` provider talks to the real identity provider, so register the local callback URL `http://localhost:3000/aws-blocks/auth/callback` with it. A `stubIdp()` provider signs in test users offline without credentials. Social, SAML, and OIDC providers on the default store need a deployed user pool, so their sign-in is unavailable under `npm run dev`  | An Amazon Cognito user pool with your configured options, or no user pool with `store: 'builtin'`. `stubIdp()` providers work in sandbox deployments only, and synth fails if any other deployment uses one |
+|  `KVStore`  | File-backed store in `.cdk-blocks/local/data/` with the same key and index query semantics. The dev server keeps the store in memory and reads its file only when it creates the store, so another process that uses the same `.cdk-blocks/local/data/` directory, such as a second dev server or a script, does not see its writes and can overwrite them | DynamoDB table, with Global Secondary Indexes for its `indexes`  |
+|  `Database`  | PGlite, an embedded WebAssembly PostgreSQL engine, running in-process with data in `.cdk-blocks/local/data/` and one schema per CDK Block. Supports migrations, transactions, and Row Level Security. A `dsql` cluster also enforces Amazon Aurora DSQL’s SQL rules and transaction limits, so unsupported SQL fails locally instead of at deploy time | Aurora DSQL, or Aurora PostgreSQL Serverless v2 for an `aurora` cluster |
+|  `FileBucket`  | A directory in `.cdk-blocks/local/data/`, mirroring S3 API behavior including presigned upload/download URLs | S3 bucket |
 |  `Realtime`  | Typed pub/sub over a WebSocket served by the local dev server | API Gateway WebSocket API with DynamoDB connection management |
 |  `AsyncJob`  | In-process queue. Handlers execute inside the dev server, and failed jobs retry up to `maxRetries` attempts (default 3). With `trackStatus: true`, `getStatus()` and `waitUntilComplete()` report the same states as in production: `queued`, `processing`, `complete`, and `failed`  | SQS queue with a dead-letter queue, consumed by the app’s default compute or by the `Compute` you assign |
 |  `CronJob`  | In-process scheduler. `rate` and `cron` schedules fire on Node.js timers while the dev server runs, and each trigger is logged to the terminal | Amazon EventBridge Scheduler schedule that invokes a Lambda function |
 |  `Agent`  | A canned, keyword-based provider that returns predictable responses without a real model, API key, or cloud cost. You can alternatively point an `openai-api` provider at Ollama or any OpenAI-compatible endpoint | An Amazon Bedrock AgentCore Runtime runs the agent loop and streams over a `Realtime` WebSocket. It calls Amazon Bedrock models, by default `BedrockModels.BALANCED` through a global inference profile. The runtime is billed for vCPU and memory while a session runs |
-|  `KnowledgeBase`  | A local text index built over your documents in `.bb-data/`, so retrieval works offline | Amazon Bedrock Knowledge Bases with automatic ingestion, chunking, and embedding |
-|  `EmailClient`  | Emails are captured to a local outbox (`.bb-data/…​/emails.json`) instead of being sent, so you can inspect what your application tried to send | Amazon SES |
-|  `AppSetting`  | Values in `.bb-data/settings.json`  | SSM Parameter Store (SecureString when `secret: true`) |
-|  `Secret`  | Plaintext values in `.bb-data/settings.json`, with the previous version in `.bb-data/secret-versions.json`. Never use real credentials locally. As in production, a `Secret` is read-only unless you set `allowRuntimeWrite: true`, so set a local value by editing `settings.json`  |  AWS Secrets Manager secret |
+|  `KnowledgeBase`  | A local text index built over your documents in `.cdk-blocks/local/data/`, so retrieval works offline | Amazon Bedrock Knowledge Bases with automatic ingestion, chunking, and embedding |
+|  `EmailClient`  | Emails are captured to a local outbox (`.cdk-blocks/local/data/…​/emails.json`) instead of being sent, so you can inspect what your application tried to send | Amazon SES |
+|  `AppSetting`  | Values in `.cdk-blocks/local/data/settings.json`  | SSM Parameter Store (SecureString when `secret: true`) |
+|  `Secret`  | Plaintext values in `.cdk-blocks/local/data/settings.json`, with the previous version in `.cdk-blocks/local/data/secret-versions.json`. Never use real credentials locally. As in production, a `Secret` is read-only unless you set `allowRuntimeWrite: true`, so set a local value by editing `settings.json`  |  AWS Secrets Manager secret |
 |  `Logger`  | Structured logs to your terminal, using the same code path as production | Same output, captured by CloudWatch Logs. Entries include the X-Ray trace ID when the runtime provides one. To add a request ID, use `log.child({ requestId })`  |
 |  `Metrics`  | EMF-formatted JSON to your terminal, using the same code path as production | Same output, captured as CloudWatch metrics |
-|  `Tracer`  | Traces recorded to files in `.bb-data/` for local inspection |  AWS X-Ray distributed tracing |
+|  `Tracer`  | Traces recorded to files in `.cdk-blocks/local/data/` for local inspection |  AWS X-Ray distributed tracing |
 |  `Dashboard`  | Not available locally. The dashboard route (`/aws-blocks/dashboard` by default) responds with HTTP 503 and a message directing you to deploy, because there is no CloudWatch dashboard to render | CloudWatch dashboard organized by compute, with health and logs sections, traces when the app has a `Tracer`, and widgets for the metrics you list in `metricConfigs`  |
 |  `Compute`  | No compute is provisioned. Every handler runs in-process in the dev server, whatever compute you assign it to |  AWS Lambda function for a `serverless` compute, or an Amazon ECS service on AWS Fargate for a `container` compute |
 
@@ -174,11 +176,11 @@ Projects created from most templates include such a test in `test/e2e.test.ts`. 
 + Stateful CDK Blocks behave realistically: conditional writes on `KVStore` fail when they should, `Database` enforces your migrations and Row Level Security, and an `AsyncJob` with `trackStatus: true` records each job’s status transitions.
 + Tests run anywhere Node.js runs, including CI, without AWS credentials.
 
-### Control and inspect state through `.bb-data/`
+### Control and inspect state through `.cdk-blocks/local/data/`
 <a name="local-development-testing-state"></a>
 
 Because local state is plain files, your tests can seed and assert on it directly:
-+ Reset between tests or runs by deleting `.bb-data/` or one CDK Block’s subdirectory.
++ Reset between tests or runs by deleting `.cdk-blocks/local/data/` or one CDK Block’s subdirectory.
 + Assert on side effects that are hard to observe in the cloud. For example, `EmailClient` writes every email to a local outbox file. A test can trigger a password reset and then read the outbox to verify the message content.
 
 ### Test against a sandbox

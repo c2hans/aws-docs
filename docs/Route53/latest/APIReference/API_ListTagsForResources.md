@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/Route53/latest/APIReference/API_ListTags
 
 # ListTagsForResources
 
-Lists tags for up to 10 health checks or hosted zones.
+Lists tags for up to 10 health checks, health check sources, or hosted zones.
 
 For information about using tags for cost allocation, see [Using Cost Allocation Tags](https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/cost-alloc-tags.html) in the * AWS Billing and Cost Management User Guide*.
 
@@ -115,7 +115,7 @@ No hosted zone exists with the ID that you specified.
 HTTP Status Code: 404
 
  ** PriorRequestNotComplete **
-If Amazon Route 53 can't process a request before the next request arrives, it will reject subsequent requests for the same hosted zone and return an `HTTP 400 error` (`Bad request`). If Route 53 returns this error repeatedly for the same request, we recommend that you wait, in intervals of increasing duration, before you try the request again.
+If Amazon Route 53 can't process a request before the next request arrives, it will reject subsequent requests for the same resource, such as a hosted zone or a health check source, and return an `HTTP 400 error` (`Bad request`). If Route 53 returns this error repeatedly for the same request, we recommend that you wait, in intervals of increasing duration, before you try the request again.
 HTTP Status Code: 400
 
  ** ThrottlingException **

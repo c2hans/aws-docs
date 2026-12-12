@@ -29,6 +29,14 @@ Resources:
 + Local cluster: `arn:aws:dsql:region:account-id:cluster/*`
 + Each peer cluster: exact ARN of each specified peer cluster
 
+dsql:UpdateClusterRecoveryConfiguration
+With this permission, you can set the cluster's recovery period. You need this permission when you specify `recoveryPeriodInDays`.
+Resources: `arn:aws:dsql:region:account-id:cluster/*`
+
+dsql:CreateClusterFromSource
+With this permission, you can create a cluster from a source cluster's data. You need this permission when you specify `source`.
+Resources: exact ARN of the source cluster
+
 dsql:PutWitnessRegion
 When specifying `multiRegionProperties.witnessRegion`, permission to set a witness Region. This permission is checked both in the cluster Region and in the witness Region.
 Resources: `arn:aws:dsql:region:account-id:cluster/*`
@@ -59,6 +67,8 @@ Content-type: application/json
       "witnessRegion": "{{string}}"
    },
    "policy": "{{string}}",
+   "recoveryPeriodInDays": {{number}},
+   "source": { ... },
    "tags": {
       "{{string}}" : "{{string}}"
    }
@@ -117,6 +127,21 @@ Type: String
 Length Constraints: Minimum length of 1. Maximum length of 20480.
 Required: No
 
+ ** [recoveryPeriodInDays](#API_CreateCluster_RequestSyntax) **   <a name="auroradsql-CreateCluster-request-recoveryPeriodInDays"></a>
+The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0.
+If you don't specify `recoveryPeriodInDays` and you create a new cluster, it defaults to 0. If you create a cluster from a source and don't specify it, the new cluster copies the source cluster's recovery period.
+Type: Integer
+Valid Range: Minimum value of 0. Maximum value of 35.
+Required: No
+
+ ** [source](#API_CreateCluster_RequestSyntax) **   <a name="auroradsql-CreateCluster-request-source"></a>
+The data to create the cluster from. To create a cluster from a source cluster's data at a point in time, specify `pointInTime`. If you omit this parameter, the cluster is created empty.
+Creating a cluster from a source doesn't change the source cluster. The new cluster is `CREATING` until its data is restored. While it is, *GetCluster* returns its progress in `creationProgressPercent`.
+To create a multi-Region cluster from a multi-Region source, call *CreateCluster* in each Region with that Region's source cluster and the same point in time, then peer the new clusters. If the Regions don't agree on the source, the clusters fail when they peer, and *GetCluster* returns the reason in `statusReason`.
+Type: [ClusterSource](API_ClusterSource.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
+Required: No
+
  ** [tags](#API_CreateCluster_RequestSyntax) **   <a name="auroradsql-CreateCluster-request-tags"></a>
 A map of key and value pairs to use to tag your cluster.
 Type: String to string map
@@ -154,6 +179,12 @@ Content-type: application/json
       "clusters": [ "string" ],
       "witnessRegion": "string"
    },
+   "recoveryDetails": {
+      "earliestRecoverableTime": number,
+      "recoverableUntil": number,
+      "recoveryPeriodInDays": number
+   },
+   "source": { ... },
    "status": "string"
 }
 ```
@@ -201,6 +232,15 @@ Array Members: Minimum number of 0 items. Maximum number of 20 items.
 The multi-Region cluster configuration details that were set during cluster creation
 Type: [MultiRegionProperties](API_MultiRegionProperties.md) object
 
+ ** [recoveryDetails](#API_CreateCluster_ResponseSyntax) **   <a name="auroradsql-CreateCluster-response-recoveryDetails"></a>
+The point-in-time recovery settings of the created cluster.
+Type: [RecoveryDetails](API_RecoveryDetails.md) object
+
+ ** [source](#API_CreateCluster_ResponseSyntax) **   <a name="auroradsql-CreateCluster-response-source"></a>
+The source cluster that you created the cluster from. Absent if you created an empty cluster.
+Type: [ClusterSourceDetails](API_ClusterSourceDetails.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
+
  ** [status](#API_CreateCluster_ResponseSyntax) **   <a name="auroradsql-CreateCluster-response-status"></a>
 The status of the created cluster.
 Type: String
@@ -228,6 +268,14 @@ The request processing has failed because of an unknown error, exception or fail
  ** retryAfterSeconds **
 Retry after seconds.
 HTTP Status Code: 500
+
+ ** ResourceNotFoundException **
+The resource could not be found.
+ ** resourceId **
+The resource ID could not be found.
+ ** resourceType **
+The resource type could not be found.
+HTTP Status Code: 404
 
  ** ServiceQuotaExceededException **
 The service limit was exceeded.

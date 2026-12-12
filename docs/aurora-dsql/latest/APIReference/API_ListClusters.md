@@ -10,13 +10,16 @@ Retrieves information about a list of clusters.
 <a name="API_ListClusters_RequestSyntax"></a>
 
 ```
-GET /cluster?max-results={{maxResults}}&next-token={{nextToken}} HTTP/1.1
+GET /cluster?include-deleted={{includeDeleted}}&max-results={{maxResults}}&next-token={{nextToken}} HTTP/1.1
 ```
 
 ## URI Request Parameters
 <a name="API_ListClusters_RequestParameters"></a>
 
 The request uses the following URI parameters.
+
+ ** [includeDeleted](#API_ListClusters_RequestSyntax) **   <a name="auroradsql-ListClusters-request-uri-includeDeleted"></a>
+Specifies whether to include deleted clusters that you can still recover. If `true`, the list includes deleted clusters whose `recoverableUntil` time hasn't passed. If you omit this parameter or specify `false`, deleted clusters aren't listed.
 
  ** [maxResults](#API_ListClusters_RequestSyntax) **   <a name="auroradsql-ListClusters-request-uri-maxResults"></a>
 An optional parameter that specifies the maximum number of results to return. You can use nextToken to display the next page of results.

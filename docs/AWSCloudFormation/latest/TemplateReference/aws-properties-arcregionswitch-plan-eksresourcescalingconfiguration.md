@@ -77,7 +77,7 @@ The scaling resources for the configuration.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `TargetPercent`  <a name="cfn-arcregionswitch-plan-eksresourcescalingconfiguration-targetpercent"></a>
-The target percentage for the configuration. The default is 100.
+Specifies the percentage of the source Region's replica count that the execution block scales the resources to. The default value is 100.
 *Required*: No
 *Type*: Number
 *Minimum*: `1`

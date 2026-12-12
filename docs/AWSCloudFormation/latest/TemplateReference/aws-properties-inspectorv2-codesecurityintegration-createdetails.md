@@ -18,6 +18,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
+  "[githubEnterprise](#cfn-inspectorv2-codesecurityintegration-createdetails-githubenterprise)" : {{CreateGitHubEnterpriseIntegrationDetail}},
   "[gitlabSelfManaged](#cfn-inspectorv2-codesecurityintegration-createdetails-gitlabselfmanaged)" : {{CreateGitLabSelfManagedIntegrationDetail}}
 }
 ```
@@ -26,6 +27,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-inspectorv2-codesecurityintegration-createdetails-syntax.yaml"></a>
 
 ```yaml
+  [githubEnterprise](#cfn-inspectorv2-codesecurityintegration-createdetails-githubenterprise): {{
+    CreateGitHubEnterpriseIntegrationDetail}}
   [gitlabSelfManaged](#cfn-inspectorv2-codesecurityintegration-createdetails-gitlabselfmanaged): {{
     CreateGitLabSelfManagedIntegrationDetail}}
 ```
@@ -33,8 +36,14 @@ To declare this entity in your CloudFormation template, use the following syntax
 ## Properties
 <a name="aws-properties-inspectorv2-codesecurityintegration-createdetails-properties"></a>
 
+`githubEnterprise`  <a name="cfn-inspectorv2-codesecurityintegration-createdetails-githubenterprise"></a>
+Property description not available.
+*Required*: No
+*Type*: [CreateGitHubEnterpriseIntegrationDetail](aws-properties-inspectorv2-codesecurityintegration-creategithubenterpriseintegrationdetail.md)
+*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
 `gitlabSelfManaged`  <a name="cfn-inspectorv2-codesecurityintegration-createdetails-gitlabselfmanaged"></a>
 Details specific to creating an integration with a self-managed GitLab instance.
-*Required*: Yes
+*Required*: No
 *Type*: [CreateGitLabSelfManagedIntegrationDetail](aws-properties-inspectorv2-codesecurityintegration-creategitlabselfmanagedintegrationdetail.md)
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)

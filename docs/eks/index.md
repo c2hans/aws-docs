@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/eks/index.html
 title: 'Amazon Elastic Kubernetes Service Documentation'
 canonical_url: https://docs.aws.amazon.com/eks/
 source: aws-documentation
-generated_on: 2026-12-08
+generated_on: 2026-12-11
 ---
 
 # Amazon Elastic Kubernetes Service Documentation

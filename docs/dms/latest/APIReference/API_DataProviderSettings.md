@@ -62,11 +62,6 @@ Provides information that defines an Amazon Redshift data provider.
 Type: [RedshiftDataProviderSettings](API_RedshiftDataProviderSettings.md) object
 Required: No
 
- ** SybaseAseSettings **   <a name="DMS-Type-DataProviderSettings-SybaseAseSettings"></a>
-Provides information that defines an SAP ASE data provider.
-Type: [SybaseAseDataProviderSettings](API_SybaseAseDataProviderSettings.md) object
-Required: No
-
 ## See Also
 <a name="API_DataProviderSettings_SeeAlso"></a>
 

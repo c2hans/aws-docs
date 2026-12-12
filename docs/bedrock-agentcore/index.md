@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/bedrock-agentcore/index.html
 title: 'Amazon Bedrock AgentCore Documentation'
 canonical_url: https://docs.aws.amazon.com/bedrock-agentcore/
 source: aws-documentation
-generated_on: 2026-12-08
+generated_on: 2026-12-11
 ---
 
 # Amazon Bedrock AgentCore Documentation
@@ -78,6 +78,12 @@ Amazon Bedrock AgentCore is a fully managed service that enables you to deploy a
 - [Get started with AgentCore Observability](/bedrock-agentcore/latest/devguide/observability-get-started.html): Get started with tracing, debugging, and monitoring agent performance in production environments.
 - [AgentCore Observability tutorials](https://github.com/awslabs/amazon-bedrock-agentcore-samples/tree/main/01-features/06-observe-evaluate-optimize-your-agent/01-observe): Tutorials showing how to implement observability for GenAI applications and using the dashboards.
 - [AgentCore Observability in the Developer Guide](/bedrock-agentcore/latest/devguide/observability.html): Learn more about visualizing each step in an agent workflow, such as for inspecting execution path.
+
+## AgentCore payments
+
+- [Get started with AgentCore payments](/bedrock-agentcore/latest/devguide/payments-getting-started.html): Create a Payment Manager and a connector for your wallet or payment provider, then pay for a resource or accept a payment from buyers.
+- [AgentCore payments tutorials](https://github.com/awslabs/amazon-bedrock-agentcore-samples/tree/main/01-features/08-agents-that-transact): Tutorials showing how agents pay for APIs, MCP servers, and content with microtransactions over the x402 protocol and the Machine Payments Protocol (MPP). For agentic e-commerce, follow the step-by-step guide in the Developer Guide.
+- [AgentCore payments in the Developer Guide](/bedrock-agentcore/latest/devguide/payments.html): Learn more about letting AI agents pay for resources within spending limits, using Coinbase or Stripe (Privy) wallets, or AWS Billing for AWS Marketplace purchases, and accept payments from buyers for agentic e-commerce through Amazon Pay, Stripe, or PayPal, with buyer approval and observability.
 
 ## AgentCore Evaluations
 

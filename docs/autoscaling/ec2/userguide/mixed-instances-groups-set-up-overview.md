@@ -127,30 +127,34 @@ The following table demonstrates the behavior of the Auto Scaling group as it in
 
 **Example: Scaling behavior**
 
-| Purchase options | Group size and number of running instances across purchase options |
-| --- |--- |
-|  | **10** | **20** | **30** | **40** |
-| --- |--- |--- |--- |--- |
-| **Example 1**: base of 10, 50/50% On-Demand/Spot |  |  |  |  |
-| On-Demand Instances (base amount) | 10 | 10 | 10 | 10 |
-| On-Demand Instances | 0 | 5 | 10 | 15 |
-| Spot Instances | 0 | 5 | 10 | 15 |
-| **Example 2**: base of 0, 0/100% On-Demand/Spot |  |  |  |  |
-| On-Demand Instances (base amount) | 0 | 0 | 0 | 0 |
-| On-Demand Instances | 0 | 0 | 0 | 0 |
-| Spot Instances | 10 | 20 | 30 | 40 |
-| **Example 3**: base of 0, 60/40% On-Demand/Spot |  |  |  |  |
-| On-Demand Instances (base amount) | 0 | 0 | 0 | 0 |
-| On-Demand Instances | 6 | 12 | 18 | 24 |
-| Spot Instances | 4 | 8 | 12 | 16 |
-| **Example 4**: base of 0, 100/0% On-Demand/Spot |  |  |  |  |
-| On-Demand Instances (base amount) | 0 | 0 | 0 | 0 |
-| On-Demand Instances | 10 | 20 | 30 | 40 |
-| Spot Instances | 0 | 0 | 0 | 0 |
-| **Example 5**: base of 12, 0/100% On-Demand/Spot |  |  |  |  |
-| On-Demand Instances (base amount) | 10 | 12 | 12 | 12 |
-| On-Demand Instances | 0 | 0 | 0 | 0 |
-| Spot Instances | 0 | 8 | 18 | 28 |
+<table>
+<thead>
+  <tr><th>Purchase options</th><th colspan="4">Group size and number of running instances across purchase options</th></tr>
+</thead>
+<tbody>
+  <tr><th></th><th><b>10</b></th><th><b>20</b></th><th><b>30</b></th><th><b>40</b></th></tr>
+  <tr><td><b>Example 1</b>: base of 10, 50/50% On-Demand/Spot</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>On-Demand Instances (base amount)</td><td>10</td><td>10</td><td>10</td><td>10</td></tr>
+  <tr><td>On-Demand Instances</td><td>0</td><td>5</td><td>10</td><td>15</td></tr>
+  <tr><td>Spot Instances</td><td>0</td><td>5</td><td>10</td><td>15</td></tr>
+  <tr><td><b>Example 2</b>: base of 0, 0/100% On-Demand/Spot</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>On-Demand Instances (base amount)</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td>On-Demand Instances</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td>Spot Instances</td><td>10</td><td>20</td><td>30</td><td>40</td></tr>
+  <tr><td><b>Example 3</b>: base of 0, 60/40% On-Demand/Spot</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>On-Demand Instances (base amount)</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td>On-Demand Instances</td><td>6</td><td>12</td><td>18</td><td>24</td></tr>
+  <tr><td>Spot Instances</td><td>4</td><td>8</td><td>12</td><td>16</td></tr>
+  <tr><td><b>Example 4</b>: base of 0, 100/0% On-Demand/Spot</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>On-Demand Instances (base amount)</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td>On-Demand Instances</td><td>10</td><td>20</td><td>30</td><td>40</td></tr>
+  <tr><td>Spot Instances</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td><b>Example 5</b>: base of 12, 0/100% On-Demand/Spot</td><td></td><td></td><td></td><td></td></tr>
+  <tr><td>On-Demand Instances (base amount)</td><td>10</td><td>12</td><td>12</td><td>12</td></tr>
+  <tr><td>On-Demand Instances</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+  <tr><td>Spot Instances</td><td>0</td><td>8</td><td>18</td><td>28</td></tr>
+</tbody>
+</table>
 
 When the size of the group *increases*, Amazon EC2 Auto Scaling attempts to balance your capacity evenly across your specified Availability Zones. Then, it launches instance types according to the specified allocation strategy.
 

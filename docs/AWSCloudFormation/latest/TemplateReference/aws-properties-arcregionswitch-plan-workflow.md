@@ -52,7 +52,10 @@ The description of the workflow.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `WorkflowTargetAction`  <a name="cfn-arcregionswitch-plan-workflow-workflowtargetaction"></a>
-The action that the workflow performs. Valid values include `activate` and `deactivate`.
+The action that the workflow performs. The following values are valid:
++ `activate` - The workflow activates the target Region.
++ `deactivate` - The workflow deactivates the target Region.
++ `postRecovery` - The workflow runs after a recovery, in the Region that you recovered from, to prepare for future Regional events.
 *Required*: Yes
 *Type*: String
 *Allowed values*: `activate | deactivate | postRecovery`

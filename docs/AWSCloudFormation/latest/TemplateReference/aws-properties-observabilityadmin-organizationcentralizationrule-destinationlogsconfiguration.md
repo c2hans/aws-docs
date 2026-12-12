@@ -19,6 +19,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```json
 {
   "[BackupConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-destinationlogsconfiguration-backupconfiguration)" : {{LogsBackupConfiguration}},
+  "[LogGroupDeletionProtection](#cfn-observabilityadmin-organizationcentralizationrule-destinationlogsconfiguration-loggroupdeletionprotection)" : {{String}},
   "[LogGroupNameConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-destinationlogsconfiguration-loggroupnameconfiguration)" : {{LogGroupNameConfiguration}},
   "[LogsEncryptionConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-destinationlogsconfiguration-logsencryptionconfiguration)" : {{LogsEncryptionConfiguration}},
   "[TagPropagationConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-destinationlogsconfiguration-tagpropagationconfiguration)" : {{TagPropagationConfiguration}}
@@ -31,6 +32,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```yaml
   [BackupConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-destinationlogsconfiguration-backupconfiguration): {{
     LogsBackupConfiguration}}
+  [LogGroupDeletionProtection](#cfn-observabilityadmin-organizationcentralizationrule-destinationlogsconfiguration-loggroupdeletionprotection): {{String}}
   [LogGroupNameConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-destinationlogsconfiguration-loggroupnameconfiguration): {{
     LogGroupNameConfiguration}}
   [LogsEncryptionConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-destinationlogsconfiguration-logsencryptionconfiguration): {{
@@ -46,6 +48,15 @@ To declare this entity in your CloudFormation template, use the following syntax
 Configuration defining the backup region and an optional KMS key for the backup destination.
 *Required*: No
 *Type*: [LogsBackupConfiguration](aws-properties-observabilityadmin-organizationcentralizationrule-logsbackupconfiguration.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`LogGroupDeletionProtection`  <a name="cfn-observabilityadmin-organizationcentralizationrule-destinationlogsconfiguration-loggroupdeletionprotection"></a>
+Specifies whether this centralization rule enables deletion protection on the destination log groups that it creates. If you don't specify this setting, the rule doesn't enable deletion protection on the log groups that it creates. If you specify a backup Region in `BackupConfiguration`, the setting also applies to the log groups that the rule creates in the backup Region.
+When you set this to `ENABLED`, the rule enables deletion protection only on log groups that it creates after you enable the setting. It does not add deletion protection to log groups the rule created before you enabled the setting.
+If you remove this setting from the rule or delete the rule, deletion protection stays enabled on log groups that already have it. To delete one of these log groups, first disable deletion protection on the log group in the destination account.
+*Required*: No
+*Type*: String
+*Allowed values*: `ENABLED`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `LogGroupNameConfiguration`  <a name="cfn-observabilityadmin-organizationcentralizationrule-destinationlogsconfiguration-loggroupnameconfiguration"></a>

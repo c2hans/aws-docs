@@ -6,10 +6,7 @@ source_url: https://docs.aws.amazon.com/dms/latest/APIReference/API_ModifyDataPr
 
 Modifies the specified data provider using the provided settings.
 
- **Required permissions:** `dms:UpdateDataProvider`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html).
-
-**Note**
-You must remove the data provider from all migration projects before you can modify it.
+ **Required permissions:** `dms:UpdateDataProvider`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html).
 
 ## Request Syntax
 <a name="API_ModifyDataProvider_RequestSyntax"></a>

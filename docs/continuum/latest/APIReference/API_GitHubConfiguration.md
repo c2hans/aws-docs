@@ -10,12 +10,12 @@ Configuration for a GitHub.com integration using the OAuth authorization code fl
 <a name="API_GitHubConfiguration_Contents"></a>
 
  ** authorization **   <a name="continuum-Type-GitHubConfiguration-authorization"></a>
-Write-only OAuth credentials used to authorize a GitHub.com integration. Not stored or returned after creation.
+OAuth authorization used to establish the integration. Required on create; not returned on read operations.
 Type: [GitHubAuthorizationConfiguration](API_GitHubAuthorizationConfiguration.md) object
-Required: Yes
+Required: No
 
  ** organizationName **   <a name="continuum-Type-GitHubConfiguration-organizationName"></a>
-The organization Name.
+Optional name of the GitHub organization to associate with the integration. If omitted, the integration is associated with the authenticated user's personal account.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 39.
 Pattern: `[a-zA-Z0-9]([a-zA-Z0-9\-]*[a-zA-Z0-9])?`

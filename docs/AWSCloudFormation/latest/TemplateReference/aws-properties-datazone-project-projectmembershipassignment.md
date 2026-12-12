@@ -19,7 +19,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```json
 {
   "[Designation](#cfn-datazone-project-projectmembershipassignment-designation)" : {{String}},
-  "[Member](#cfn-datazone-project-projectmembershipassignment-member)" : {{Member}}
+  "[Member](#cfn-datazone-project-projectmembershipassignment-member)" : {{Member}},
+  "[UserCreatedDesignationId](#cfn-datazone-project-projectmembershipassignment-usercreateddesignationid)" : {{String}}
 }
 ```
 
@@ -30,6 +31,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   [Designation](#cfn-datazone-project-projectmembershipassignment-designation): {{String}}
   [Member](#cfn-datazone-project-projectmembershipassignment-member): {{
     Member}}
+  [UserCreatedDesignationId](#cfn-datazone-project-projectmembershipassignment-usercreateddesignationid): {{String}}
 ```
 
 ## Properties
@@ -46,4 +48,11 @@ Property description not available.
 Property description not available.
 *Required*: Yes
 *Type*: [Member](aws-properties-datazone-project-member.md)
+*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
+`UserCreatedDesignationId`  <a name="cfn-datazone-project-projectmembershipassignment-usercreateddesignationid"></a>
+Property description not available.
+*Required*: No
+*Type*: String
+*Pattern*: `^[a-zA-Z0-9_-]{1,36}$`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)

@@ -74,7 +74,7 @@ The tags to apply to the code security integration.
 The type of repository provider for the integration.
 *Required*: No
 *Type*: String
-*Allowed values*: `GITLAB_SELF_MANAGED | GITHUB`
+*Allowed values*: `GITLAB_SELF_MANAGED | GITHUB | GITHUB_ENTERPRISE_SERVER`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `UpdateIntegrationDetails`  <a name="cfn-inspectorv2-codesecurityintegration-updateintegrationdetails"></a>

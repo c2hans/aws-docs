@@ -24,6 +24,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   "Type" : "AWS::Cognito::UserPool",
   "Properties" : {
       "[AccountRecoverySetting](#cfn-cognito-userpool-accountrecoverysetting)" : {{AccountRecoverySetting}},
+      "[AcrConfiguration](#cfn-cognito-userpool-acrconfiguration)" : {{AcrConfiguration}},
       "[AdminCreateUserConfig](#cfn-cognito-userpool-admincreateuserconfig)" : {{AdminCreateUserConfig}},
       "[AliasAttributes](#cfn-cognito-userpool-aliasattributes)" : {{[ String, ... ]}},
       "[AutoVerifiedAttributes](#cfn-cognito-userpool-autoverifiedattributes)" : {{[ String, ... ]}},
@@ -68,6 +69,8 @@ Type: AWS::Cognito::UserPool
 Properties:
   [AccountRecoverySetting](#cfn-cognito-userpool-accountrecoverysetting): {{
     AccountRecoverySetting}}
+  [AcrConfiguration](#cfn-cognito-userpool-acrconfiguration): {{
+    AcrConfiguration}}
   [AdminCreateUserConfig](#cfn-cognito-userpool-admincreateuserconfig): {{
     AdminCreateUserConfig}}
   [AliasAttributes](#cfn-cognito-userpool-aliasattributes): {{
@@ -128,6 +131,13 @@ Properties:
 The available verified method a user can use to recover their password when they call `ForgotPassword`. You can use this setting to define a preferred method when a user has more than one method available. With this setting, SMS doesn't qualify for a valid password recovery mechanism if the user also has SMS multi-factor authentication (MFA) activated. In the absence of this setting, Amazon Cognito uses the legacy behavior to determine the recovery method where SMS is preferred through email.
 *Required*: No
 *Type*: [AccountRecoverySetting](aws-properties-cognito-userpool-accountrecoverysetting.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`AcrConfiguration`  <a name="cfn-cognito-userpool-acrconfiguration"></a>
+The names of the authentication context class reference (ACR) levels for the user pool. Amazon Cognito always returns the effective configuration, with default names merged in for any level that you haven't customized.
+Configuring custom ACR level names requires the Essentials or Plus feature plan. To activate this setting, your user pool must be in the [ Essentials tier](https://docs.aws.amazon.com/cognito/latest/developerguide/feature-plans-features-essentials.html) or higher.
+*Required*: No
+*Type*: [AcrConfiguration](aws-properties-cognito-userpool-acrconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `AdminCreateUserConfig`  <a name="cfn-cognito-userpool-admincreateuserconfig"></a>

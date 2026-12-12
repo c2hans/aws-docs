@@ -166,7 +166,7 @@ export const api = new ApiNamespace(scope, 'api', (context) => ({
 
 ### Tradeoffs
 <a name="tradeoffs-2"></a>
-+ ✅ Local development still works. `npm run dev` keeps data in files under `.bb-data/`, not in the real resource. A `Database` on an existing database is the exception: it connects to that database
++ ✅ Local development still works. `npm run dev` keeps data in files under `.cdk-blocks/local/data/`, not in the real resource. A `Database` on an existing database is the exception: it connects to that database
 + ✅ IAM permissions are granted automatically to the shared execution role
 + ✅ Same typed API as a resource that CDK Blocks manages
 + ❌ Limited to the CDK Block’s API surface. If you need features the CDK Block doesn’t expose, use Pattern 1

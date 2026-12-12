@@ -8,7 +8,7 @@ Creates the migration project using the specified parameters.
 
 You can run this action only after you create an instance profile and data providers using [CreateInstanceProfile](https://docs.aws.amazon.com/dms/latest/APIReference/API_CreateInstanceProfile.html) and [CreateDataProvider](https://docs.aws.amazon.com/dms/latest/APIReference/API_CreateDataProvider.html).
 
- **Required permissions:** `dms:CreateMigrationProject`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html).
+ **Required permissions:** `dms:CreateMigrationProject`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html).
 
 ## Request Syntax
 <a name="API_CreateMigrationProject_RequestSyntax"></a>
@@ -62,7 +62,7 @@ Required: No
  ** [InstanceProfileIdentifier](#API_CreateMigrationProject_RequestSyntax) **   <a name="DMS-CreateMigrationProject-request-InstanceProfileIdentifier"></a>
 The identifier of the associated instance profile. Identifiers must begin with a letter and must contain only ASCII letters, digits, and hyphens. They can't end with a hyphen, or contain two consecutive hyphens.
 Type: String
-Required: Yes
+Required: No
 
  ** [MigrationProjectName](#API_CreateMigrationProject_RequestSyntax) **   <a name="DMS-CreateMigrationProject-request-MigrationProjectName"></a>
 A user-friendly name for the migration project.

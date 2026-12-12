@@ -16,6 +16,10 @@ dsql:UpdateCluster
 Permission to update a DSQL cluster.
 Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id `
 
+dsql:UpdateClusterRecoveryConfiguration
+With this permission, you can set the cluster's recovery period. You need this permission when you specify `recoveryPeriodInDays`.
+Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id `
+
 dsql:PutMultiRegionProperties
 Permission to configure multi-Region properties for a cluster.
 Resources: `arn:aws:dsql:region:account-id:cluster/cluster-id `
@@ -64,7 +68,8 @@ Content-type: application/json
    "multiRegionProperties": {
       "clusters": [ "{{string}}" ],
       "witnessRegion": "{{string}}"
-   }
+   },
+   "recoveryPeriodInDays": {{number}}
 }
 ```
 
@@ -114,6 +119,12 @@ Required: No
  ** [multiRegionProperties](#API_UpdateCluster_RequestSyntax) **   <a name="auroradsql-UpdateCluster-request-multiRegionProperties"></a>
 The new multi-Region cluster configuration settings to be applied during an update operation.
 Type: [MultiRegionProperties](API_MultiRegionProperties.md) object
+Required: No
+
+ ** [recoveryPeriodInDays](#API_UpdateCluster_RequestSyntax) **   <a name="auroradsql-UpdateCluster-request-recoveryPeriodInDays"></a>
+The number of days that you can recover the cluster to an earlier point in time. To opt the cluster out of point-in-time recovery, specify 0. If you omit this parameter, the recovery period doesn't change.
+Type: Integer
+Valid Range: Minimum value of 0. Maximum value of 35.
 Required: No
 
 ## Response Syntax

@@ -45,7 +45,7 @@ The filters.
 +  `block-device-mapping.device-name` - The device name specified in the block device mapping (for example, `/dev/sdh` or `xvdh`).
 +  `block-device-mapping.snapshot-id` - The ID of the snapshot used for the Amazon EBS volume.
 +  `block-device-mapping.volume-size` - The volume size of the Amazon EBS volume, in GiB.
-+  `block-device-mapping.volume-type` - The volume type of the Amazon EBS volume (`io1` \| `io2` \| `gp2` \| `gp3` \| `sc1 `\| `st1` \| `standard`).
++  `block-device-mapping.volume-type` - The volume type of the Amazon EBS volume (`io1` \| `io2` \| `io2a` \| `gp2` \| `gp3` \| `gp3a` \| `sc1 `\| `st1` \| `standard`).
 +  `block-device-mapping.encrypted` - A Boolean that indicates whether the Amazon EBS volume is encrypted.
 +  `boot-mode` – The boot mode of the image (`legacy-bios` \| `uefi` \| `uefi-preferred`).
 +  `creation-date` - The time when the image was created, in the ISO 8601 format in the UTC time zone (YYYY-MM-DDThh:mm:ss.sssZ), for example, `2021-09-29T11:04:43.305Z`. You can use a wildcard (`*`), for example, `2021-09-29T*`, which matches an entire day.
@@ -69,6 +69,7 @@ The filters.
 +  `name` - The name of the AMI (provided during image creation).
 +  `owner-alias` - The owner alias (`amazon` \| `aws-backup-vault` \| `aws-marketplace`). The valid aliases are defined in an Amazon-maintained list. This is not the AWS account alias that can be set using the IAM console. We recommend that you use the **Owner** request parameter instead of this filter.
 +  `owner-id` - The AWS account ID of the owner. We recommend that you use the **Owner** request parameter instead of this filter.
++  `owner-organization-path` - The organization path of the owning account, in the format of the `aws:PrincipalOrgPaths` condition key (for example, `o-123/r-xxx/ou-def/ou-abc/`).
 +  `platform` - The platform. The only supported value is `windows`.
 +  `product-code` - The product code.
 +  `product-code.type` - The type of the product code (`marketplace`).

@@ -60,7 +60,7 @@ The monitoring approach that you specify EC2 Auto Scaling groups for the configu
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `TargetPercent`  <a name="cfn-arcregionswitch-plan-ec2asgcapacityincreaseconfiguration-targetpercent"></a>
-The target percentage that you specify for EC2 Auto Scaling groups. The default is 100.
+The target percentage that you specify for Amazon Elastic Compute Cloud (Amazon EC2) Auto Scaling groups. The default is 100.
 *Required*: No
 *Type*: Number
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

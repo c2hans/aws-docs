@@ -29,7 +29,7 @@ Pattern: `[a-z0-9-]+`
 Required: Yes
 
  ** integrationType **   <a name="continuum-Type-IntegrationSummary-integrationType"></a>
-The integration Type.
+The immutable provider type for the integration.
 Type: String
 Valid Values: `GITHUB | GITLAB | S3`
 Required: Yes
@@ -52,7 +52,7 @@ Type: Timestamp
 Required: Yes
 
  ** kmsKeyId **   <a name="continuum-Type-IntegrationSummary-kmsKeyId"></a>
-Identifies a customer managed KMS key. On create, accepts a key ID, key ARN, alias name, or alias ARN. On read, the service returns the resolved key ARN.
+ARN of the customer managed KMS key, if the integration was created with one.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 2048.
 Required: No

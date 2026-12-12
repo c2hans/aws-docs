@@ -239,7 +239,7 @@ Valid values include:
 +  `PRIVATE`: The extension is only visible and usable within the account in which it is registered. CloudFormation marks any extensions you register as `PRIVATE`.
 +  `PUBLIC`: The extension is publicly visible and usable within any AWS account.
 Type: String
-Valid Values: `PUBLIC | PRIVATE`
+Valid Values: `PUBLIC | PRIVATE | ORG`
 
 ## Errors
 <a name="API_DescribeType_Errors"></a>

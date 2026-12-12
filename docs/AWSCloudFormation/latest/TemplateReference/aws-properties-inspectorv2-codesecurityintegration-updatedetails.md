@@ -19,6 +19,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```json
 {
   "[github](#cfn-inspectorv2-codesecurityintegration-updatedetails-github)" : {{UpdateGitHubIntegrationDetail}},
+  "[githubEnterpriseServer](#cfn-inspectorv2-codesecurityintegration-updatedetails-githubenterpriseserver)" : {{UpdateGitHubEnterpriseServerIntegrationDetail}},
   "[gitlabSelfManaged](#cfn-inspectorv2-codesecurityintegration-updatedetails-gitlabselfmanaged)" : {{UpdateGitLabSelfManagedIntegrationDetail}}
 }
 ```
@@ -29,6 +30,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```yaml
   [github](#cfn-inspectorv2-codesecurityintegration-updatedetails-github): {{
     UpdateGitHubIntegrationDetail}}
+  [githubEnterpriseServer](#cfn-inspectorv2-codesecurityintegration-updatedetails-githubenterpriseserver): {{
+    UpdateGitHubEnterpriseServerIntegrationDetail}}
   [gitlabSelfManaged](#cfn-inspectorv2-codesecurityintegration-updatedetails-gitlabselfmanaged): {{
     UpdateGitLabSelfManagedIntegrationDetail}}
 ```
@@ -40,6 +43,12 @@ To declare this entity in your CloudFormation template, use the following syntax
 Details specific to updating an integration with GitHub.
 *Required*: No
 *Type*: [UpdateGitHubIntegrationDetail](aws-properties-inspectorv2-codesecurityintegration-updategithubintegrationdetail.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`githubEnterpriseServer`  <a name="cfn-inspectorv2-codesecurityintegration-updatedetails-githubenterpriseserver"></a>
+Property description not available.
+*Required*: No
+*Type*: [UpdateGitHubEnterpriseServerIntegrationDetail](aws-properties-inspectorv2-codesecurityintegration-updategithubenterpriseserverintegrationdetail.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `gitlabSelfManaged`  <a name="cfn-inspectorv2-codesecurityintegration-updatedetails-gitlabselfmanaged"></a>

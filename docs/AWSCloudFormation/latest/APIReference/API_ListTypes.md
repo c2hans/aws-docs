@@ -64,7 +64,7 @@ Valid values include:
 +  `PUBLIC`: Extensions that are publicly visible and available to be activated within any AWS account. This includes extensions from AWS and third-party publishers.
 The default is `PRIVATE`.
 Type: String
-Valid Values: `PUBLIC | PRIVATE`
+Valid Values: `PUBLIC | PRIVATE | ORG`
 Required: No
 
 ## Response Elements

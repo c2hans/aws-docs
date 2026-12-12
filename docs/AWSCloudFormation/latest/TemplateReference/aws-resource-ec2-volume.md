@@ -41,12 +41,14 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[Iops](#cfn-ec2-volume-iops)" : {{Integer}},
       "[KmsKeyId](#cfn-ec2-volume-kmskeyid)" : {{String}},
       "[MultiAttachEnabled](#cfn-ec2-volume-multiattachenabled)" : {{Boolean}},
+      "[MultiAvailabilityZoneConfiguration](#cfn-ec2-volume-multiavailabilityzoneconfiguration)" : {{MultiAvailabilityZoneConfiguration}},
       "[OutpostArn](#cfn-ec2-volume-outpostarn)" : {{String}},
       "[Size](#cfn-ec2-volume-size)" : {{Integer}},
       "[SnapshotId](#cfn-ec2-volume-snapshotid)" : {{String}},
       "[SourceVolumeId](#cfn-ec2-volume-sourcevolumeid)" : {{String}},
       "[Tags](#cfn-ec2-volume-tags)" : {{[ Tag, ... ]}},
       "[Throughput](#cfn-ec2-volume-throughput)" : {{Integer}},
+      "[TrimOnAttach](#cfn-ec2-volume-trimonattach)" : {{String}},
       "[VolumeInitializationRate](#cfn-ec2-volume-volumeinitializationrate)" : {{Integer}},
       "[VolumeType](#cfn-ec2-volume-volumetype)" : {{String}}
     }
@@ -66,6 +68,8 @@ Properties:
   [Iops](#cfn-ec2-volume-iops): {{Integer}}
   [KmsKeyId](#cfn-ec2-volume-kmskeyid): {{String}}
   [MultiAttachEnabled](#cfn-ec2-volume-multiattachenabled): {{Boolean}}
+  [MultiAvailabilityZoneConfiguration](#cfn-ec2-volume-multiavailabilityzoneconfiguration): {{
+    MultiAvailabilityZoneConfiguration}}
   [OutpostArn](#cfn-ec2-volume-outpostarn): {{String}}
   [Size](#cfn-ec2-volume-size): {{Integer}}
   [SnapshotId](#cfn-ec2-volume-snapshotid): {{String}}
@@ -73,6 +77,7 @@ Properties:
   [Tags](#cfn-ec2-volume-tags): {{
     - Tag}}
   [Throughput](#cfn-ec2-volume-throughput): {{Integer}}
+  [TrimOnAttach](#cfn-ec2-volume-trimonattach): {{String}}
   [VolumeInitializationRate](#cfn-ec2-volume-volumeinitializationrate): {{Integer}}
   [VolumeType](#cfn-ec2-volume-volumetype): {{String}}
 ```
@@ -110,11 +115,13 @@ If you are creating a volume copy, omit this parameter. The volume is automatica
 *Update requires*: Updates are not supported.
 
 `Iops`  <a name="cfn-ec2-volume-iops"></a>
-The number of I/O operations per second (IOPS) to provision for the volume. Required for `io1` and `io2` volumes. Optional for `gp3` volumes. Omit for all other volume types.
+The number of I/O operations per second (IOPS) to provision for the volume. Required for `io1`, `io2`, and `io2a` volumes. Optional for `gp3` and `gp3a` volumes. Omit for all other volume types.
 Valid ranges:
 + gp3: `3,000 `(*default*)` - 80,000` IOPS
++ gp3a: `1,000 - 80,000` IOPS. Default: `3,000`
 + io1: `100 - 64,000` IOPS
 + io2: `100 - 256,000` IOPS
++ io2a: `100 - 256,000` IOPS
 [ Instances built on the Nitro System](https://docs.aws.amazon.com/ec2/latest/instancetypes/ec2-nitro-instances.html) can support up to 256,000 IOPS. Other instances can support up to 32,000 IOPS.
 *Required*: Conditional
 *Type*: Integer
@@ -138,6 +145,12 @@ Indicates whether Amazon EBS Multi-Attach is enabled.
 AWS CloudFormation does not currently support updating a single-attach volume to be multi-attach enabled, updating a multi-attach enabled volume to be single-attach, or updating the size or number of I/O operations per second (IOPS) of a multi-attach enabled volume.
 *Required*: No
 *Type*: Boolean
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`MultiAvailabilityZoneConfiguration`  <a name="cfn-ec2-volume-multiavailabilityzoneconfiguration"></a>
+The Multi-Availability Zone configuration of the volume. Returned only for Multi-Availability Zone volumes.
+*Required*: No
+*Type*: [MultiAvailabilityZoneConfiguration](aws-properties-ec2-volume-multiavailabilityzoneconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `OutpostArn`  <a name="cfn-ec2-volume-outpostarn"></a>
@@ -189,6 +202,16 @@ The maximum ratio of throughput to IOPS is 0.25 MiB/s per IOPS. For example, a v
 *Type*: Integer
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
+`TrimOnAttach`  <a name="cfn-ec2-volume-trimonattach"></a>
+Specifies whether the volume reports TRIM support to the operating system when the volume is attached to an EC2 instance. Amazon EBS applies this intent only when the volume attaches to an EC2 instance, and TRIM support on the volume stays the same for the life of the attachment. To check whether an attached volume is reporting TRIM support, use `TrimState` in the attachments of the volume. Volumes created from a snapshot don't inherit the source volume's setting. For more information, see [Amazon EBS TRIM](https://docs.aws.amazon.com/ebs/latest/userguide/ebs-trim.html) in the *Amazon EBS User Guide*.
+Valid values:
++ `enabled`: The volume reports TRIM support to the operating system.
++ `disabled`: The volume does not report TRIM support to the operating system.
+*Required*: No
+*Type*: String
+*Allowed values*: `enabled | disabled`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
 `VolumeInitializationRate`  <a name="cfn-ec2-volume-volumeinitializationrate"></a>
 Specifies the Amazon EBS Provisioned Rate for Volume Initialization (volume initialization rate), in MiB/s, at which to download the snapshot blocks from Amazon S3 to the volume. This is also known as *volume initialization*. Specifying a volume initialization rate ensures that the volume is initialized at a predictable and consistent rate after creation.
 This parameter is supported only for volumes created from snapshots. Omit this parameter if:
@@ -205,7 +228,9 @@ Valid range: 100 - 300 MiB/s
 `VolumeType`  <a name="cfn-ec2-volume-volumetype"></a>
 The volume type. This parameter can be one of the following values:
 + General Purpose SSD: `gp2` \| `gp3`
++ General Purpose Adaptive SSD: `gp3a`
 + Provisioned IOPS SSD: `io1` \| `io2`
++ Provisioned IOPS Adaptive SSD: `io2a`
 + Throughput Optimized HDD: `st1`
 + Cold HDD: `sc1`
 + Magnetic: `standard`

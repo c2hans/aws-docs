@@ -139,6 +139,12 @@ The name of the AMI that was provided during image creation.
 Type: String
 Required: No
 
+ ** OwnerOrganizationPathSet.N **
+The organization path of the account that owns the AMI, as it was when the AMI was created, in the format of the `aws:PrincipalOrgPaths` condition key. When present, the list contains one path. Amazon EC2 records the path when the owning account creates the AMI, if the account's organization has image organization path stamping enabled in that AWS Region. The path doesn't change if the account later moves to another organizational unit or organization, and Amazon EC2 doesn't add it to AMIs that already exist.
+For more information, see [Organization path on AMIs](https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ami-organization-path.html) in the *Amazon EC2 User Guide*.
+Type: Array of [OwnerOrganizationPath](API_OwnerOrganizationPath.md) objects
+Required: No
+
  ** platform **
 This value is set to `windows` for Windows AMIs; otherwise, it is blank.
 Type: String

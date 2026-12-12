@@ -46,7 +46,7 @@ Required: Yes
  ** ProcurementPortalName **   <a name="awscostmanagement-Type-invoicing_ProcurementPortalPreference-ProcurementPortalName"></a>
 The name of the procurement portal.
 Type: String
-Valid Values: `SAP_BUSINESS_NETWORK | COUPA`
+Valid Values: `SAP_BUSINESS_NETWORK | COUPA | ZIP | CUSTOM`
 Required: Yes
 
  ** ProcurementPortalPreferenceArn **   <a name="awscostmanagement-Type-invoicing_ProcurementPortalPreference-ProcurementPortalPreferenceArn"></a>
@@ -68,7 +68,7 @@ Valid Values: `NetworkID`
 Required: Yes
 
  ** SupplierIdentifier **   <a name="awscostmanagement-Type-invoicing_ProcurementPortalPreference-SupplierIdentifier"></a>
-The unique identifier for the supplier in the procurement portal.
+The supplier identifier in the procurement portal.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `\S+`
@@ -80,9 +80,16 @@ Type: Long
 Required: Yes
 
  ** Contacts **   <a name="awscostmanagement-Type-invoicing_ProcurementPortalPreference-Contacts"></a>
-List of contact information for portal administrators and technical contacts.
+List of contact information for portal administrators and technical contacts. This list is empty for a `CUSTOM` preference.
 Type: Array of [Contact](API_invoicing_Contact.md) objects
-Array Members: Fixed number of 1 item.
+Array Members: Minimum number of 0 items. Maximum number of 1 item.
+Required: No
+
+ ** EinvoiceDeliveryEmail **   <a name="awscostmanagement-Type-invoicing_ProcurementPortalPreference-EinvoiceDeliveryEmail"></a>
+The production email address that receives customer invoices for Zip.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 1024.
+Pattern: `[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}`
 Required: No
 
  ** EinvoiceDeliveryPreference **   <a name="awscostmanagement-Type-invoicing_ProcurementPortalPreference-EinvoiceDeliveryPreference"></a>

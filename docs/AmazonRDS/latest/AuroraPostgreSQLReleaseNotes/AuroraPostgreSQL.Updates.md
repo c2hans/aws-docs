@@ -48,9 +48,9 @@ For a list of AWS Regions, see [ Aurora PostgreSQL Region availability](https://
 This release of Aurora PostgreSQL is compatible with PostgreSQL 19.0. For more information about the improvements in PostgreSQL 19.0, see [PostgreSQL release 19.0](https://www.postgresql.org/docs/19/release-19-0.html).
 
 **Topics**
-+ [Aurora PostgreSQL 19.0.1, December 7, 2026](#aurorapostgresql-versions-version190x-1901)
++ [Aurora PostgreSQL 19.0.1 in the Amazon RDS Preview environment, December 8, 2026](#aurorapostgresql-versions-version190x-1901)
 
-#### Aurora PostgreSQL 19.0.1, December 7, 2026
+#### Aurora PostgreSQL 19.0.1 in the Amazon RDS Preview environment, December 8, 2026
 <a name="aurorapostgresql-versions-version190x-1901"></a>
 
 **High priority enhancements**

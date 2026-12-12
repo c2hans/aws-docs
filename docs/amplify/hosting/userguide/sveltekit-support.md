@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/amplify/hosting/userguide/sveltekit-supp
 
 # Amplify support for SvelteKit
 
-SvelteKit is a framework for creating full stack web applications with Svelte.
+SvelteKit is a framework for creating full-stack web applications with Svelte.
 
 **Adapter**
 You can deploy a SvelteKit application to Amplify using a community adapter. We do not maintain an Amplify owned adapter for the SvelteKit framework. However, an adapter is available at [github.com/gzimbron/amplify-adapter](https://github.com/gzimbron/amplify-adapter) on the GitHub website. This adapter was created by a member of the community and is not maintained by AWS.

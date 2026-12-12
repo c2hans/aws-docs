@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::QuickSight::Space ResourcePermission
 
-<a name="aws-properties-quicksight-space-resourcepermission-description"></a>The `ResourcePermission` property type specifies Property description not available. for an [AWS::QuickSight::Space](aws-resource-quicksight-space.md).
+A permission that grants a principal access to a space.
 
 ## Syntax
 <a name="aws-properties-quicksight-space-resourcepermission-syntax"></a>
@@ -36,7 +36,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-quicksight-space-resourcepermission-properties"></a>
 
 `Actions`  <a name="cfn-quicksight-space-resourcepermission-actions"></a>
-Property description not available.
+The IAM action to grant or revoke permissions on.
+A principal that you grant `quicksight:UpdateSpacePermissions` to is an owner of the space. All other principals are viewers.
 *Required*: Yes
 *Type*: Array of String
 *Minimum*: `1`
@@ -44,7 +45,10 @@ Property description not available.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Principal`  <a name="cfn-quicksight-space-resourcepermission-principal"></a>
-Property description not available.
+The Amazon Resource Name (ARN) of the principal that receives the permission. This can be one of the following:
++ The ARN of an Amazon QuickSight user, in the format `arn:{{partition}}:quicksight:{{region}}:{{account-id}}:user/{{namespace}}/{{user-name}}`.
++ The ARN of an Amazon QuickSight group, in the format `arn:{{partition}}:quicksight:{{region}}:{{account-id}}:group/{{namespace}}/{{group-name}}`.
+The principal must be in the same AWS account, AWS Region, and Amazon QuickSight namespace as the space.
 *Required*: Yes
 *Type*: String
 *Minimum*: `1`

@@ -43,6 +43,9 @@ Content-type: application/json
    "createdAt": "string",
    "k8ClusterRole": "string",
    "status": "string",
+   "tags": {
+      "string" : "string"
+   },
    "type": "string",
    "updatedAt": "string"
 }
@@ -87,6 +90,13 @@ Pattern: `arn:[a-z0-9-]+:iam::[0-9]{12}:role/[a-zA-Z0-9_+=,.@/-]+`
 The current status of the resource.
 Type: String
 Valid Values: `ACTIVE | PENDING_DELETION`
+
+ ** [tags](#API_GetCollector_ResponseSyntax) **   <a name="continuum-GetCollector-response-tags"></a>
+The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 `aws:cloudformation:` tags when a CloudFormation stack creates it.
+Type: String to string map
+Map Entries: Minimum number of 0 items. Maximum number of 53 items.
+Key Length Constraints: Minimum length of 1. Maximum length of 128.
+Value Length Constraints: Minimum length of 0. Maximum length of 256.
 
  ** [type](#API_GetCollector_ResponseSyntax) **   <a name="continuum-GetCollector-response-type"></a>
 The type.

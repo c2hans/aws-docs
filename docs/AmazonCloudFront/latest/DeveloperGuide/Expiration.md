@@ -20,6 +20,9 @@ For more information about how **Minimum TTL**, **Default TTL**, and **Maximum T
 
 You can also control how long errors (for example, `404 Not Found`) stay in a CloudFront cache before CloudFront tries again to get the requested object by forwarding another request to your origin. For more information, see [How CloudFront processes HTTP 4xx and 5xx status codes from your origin](HTTPStatusCodes.md).
 
+**Note**
+CloudFront calculates the cache duration when it stores an object in the cache. If you change the TTL settings ([Minimum TTL](DownloadDistValuesCacheBehavior.md#DownloadDistValuesMinTTL), [Default TTL](DownloadDistValuesCacheBehavior.md#DownloadDistValuesDefaultTTL), or [Maximum TTL](DownloadDistValuesCacheBehavior.md#DownloadDistValuesMaxTTL)) or the `Cache-Control` or `Expires` header, objects that are already in the cache keep the duration they were cached with. To remove an object from the cache before its TTL ends, create an invalidation. For more information, see [Invalidate files to remove content](Invalidation.md).
+
 **Topics**
 + [Use headers to control cache duration for individual objects](#expiration-individual-objects)
 + [Serve stale (expired) content](#stale-content)

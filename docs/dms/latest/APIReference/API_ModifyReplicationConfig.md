@@ -142,6 +142,12 @@ For information about the errors that are common to all actions, see [Common Err
 
 HTTP Status Code: 400
 
+ ** InsufficientResourceCapacityFault **
+There are not enough resources allocated to the database migration.
+ ** message **
+
+HTTP Status Code: 400
+
  ** InvalidResourceStateFault **
 The resource is in a state that prevents it from being used for database migration.
  ** message **

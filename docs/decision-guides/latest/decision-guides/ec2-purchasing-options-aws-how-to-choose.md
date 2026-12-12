@@ -205,46 +205,29 @@ Selecting the right EC2 purchasing strategy requires balancing financial conside
 
 The following table helps you determine the broader purchasing options based on your specific requirements and usage patterns:
 
-|
-|
-|  | Instant Requests | Discount Vehicles | Capacity Assurance |
-| --- |--- |--- |--- |
-|  | On-Demand Instances | Spot Instances | Compute Savings Plans | Amazon EC2 Instance Savings Plans | On-Demand Capacity Reservations | Capacity Blocks for ML |
-| --- |--- |--- |--- |--- |--- |--- |
-| Term | No commitment (60-second billing minimum) | No commitment | 1-year or 3-year hourly spend commitment | No commitment required for immediate-use. Future-dated CRs require a commitment duration after start date | Defined reservation window (up to 6 months duration) |
-| --- |--- |--- |--- |--- |--- |
-| Minimum duration | None | 1 year | None (immediate-use), minimum 14 days if future-dated | Minimum 1 day. 1-day increments up to 14 days, 7-day increments up to 6 months. Reservation offerings available starting as soon as 30 minutes |
-| --- |--- |--- |--- |--- |
-| Capacity benefit | No capacity reserved | Open-ended reservation in a specific AZ (instance type \+ tenancy \+ platform fixed) | Time-boxed reservation in a specific AZ for a defined window |
-| --- |--- |--- |--- |
-| Billing discount | No discount (baseline pricing) | Up to 90% discount vs On-Demand | Up to 66% discount vs On-Demand | Up to 72% discount vs On-Demand | No billing discount (can combine with Savings Plans or Regional RIs for discounts) | Prices based on supply and demand, updated periodically |
-| --- |--- |--- |--- |--- |--- |--- |
-| Flexibility | High, any available instance type | Highest: works across Amazon EC2, Fargate, Lambda; any region, AZ, instance family, OS, tenancy | Specific instance family and region | AZ-specific, exact instance type matching | Limited to supported GPU/accelerator instance types |
-| --- |--- |--- |--- |--- |--- |
-| Payment options | Per-second (60s min) for Linux, Windows, Windows\+SQL, RHEL, Ubuntu, Ubuntu Pro; per-hour for SUSE | No Upfront, Partial Upfront, All Upfront | Per-second On-Demand-rate billing for the entire life of the reservation, whether or not an instance is launched into it | Reservation fee charged upfront at time of purchase \+ OS fee while running |
-| --- |--- |--- |--- |--- |
-| Availability assurance | Available subject to capacity | Subject to availability of unused Amazon EC2 capacity; can be interrupted | No capacity assurance | Capacity reserved in specified AZ | Capacity reserved for the scheduled window |
-| --- |--- |--- |--- |--- |--- |
-| Interruption risk | No interruption | Can be interrupted with 2-minute notice; instance is terminated by default (or stopped/hibernated if configured at launch) | No interruption | No interruption during reservation window |
-| --- |--- |--- |--- |--- |
-| Billing start | When Amazon EC2 instance enters running state | When purchased (or on queued start date) | When reservation becomes active | Upfront at time of purchase (reservation fee); OS billed when instances run |
-| --- |--- |--- |--- |--- |
-| Modification flexibility | No commitment terms to modify | Existing plans cannot be modified; can queue future purchases | Immediate-use: modify count/instance attributes, split, or share via RAM. AZ binding is fixed at creation. Future-dated CRs restricted during commitment period | Cannot cancel or modify after purchase. Can purchase consecutive blocks (subject to availability). |
-| --- |--- |--- |--- |--- |
-| Regional scope | All regions/AZs (instance type availability varies) | Global (any region any AZ) | Specific region | Single AZ only | Single AZ only (select regions) |
-| --- |--- |--- |--- |--- |--- |
-| Capacity planning | No planning required | Specify hourly spend commitment (USD/hr) | Must specify instance type, count, AZ, platform, and tenancy | Specify instance type, count (1-64), start date, and duration |
-| --- |--- |--- |--- |--- |
-| Sharing across AWS accounts | Not applicable | Automatically applies across all accounts in AWS Organizations (by default) | AWS Resource Access Manager | Instance CBs: Yes (via AWS RAM, same Org). UltraServer CBs: No |
-| --- |--- |--- |--- |--- |
-| Queuing support | Not applicable | Yes (up to 3 years ahead) | Yes - future-dated CRs up to 120 days ahead (min 14-day commitment) | Reserve up to 8 weeks in advance |
-| --- |--- |--- |--- |--- |
-| Cancellation policy | Can terminate anytime | Cannot cancel (7-day return for plans ≤USD 100/hr) | Immediate-use: can cancel anytime. Future-dated: cannot cancel during commitment period | Cannot cancel after purchase |
-| --- |--- |--- |--- |--- |
-| Best use cases | New applications; short-term, irregular workloads that cannot be interrupted; proof of concepts | Batch processing; Fault-tolerant applications; CI/CD pipelines; Workloads flexible on time or instance type; Containerized workloads | Mixed compute usage (Amazon EC2, Fargate, Lambda); Multi-region workloads; Modernization initiatives; Organizations wanting simplest commitment model | Consistent Amazon EC2 usage within specific instance family; Regional workloads with predictable instance needs | Critical workloads needing capacity assurance; Seasonal capacity planning; Disaster recovery; Compliance requirements | ML model training and fine-tuning; ML experiments and prototypes; Temporary GPU/accelerator capacity needs |
-| --- |--- |--- |--- |--- |--- |--- |
-| Combination strategy | Use for burst or variable capacity | Use as supplement to committed or On-Demand capacity. Best practice: diversify across instance types and AZs | Can combine with On-Demand Capacity Reservations for capacity assurance | Combine with Savings Plans or Regional RIs for billing discounts | Cannot combine with Savings Plans or RI discounts; standalone pricing |
-| --- |--- |--- |--- |--- |--- |
+<table>
+<tbody>
+  <tr><th></th><th colspan="2">Instant Requests</th><th colspan="2">Discount Vehicles</th><th colspan="2">Capacity Assurance</th></tr>
+  <tr><th></th><th>On-Demand Instances</th><th>Spot Instances</th><th>Compute Savings Plans</th><th>Amazon EC2 Instance Savings Plans</th><th>On-Demand Capacity Reservations</th><th>Capacity Blocks for ML</th></tr>
+  <tr><th>Term</th><td>No commitment (60-second billing minimum)</td><td>No commitment</td><td colspan="2">1-year or 3-year hourly spend commitment</td><td>No commitment required for immediate-use. Future-dated CRs require a commitment duration after start date</td><td>Defined reservation window (up to 6 months duration)</td></tr>
+  <tr><th>Minimum duration</th><td colspan="2">None</td><td colspan="2">1 year</td><td>None (immediate-use), minimum 14 days if future-dated</td><td>Minimum 1 day. 1-day increments up to 14 days, 7-day increments up to 6 months. Reservation offerings available starting as soon as 30 minutes</td></tr>
+  <tr><th>Capacity benefit</th><td colspan="4">No capacity reserved</td><td>Open-ended reservation in a specific AZ (instance type + tenancy + platform fixed)</td><td>Time-boxed reservation in a specific AZ for a defined window</td></tr>
+  <tr><th>Billing discount</th><td>No discount (baseline pricing)</td><td>Up to 90% discount vs On-Demand</td><td>Up to 66% discount vs On-Demand</td><td>Up to 72% discount vs On-Demand</td><td>No billing discount (can combine with Savings Plans or Regional RIs for discounts)</td><td>Prices based on supply and demand, updated periodically</td></tr>
+  <tr><th>Flexibility</th><td colspan="2">High, any available instance type</td><td>Highest: works across Amazon EC2, Fargate, Lambda; any region, AZ, instance family, OS, tenancy</td><td>Specific instance family and region</td><td>AZ-specific, exact instance type matching</td><td>Limited to supported GPU/accelerator instance types</td></tr>
+  <tr><th>Payment options</th><td colspan="2">Per-second (60s min) for Linux, Windows, Windows+SQL, RHEL, Ubuntu, Ubuntu Pro; per-hour for SUSE</td><td colspan="2">No Upfront, Partial Upfront, All Upfront</td><td>Per-second On-Demand-rate billing for the entire life of the reservation, whether or not an instance is launched into it</td><td>Reservation fee charged upfront at time of purchase + OS fee while running</td></tr>
+  <tr><th>Availability assurance</th><td>Available subject to capacity</td><td>Subject to availability of unused Amazon EC2 capacity; can be interrupted</td><td colspan="2">No capacity assurance</td><td>Capacity reserved in specified AZ</td><td>Capacity reserved for the scheduled window</td></tr>
+  <tr><th>Interruption risk</th><td>No interruption</td><td>Can be interrupted with 2-minute notice; instance is terminated by default (or stopped/hibernated if configured at launch)</td><td colspan="3">No interruption</td><td>No interruption during reservation window</td></tr>
+  <tr><th>Billing start</th><td colspan="2">When Amazon EC2 instance enters running state</td><td colspan="2">When purchased (or on queued start date)</td><td>When reservation becomes active</td><td>Upfront at time of purchase (reservation fee); OS billed when instances run</td></tr>
+  <tr><th>Modification flexibility</th><td colspan="2">No commitment terms to modify</td><td colspan="2">Existing plans cannot be modified; can queue future purchases</td><td>Immediate-use: modify count/instance attributes, split, or share via RAM. AZ binding is fixed at creation. Future-dated CRs restricted during commitment period</td><td>Cannot cancel or modify after purchase. Can purchase consecutive blocks (subject to availability).</td></tr>
+  <tr><th>Regional scope</th><td colspan="2">All regions/AZs (instance type availability varies)</td><td>Global (any region any AZ)</td><td>Specific region</td><td>Single AZ only</td><td>Single AZ only (select regions)</td></tr>
+  <tr><th>Capacity planning</th><td colspan="2">No planning required</td><td colspan="2">Specify hourly spend commitment (USD/hr)</td><td>Must specify instance type, count, AZ, platform, and tenancy</td><td>Specify instance type, count (1-64), start date, and duration</td></tr>
+  <tr><th>Sharing across AWS accounts</th><td colspan="2">Not applicable</td><td colspan="2">Automatically applies across all accounts in AWS Organizations (by default)</td><td>AWS Resource Access Manager</td><td>Instance CBs: Yes (via AWS RAM, same Org). UltraServer CBs: No</td></tr>
+  <tr><th>Queuing support</th><td colspan="2">Not applicable</td><td colspan="2">Yes (up to 3 years ahead)</td><td>Yes - future-dated CRs up to 120 days ahead (min 14-day commitment)</td><td>Reserve up to 8 weeks in advance</td></tr>
+  <tr><th>Cancellation policy</th><td colspan="2">Can terminate anytime</td><td colspan="2">Cannot cancel (7-day return for plans ≤USD 100/hr)</td><td>Immediate-use: can cancel anytime. Future-dated: cannot cancel during commitment period</td><td>Cannot cancel after purchase</td></tr>
+  <tr><th>Best use cases</th><td>New applications; short-term, irregular workloads that cannot be interrupted; proof of concepts</td><td>Batch processing; Fault-tolerant applications; CI/CD pipelines; Workloads flexible on time or instance type; Containerized workloads</td><td>Mixed compute usage (Amazon EC2, Fargate, Lambda); Multi-region workloads; Modernization initiatives; Organizations wanting simplest commitment model</td><td>Consistent Amazon EC2 usage within specific instance family; Regional workloads with predictable instance needs</td><td>Critical workloads needing capacity assurance; Seasonal capacity planning; Disaster recovery; Compliance requirements</td><td>ML model training and fine-tuning; ML experiments and prototypes; Temporary GPU/accelerator capacity needs</td></tr>
+  <tr><th>Combination strategy</th><td>Use for burst or variable capacity</td><td>Use as supplement to committed or On-Demand capacity. Best practice: diversify across instance types and AZs</td><td colspan="2">Can combine with On-Demand Capacity Reservations for capacity assurance</td><td>Combine with Savings Plans or Regional RIs for billing discounts</td><td>Cannot combine with Savings Plans or RI discounts; standalone pricing</td></tr>
+</tbody>
+</table>
 
 The following diagram shows recommended EC2 purchasing strategies for common workload types.
 

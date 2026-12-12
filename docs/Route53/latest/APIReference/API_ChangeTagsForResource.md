@@ -62,7 +62,7 @@ Array Members: Minimum number of 1 item. Maximum number of 10 items.
 Required: No
 
  ** [RemoveTagKeys](#API_ChangeTagsForResource_RequestSyntax) **   <a name="Route53-ChangeTagsForResource-request-RemoveTagKeys"></a>
-A complex type that contains a list of the tags that you want to delete from the specified health check or hosted zone. You can specify up to 10 keys.
+A complex type that contains a list of the tags that you want to delete from the specified health check, health check source, or hosted zone. You can specify up to 10 keys.
 Type: Array of strings
 Array Members: Minimum number of 1 item. Maximum number of 10 items.
 Length Constraints: Maximum length of 128.
@@ -108,7 +108,7 @@ No hosted zone exists with the ID that you specified.
 HTTP Status Code: 404
 
  ** PriorRequestNotComplete **
-If Amazon Route 53 can't process a request before the next request arrives, it will reject subsequent requests for the same hosted zone and return an `HTTP 400 error` (`Bad request`). If Route 53 returns this error repeatedly for the same request, we recommend that you wait, in intervals of increasing duration, before you try the request again.
+If Amazon Route 53 can't process a request before the next request arrives, it will reject subsequent requests for the same resource, such as a hosted zone or a health check source, and return an `HTTP 400 error` (`Bad request`). If Route 53 returns this error repeatedly for the same request, we recommend that you wait, in intervals of increasing duration, before you try the request again.
 HTTP Status Code: 400
 
  ** ThrottlingException **

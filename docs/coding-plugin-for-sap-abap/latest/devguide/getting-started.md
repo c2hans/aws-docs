@@ -30,7 +30,11 @@ Before you start, make sure you have:
 
    1. In Eclipse, choose **Help**, **Install New Software**.
 
-   1. In **Work with**, enter `https://downloads.aws.com/sap/aws-coding-plugin-for-sap-abap/current`.
+   1. In **Work with**, enter the following update site URL:
+
+      ```text
+      https://downloads.aws.com/sap/aws-coding-plugin-for-sap-abap/current
+      ```
 
    1. Select the AWS Coding Plugin for SAP ABAP feature, then choose **Next**.
 

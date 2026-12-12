@@ -17,7 +17,7 @@ The operation installs the extension pack on the target database. For more infor
 
 To check the status of the export request, call [DescribeMetadataModelExportsToTarget](https://docs.aws.amazon.com/dms/latest/APIReference/API_DescribeMetadataModelExportsToTarget.html) using the returned `RequestIdentifier` as a filter.
 
- **Required permissions:** `dms:StartMetadataModelExportToTarget`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_awsdatabasemigrationservice.html).
+ **Required permissions:** `dms:StartMetadataModelExportToTarget`. For more information, see [Actions, resources, and condition keys for AWS Database Migration Service](https://docs.aws.amazon.com/service-authorization/latest/reference/list_dms.html).
 
 ## Request Syntax
 <a name="API_StartMetadataModelExportToTarget_RequestSyntax"></a>

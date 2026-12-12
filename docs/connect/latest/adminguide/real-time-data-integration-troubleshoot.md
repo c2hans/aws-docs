@@ -349,9 +349,9 @@ The External Tool block fails a call whose result is over 32 KB. For example, `d
 
 The console steps script offers a different Self service default
 The script checks the assistant's current **Self service** default first, and offers:
-+ The same AI agent's latest version, when the default is one of the stack's AI agents at an older version, as after an update, or at no version.
++ The same AI agent's latest published version, when the default is one of the stack's AI agents at an older version, as after an update, at no version, or at `$LATEST`.
 + The knowledge agent's latest version, when the default names an AI agent or a version that the assistant no longer has.
-+ **keep**, which changes nothing, when the default is another AI agent that the assistant still has.
++ **keep**, which changes nothing, when the default is another AI agent that the assistant still has, at no version, at one of its versions, or at its latest version, `$LATEST`.
 It refuses to set an AI agent that has no published version.
 
 The create or update fails at `AiAssistantAssociation`
@@ -426,7 +426,7 @@ These messages come from the Salesforce account and case guide. Guides you build
 | **Check the phone in New customer: digits only, the 10-digit number with no spaces, dashes, brackets or \+1. The details you entered are kept.** | The phone isn't a 10-digit North American number. | Nothing: the agent corrects the phone and saves again. |
 | **Enter the account name, first name and last name in New customer, with no { or @{ in any detail. The details you entered are kept.** | A detail holds `{` or `@{`, or the account name, the first name, or the last name is only `-` or the word `null`. | Nothing: the agent corrects the details and saves again. |
 | **Enter an email or a phone in New customer. The details you entered are kept.** | Both the email and the phone are empty. | Nothing: the agent enters one and saves again. |
-| **Customer created**, with **The case wasn't created:** and Salesforce's reason | Salesforce refused the first case. The account and contact were created. | Salesforce's reason. The agent creates the case from the **Create case** form shown, or chooses **Back to the account**. |
+| **Customer created**, with **The case wasn't created:** and Salesforce's reason | Salesforce refused the first case. The account and contact were created. | Salesforce's reason. The agent creates the case from the **Create case** form shown, which opens with the first case's subject and description as entered, or chooses **Back to the account**. |
 | **The case may have been created. Check Recent cases before creating it again.** | The guide couldn't confirm the first case of **New customer**. | **Recent cases** on the new account, before creating the case again. |
 | **Enter the first name and the last name. Open Add a contact and enter the details again.** | In **Add a contact**, a first or last name is only `-` or the word `null`. | Nothing: the agent enters the names again. |
 | **Check the email address: it needs an @. Then open Add a contact and try again.** | In **Add a contact**, the email has no @. | Nothing: the agent corrects the email. |

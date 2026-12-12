@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/Route53/latest/DeveloperGuide/gr-cloudwa
 
 This section contains example metric filter patterns and Amazon CloudWatch Logs Insights queries for Route 53 Global Resolver DNS query logs.
 
-**Blocked queries by Global Resolver**
+The following metric filter counts blocked queries by global resolver:
 
 ```
 {
@@ -24,7 +24,7 @@ This section contains example metric filter patterns and Amazon CloudWatch Logs 
 }
 ```
 
-**Allowed queries by Access Source**
+The following metric filter counts allowed queries by access source:
 
 ```
 {
@@ -42,7 +42,7 @@ This section contains example metric filter patterns and Amazon CloudWatch Logs 
 }
 ```
 
-**Alert queries by Access Token**
+The following metric filter counts alert queries by access token:
 
 ```
 {
@@ -60,7 +60,7 @@ This section contains example metric filter patterns and Amazon CloudWatch Logs 
 }
 ```
 
-**Total queries by DNS View**
+The following metric filter counts total queries by DNS view:
 
 ```
 {
@@ -78,7 +78,7 @@ This section contains example metric filter patterns and Amazon CloudWatch Logs 
 }
 ```
 
-**SERVFAIL by Global Resolver**
+The following metric filter counts SERVFAIL responses by global resolver:
 
 ```
 {
@@ -96,7 +96,7 @@ This section contains example metric filter patterns and Amazon CloudWatch Logs 
 }
 ```
 
-**NXDOMAIN by Access Source**
+The following metric filter counts NXDOMAIN responses by access source:
 
 ```
 {
@@ -114,7 +114,7 @@ This section contains example metric filter patterns and Amazon CloudWatch Logs 
 }
 ```
 
-**NXDOMAIN by Access Token**
+The following metric filter counts NXDOMAIN responses by access token:
 
 ```
 {
@@ -132,7 +132,7 @@ This section contains example metric filter patterns and Amazon CloudWatch Logs 
 }
 ```
 
-**NOERROR by DNS View**
+The following metric filter counts NOERROR responses by DNS view:
 
 ```
 {
@@ -152,7 +152,7 @@ This section contains example metric filter patterns and Amazon CloudWatch Logs 
 
 **Amazon CloudWatch Logs Insights queries for P90 response time**
 
-**P90 Response Time by Global Resolver**
+The following Amazon CloudWatch Logs Insights query returns the P90 response time by global resolver:
 
 ```
 fields @timestamp,
@@ -162,7 +162,7 @@ fields @timestamp,
 | stats pct(ResponseTime, 90) as P90ResponseTime by GlobalResolverId
 ```
 
-**Days until token expiry by Access Token**
+The following query returns the days until token expiry by access token:
 
 ```
 fields @timestamp,

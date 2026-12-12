@@ -13,7 +13,7 @@ A single configuration value that is not sensitive, such as a feature flag, an A
 
 Feature flags and runtime config for the whole app go in `AppSetting`. `KVStore` is for data your app writes. Production secrets, such as API keys, go in [Secret](#bb-secret).
 
-Locally, AppSetting persists values to the filesystem in the `.bb-data/` directory. On AWS, it provisions an SSM Parameter Store parameter. Best for feature flags and any configuration that might change without a redeploy.
+Locally, AppSetting persists values to the filesystem in the `.cdk-blocks/local/data/` directory. On AWS, it provisions an SSM Parameter Store parameter. Best for feature flags and any configuration that might change without a redeploy.
 
 You can mark a setting as `secret: true` to store it as an SSM SecureString. This is a fallback for a secret of little value in a prototype, not for production secrets. A `secret: true` setting cannot take a `value` in code. CDK Blocks seeds it with a random string on first deploy, and you set the real value later.
 
@@ -67,7 +67,7 @@ A `Secret` is read-only at runtime by default. The object has only `get()` and `
 ### Secret versions
 <a name="bb-secret-versions"></a>
 
-Each change keeps the old value as the previous version. Locally, only changes that you make with `put()` do. A hand edit of `.bb-data/settings.json` does not. Read it with `get({ version: 'previous' })`, for example to accept tokens signed with the old key during a rotation. `listVersions()` returns the current and previous versions (metadata only), and you can pass one back to `get({ version })`.
+Each change keeps the old value as the previous version. Locally, only changes that you make with `put()` do. A hand edit of `.cdk-blocks/local/data/settings.json` does not. Read it with `get({ version: 'previous' })`, for example to accept tokens signed with the old key during a rotation. `listVersions()` returns the current and previous versions (metadata only), and you can pass one back to `get({ version })`.
 
 ### Setting a secret value
 <a name="bb-secret-set-value"></a>
@@ -77,6 +77,6 @@ To set a value after deploy, open the `/aws-blocks/settings` route of your API. 
 ### Secrets in local development
 <a name="bb-secret-local"></a>
 
-Locally, `Secret` stores the current value as plain text in `.bb-data/settings.json`, the same file `AppSetting` uses, and the previous value in `.bb-data/secret-versions.json`. The local `/aws-blocks/settings` route opens that file in your editor. `generate: true` seeds a random value locally too, and `cacheTtlSeconds` has no effect. Never use real credentials locally. `Secret` runs only on the server. `aws-cdk-blocks` does not export it to browser code, so browser code that imports it from there fails to build or to load. The browser build of `@aws-cdk-blocks/bb-secret` throws `SecretErrors.NotSupported` when you construct a `Secret`.
+Locally, `Secret` stores the current value as plain text in `.cdk-blocks/local/data/settings.json`, the same file `AppSetting` uses, and the previous value in `.cdk-blocks/local/data/secret-versions.json`. The local `/aws-blocks/settings` route opens that file in your editor. `generate: true` seeds a random value locally too, and `cacheTtlSeconds` has no effect. Never use real credentials locally. `Secret` runs only on the server. `aws-cdk-blocks` does not export it to browser code, so browser code that imports it from there fails to build or to load. The browser build of `@aws-cdk-blocks/bb-secret` throws `SecretErrors.NotSupported` when you construct a `Secret`.
 
 For more information, see [bb-secret package source](https://github.com/aws/cdk-blocks/tree/main/packages/bb-secret).

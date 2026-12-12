@@ -58,7 +58,7 @@ Length Constraints: Minimum length of 1. Maximum length of 255.
 Required: Yes
 
  ** [providerConfiguration](#API_CreateIntegration_RequestSyntax) **   <a name="continuum-CreateIntegration-request-providerConfiguration"></a>
-The provider Configuration.
+Provider-specific configuration. Exactly one union member is set.
 Type: [ProviderConfiguration](API_ProviderConfiguration.md) object
  **Note: **This object is a Union. Only one member of this object can be specified or returned.
 Required: Yes
@@ -101,7 +101,7 @@ The timestamp when the resource was created.
 Type: Timestamp
 
  ** [integrationArn](#API_CreateIntegration_ResponseSyntax) **   <a name="continuum-CreateIntegration-response-integrationArn"></a>
-ARN of a Continuum integration, of the form arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}.
+ARN of a Continuum integration, of the form `arn:{partition}:continuum:{region}:{account}:integrations/{integrationId}`.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 1011.
 Pattern: `arn:[a-z0-9-]+:continuum:[a-z0-9-]+:[0-9]{12}:integrations/[a-z0-9-]+`

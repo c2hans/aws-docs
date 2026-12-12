@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/Route53/latest/APIReference/API_HealthCh
 
 # HealthCheckSource
 
-A complex type that contains information about a health check source: its ID, its status, and the virtual private cloud (VPC), subnets, and security groups from which Route 53 sends health check requests to private endpoints.
+A complex type that contains information about a health check source: its ID, its status, and the virtual private cloud (VPC), subnets, and security groups for the network interfaces that Route 53 creates to send health check requests to private endpoints.
 
 ## Contents
 <a name="API_HealthCheckSource_Contents"></a>
@@ -28,12 +28,17 @@ The current status of the health check source. The health check source status ca
 +  `CREATE_FAILED` - Route 53 couldn't create the source. `StatusReasonCode` and `StatusReason` explain why.
 +  `DELETE_PENDING` - Route 53 accepted the request to delete the source and hasn't started deleting it.
 +  `DELETE_IN_PROGRESS` - Route 53 is deleting the source.
-+  `DELETE_COMPLETED` - Route 53 has deleted the source. You can't retrieve a health check source in this status: `GetHealthCheckSource` returns `NoSuchHealthCheckSource`.
 +  `DELETE_FAILED` - Route 53 couldn't delete the source. `StatusReasonCode` and `StatusReason` explain why.
 If the status is `CREATE_FAILED`, fix the cause that `StatusReasonCode` indicates, and then either retry `CreateHealthCheckSource` with the same `CallerReference` and settings, or delete the source and create a new one. If the status is `DELETE_FAILED`, retry the `DeleteHealthCheckSource` request.
 Type: String
 Valid Values: `CREATE_PENDING | CREATE_IN_PROGRESS | CREATE_COMPLETED | CREATE_FAILED | DELETE_PENDING | DELETE_IN_PROGRESS | DELETE_COMPLETED | DELETE_FAILED`
 Required: Yes
+
+ ** CallerReference **   <a name="Route53-Type-HealthCheckSource-CallerReference"></a>
+The `CallerReference` value from the `CreateHealthCheckSource` request that created the health check source. If the status is `CREATE_FAILED`, you can retry the `CreateHealthCheckSource` request with this value. When you retry the request, specify the same `HealthCheckSourceConfig` and tags as the existing health check source.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 64.
+Required: No
 
  ** StatusReason **   <a name="Route53-Type-HealthCheckSource-StatusReason"></a>
 A description of why the health check source has a status of `CREATE_FAILED` or `DELETE_FAILED`, and what you can do about it. The text corresponds to the value of `StatusReasonCode`. Route 53 returns this member only when `StatusReasonCode` is present.

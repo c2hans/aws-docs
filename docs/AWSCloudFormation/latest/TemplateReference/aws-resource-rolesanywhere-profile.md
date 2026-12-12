@@ -21,6 +21,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   "Type" : "AWS::RolesAnywhere::Profile",
   "Properties" : {
       "[AcceptRoleSessionName](#cfn-rolesanywhere-profile-acceptrolesessionname)" : {{Boolean}},
+      "[AliasName](#cfn-rolesanywhere-profile-aliasname)" : {{String}},
       "[AttributeMappings](#cfn-rolesanywhere-profile-attributemappings)" : {{[ AttributeMapping, ... ]}},
       "[DurationSeconds](#cfn-rolesanywhere-profile-durationseconds)" : {{Number}},
       "[Enabled](#cfn-rolesanywhere-profile-enabled)" : {{Boolean}},
@@ -41,6 +42,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 Type: AWS::RolesAnywhere::Profile
 Properties:
   [AcceptRoleSessionName](#cfn-rolesanywhere-profile-acceptrolesessionname): {{Boolean}}
+  [AliasName](#cfn-rolesanywhere-profile-aliasname): {{String}}
   [AttributeMappings](#cfn-rolesanywhere-profile-attributemappings): {{
     - AttributeMapping}}
   [DurationSeconds](#cfn-rolesanywhere-profile-durationseconds): {{Number}}
@@ -63,6 +65,15 @@ Properties:
 Used to determine if a custom role session name will be accepted in a temporary credential request.
 *Required*: No
 *Type*: Boolean
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`AliasName`  <a name="cfn-rolesanywhere-profile-aliasname"></a>
+The alias of the profile. Present only if the profile has an alias.
+*Required*: No
+*Type*: String
+*Pattern*: `^(?!.*//)([A-Za-z]([A-Za-z0-9_/-]*[A-Za-z0-9_-])?)?$`
+*Minimum*: `1`
+*Maximum*: `256`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `AttributeMappings`  <a name="cfn-rolesanywhere-profile-attributemappings"></a>
@@ -143,6 +154,10 @@ A mapping applied to the authenticating end-entity certificate.
 
 ####
 <a name="aws-resource-rolesanywhere-profile-return-values-fn--getatt-fn--getatt"></a>
+
+`AliasArn`  <a name="AliasArn-fn::getatt"></a>
+The alias ARN of the profile, in the form `arn:partition:rolesanywhere:region:account:alias/profile/alias-name`. Present only if the profile has an alias.
+You can use the alias ARN in place of the resource ID or ARN in the request parameters whose descriptions say that they accept an alias ARN. Don't use the alias ARN in AWS Identity and Access Management (IAM) policies. A policy statement that names an alias ARN doesn't apply to the resource that holds the alias. Write policies with the ARN that contains the resource ID instead.
 
 `ProfileArn`  <a name="ProfileArn-fn::getatt"></a>
 The ARN of the profile.
