@@ -136,7 +136,7 @@ Type: [ParticipantDetails](API_ParticipantDetails.md) object
 Required: No
 
  ** [RelatedContactId](#API_StartOutboundChatContact_RequestSyntax) **   <a name="connect-StartOutboundChatContact-request-RelatedContactId"></a>
-The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.
+The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
 Required: No

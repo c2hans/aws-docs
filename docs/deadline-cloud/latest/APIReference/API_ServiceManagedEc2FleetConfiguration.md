@@ -24,6 +24,12 @@ The auto scaling configuration settings for the service managed EC2 fleet.
 Type: [ServiceManagedEc2AutoScalingConfiguration](API_ServiceManagedEc2AutoScalingConfiguration.md) object
 Required: No
 
+ ** multiRegionConfiguration **   <a name="deadlinecloud-Type-ServiceManagedEc2FleetConfiguration-multiRegionConfiguration"></a>
+The multi-Region configuration for the service managed Amazon EC2 fleet, which controls the AWS Regions in which the fleet can launch workers.
+Type: [MultiRegionConfiguration](API_MultiRegionConfiguration.md) object
+ **Note: **This object is a Union. Only one member of this object can be specified or returned.
+Required: No
+
  ** persistentVolumeConfiguration **   <a name="deadlinecloud-Type-ServiceManagedEc2FleetConfiguration-persistentVolumeConfiguration"></a>
 The persistent volume configuration for the service managed EC2 fleet.
 Type: [PersistentVolumeConfiguration](API_PersistentVolumeConfiguration.md) object

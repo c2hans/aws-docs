@@ -135,6 +135,9 @@ Required: No
       "Name": "string",
       "Platform": "string",
       "PublicBaseImageReleasedDate": number,
+      "RootVolumeConfig": {
+         "VolumeSizeInGb": number
+      },
       "State": "string",
       "StateChangeReason": {
          "Code": "string",
@@ -158,7 +161,7 @@ Indicates whether a new image can be created.
 Type: Boolean
 
  ** [image](#API_CreateUpdatedImage_ResponseSyntax) **   <a name="WorkSpacesApplications-CreateUpdatedImage-response-image"></a>
-Describes an image.
+Information about the image.
 Type: [Image](API_Image.md) object
 
 ## Errors
@@ -184,6 +187,12 @@ The resource cannot be created because your AWS account is suspended. For assist
 The error message in the exception.
 HTTP Status Code: 400
 
+ ** InvalidParameterCombinationException **
+Indicates an incorrect combination of parameters, or a missing parameter.
+ ** Message **
+The error message in the exception.
+HTTP Status Code: 400
+
  ** LimitExceededException **
 The requested limit exceeds the permitted limit for an account.
  ** Message **
@@ -196,8 +205,20 @@ The attempted operation is not permitted.
 The error message in the exception.
 HTTP Status Code: 400
 
+ ** RequestLimitExceededException **
+WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.
+ ** Message **
+The error message in the exception.
+HTTP Status Code: 400
+
  ** ResourceAlreadyExistsException **
 The specified resource already exists.
+ ** Message **
+The error message in the exception.
+HTTP Status Code: 400
+
+ ** ResourceNotAvailableException **
+The specified resource exists and is not in use, but isn't available.
  ** Message **
 The error message in the exception.
 HTTP Status Code: 400

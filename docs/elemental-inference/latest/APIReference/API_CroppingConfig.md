@@ -10,7 +10,7 @@ A type of OutputConfig, used when the output in a feed is for the crop feature.
 <a name="API_CroppingConfig_Contents"></a>
 
  ** templateGroups **   <a name="elementalinference-Type-CroppingConfig-templateGroups"></a>
-An array of template groups for the crop output. Each template group provides the graphics-compositing templates that Elemental Inference applies to the cropped video. You can specify from 1 to 4 template groups.
+An array of template groups for the crop output. Each template group provides the reference images, called templates, for one graphic, such as a scoreboard or an advertisement, that Elemental Inference looks for in the source video. For each analyzed frame, the metadata for the crop output reports, under the group's name, whether the graphic was detected and, if it was, its bounding box. Elemental Inference doesn't add the templates to the video. You can specify from 1 to 4 template groups.
 Type: Array of [TemplateGroup](API_TemplateGroup.md) objects
 Array Members: Minimum number of 1 item. Maximum number of 4 items.
 Required: No

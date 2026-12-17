@@ -24,6 +24,11 @@ The security group name.
 Type: String
 Required: No
 
+ ** maxRules **
+The maximum number of inbound or outbound rules for the security group.
+Type: Integer
+Required: No
+
  ** ownerId **
 The security group owner ID.
 Type: String

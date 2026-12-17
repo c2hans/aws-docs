@@ -37,6 +37,11 @@ Length Constraints: Minimum length of 1. Maximum length of 2048.
 Pattern: `\w+:(\/?\/?)[^\s]+`
 Required: No
 
+ ** enableScopeDiscovery **   <a name="bedrockagentcorecontrol-Type-OAuthCredentialProvider-enableScopeDiscovery"></a>
+Specifies whether the gateway discovers the OAuth scopes that an MCP server target requires. When set to `true`, the gateway sends unauthenticated requests to the MCP server before it requests an access token. It adds the scopes from the `WWW-Authenticate` header of each `401` response to the scopes in `scopes`. When set to `false` or omitted, the gateway uses only the scopes in `scopes`. This setting has no effect on other target types.
+Type: Boolean
+Required: No
+
  ** grantType **   <a name="bedrockagentcorecontrol-Type-OAuthCredentialProvider-grantType"></a>
 Specifies the kind of credentials to use for authorization:
 +  `CLIENT_CREDENTIALS` - Authorization with a client ID and secret.

@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteHo
 
 # DeleteHoursOfOperationOverride
 
-Deletes an hours of operation override in an Connect Customer hours of operation resource.
+Deletes an hours of operation override in a Connect Customer hours of operation resource.
 
 ## Request Syntax
 <a name="API_DeleteHoursOfOperationOverride_RequestSyntax"></a>

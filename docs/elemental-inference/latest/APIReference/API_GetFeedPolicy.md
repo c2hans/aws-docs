@@ -49,6 +49,8 @@ The following data is returned in JSON format by the service.
 
  ** [policy](#API_GetFeedPolicy_ResponseSyntax) **   <a name="elementalinference-GetFeedPolicy-response-policy"></a>
 The resource-based policy document attached to the feed.
+The returned policy is equivalent to the policy that you attached, but its formatting can differ, and the returned text can be longer than the policy that you attached.
+The maximum length of 2,048 characters applies to the policy that you submit in a PutFeedPolicy request, not to the text that GetFeedPolicy returns, which can be longer than 2,048 characters. If a returned policy is longer than 2,048 characters, remove the whitespace between its JSON elements before you submit it. Removing that whitespace doesn't change the policy. If you edit the policy, the document that you submit, including any whitespace, must not exceed 2,048 characters.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 2048.
 
@@ -71,6 +73,7 @@ HTTP Status Code: 404
 
  ** TooManyRequestException **
 The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of requests and use exponential backoff when retrying.
+The error code in a throttling response can be TooManyRequestsException instead of TooManyRequestException. To identify a throttling error, check for HTTP status code 429.
 HTTP Status Code: 429
 
  ** ValidationException **

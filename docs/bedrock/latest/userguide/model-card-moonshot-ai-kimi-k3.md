@@ -65,6 +65,12 @@ Set the effort with the parameter for the API that you call:
 **Note**
 Converse accepts `reasoning_effort` in `additionalModelRequestFields` but doesn't validate it for this model, including values that the other APIs reject. Set the reasoning effort through one of the APIs listed above.
 
+**Reasoning summaries**
+
+Kimi K3 returns a summary of its reasoning. On the Responses API, `reasoning.summary` accepts `auto`, `concise`, or `detailed`. If you don't set `reasoning.summary`, a summary is returned by default and the response's reasoning object reports it as `summary: detailed`. Summaries are returned as reasoning output items with `summary_text`, and when you stream the response they arrive as `response.reasoning_summary_text.delta` events. Encrypted reasoning content remains available by passing `include: ["reasoning.encrypted_content"]`.
+
+On the Converse and ConverseStream operations (`bedrock-runtime`), the summary is returned in `reasoningContent.reasoningText`. Because Kimi K3 has a known Converse limitation when reasoning content from earlier turns is included in a multi-turn request, we recommend using the OpenAI-compatible Responses or Chat Completions APIs; if you use Converse for multi-turn requests, remove reasoning blocks from prior turns. The Chat Completions API does not return reasoning.
+
 ## Pricing
 <a name="model-card-moonshot-ai-kimi-k3-pricing"></a>
 

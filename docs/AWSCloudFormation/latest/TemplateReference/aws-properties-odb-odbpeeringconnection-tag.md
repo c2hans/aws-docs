@@ -44,7 +44,7 @@ Property description not available.
 
 `Value`  <a name="cfn-odb-odbpeeringconnection-tag-value"></a>
 Property description not available.
-*Required*: No
+*Required*: Yes
 *Type*: String
 *Minimum*: `0`
 *Maximum*: `256`

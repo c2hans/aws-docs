@@ -21,8 +21,10 @@ To declare this entity in your CloudFormation template, use the following syntax
   "Type" : "AWS::RAM::Permission",
   "Properties" : {
       "[Name](#cfn-ram-permission-name)" : {{String}},
+      "[PermissionTemplateParameters](#cfn-ram-permission-permissiontemplateparameters)" : {{[ PermissionTemplateParameterDeclaration, ... ]}},
       "[PolicyTemplate](#cfn-ram-permission-policytemplate)" : {{Json}},
       "[ResourceType](#cfn-ram-permission-resourcetype)" : {{String}},
+      "[Status](#cfn-ram-permission-status)" : {{String}},
       "[Tags](#cfn-ram-permission-tags)" : {{[ Tag, ... ]}}
     }
 }
@@ -35,8 +37,11 @@ To declare this entity in your CloudFormation template, use the following syntax
 Type: AWS::RAM::Permission
 Properties:
   [Name](#cfn-ram-permission-name): {{String}}
+  [PermissionTemplateParameters](#cfn-ram-permission-permissiontemplateparameters): {{
+    - PermissionTemplateParameterDeclaration}}
   [PolicyTemplate](#cfn-ram-permission-policytemplate): {{Json}}
   [ResourceType](#cfn-ram-permission-resourcetype): {{String}}
+  [Status](#cfn-ram-permission-status): {{String}}
   [Tags](#cfn-ram-permission-tags): {{
     - Tag}}
 ```
@@ -51,6 +56,13 @@ Specifies the name of the customer managed permission. The name must be unique w
 *Pattern*: `[\w.-]*`
 *Minimum*: `1`
 *Maximum*: `36`
+*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
+`PermissionTemplateParameters`  <a name="cfn-ram-permission-permissiontemplateparameters"></a>
+Property description not available.
+*Required*: No
+*Type*: Array of [PermissionTemplateParameterDeclaration](aws-properties-ram-permission-permissiontemplateparameterdeclaration.md)
+*Maximum*: `100`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `PolicyTemplate`  <a name="cfn-ram-permission-policytemplate"></a>
@@ -69,6 +81,17 @@ The format is `<service-code>:<resource-type>` and is not case sensitive. For ex
 *Required*: Yes
 *Type*: String
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
+`Status`  <a name="cfn-ram-permission-status"></a>
+The current status of the association between the permission and the resource share. The following are the possible values:
++ `ATTACHABLE` – This permission or version can be associated with resource shares.
++ `UNATTACHABLE` – This permission or version can't currently be associated with resource shares.
++ `DELETING` – This permission or version is in the process of being deleted.
++ `DELETED` – This permission or version is deleted.
+*Required*: No
+*Type*: String
+*Allowed values*: `ATTACHABLE | UNATTACHABLE | DELETING | DELETED`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Tags`  <a name="cfn-ram-permission-tags"></a>
 Specifies a list of one or more tag key and value pairs to attach to the permission.

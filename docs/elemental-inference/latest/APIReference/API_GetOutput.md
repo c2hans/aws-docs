@@ -35,7 +35,7 @@ Pattern: `[\w \-\.',@:;]*`
 Required: No
 
  ** fromAssociation **   <a name="elementalinference-Type-GetOutput-fromAssociation"></a>
-True means that the output was originally created in the feed using AssociateFeed. False means it was created using CreateFeed or UpdateFeed.
+True means that the output was specified in an AssociateFeed request. For any other output, such as an output that was specified only in CreateFeed or UpdateFeed requests, Elemental Inference doesn't return this property.
 You will need this value if you use UpdateFeed to modify the list of outputs in the feed.
 Type: Boolean
 Required: No

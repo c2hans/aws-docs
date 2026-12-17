@@ -43,6 +43,23 @@ Content-type: application/json
                }
             ]
          }
+      },
+      "pentestConfiguration": {
+         "awsResources": {
+            "iamRoles": [ "{{string}}" ],
+            "lambdaFunctionArns": [ "{{string}}" ],
+            "logGroups": [ "{{string}}" ],
+            "s3Buckets": [ "{{string}}" ],
+            "secretArns": [ "{{string}}" ],
+            "vpcs": [
+               {
+                  "securityGroupArns": [ "{{string}}" ],
+                  "subnetArns": [ "{{string}}" ],
+                  "vpcArn": "{{string}}"
+               }
+            ]
+         },
+         "targetDomainIds": [ "{{string}}" ]
       }
    },
    "name": "{{string}}"
@@ -126,6 +143,24 @@ Content-type: application/json
                }
             ]
          }
+      },
+      "pentestConfiguration": {
+         "awsResources": {
+            "iamRoles": [ "string" ],
+            "lambdaFunctionArns": [ "string" ],
+            "logGroups": [ "string" ],
+            "s3Buckets": [ "string" ],
+            "secretArns": [ "string" ],
+            "vpcs": [
+               {
+                  "securityGroupArns": [ "string" ],
+                  "subnetArns": [ "string" ],
+                  "vpcArn": "string"
+               }
+            ]
+         },
+         "targetDomainIds": [ "string" ],
+         "updatedAt": "string"
       }
    },
    "createdAt": "string",

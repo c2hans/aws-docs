@@ -86,7 +86,11 @@ For more information about using the `Fn::GetAtt` intrinsic function, see [`Fn::
 The association identifier, formatted as `TargetType/TargetId`. For example, `ACCOUNT/123456789012`.
 
 `AssociationStatus`  <a name="AssociationStatus-fn::getatt"></a>
- The current status of the association between the specified target and the configuration.
+ The current status of the association between the specified target and the configuration. Possible values are:
++ `PENDING` - The association is in progress.
++ `SUCCESS` - The association succeeded.
++ `FAILED` - The association failed. For details, see `AssociationStatusMessage`.
++ `DISABLED` - Central configuration is disabled because the organization is managed by Security Hub CSPM policies in AWS Organizations.
 
 `AssociationStatusMessage`  <a name="AssociationStatusMessage-fn::getatt"></a>
  The explanation for a `FAILED` value for `AssociationStatus`.

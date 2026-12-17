@@ -39,15 +39,15 @@ The request does not use any URI parameters.
 The request accepts the following data in JSON format.
 
  ** [endDate](#API_SearchFixtures_RequestSyntax) **   <a name="elementalinference-SearchFixtures-request-endDate"></a>
-The last day of the search window, in UTC. The search includes fixtures that are scheduled on this day. Specify the date in ISO 8601 format, as `YYYY-MM-DD`.
-If you omit this parameter, Elemental Inference searches only the day that you specified in startDate. The window from startDate through endDate must not exceed seven days.
+The last day of the search window, in UTC. The search includes fixtures that are scheduled on this day, and fixtures that are scheduled at exactly 00:00:00 UTC on the following day. A fixture that starts at 00:00:00 UTC can therefore appear in the results of searches for two consecutive days. Specify the date in ISO 8601 format, as `YYYY-MM-DD`.
+If you omit this parameter, the last day of the window is the day that you specified in startDate. The window from startDate through endDate must not exceed seven days.
 Type: String
 Pattern: `\d{4}-\d{2}-\d{2}`
 Required: No
 
  ** [filters](#API_SearchFixtures_RequestSyntax) **   <a name="elementalinference-SearchFixtures-request-filters"></a>
 An array of filters that narrow the results. Each filter applies to one dimension of a fixture, such as the competitor. You can specify up to 10 filters.
-A fixture must satisfy every filter in the array in order to appear in the results. Within one filter, a fixture must match at least one of the values.
+A fixture must satisfy every filter in the array in order to appear in the results. To satisfy a filter whose values array contains values, a fixture must match at least one of them. A filter whose values array is empty matches every fixture.
 Type: Array of [SearchFilter](API_SearchFilter.md) objects
 Array Members: Minimum number of 0 items. Maximum number of 10 items.
 Required: No
@@ -148,6 +148,7 @@ HTTP Status Code: 503
 
  ** TooManyRequestException **
 The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of requests and use exponential backoff when retrying.
+The error code in a throttling response can be TooManyRequestsException instead of TooManyRequestException. To identify a throttling error, check for HTTP status code 429.
 HTTP Status Code: 429
 
  ** ValidationException **

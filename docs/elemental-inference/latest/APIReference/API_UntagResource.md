@@ -6,6 +6,8 @@ source_url: https://docs.aws.amazon.com/elemental-inference/latest/APIReference/
 
 Deletes specified tags from the specified resource in the current region.
 
+If the resource doesn't exist, UntagResource returns HTTP status code 404 with the error code NotFoundException, not ResourceNotFoundException. If the resource ARN isn't valid, it returns HTTP status code 400 with the error code BadRequestException, not ValidationException.
+
 ## Request Syntax
 <a name="API_UntagResource_RequestSyntax"></a>
 
@@ -20,6 +22,7 @@ The request uses the following URI parameters.
 
  ** [resourceArn](#API_UntagResource_RequestSyntax) **   <a name="elementalinference-UntagResource-request-uri-resourceArn"></a>
 The ARN of the resource where you want to delete one or more tags.
+If you call the REST API directly, URL-encode the ARN in the request URI. For example, send the slash (`/`) in a feed ARN as `%2F`.
 Pattern: `arn:aws[a-z\-]*:elemental-inference[a-z\-]*:[a-z0-9\-]+:[0-9]{12}:[a-z\-]+/[a-zA-Z0-9]{1,19}`
 Required: Yes
 
@@ -68,6 +71,7 @@ HTTP Status Code: 404
 
  ** TooManyRequestException **
 The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of requests and use exponential backoff when retrying.
+The error code in a throttling response can be TooManyRequestsException instead of TooManyRequestException. To identify a throttling error, check for HTTP status code 429.
 HTTP Status Code: 429
 
  ** ValidationException **

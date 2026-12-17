@@ -94,7 +94,7 @@ Type: [PersistentChat](API_PersistentChat.md) object
 Required: No
 
  ** [RelatedContactId](#API_StartAssistantContact_RequestSyntax) **   <a name="connect-StartAssistantContact-request-RelatedContactId"></a>
-The identifier of an Connect Customer contact related to the new assistant contact.
+The identifier of a Connect Customer contact related to the new assistant contact.
 You cannot provide both `RelatedContactId` and `PersistentChat`.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.

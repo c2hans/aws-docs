@@ -43,6 +43,7 @@ The following policy contains the required permissions, and limits the actions t
 
 ```json
 {
+"Version":"2012-10-17",
 "Statement": [
       {
           "Effect": "Allow",
@@ -90,6 +91,7 @@ The following policy contains the required permissions, and limits the actions t
 
 ```json
 {
+"Version":"2012-10-17",
 "Statement": [
     {
         "Effect": "Allow",
@@ -118,6 +120,7 @@ The following policy contains the required permissions, and limits the actions t
 
 ```json
 {
+"Version":"2012-10-17",
 "Statement": [
       {
             "Sid": "AmazonQDeveloperPermissions",
@@ -140,6 +143,7 @@ The following policy contains the required permissions, and limits the actions t
 
 ```json
 {
+"Version":"2012-10-17",
 "Statement": [
     {
         "Sid": "AmazonQDeveloperInlineChatPermissions",
@@ -173,6 +177,7 @@ The following policy contains the required permissions, and limits the actions t
 
 ```json
 {
+ "Version":"2012-10-17",
  "Statement": [
     {
         "Effect": "Allow",
@@ -216,6 +221,7 @@ Replace the `account`, `cluster-name`, and `service-name` with your values.
 
 ```json
 {
+"Version":"2012-10-17",
 "Statement": [
     {
         "Effect": "Allow",

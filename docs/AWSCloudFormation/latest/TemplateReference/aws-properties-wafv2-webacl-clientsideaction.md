@@ -44,7 +44,7 @@ The anti-DDoS managed rule group doesn't evaluate the rules `ChallengeDDoSReques
 AWS recommends using a regular expression.
 This setting is required if `UsageOfAction` is set to `ENABLED`. If required, you can provide between 1 and 5 regex objects in the array of settings.
 AWS recommends starting with the following setting. Review and update it for your application's needs:
- `\/api(\/|$)|\.(acc|avi|css|gif|jpe?g|js|mp[34]|ogg|otf|pdf|png|tiff?|ttf|webm|webp|woff2?)$`
+ `\/api(\/|$)|\.(aac|avi|css|gif|jpe?g|js|mp[34]|ogg|otf|pdf|png|tiff?|ttf|webm|webp|woff2?)$`
 *Required*: No
 *Type*: Array of [Regex](aws-properties-wafv2-webacl-regex.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

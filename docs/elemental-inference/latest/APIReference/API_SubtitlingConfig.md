@@ -26,12 +26,13 @@ Valid Values: `eng | eng-au | eng-gb | eng-us | fra | ita | deu | spa | por | ar
 Required: Yes
 
  ** aspectRatio **   <a name="elementalinference-Type-SubtitlingConfig-aspectRatio"></a>
-The aspect ratio of the output video, specified as width and height integer values. Elemental Inference uses the aspect ratio to determine subtitle layout and line lengths.
+The aspect ratio of the output video, specified as width and height integer values. Valid values are 16:9 (width 16 and height 9) and 9:16 (width 9 and height 16). Elemental Inference uses the aspect ratio to determine subtitle layout and line lengths.
 Type: [AspectRatio](API_AspectRatio.md) object
 Required: No
 
  ** dictionary **   <a name="elementalinference-Type-SubtitlingConfig-dictionary"></a>
 The ID of a custom dictionary to improve transcription accuracy for domain-specific terminology. Use the CreateDictionary operation to create a dictionary.
+The language of the dictionary must correspond to the language of this output. For example, you can use a dictionary whose language is eng with an output whose language is eng, but not with an output whose language is fra.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 19.
 Pattern: `[a-zA-Z0-9]+`

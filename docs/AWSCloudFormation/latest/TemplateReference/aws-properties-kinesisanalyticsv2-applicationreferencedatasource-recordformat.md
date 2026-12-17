@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::KinesisAnalyticsV2::ApplicationReferenceDataSource RecordFormat
 
- For a SQL-based Kinesis Data Analytics application, describes the record format and relevant mapping information that should be applied to schematize the records on the stream.
+For a SQL-based Kinesis Data Analytics application, describes the record format and relevant mapping information that should be applied to schematize the records on the stream.
 
 ## Syntax
 <a name="aws-properties-kinesisanalyticsv2-applicationreferencedatasource-recordformat-syntax"></a>

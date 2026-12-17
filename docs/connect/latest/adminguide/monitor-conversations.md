@@ -6,6 +6,8 @@ source_url: https://docs.aws.amazon.com/connect/latest/adminguide/monitor-conver
 
 Enhanced contact monitoring applies to voice calls and all supported types of chats: chat/SMS, WhatsApp, and Apple Messages for Business.
 
+To also see the agent's screen during the contact, use [live screen monitoring](live-screen-monitoring.md).
+
 ## Calls
 <a name="calls-multi-party"></a>
 

@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/aws-backup/latest/devguide/restore-auroradsql.html
 ---
 
-# Amazon Aurora DSQL restore
+# Restoring an Amazon Aurora DSQL cluster
 
 **Topics**
 + [Overview](#restore-auroradsql-overview)

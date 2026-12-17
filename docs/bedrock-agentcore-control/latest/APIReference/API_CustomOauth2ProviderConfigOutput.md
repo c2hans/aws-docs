@@ -55,6 +55,11 @@ The configuration for private\_key\_jwt client authentication used by this OAuth
 Type: [PrivateKeyJwtConfig](API_PrivateKeyJwtConfig.md) object
 Required: No
 
+ ** tokenRefreshConfig **   <a name="bedrockagentcorecontrol-Type-CustomOauth2ProviderConfigOutput-tokenRefreshConfig"></a>
+The configuration for access token refresh. This controls how long before an access token expires, AgentCore Identity attempts to obtain a new access token.
+Type: [TokenRefreshConfigType](API_TokenRefreshConfigType.md) object
+Required: No
+
 ## See Also
 <a name="API_CustomOauth2ProviderConfigOutput_SeeAlso"></a>
 

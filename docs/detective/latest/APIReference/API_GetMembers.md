@@ -35,13 +35,13 @@ You cannot use `GetMembers` to retrieve information about member accounts that w
 Type: Array of strings
 Array Members: Minimum number of 1 item. Maximum number of 50 items.
 Length Constraints: Fixed length of 12.
-Pattern: `^[0-9]+$`
+Pattern: `[0-9]+`
 Required: Yes
 
  ** [GraphArn](#API_GetMembers_RequestSyntax) **   <a name="detective-GetMembers-request-GraphArn"></a>
 The ARN of the behavior graph for which to request the member details.
 Type: String
-Pattern: `^arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?$`
+Pattern: `arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?`
 Required: Yes
 
 ## Response Syntax
@@ -118,7 +118,7 @@ The SDK default explanation of why access was denied.
  ** SubErrorCode **
 The error code associated with the access denied exception.
  ** SubErrorCodeReason **
- An explanation of why access was denied.
+An explanation of why access was denied.
 HTTP Status Code: 403
 
  ** InternalServerException **
@@ -134,7 +134,7 @@ The request parameters are invalid.
  ** ErrorCode **
 The error code associated with the validation failure.
  ** ErrorCodeReason **
- An explanation of why validation failed.
+An explanation of why validation failed.
 HTTP Status Code: 400
 
 ## Examples

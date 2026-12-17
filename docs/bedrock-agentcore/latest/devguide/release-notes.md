@@ -9,6 +9,11 @@ We recommend subscribing to the RSS feed so updates to these notes are delivered
 ## December 2026
 <a name="_december_2026"></a>
 
+### Gateway: Skip failed MCP server targets when listing
+<a name="_gateway_skip_failed_mcp_server_targets_when_listing_2"></a>
+
+By default, an AgentCore gateway stops listing when an MCP server target in DYNAMIC listing mode fails during a list operation. The client then can’t reach the targets after the failed one. You can now set `listingFailureMode` to `SKIP_FAILED` in the gateway’s MCP configuration. The gateway then skips the failed target, returns a page with a pagination cursor, and lists the skipped target and the reason in `_meta.skippedTargets`. The setting applies to `tools/list`, `prompts/list`, `resources/list`, and `resources/templates/list`. See [Skip failed MCP server targets during list operations](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/gateway-mcp-list-skip-failed-targets.html).
+
 ### AgentCore CLI: CPU architecture support for Runtime V2
 <a name="_agentcore_cli_cpu_architecture_support_for_runtime_v2_2"></a>
 

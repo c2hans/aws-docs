@@ -15,12 +15,14 @@ Type: Array of [PhoneNumberAssociation](API_voice-chime_PhoneNumberAssociation.m
 Required: No
 
  ** CallingName **   <a name="chimesdk-Type-voice-chime_PhoneNumber-CallingName"></a>
+End of support notice: On January 15, 2028, AWS will end support for Calling Name (CNAM) on Amazon Chime SDK Voice Connector. After January 15, 2028, AWS will no longer apply or update CNAM names for your phone numbers. For more information, see [Optimize your outbound calling reputation](https://docs.aws.amazon.com/chime-sdk/latest/ag/optimize-outbound-calling.html).
 The outbound calling name associated with the phone number.
 Type: String
 Pattern: `^$|^[a-zA-Z0-9 ]{2,15}$`
 Required: No
 
  ** CallingNameStatus **   <a name="chimesdk-Type-voice-chime_PhoneNumber-CallingNameStatus"></a>
+End of support notice: On January 15, 2028, AWS will end support for Calling Name (CNAM) on Amazon Chime SDK Voice Connector. After January 15, 2028, AWS will no longer apply or update CNAM names for your phone numbers. For more information, see [Optimize your outbound calling reputation](https://docs.aws.amazon.com/chime-sdk/latest/ag/optimize-outbound-calling.html).
 The outbound calling name status.
 Type: String
 Valid Values: `Unassigned | UpdateInProgress | UpdateSucceeded | UpdateFailed`

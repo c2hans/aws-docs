@@ -10,7 +10,7 @@ The response returns the following in JSON format:
 + One or more [CaseDetails](https://docs.aws.amazon.com/awssupport/latest/APIReference/API_CaseDetails.html) data types.
 + One or more `nextToken` values, which specify where to paginate the returned records represented by the `CaseDetails` objects.
 
-Case data is available for 24 months after creation. If a case was created more than 24 months ago, a request might return an error.
+Case data is available for 5 years after creation. Cases created more than 5 years ago aren't returned: results are truncated to the most recent 5 years even if you specify an earlier `afterTime` value, and a request for such a case might return an error.
 
 **Note**
 You must have an AWS Business Support\+, AWS Enterprise Support, or AWS Unified Operations plan to use the AWS Support API. If you're in an AWS Region that doesn't offer one of these AWS Support plans, or if you haven't transitioned to one of these plans, you can use the AWS Support API with a Business, Enterprise On-Ramp, or Enterprise Support plan.
@@ -48,11 +48,13 @@ For information about the parameters that are common to all actions, see [Common
 The request accepts the following data in JSON format.
 
  ** [afterTime](#API_DescribeCases_RequestSyntax) **   <a name="AWSSupport-DescribeCases-request-afterTime"></a>
-The start date for a filtered date search on support case communications. Case communications are available for 24 months after creation.
+The start date for a filtered date search on support case communications. Case communications are available for 5 years after creation. If you specify a date more than 5 years in the past, results are truncated to the most recent 5 years.
+Default: the current date minus 5 years.
 Type: String
 
  ** [beforeTime](#API_DescribeCases_RequestSyntax) **   <a name="AWSSupport-DescribeCases-request-beforeTime"></a>
-The end date for a filtered date search on support case communications. Case communications are available for 24 months after creation.
+The end date for a filtered date search on support case communications. Case communications are available for 5 years after creation.
+Default: the current date.
 Type: String
 
  ** [caseIdList](#API_DescribeCases_RequestSyntax) **   <a name="AWSSupport-DescribeCases-request-caseIdList"></a>

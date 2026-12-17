@@ -94,7 +94,7 @@ Request and response bodies are the provider API's own. Any other path under a g
 ### Endpoints
 <a name="gateway-endpoints"></a>
 
-The gateway path is served on the public Amazon Bedrock Runtime endpoint, `bedrock-runtime.<region>.amazonaws.com`. You can reach the gateway path through an interface VPC endpoint (AWS PrivateLink) for Amazon Bedrock Runtime. FIPS endpoints aren't supported.
+The gateway path is served on the public Amazon Bedrock Runtime endpoint, `bedrock-runtime.<region>.amazonaws.com`. FIPS endpoints aren't supported. For the preview limitations on AWS PrivateLink access, see [Network access](gateway-iam.md#gateway-iam-network).
 
 ## What a gateway governs
 <a name="gateway-what-it-governs"></a>

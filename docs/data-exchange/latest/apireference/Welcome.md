@@ -4,6 +4,9 @@ source_url: https://docs.aws.amazon.com/data-exchange/latest/apireference/Welcom
 
 # Welcome
 
+**Important**
+End of support notice: On February 28, 2028, AWS will end support for AWS Data Exchange. AWS Data Exchange will not accept new subscribers after January 15, 2027. Existing customers can continue to use AWS Data Exchange until February 28, 2028. After that date, you will no longer be able to access AWS Data Exchange resources. AWS recommends [Data as a Service (DaaS) on AWS Marketplace](https://docs.aws.amazon.com/marketplace/latest/userguide/daas-products.html) as an alternative. For more information, see [AWS Data Exchange end of support](https://docs.aws.amazon.com/data-exchange/latest/userguide/data-exchange-end-of-support.html).
+
 Welcome to the * AWS Data Exchange API Reference*. AWS Data Exchange is a service that helps AWS customers to exchange data in the AWS Cloud. You can use the AWS Data Exchange API operations in the AWS Cloud.
 
 As a subscriber, you can view and access the data sets that you have an entitlement to through a subscription. You can use the API operations to download (export) or copy your entitled data sets to Amazon Simple Storage Service (Amazon S3) for use across a variety of AWS analytics and machine learning services.
@@ -48,4 +51,4 @@ For information about AWS Regions and endpoints that are supported for AWS Data 
 
 For information about the quotas for using AWS Data Exchange, see [AWS Data Exchange endpoints and quotas](https://docs.aws.amazon.com/general/latest/gr/dataexchange.html#quotas-dataexchange) in the * AWS General Reference *.
 
-This document was last published on December 12, 2026.
+This document was last published on December 17, 2026.

@@ -139,6 +139,24 @@ The resource cannot be created because your AWS account is suspended. For assist
 The error message in the exception.
 HTTP Status Code: 400
 
+ ** LimitExceededException **
+The requested limit exceeds the permitted limit for an account.
+ ** Message **
+The error message in the exception.
+HTTP Status Code: 400
+
+ ** OperationNotPermittedException **
+The attempted operation is not permitted.
+ ** Message **
+The error message in the exception.
+HTTP Status Code: 400
+
+ ** RequestLimitExceededException **
+WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.
+ ** Message **
+The error message in the exception.
+HTTP Status Code: 400
+
  ** ResourceNotAvailableException **
 The specified resource exists and is not in use, but isn't available.
  ** Message **

@@ -13,14 +13,14 @@ An AWS account that is the administrator account of or a member of a behavior gr
 The account identifier of the AWS account.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^[0-9]+$`
+Pattern: `[0-9]+`
 Required: Yes
 
  ** EmailAddress **   <a name="detective-Type-Account-EmailAddress"></a>
 The AWS account root user email address for the AWS account.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 64.
-Pattern: `^.+@(?:(?:(?!-)[A-Za-z0-9-]{1,62})?[A-Za-z0-9]{1}\.)+[A-Za-z]{2,63}$`
+Pattern: `.+@(?:(?:(?!-)[A-Za-z0-9-]{1,62})?[A-Za-z0-9]{1}\.)+[A-Za-z]{2,63}`
 Required: Yes
 
 ## See Also

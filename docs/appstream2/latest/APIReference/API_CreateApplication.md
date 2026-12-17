@@ -44,7 +44,7 @@ The request accepts the following data in JSON format.
  ** [AppBlockArn](#API_CreateApplication_RequestSyntax) **   <a name="WorkSpacesApplications-CreateApplication-request-AppBlockArn"></a>
 The app block ARN to which the application should be associated
 Type: String
-Pattern: `^arn:aws(?:\-cn|\-iso\-b|\-iso|\-us\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$`
+Pattern: `^arn:aws(?:\-cn|\-iso\-b|\-iso|\-us\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:app-block/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}`
 Required: Yes
 
  ** [Description](#API_CreateApplication_RequestSyntax) **   <a name="WorkSpacesApplications-CreateApplication-request-Description"></a>
@@ -149,7 +149,7 @@ If the action is successful, the service sends back an HTTP 200 response.
 The following data is returned in JSON format by the service.
 
  ** [Application](#API_CreateApplication_ResponseSyntax) **   <a name="WorkSpacesApplications-CreateApplication-response-Application"></a>
-Describes an application in the application catalog.
+The application.
 Type: [Application](API_Application.md) object
 
 ## Errors

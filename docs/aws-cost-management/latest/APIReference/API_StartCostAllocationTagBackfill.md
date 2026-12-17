@@ -4,9 +4,7 @@ source_url: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/
 
 # StartCostAllocationTagBackfill
 
- Request a cost allocation tag backfill. This will backfill the activation status (either `active` or `inactive`) for all tag keys from `para:BackfillFrom` up to the time this request is made.
-
-You can request a backfill once every 24 hours.
+ Backfills the activation status (either `active` or `inactive`) of all tag keys from `BackfillFrom` up to the time that you make this request, so that cost data for those months uses each tag key's current status. You can request a backfill once every 24 hours, and only when no other backfill is in progress. Otherwise, the request fails with a `BackfillLimitExceededException`.
 
 ## Request Syntax
 <a name="API_StartCostAllocationTagBackfill_RequestSyntax"></a>
@@ -25,7 +23,7 @@ For information about the parameters that are common to all actions, see [Common
 The request accepts the following data in JSON format.
 
  ** [BackfillFrom](#API_StartCostAllocationTagBackfill_RequestSyntax) **   <a name="awscostmanagement-StartCostAllocationTagBackfill-request-BackfillFrom"></a>
- The date you want the backfill to start from. The date can only be a first day of the month (a billing start date). Dates can't precede the previous twelve months, or in the future.
+ The date you want the backfill to start from. The date must be the first day of a month at 00:00:00 UTC, for example `2024-02-01T00:00:00Z`. You can choose the current month or any of the previous 12 months. You can't choose a future month.
 Type: String
 Length Constraints: Minimum length of 20. Maximum length of 25.
 Pattern: `^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(([+-]\d\d:\d\d)|Z)$`
@@ -63,7 +61,7 @@ Type: [CostAllocationTagBackfillRequest](API_CostAllocationTagBackfillRequest.md
 For information about the errors that are common to all actions, see [Common Error Types](CommonErrors.md).
 
  ** BackfillLimitExceededException **
- A request to backfill is already in progress. Once the previous request is complete, you can create another request.
+ The error that's returned when a backfill request is already in progress or was made less than 24 hours ago. Wait until the current request finishes and 24 hours have passed since your last request, then try again.
 HTTP Status Code: 400
 
  ** LimitExceededException **

@@ -63,6 +63,7 @@ Content-type: application/json
       "ReplicationStatusSummaryList": [
          {
             "Region": "string",
+            "RegionalAccessUrl": "string",
             "ReplicationStatus": "string",
             "ReplicationStatusReason": "string"
          }
@@ -84,7 +85,7 @@ The name of the instance.
 Type: [Instance](API_Instance.md) object
 
  ** [ReplicationConfiguration](#API_DescribeInstance_ResponseSyntax) **   <a name="connect-DescribeInstance-response-ReplicationConfiguration"></a>
-Status information about the replication process. This field is included only when you are using the [ReplicateInstance](https://docs.aws.amazon.com/connect/latest/APIReference/API_ReplicateInstance.html) API to replicate an Connect Customer instance across AWS Regions. For information about replicating Connect Customer instances, see [Create a replica of your existing Connect Customer instance](https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html) in the *Connect Customer Administrator Guide*.
+Status information about the replication process. This field is included only when you are using the [ReplicateInstance](https://docs.aws.amazon.com/connect/latest/APIReference/API_ReplicateInstance.html) API to replicate a Connect Customer instance across AWS Regions. For information about replicating Connect Customer instances, see [Create a replica of your existing Connect Customer instance](https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html) in the *Connect Customer Administrator Guide*.
 Type: [ReplicationConfiguration](API_ReplicationConfiguration.md) object
 
 ## Errors

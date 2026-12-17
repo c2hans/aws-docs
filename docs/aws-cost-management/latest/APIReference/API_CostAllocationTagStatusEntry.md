@@ -16,7 +16,7 @@ Valid Values: `Active | Inactive`
 Required: Yes
 
  ** TagKey **   <a name="awscostmanagement-Type-CostAllocationTagStatusEntry-TagKey"></a>
-The key for the cost allocation tag.
+The key identifies the cost allocation tag. Use the key exactly as `ListCostAllocationTags` returns it. Tag keys are case sensitive, and some tag types have a prefix in the key.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `[\S\s]*`

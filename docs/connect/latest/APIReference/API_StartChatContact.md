@@ -171,7 +171,7 @@ Type: [PersistentChat](API_PersistentChat.md) object
 Required: No
 
  ** [RelatedContactId](#API_StartChatContact_RequestSyntax) **   <a name="connect-StartChatContact-request-RelatedContactId"></a>
-The unique identifier for an Connect Customer contact. This identifier is related to the chat starting.
+The unique identifier for a Connect Customer contact. This identifier is related to the chat starting.
 You cannot provide data for both RelatedContactId and PersistentChat.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.

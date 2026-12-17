@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchCo
 
 # SearchContacts
 
-Searches contacts in an Connect Customer instance.
+Searches contacts in a Connect Customer instance.
 
 ## Request Syntax
 <a name="API_SearchContacts_RequestSyntax"></a>

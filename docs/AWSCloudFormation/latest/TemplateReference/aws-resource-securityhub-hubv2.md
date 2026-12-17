@@ -50,7 +50,9 @@ Property description not available.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `SecurityHubPlan`  <a name="cfn-securityhub-hubv2-securityhubplan"></a>
-Property description not available.
+The Security Hub plan for an account in an AWS Region. Valid values are the following:
++ `SECURITYHUB` - The standard Security Hub plan.
++ `SECURITYHUB_ESSENTIALS` - The Security Hub Essentials plan, which includes opt-in capabilities you can use, such as network scanning (`NETWORK_SCANNING`), that aren't available with the `SECURITYHUB` plan.
 *Required*: No
 *Type*: String
 *Allowed values*: `SECURITYHUB | SECURITYHUB_ESSENTIALS`

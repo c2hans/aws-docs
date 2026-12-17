@@ -10,13 +10,6 @@ The Support API doesn't support requesting service limit increases. You can subm
 + Submit a request from the Support Center [Create Case](https://console.aws.amazon.com/support/home#/case/create) page.
 + Use the Service Quotas [RequestServiceQuotaIncrease](https://docs.aws.amazon.com/servicequotas/2019-06-24/apireference/API_RequestServiceQuotaIncrease.html) operation.
 
-**Important**
- AWS Support automatically redacts sensitive information from support cases to protect your data. The following information is replaced with `[REDACTED_BY_AWS]` and is not stored:
- AWS secret keys - The complete key is replaced. Example: `[REDACTED_BY_AWS]`
-Private keys - The complete key is replaced. Example: `[REDACTED_BY_AWS]`
-Credit card numbers - The number is redacted, but the last 4 digits remain. Example: `[REDACTED_BY_AWS]-7016`
-This sensitive information is never required by AWS Support.
-
 A successful `CreateCase` request returns a Support case number. You can use the [DescribeCases](API_DescribeCases.md) operation and specify the case number to get existing Support cases. After you create a case, use the [AddCommunicationToCase](API_AddCommunicationToCase.md) operation to add additional communication or attachments to an existing case.
 
 The `caseId` is separate from the `displayId` that appears in the [AWS Support Center](https://console.aws.amazon.com/support). Use the [DescribeCases](API_DescribeCases.md) operation to get the `displayId`.

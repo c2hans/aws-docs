@@ -12,6 +12,12 @@ This page describes new features, service launches, and important updates for Au
 ### December 2026
 <a name="release-notes-2026-12"></a>
 
+December 16, 2026
+✨ *Feature* – **More schemas per database** – You can now create up to 1,000 schemas per Aurora DSQL database, up from 10. See [Database limits in Aurora DSQL](CHAP_quotas.html#SECTION_database-limits).
+
+December 16, 2026
+🐘 *PostgreSQL Compatibility* — **Savepoints** — Aurora DSQL now supports `SAVEPOINT`, `RELEASE SAVEPOINT`, and `ROLLBACK TO SAVEPOINT`. You can undo part of a transaction, or recover from an error, without restarting the whole transaction. For more information, see [SAVEPOINT](savepoint-syntax-support.html), [RELEASE SAVEPOINT](release-savepoint-syntax-support.html), and [ROLLBACK TO SAVEPOINT](rollback-to-savepoint-syntax-support.html).
+
 December 10, 2026
 🌍 *Region Expansion* — **Multi-Region clusters in two additional Regions** — You can use multi-Region clusters in the following additional AWS Regions: Asia Pacific (Melbourne) and Asia Pacific (Sydney). Either Region can serve as a peer or witness Region with any other Region that supports multi-Region clusters. For more information about supported Regions, see [Multi-Region cluster availability for Aurora DSQL](what-is-aurora-dsql.html#aurora-dsql-multi-region-availability).
 

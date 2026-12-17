@@ -56,7 +56,8 @@ Pattern: `[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?`
 Required: Yes
 
  ** [outputs](#API_CreateFeed_RequestSyntax) **   <a name="elementalinference-CreateFeed-request-outputs"></a>
-An array of outputs for this feed. Each output represents a specific Elemental Inference feature. For example, there is one output type for the smart crop feature. You must specify at least one output, but you can later add outputs using AssociateFeed, or add, modify, and delete outputs using UpdateFeed.
+An array of outputs for this feed. Each output represents a specific Elemental Inference feature. For example, there is one output type for the smart crop feature. You can later add outputs using AssociateFeed, or add, modify, and delete outputs using UpdateFeed.
+Each output in the array must have a different name.
 Type: Array of [CreateOutput](API_CreateOutput.md) objects
 Required: Yes
 
@@ -117,7 +118,7 @@ A unique ARN that Elemental Inference assigns to the feed.
 Type: String
 
  ** [association](#API_CreateFeed_ResponseSyntax) **   <a name="elementalinference-CreateFeed-response-association"></a>
-The association for this feed. When you create the feed, this property is empty. You must associate a resource with the feed using AssociateFeed or UpdateFeed.
+The association for this feed. When you create the feed, this property is empty. You must associate a resource with the feed using AssociateFeed.
 Type: [FeedAssociation](API_FeedAssociation.md) object
 
  ** [dataEndpoints](#API_CreateFeed_ResponseSyntax) **   <a name="elementalinference-CreateFeed-response-dataEndpoints"></a>
@@ -135,7 +136,7 @@ Type: String
 Pattern: `[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?`
 
  ** [outputs](#API_CreateFeed_ResponseSyntax) **   <a name="elementalinference-CreateFeed-response-outputs"></a>
-Repeats the outputs that you specified in the request.
+The outputs of the feed. They can differ from the outputs that you specified in the request. For example, they can include the default value of a setting that you omitted, and the HTTP response can include properties that aren't request members. If you reuse these outputs in a later request, such as UpdateFeed, specify only the members that are documented for the outputs in that request.
 Type: Array of [GetOutput](API_GetOutput.md) objects
 
  ** [status](#API_CreateFeed_ResponseSyntax) **   <a name="elementalinference-CreateFeed-response-status"></a>
@@ -172,6 +173,7 @@ HTTP Status Code: 402
 
  ** TooManyRequestException **
 The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of requests and use exponential backoff when retrying.
+The error code in a throttling response can be TooManyRequestsException instead of TooManyRequestException. To identify a throttling error, check for HTTP status code 429.
 HTTP Status Code: 429
 
  ** ValidationException **

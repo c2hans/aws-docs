@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchRo
 
 # SearchRoutingProfiles
 
-Searches routing profiles in an Connect Customer instance, with optional filtering.
+Searches routing profiles in a Connect Customer instance, with optional filtering.
 
 **Note**
  `SearchRoutingProfiles` does not populate LastModifiedRegion, LastModifiedTime, MediaConcurrencies.CrossChannelBehavior, and AgentAvailabilityTimer in its response, but [DescribeRoutingProfile](https://docs.aws.amazon.com/connect/latest/APIReference/API_DescribeRoutingProfile.html) does.

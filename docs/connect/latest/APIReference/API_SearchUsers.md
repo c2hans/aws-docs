@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchUs
 
 # SearchUsers
 
-Searches users in an Connect Customer instance, with optional filtering.
+Searches users in a Connect Customer instance, with optional filtering.
 
 **Note**
  `AfterContactWorkTimeLimit` is returned in milliseconds.

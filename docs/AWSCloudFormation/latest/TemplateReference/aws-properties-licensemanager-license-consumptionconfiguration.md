@@ -54,5 +54,4 @@ Details about a provisional configuration.
 Renewal frequency.
 *Required*: No
 *Type*: String
-*Allowed values*: `None | Weekly | Monthly`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

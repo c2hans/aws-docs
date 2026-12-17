@@ -38,13 +38,13 @@ The account ID of the member account to try to enable.
 The account must be an invited member account with a status of `ACCEPTED_BUT_DISABLED`.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^[0-9]+$`
+Pattern: `[0-9]+`
 Required: Yes
 
  ** [GraphArn](#API_StartMonitoringMember_RequestSyntax) **   <a name="detective-StartMonitoringMember-request-GraphArn"></a>
 The ARN of the behavior graph.
 Type: String
-Pattern: `^arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?$`
+Pattern: `arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?`
 Required: Yes
 
 ## Response Syntax
@@ -73,7 +73,7 @@ The SDK default explanation of why access was denied.
  ** SubErrorCode **
 The error code associated with the access denied exception.
  ** SubErrorCodeReason **
- An explanation of why access was denied.
+An explanation of why access was denied.
 HTTP Status Code: 403
 
  ** ConflictException **
@@ -101,7 +101,7 @@ The request parameters are invalid.
  ** ErrorCode **
 The error code associated with the validation failure.
  ** ErrorCodeReason **
- An explanation of why validation failed.
+An explanation of why validation failed.
 HTTP Status Code: 400
 
 ## Examples

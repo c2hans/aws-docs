@@ -4,9 +4,9 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Replicat
 
 # ReplicateInstance
 
-Replicates an Connect Customer instance in the specified AWS Region and copies configuration information for Connect Customer resources across AWS Regions.
+Replicates a Connect Customer instance in the specified AWS Region and copies configuration information for Connect Customer resources across AWS Regions.
 
-For more information about replicating an Connect Customer instance, see [Create a replica of your existing Connect Customer instance](https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html) in the *Connect Customer Administrator Guide*.
+For more information about replicating a Connect Customer instance, see [Create a replica of your existing Connect Customer instance](https://docs.aws.amazon.com/connect/latest/adminguide/create-replica-connect-instance.html) in the *Connect Customer Administrator Guide*.
 
 ## Request Syntax
 <a name="API_ReplicateInstance_RequestSyntax"></a>

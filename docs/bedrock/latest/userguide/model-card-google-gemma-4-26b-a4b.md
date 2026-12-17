@@ -150,3 +150,4 @@ print(response.output_text)
 + **Reasoning mode** — Reasoning effort is honored on both the Chat Completions and Responses APIs, and the model performs the extended reasoning in both cases. However, the reasoning content is returned only by the Responses API. The Chat Completions API does not return the reasoning tokens, because the OpenAI Chat Completions specification does not support returning them.
 + **Parallel tool calls** — Requesting more than one tool call in a single turn is not currently supported. Request tool calls one at a time.
 + **Request payload size** — The total request body payload for Gemma 4 26B-A4B, including images and video, supports a maximum size of 3.5 MB.
++ **Image token budget** — Each image uses up to 280 visual tokens. You can't change this limit per request. The APIs ignore `max_soft_tokens`, and setting `detail` to `high` does not increase the limit.

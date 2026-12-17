@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchAg
 
 # SearchAgentStatuses
 
-Searches AgentStatuses in an Connect Customer instance, with optional filtering.
+Searches AgentStatuses in a Connect Customer instance, with optional filtering.
 
 ## Request Syntax
 <a name="API_SearchAgentStatuses_RequestSyntax"></a>

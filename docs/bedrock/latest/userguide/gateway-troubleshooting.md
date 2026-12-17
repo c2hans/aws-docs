@@ -30,7 +30,7 @@ A gateway answers an error in the format of the API you called:
 
 In both cases the response also carries the code in the `x-amzn-gateway-refusal` header. **Read that header to tell a gateway refusal apart from a model's own error.** A `429` from a used-up gateway limit and a `429` from a model throttle look the same if you only read the body's `type`.
 
-A response with `x-amzn-gateway-arn` but no `x-amzn-gateway-refusal` was governed by the gateway, and the error came from somewhere else, such as the model or your request. A response with no `x-amzn-gateway-*` headers at all wasn't governed by a gateway. That can mean the request used a route outside `/gateway/<gatewayId>/`, or that it failed before the gateway resolved.
+A response with `x-amzn-gateway-arn` but no `x-amzn-gateway-refusal` was governed by the gateway, and the error came from somewhere else, such as the model or your request. A response with `x-amzn-gateway-refusal` but no `x-amzn-gateway-arn` was refused before the gateway admitted it, such as `gateway_not_configured` or `gateway_model_not_served`; read the gateway ID from the request path to tell which gateway refused it. A response with no `x-amzn-gateway-*` headers at all wasn't governed by a gateway. That can mean the request used a route outside `/gateway/<gatewayId>/`, or that it failed before the gateway resolved.
 
 The HTTP status is the same on both routes for every refusal code.
 
@@ -46,20 +46,20 @@ The HTTP status is the same on both routes for every refusal code.
 | gateway\_not\_configured | 400 | The gateway has no active policy version. | Activate a policy version with UpdateGateway (activePolicyVersion). See [How gateway policies work](gateway-policies.md). |
 | gateway\_not\_supported | 400 | The request reached an endpoint that serves no gateways. Gateways are only served through Amazon Bedrock Runtime. | Send the request to https://bedrock-runtime.<region>.amazonaws.com/gateway/<gatewayId>/.... |
 | validation\_error | 400 | "The path names no gateway id." The path segment after /gateway/ isn't a valid gateway ID. | Use the gateway ID exactly as CreateGateway returned it: gw\_ followed by 20 lowercase characters. |
-| validation\_error | 400 | "No API is served under a gateway on this path." | Use one of the supported paths in [Send requests through a gateway](gateway-send-requests.md). Check for extra path segments, and for a method other than GET on a model listing. |
+| validation\_error | 400 | "No API is served under a gateway on this path." | Use one of the supported paths in [Send requests through a gateway](gateway-send-requests.md). Check for extra path segments, and for a method other than GET on a model listing. The path is checked before the gateway and the credential, so this refusal says nothing about either: fix the path, then send the request again to see whether a credential or policy error follows. |
 | gateway\_account\_stopped | 403 | "This gateway is not available." AWS has stopped serving the gateway owner's account. | Contact AWS Support. |
 
 ### Authentication
 <a name="gateway-troubleshooting-codes-auth"></a>
 
-| Code | Status | Meaning | What to do |
+| Refusal code | Status | Meaning | What to do |
 | --- | --- | --- | --- |
 | (none) | 401 | "This gateway does not take this credential." The request carries a credential type that the gateway's authorizer doesn't accept. The message names what the gateway does accept. | Use a credential the authorizer lists. See [Authenticate callers to a gateway](gateway-authentication.md). |
-| (none) | 401 | "Send one credential." The request carries more than one credential, such as Authorization and a different x-api-key. | Send exactly one. The same key or token repeated in Authorization: Bearer and x-api-key counts as one. |
+| (none) | 401 | "Send one credential." The request carries more than one credential, such as Authorization and a different x-api-key. The response omits the x-amzn-gateway-refusal header. On OpenAI routes, the response body sets error.code to invalid\_api\_key. | Send exactly one. The same key or token repeated in Authorization: Bearer and x-api-key counts as one. |
 | invalid\_token | 401 | "The token was not accepted." A CUSTOM\_JWT gateway couldn't verify the token's signature, issuer, audience, client, or expiry. | Get a fresh token from your identity provider, and check that its aud or client\_id matches the authorizer. |
 | insufficient\_scope | 403 | "The token's scopes or claims do not allow the request." | Check the authorizer's allowed\_scopes and custom\_claims against the token. |
 | gateway\_identity\_claim\_missing | 403 | The caller's credentials carry no value for an identity label that the policy requires. | Make sure the caller has the attribute: for example, a principal tag named in aws:PrincipalTag/<key>, or a top-level JWT claim. Nested JWT claims are never found. |
-| validation\_error | 400 | The credentials carry an identity value that the gateway can't key a limit on. For example, it's longer than 512 bytes, contains control characters or leading or trailing spaces, or is a JWT list claim with more than one value. | Change the attribute or claim at its source, or map a single-valued claim in your identity provider. |
+| validation\_error | 400 | The credentials carry an identity value that the gateway can't key a limit on. For example, it's longer than 512 characters, contains control characters or leading or trailing spaces, or is a JWT list claim with more than one value. | Change the attribute or claim at its source, or map a single-valued claim in your identity provider. |
 
 ### Authorization
 <a name="gateway-troubleshooting-codes-authz"></a>
@@ -67,7 +67,7 @@ The HTTP status is the same on both routes for every refusal code.
 | Code | Status | Meaning | What to do |
 | --- | --- | --- | --- |
 | access\_denied | 403 | IAM denied bedrock:InvokeModel on the gateway. The message includes IAM's explanation, naming the action, the gateway ARN, and the policy that refused. | Grant the caller bedrock:InvokeModel on the gateway ARN. For a caller in another account, the gateway's resource\_based\_policy must allow it too. See [Identity and access management for gateways](gateway-iam.md). |
-| access\_denied | 403 | "Model access is not permitted for this gateway." IAM denied bedrock:InvokeModel on a model the request would run on. | Grant bedrock:InvokeModel on the inference profile and its foundation models. For the Responses API, also grant it on arn:aws:bedrock:<region>:<account>:project/default. |
+| access\_denied | 403 | "Model access is not permitted for this gateway." IAM denied bedrock:InvokeModel on a model the request would run on, or, on a CUSTOM\_JWT gateway, denied the token caller role bedrock:CallWithBearerToken. The message is the same either way. | Grant bedrock:InvokeModel on the inference profile and its foundation models. For the Responses API, also grant it on arn:aws:bedrock:<region>:<account>:project/default. For a token caller, also grant the role bedrock:CallWithBearerToken. Check AWS CloudTrail to see which action was denied. See [Authenticate callers to a gateway](gateway-authentication.md). |
 | access\_denied | 403 | Denied on a model listing. | Grant bedrock:ListGatewayModels on the gateway ARN. |
 | gateway\_owner\_not\_subscribed | 403 | A caller in another account named an AWS Marketplace model, and the gateway owner isn't subscribed to it. The message gives the reason. | The gateway owner subscribes to the model, or names an owner\_role\_arn in the policy so the gateway can subscribe the owner. If the message says the subscription is still processing, try again in a few minutes. |
 | gateway\_owner\_marketplace\_denied | 403 | AWS Marketplace doesn't allow the gateway owner's account to use the model's offer. | The gateway owner resolves the account's standing with AWS Marketplace. |
@@ -165,6 +165,7 @@ A dollar limit can be overrun by the request that uses it up. Requests are admit
 | Symptom | Cause | What to do |
 | --- | --- | --- |
 | 400 ValidationException "The requested operation is not recognized by the service." on every gateway operation | The account isn't admitted to Amazon Bedrock Gateway in this Region. | Complete the preview access form, and wait for confirmation that the account is enabled in the Region. |
+| 400 ValidationException, or a dry-run finding, at $.models.user\_models.allow\_provider\_model\_passthrough | A new policy version can't set passthrough policy-wide. The field is refused there at any value, false included. | Remove it. Set allow\_provider\_model\_passthrough on each resource\_providers entry that needs it, or omit it everywhere to keep passthrough off. See [Resource providers](gateway-policy-reference.md#gateway-policy-reference-providers). |
 | CreateGatewayPolicyVersion with dryRun returns 202 for a policy you expected to be rejected | A dry run always returns 202. Findings are in the response's errors array. | Check errors, not the status code. Each finding gives a JSON path into your document. |
 | 403 naming bedrock:DeleteResourcePolicy when storing a policy version | Storing a policy version requires that action on the gateway. | Grant bedrock:DeleteResourcePolicy on the gateway. See [Identity and access management for gateways](gateway-iam.md). |
 | ConflictException on UpdateGateway | The version isn't READY yet, or expectedPolicyVersion doesn't match the version that's active. | Poll GetGatewayPolicyVersion until READY, and read activePolicyVersion again before retrying. |

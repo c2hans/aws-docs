@@ -68,7 +68,7 @@ A custom conformance pack can have a maximum of 60 input parameters. A managed c
 *Required*: No
 *Type*: Array of [ConformancePackInputParameter](aws-properties-config-conformancepack-conformancepackinputparameter.md)
 *Minimum*: `0`
-*Maximum*: `60`
+*Maximum*: `330`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `ConformancePackName`  <a name="cfn-config-conformancepack-conformancepackname"></a>

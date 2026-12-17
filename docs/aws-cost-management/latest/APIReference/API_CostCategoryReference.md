@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/
 
 A reference to a cost category containing only enough information to identify the Cost Category.
 
-You can use this information to retrieve the full cost category information using `DescribeCostCategory`.
+You can use this information to retrieve the full cost category information using `DescribeCostCategoryDefinition`.
 
 ## Contents
 <a name="API_CostCategoryReference_Contents"></a>

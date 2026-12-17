@@ -38,7 +38,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-deadline-queue-jobattachmentsettings-properties"></a>
 
 `MultiRegionSettings`  <a name="cfn-deadline-queue-jobattachmentsettings-multiregionsettings"></a>
-Property description not available.
+The job attachment storage for additional AWS Regions when the queue is associated with a multi-Region fleet. Workers in each additional Region read job attachments data from the bucket configured for that Region instead of accessing the home Region's bucket. If not provided, the queue has no additional-Region job attachment storage and can't be associated with a multi-Region fleet.
 *Required*: No
 *Type*: [MultiRegionJobAttachmentSettings](aws-properties-deadline-queue-multiregionjobattachmentsettings.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

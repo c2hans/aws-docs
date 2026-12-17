@@ -37,6 +37,11 @@ Length Constraints: Minimum length of 1. Maximum length of 2048.
 Pattern: `\w+:(\/?\/?)[^\s]+`
 Required: No
 
+ ** enableScopeDiscovery **   <a name="BedrockAgentCore-Type-OAuthCredentialProvider-enableScopeDiscovery"></a>
+Scope discovery is not supported for outbound authentication from a harness to an AgentCore Gateway.
+Type: Boolean
+Required: No
+
  ** grantType **   <a name="BedrockAgentCore-Type-OAuthCredentialProvider-grantType"></a>
 The OAuth 2.0 grant type to use for authentication.
 Type: String

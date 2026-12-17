@@ -14,6 +14,7 @@ There are three main usage scenarios for CloudWatch metric streams:
   + Datadog
   + Dynatrace
   + Elastic
+  + Grafana Cloud
   + New Relic
   + Splunk Observability Cloud
   + SumoLogic

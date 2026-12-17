@@ -33,14 +33,14 @@ The request accepts the following data in JSON format.
  ** [GraphArn](#API_UpdateInvestigationState_RequestSyntax) **   <a name="detective-UpdateInvestigationState-request-GraphArn"></a>
 The Amazon Resource Name (ARN) of the behavior graph.
 Type: String
-Pattern: `^arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?$`
+Pattern: `arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?`
 Required: Yes
 
  ** [InvestigationId](#API_UpdateInvestigationState_RequestSyntax) **   <a name="detective-UpdateInvestigationState-request-InvestigationId"></a>
 The investigation ID of the investigation report.
 Type: String
 Length Constraints: Fixed length of 21.
-Pattern: `^[0-9]+$`
+Pattern: `[0-9]+`
 Required: Yes
 
  ** [State](#API_UpdateInvestigationState_RequestSyntax) **   <a name="detective-UpdateInvestigationState-request-State"></a>
@@ -75,7 +75,7 @@ The SDK default explanation of why access was denied.
  ** SubErrorCode **
 The error code associated with the access denied exception.
  ** SubErrorCodeReason **
- An explanation of why access was denied.
+An explanation of why access was denied.
 HTTP Status Code: 403
 
  ** InternalServerException **
@@ -95,7 +95,7 @@ The request parameters are invalid.
  ** ErrorCode **
 The error code associated with the validation failure.
  ** ErrorCodeReason **
- An explanation of why validation failed.
+An explanation of why validation failed.
 HTTP Status Code: 400
 
 ## See Also

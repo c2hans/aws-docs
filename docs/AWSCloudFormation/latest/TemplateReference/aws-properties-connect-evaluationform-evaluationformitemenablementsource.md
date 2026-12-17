@@ -48,7 +48,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 The AI metrics field to use as the source. Use when `Type` is `AI_METRICS`.
 *Required*: No
 *Type*: String
-*Allowed values*: `AI_SESSION_IS_HANDED_OFF | AI_SESSION_SELF_SERVICE_DURATION | AI_SESSION_GOAL_SUCCESS_RATE | AI_SESSION_COMPLETENESS_SCORE | AI_SESSION_FAITHFULNESS_SCORE | AI_AGENT_MAX_PROMPT_LATENCY | AI_TOOL_MAX_LATENCY | AI_TOOL_SELECTION_ACCURACY | AI_TOOL_PARAMETER_ACCURACY | AI_TOOL_UTILIZATION_ACCURACY`
+*Allowed values*: `AI_SESSION_IS_HANDED_OFF | AI_SESSION_SELF_SERVICE_DURATION | AI_SESSION_GOAL_SUCCESS_RATE | AI_SESSION_COMPLETENESS_SCORE | AI_SESSION_FAITHFULNESS_SCORE | AI_AGENT_MAX_PROMPT_LATENCY | AI_AGENT_INVOCATION_SUCCESS | AI_AGENT_GOAL_SUCCESS | AI_TOOL_MAX_LATENCY | AI_TOOL_SELECTION_ACCURACY | AI_TOOL_PARAMETER_ACCURACY | AI_TOOL_UTILIZATION_ACCURACY`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `ContactAttributeKey`  <a name="cfn-connect-evaluationform-evaluationformitemenablementsource-contactattributekey"></a>

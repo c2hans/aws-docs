@@ -19,6 +19,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```json
 {
   "[DeploymentConfig](#cfn-sagemaker-cluster-autopatchconfig-deploymentconfig)" : {{DeploymentConfig}},
+  "[DrainPolicy](#cfn-sagemaker-cluster-autopatchconfig-drainpolicy)" : {{DrainPolicy}},
+  "[IdleWaitWindowInSeconds](#cfn-sagemaker-cluster-autopatchconfig-idlewaitwindowinseconds)" : {{Integer}},
   "[PatchingStrategy](#cfn-sagemaker-cluster-autopatchconfig-patchingstrategy)" : {{String}},
   "[PatchSchedule](#cfn-sagemaker-cluster-autopatchconfig-patchschedule)" : {{PatchSchedule}}
 }
@@ -30,6 +32,9 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```yaml
   [DeploymentConfig](#cfn-sagemaker-cluster-autopatchconfig-deploymentconfig): {{
     DeploymentConfig}}
+  [DrainPolicy](#cfn-sagemaker-cluster-autopatchconfig-drainpolicy): {{
+    DrainPolicy}}
+  [IdleWaitWindowInSeconds](#cfn-sagemaker-cluster-autopatchconfig-idlewaitwindowinseconds): {{Integer}}
   [PatchingStrategy](#cfn-sagemaker-cluster-autopatchconfig-patchingstrategy): {{String}}
   [PatchSchedule](#cfn-sagemaker-cluster-autopatchconfig-patchschedule): {{
     PatchSchedule}}
@@ -44,11 +49,25 @@ Property description not available.
 *Type*: [DeploymentConfig](aws-properties-sagemaker-cluster-deploymentconfig.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
+`DrainPolicy`  <a name="cfn-sagemaker-cluster-autopatchconfig-drainpolicy"></a>
+Property description not available.
+*Required*: No
+*Type*: [DrainPolicy](aws-properties-sagemaker-cluster-drainpolicy.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`IdleWaitWindowInSeconds`  <a name="cfn-sagemaker-cluster-autopatchconfig-idlewaitwindowinseconds"></a>
+Property description not available.
+*Required*: No
+*Type*: Integer
+*Minimum*: `3600`
+*Maximum*: `2160000`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
 `PatchingStrategy`  <a name="cfn-sagemaker-cluster-autopatchconfig-patchingstrategy"></a>
 Property description not available.
 *Required*: Yes
 *Type*: String
-*Allowed values*: `WhenIdle | WhenAllIdle`
+*Allowed values*: `WhenIdle | WhenAllIdle | DrainFirst`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `PatchSchedule`  <a name="cfn-sagemaker-cluster-autopatchconfig-patchschedule"></a>

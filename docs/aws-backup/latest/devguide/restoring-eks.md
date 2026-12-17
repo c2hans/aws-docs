@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-eks.html
 ---
 
-# Restore an Amazon EKS cluster
+# Restoring an Amazon EKS cluster
 
 You can restore EKS cluster backups using the AWS Backup console or CLI. EKS backups are composite recovery points that include both EKS cluster state and persistent volume backups.
 

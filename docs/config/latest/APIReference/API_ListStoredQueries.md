@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/config/latest/APIReference/API_ListStore
 
 # ListStoredQueries
 
-Lists the stored queries for a single AWS account and a single AWS Region. The default is 100.
+Lists the stored queries for a single AWS account and a single AWS Region.
 
 ## Request Syntax
 <a name="API_ListStoredQueries_RequestSyntax"></a>
@@ -24,7 +24,7 @@ For information about the parameters that are common to all actions, see [Common
 The request accepts the following data in JSON format.
 
  ** [MaxResults](#API_ListStoredQueries_RequestSyntax) **   <a name="config-ListStoredQueries-request-MaxResults"></a>
-The maximum number of results to be returned with a single call.
+The maximum number of results to be returned with a single call. The default is 100. If you specify 0, AWS Config uses the default.
 Type: Integer
 Valid Range: Minimum value of 0. Maximum value of 100.
 Required: No

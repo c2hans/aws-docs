@@ -17,13 +17,13 @@ You can attach `SageMakerStudioProjectUserRolePolicy` to your users, groups, and
 <a name="SageMakerStudioProjectUserRolePolicy-details"></a>
 + **Type**: AWS managed policy
 + **Creation time**: November 20, 2024, 21:59 UTC
-+ **Edited time:** November 13, 2026, 20:47 UTC
++ **Edited time:** December 16, 2026, 21:50 UTC
 + **ARN**: `arn:aws:iam::aws:policy/SageMakerStudioProjectUserRolePolicy`
 
 ## Policy version
 <a name="SageMakerStudioProjectUserRolePolicy-version"></a>
 
-**Policy version:** v77 (default)
+**Policy version:** v78 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request.
 
@@ -277,6 +277,7 @@ The policy's default version is the version that defines the permissions for the
         "arn:aws:glue:*:*:blueprint/*",
         "arn:aws:glue:*:*:job/*",
         "arn:aws:glue:*:*:dataQualityRuleset/*",
+        "arn:aws:glue:*:*:dataQualityEvaluationConfig/*",
         "arn:aws:glue:*:*:workflow/*"
       ],
       "Condition" : {
@@ -309,6 +310,7 @@ The policy's default version is the version that defines the permissions for the
         "arn:aws:glue:*:*:blueprint/*",
         "arn:aws:glue:*:*:job/*",
         "arn:aws:glue:*:*:dataQualityRuleset/*",
+        "arn:aws:glue:*:*:dataQualityEvaluationConfig/*",
         "arn:aws:glue:*:*:workflow/*"
       ],
       "Condition" : {
@@ -361,6 +363,7 @@ The policy's default version is the version that defines the permissions for the
         "arn:aws:glue:*:*:blueprint/*",
         "arn:aws:glue:*:*:job/*",
         "arn:aws:glue:*:*:dataQualityRuleset/*",
+        "arn:aws:glue:*:*:dataQualityEvaluationConfig/*",
         "arn:aws:glue:*:*:workflow/*"
       ],
       "Condition" : {
@@ -514,7 +517,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "AirflowActionsForTaggedEnvironments",
+      "Sid" : "AirflowTaggedEnv",
       "Effect" : "Allow",
       "Action" : [
         "airflow:GetEnvironment",
@@ -596,7 +599,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "AirflowS3GetAccountPublicAccessBlock",
+      "Sid" : "AirflowS3PAB",
       "Effect" : "Allow",
       "Action" : "s3:GetAccountPublicAccessBlock",
       "Resource" : "*",
@@ -654,7 +657,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "DataLakeCrossAccountS3Permissions",
+      "Sid" : "DLCrossAcctS3",
       "Effect" : "Allow",
       "Action" : [
         "s3:GetObject*",
@@ -669,7 +672,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "DataLakeCrossAccountKMSPermissions",
+      "Sid" : "DLCrossAcctKms",
       "Effect" : "Allow",
       "Action" : [
         "kms:ListGrants",
@@ -747,7 +750,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "ListDomainBucketFromAthenaCatalog",
+      "Sid" : "AthenaCatalogDomainBkt",
       "Effect" : "Allow",
       "Action" : [
         "s3:ListBucket"
@@ -948,6 +951,7 @@ The policy's default version is the version that defines the permissions for the
         "athena:GetQueryExecution",
         "athena:GetQueryResults",
         "athena:GetQueryResultsStream",
+        "athena:GetQueryResultStream",
         "athena:GetQueryRuntimeStatistics",
         "athena:GetSession",
         "athena:GetSessionStatus",
@@ -1049,7 +1053,7 @@ The policy's default version is the version that defines the permissions for the
       ]
     },
     {
-      "Sid" : "AllowGlueGetDatabasesExceptDefault",
+      "Sid" : "GlueGetDbsNoDefault",
       "Effect" : "Allow",
       "Action" : "glue:GetDatabases",
       "NotResource" : "arn:aws:glue:*:*:database/default",
@@ -1281,7 +1285,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "SetSourceIdentityForAssumeAccessRole",
+      "Sid" : "SetSrcIdAccessRole",
       "Effect" : "Allow",
       "Action" : "sts:SetSourceIdentity",
       "Resource" : "*",
@@ -1612,6 +1616,16 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
+      "Sid" : "RSExpress",
+      "Effect" : "Allow",
+      "Action" : [
+        "redshift-data:BatchExecuteStatement",
+        "redshift-data:ExecuteStatement",
+        "redshift-data:ListDatabases"
+      ],
+      "Resource" : "arn:aws:redshift-serverless:*:*:workgroup/express/express-default"
+    },
+    {
       "Sid" : "AllowTagGetResources",
       "Effect" : "Allow",
       "Action" : "tag:GetResources",
@@ -1660,9 +1674,7 @@ The policy's default version is the version that defines the permissions for the
       "Effect" : "Allow",
       "Action" : [
         "elasticmapreduce:DescribeCluster",
-        "elasticmapreduce:ListInstances",
-        "elasticmapreduce:ListInstanceFleets",
-        "elasticmapreduce:ListInstanceGroups",
+        "elasticmapreduce:ListInstance*",
         "elasticmapreduce:ListBootstrapActions",
         "elasticmapreduce:GetManagedScalingPolicy",
         "elasticmapreduce:GetOnClusterAppUIPresignedURL",
@@ -1687,6 +1699,7 @@ The policy's default version is the version that defines the permissions for the
         "elasticmapreduce:ListClusters",
         "elasticmapreduce:CreatePersistentAppUI",
         "elasticmapreduce:DescribePersistentAppUI",
+        "elasticmapreduce:DescribeSecurityConfiguration",
         "pricing:GetProducts"
       ],
       "Resource" : "*"
@@ -1901,7 +1914,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "EC2PermissionsForNotebookExecution",
+      "Sid" : "NotebookExecEc2",
       "Effect" : "Allow",
       "Action" : [
         "ec2:DescribeInstanceTypes"
@@ -2121,7 +2134,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "InvokeDataAutomationAsyncPermissions",
+      "Sid" : "InvokeBDAAsync",
       "Effect" : "Allow",
       "Action" : [
         "bedrock:InvokeDataAutomationAsync"
@@ -2136,7 +2149,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "InvokeBedrockInlineAgentPermissions",
+      "Sid" : "InvokeInlineAgent",
       "Effect" : "Allow",
       "Action" : "bedrock:InvokeInlineAgent",
       "Resource" : "*",
@@ -2151,7 +2164,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "BedrockInvokeInlineAgentPermissions",
+      "Sid" : "BedrockInlineAgent",
       "Effect" : "Allow",
       "Action" : "bedrock:InvokeInlineAgent",
       "Resource" : "*",
@@ -2177,7 +2190,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "ListBedrockEvaluationJobPermissions",
+      "Sid" : "ListBedrockEvalJobs",
       "Effect" : "Allow",
       "Action" : "bedrock:ListEvaluationJobs",
       "Resource" : "*",
@@ -2341,7 +2354,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "SecretsManagerPermissionsForBedrock",
+      "Sid" : "BedrockSecrets",
       "Effect" : "Allow",
       "Action" : [
         "secretsmanager:DescribeSecret",
@@ -2356,7 +2369,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "SecretKmsPermissionsForBedrockIDE",
+      "Sid" : "BedrockIDESecretKms",
       "Effect" : "Allow",
       "Action" : [
         "kms:GenerateDataKey",
@@ -2398,7 +2411,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "InvokeFunctionForAmazonBedrockIDE",
+      "Sid" : "BedrockIDEInvokeFn",
       "Effect" : "Allow",
       "Action" : "lambda:InvokeFunction",
       "Resource" : "arn:aws:lambda:*:*:function:amazon-bedrock-ide-*",
@@ -2474,7 +2487,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "DataConnectionAllProjectResources",
+      "Sid" : "DataConnAllProjRes",
       "Effect" : "Allow",
       "Action" : [
         "secretsmanager:GetSecretValue",
@@ -2709,7 +2722,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "RAMGetResourceSharesViaLakeFormation",
+      "Sid" : "RAMSharesViaLF",
       "Effect" : "Allow",
       "Action" : [
         "ram:GetResourceShares"

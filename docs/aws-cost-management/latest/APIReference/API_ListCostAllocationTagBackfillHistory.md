@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/
 
 # ListCostAllocationTagBackfillHistory
 
- Retrieves a list of your historical cost allocation tag backfill requests.
+ Retrieves a list of your historical cost allocation tag backfill requests, starting with the most recent request.
 
 ## Request Syntax
 <a name="API_ListCostAllocationTagBackfillHistory_RequestSyntax"></a>

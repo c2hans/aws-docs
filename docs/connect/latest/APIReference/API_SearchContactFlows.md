@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchCo
 
 # SearchContactFlows
 
-Searches the flows in an Connect Customer instance, with optional filtering.
+Searches the flows in a Connect Customer instance, with optional filtering.
 
 ## Request Syntax
 <a name="API_SearchContactFlows_RequestSyntax"></a>

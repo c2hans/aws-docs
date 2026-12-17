@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-dynamodb.html
 ---
 
-# Restore a Amazon DynamoDB table
+# Restoring an Amazon DynamoDB table
 
 ## Use the AWS Backup console to restore DynamoDB recovery points
 <a name="ddb-restore-console"></a>

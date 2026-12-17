@@ -17,7 +17,7 @@ Required: No
  ** EntityArn **   <a name="detective-Type-InvestigationDetail-EntityArn"></a>
 The unique Amazon Resource Name (ARN) of the IAM user and IAM role.
 Type: String
-Pattern: `^arn:.*`
+Pattern: `arn:.*`
 Required: No
 
  ** EntityType **   <a name="detective-Type-InvestigationDetail-EntityType"></a>
@@ -30,7 +30,7 @@ Required: No
 The investigation ID of the investigation report.
 Type: String
 Length Constraints: Fixed length of 21.
-Pattern: `^[0-9]+$`
+Pattern: `[0-9]+`
 Required: No
 
  ** Severity **   <a name="detective-Type-InvestigationDetail-Severity"></a>

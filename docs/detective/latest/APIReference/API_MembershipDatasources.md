@@ -13,7 +13,7 @@ Details on data source packages for members of the behavior graph.
 The account identifier of the AWS account.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^[0-9]+$`
+Pattern: `[0-9]+`
 Required: No
 
  ** DatasourcePackageIngestHistory **   <a name="detective-Type-MembershipDatasources-DatasourcePackageIngestHistory"></a>
@@ -26,7 +26,7 @@ Required: No
  ** GraphArn **   <a name="detective-Type-MembershipDatasources-GraphArn"></a>
 The ARN of the organization behavior graph.
 Type: String
-Pattern: `^arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?$`
+Pattern: `arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?`
 Required: No
 
 ## See Also

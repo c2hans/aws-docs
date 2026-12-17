@@ -14,6 +14,11 @@ The code Configuration.
 Type: [UpdateCodeConfiguration](API_UpdateCodeConfiguration.md) object
 Required: No
 
+ ** pentestConfiguration **   <a name="continuum-Type-UpdateEnvironmentConfiguration-pentestConfiguration"></a>
+Changes to the pentest configuration. Omission or null preserves it. An empty object, or an object whose members are all null, removes it. Each member that is set replaces the stored member; unset members keep their stored values.
+Type: [PentestConfigurationInput](API_PentestConfigurationInput.md) object
+Required: No
+
 ## See Also
 <a name="API_UpdateEnvironmentConfiguration_SeeAlso"></a>
 

@@ -26,7 +26,7 @@ Pattern: `[a-z0-9]{19}`
 Required: Yes
 
  ** [maxResults](#API_ListScheduleActions_RequestSyntax) **   <a name="elementalinference-ListScheduleActions-request-uri-maxResults"></a>
-The maximum number of results to return for each API request. If you don't specify MaxResults, Elemental Inference returns a maximum of 10 results for each page.
+The maximum number of results to return for each API request. If you don't specify MaxResults, a page can contain more than 10 results. To control the number of results in each page, specify MaxResults.
 Valid Range: Minimum value of 1. Maximum value of 100.
 
  ** [nextToken](#API_ListScheduleActions_RequestSyntax) **   <a name="elementalinference-ListScheduleActions-request-uri-nextToken"></a>
@@ -71,7 +71,7 @@ If the action is successful, the service sends back an HTTP 200 response.
 The following data is returned in JSON format by the service.
 
  ** [nextToken](#API_ListScheduleActions_ResponseSyntax) **   <a name="elementalinference-ListScheduleActions-response-nextToken"></a>
-The token that identifies the next batch of results. Elemental Inference returns it only when more results are available.
+The token that identifies the next batch of results. If the response includes nextToken, submit the request again and specify this value to get the next batch. A response can include nextToken even when no more results remain. In that case, the next batch is empty and doesn't include nextToken. When a response doesn't include nextToken, there are no more results.
 Type: String
 
  ** [scheduleActions](#API_ListScheduleActions_ResponseSyntax) **   <a name="elementalinference-ListScheduleActions-response-scheduleActions"></a>
@@ -98,6 +98,7 @@ HTTP Status Code: 404
 
  ** TooManyRequestException **
 The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of requests and use exponential backoff when retrying.
+The error code in a throttling response can be TooManyRequestsException instead of TooManyRequestException. To identify a throttling error, check for HTTP status code 429.
 HTTP Status Code: 429
 
  ** ValidationException **

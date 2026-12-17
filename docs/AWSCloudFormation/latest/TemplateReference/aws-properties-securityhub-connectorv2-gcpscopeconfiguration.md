@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::SecurityHub::ConnectorV2 GcpScopeConfiguration
 
-<a name="aws-properties-securityhub-connectorv2-gcpscopeconfiguration-description"></a>The `GcpScopeConfiguration` property type specifies Property description not available. for an [AWS::SecurityHub::ConnectorV2](aws-resource-securityhub-connectorv2.md).
+The scope configuration for a GCP connector, defining the organization or project scope.
 
 ## Syntax
 <a name="aws-properties-securityhub-connectorv2-gcpscopeconfiguration-syntax"></a>
@@ -36,14 +36,14 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-securityhub-connectorv2-gcpscopeconfiguration-properties"></a>
 
 `ScopeType`  <a name="cfn-securityhub-connectorv2-gcpscopeconfiguration-scopetype"></a>
-Property description not available.
+The type of scope. Valid values are `ORGANIZATION` and `PROJECT`.
 *Required*: Yes
 *Type*: String
 *Allowed values*: `PROJECT | ORGANIZATION`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `ScopeValues`  <a name="cfn-securityhub-connectorv2-gcpscopeconfiguration-scopevalues"></a>
-Property description not available.
+The list of scope values. Use an organization ID when the scope type is `ORGANIZATION`, or project IDs when the scope type is `PROJECT`.
 *Required*: No
 *Type*: Array of String
 *Minimum*: `0`

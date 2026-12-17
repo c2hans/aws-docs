@@ -31,6 +31,7 @@ The following policy contains the required CloudFormation permissions, and limit
 
 ```json
 {
+  "Version":"2012-10-17",
   "Statement": [
       {
           "Effect": "Allow",
@@ -77,6 +78,7 @@ The Auto Scaling permissions are not limited.
 
 ```json
 {
+  "Version":"2012-10-17",
   "Statement": [
       {
           "Effect": "Allow",
@@ -116,6 +118,7 @@ The following policy contains the required permissions, and limits the actions t
 
 ```json
 {
+  "Version":"2012-10-17",
   "Statement": [
       {
           "Effect": "Allow",

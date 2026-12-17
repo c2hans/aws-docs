@@ -31,6 +31,12 @@ The IP address of the host.
 Type: [IpAddresses](API_IpAddresses.md) object
 Required: No
 
+ ** region **   <a name="deadlinecloud-Type-HostPropertiesResponse-region"></a>
+The AWS Region (for example, `us-west-2`) in which the host is running. For a worker in a multi-Region fleet, this can differ from the Region of the fleet's farm.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 64.
+Required: No
+
 ## See Also
 <a name="API_HostPropertiesResponse_SeeAlso"></a>
 

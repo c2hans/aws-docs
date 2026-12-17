@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/getting-started
 
 # Quickstart
 
-Get started with Amazon Bedrock in minutes. For new applications, we recommend the [`bedrock-runtime`](endpoints.md) endpoint. The following steps walk you through running your first inference request using the Anthropic-native [Messages API](inference-messages-api.md), the OpenAI-compatible [Responses API](inference-responses-api.md) and [Chat Completions API](inference-chat-completions.md), and the [Converse](conversation-inference.md) and [Invoke](inference-invoke.md) APIs. For a complete list of APIs, see [Build](build.md). After you complete these steps, you can send inference requests to any supported foundation model.
+Get started with Amazon Bedrock in minutes. For new applications, we recommend the [`bedrock-runtime`](endpoints.md) endpoint. The following steps walk you through running your first inference request using the Anthropic-native [Messages API](inference-messages-api.md), the OpenAI-compatible [Responses API](inference-responses-api.md) and [Chat Completions API](inference-chat-completions.md), and the [Converse](conversation-inference.md) and [Invoke](inference-invoke.md) APIs. For a complete list of APIs, see [Build Inference](build.md). After you complete these steps, you can send inference requests to any supported foundation model.
 
 **To run your first inference request**
 
@@ -193,7 +193,7 @@ The OpenAI-compatible examples use a global system inference profile. If you hav
 
       You should see the output of your inference request.
 
-To learn more about using other APIs and endpoints, see [Build](build.md) and [Inference endpoints supported by Amazon Bedrock](endpoints.md).
+To learn more about using other APIs and endpoints, see [Build Inference](build.md) and [Inference endpoints supported by Amazon Bedrock](endpoints.md).
 
 ## Next steps
 <a name="getting-started-next-steps"></a>

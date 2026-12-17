@@ -20,6 +20,12 @@ Type: String
 Length Constraints: Minimum length of 1. Maximum length of 2048.
 Required: No
 
+ ** listingFailureMode **   <a name="bedrockagentcorecontrol-Type-MCPGatewayConfiguration-listingFailureMode"></a>
+Specifies what the gateway does when an MCP server target that lists its capabilities dynamically fails during a Model Context Protocol (MCP) list operation (`tools/list`, `prompts/list`, `resources/list`, or `resources/templates/list`). The setting applies to all such targets on the gateway. If you don't specify a value, the gateway uses `FAIL_FAST`.
+Type: String
+Valid Values: `FAIL_FAST | SKIP_FAILED`
+Required: No
+
  ** searchType **   <a name="bedrockagentcorecontrol-Type-MCPGatewayConfiguration-searchType"></a>
 The search type for the Model Context Protocol gateway. This field specifies how the gateway handles search operations.
 Type: String

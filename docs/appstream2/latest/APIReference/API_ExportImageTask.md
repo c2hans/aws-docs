@@ -29,7 +29,7 @@ Required: Yes
  ** TaskId **   <a name="WorkSpacesApplications-Type-ExportImageTask-TaskId"></a>
 The unique identifier for the export image task. Use this ID to track the task's progress and retrieve its details.
 Type: String
-Pattern: `[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}`
+Pattern: `^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$`
 Required: Yes
 
  ** AmiDescription **   <a name="WorkSpacesApplications-Type-ExportImageTask-AmiDescription"></a>

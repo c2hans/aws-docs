@@ -35,6 +35,8 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[Port](#cfn-elasticloadbalancingv2-targetgroup-port)" : {{Integer}},
       "[Protocol](#cfn-elasticloadbalancingv2-targetgroup-protocol)" : {{String}},
       "[ProtocolVersion](#cfn-elasticloadbalancingv2-targetgroup-protocolversion)" : {{String}},
+      "[QuicCidEncryption](#cfn-elasticloadbalancingv2-targetgroup-quiccidencryption)" : {{QuicCidEncryption}},
+      "[QuicCidEncryptionEnabled](#cfn-elasticloadbalancingv2-targetgroup-quiccidencryptionenabled)" : {{Boolean}},
       "[Tags](#cfn-elasticloadbalancingv2-targetgroup-tags)" : {{[ Tag, ... ]}},
       "[TargetControlPort](#cfn-elasticloadbalancingv2-targetgroup-targetcontrolport)" : {{Integer}},
       "[TargetGroupAttributes](#cfn-elasticloadbalancingv2-targetgroup-targetgroupattributes)" : {{[ TargetGroupAttribute, ... ]}},
@@ -66,6 +68,9 @@ Properties:
   [Port](#cfn-elasticloadbalancingv2-targetgroup-port): {{Integer}}
   [Protocol](#cfn-elasticloadbalancingv2-targetgroup-protocol): {{String}}
   [ProtocolVersion](#cfn-elasticloadbalancingv2-targetgroup-protocolversion): {{String}}
+  [QuicCidEncryption](#cfn-elasticloadbalancingv2-targetgroup-quiccidencryption): {{
+    QuicCidEncryption}}
+  [QuicCidEncryptionEnabled](#cfn-elasticloadbalancingv2-targetgroup-quiccidencryptionenabled): {{Boolean}}
   [Tags](#cfn-elasticloadbalancingv2-targetgroup-tags): {{
     - Tag}}
   [TargetControlPort](#cfn-elasticloadbalancingv2-targetgroup-targetcontrolport): {{Integer}}
@@ -175,6 +180,18 @@ The protocol to use for routing traffic to the targets. For Application Load Bal
 *Type*: String
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
+`QuicCidEncryption`  <a name="cfn-elasticloadbalancingv2-targetgroup-quiccidencryption"></a>
+The QUIC connection ID encryption settings for the target group. This appears only if QUIC connection ID encryption is enabled for the target group.
+*Required*: No
+*Type*: [QuicCidEncryption](aws-properties-elasticloadbalancingv2-targetgroup-quiccidencryption.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`QuicCidEncryptionEnabled`  <a name="cfn-elasticloadbalancingv2-targetgroup-quiccidencryptionenabled"></a>
+Property description not available.
+*Required*: No
+*Type*: Boolean
+*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
 `Tags`  <a name="cfn-elasticloadbalancingv2-targetgroup-tags"></a>
 The tags.
 *Required*: No
@@ -249,6 +266,12 @@ For more information about using the `Fn::GetAtt` intrinsic function, see [`Fn::
 
 `LoadBalancerArns`  <a name="LoadBalancerArns-fn::getatt"></a>
 The Amazon Resource Name (ARN) of the load balancer that routes traffic to this target group.
+
+`QuicCidEncryption.SecretArn`  <a name="QuicCidEncryption.SecretArn-fn::getatt"></a>
+Property description not available.
+
+`QuicCidEncryption.SecretStatus`  <a name="QuicCidEncryption.SecretStatus-fn::getatt"></a>
+Property description not available.
 
 `TargetGroupArn`  <a name="TargetGroupArn-fn::getatt"></a>
 The Amazon Resource Name (ARN) of the target group.

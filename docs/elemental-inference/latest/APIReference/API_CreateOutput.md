@@ -10,7 +10,7 @@ Contains configuration information about one output in a feed. It is used in the
 <a name="API_CreateOutput_Contents"></a>
 
  ** name **   <a name="elementalinference-Type-CreateOutput-name"></a>
-A name for the output.
+A name for the output. The name can be up to 128 characters. It must start and end with a letter or a digit, and can contain only the letters A-Z and a-z, the digits 0-9, hyphens, and underscores.
 Type: String
 Pattern: `[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?`
 Required: Yes
@@ -28,7 +28,7 @@ Valid Values: `ENABLED | DISABLED`
 Required: Yes
 
  ** description **   <a name="elementalinference-Type-CreateOutput-description"></a>
-A description for the output.
+A description for the output. The description can contain only the letters A-Z and a-z, the digits 0-9, underscores, spaces, and the following characters: `- . ' , @ : ;`.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `[\w \-\.',@:;]*`

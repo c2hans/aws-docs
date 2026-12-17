@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::Deadline::Fleet RegionSelectionConfiguration
 
-<a name="aws-properties-deadline-fleet-regionselectionconfiguration-description"></a>The `RegionSelectionConfiguration` property type specifies Property description not available. for an [AWS::Deadline::Fleet](aws-resource-deadline-fleet.md).
+Configures multi-Region selection using an explicit list of additional AWS Regions, beyond the Region of the fleet's farm.
 
 ## Syntax
 <a name="aws-properties-deadline-fleet-regionselectionconfiguration-syntax"></a>
@@ -34,7 +34,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-deadline-fleet-regionselectionconfiguration-properties"></a>
 
 `Regions`  <a name="cfn-deadline-fleet-regionselectionconfiguration-regions"></a>
-Property description not available.
+The list of additional AWS Regions in which the fleet can launch workers. Each entry identifies one Region. To make the fleet single-Region, omit `multiRegionConfiguration`.
 *Required*: Yes
 *Type*: Array of [RegionConfiguration](aws-properties-deadline-fleet-regionconfiguration.md)
 *Minimum*: `1`

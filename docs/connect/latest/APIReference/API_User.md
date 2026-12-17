@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_User.htm
 
 # User
 
-Contains information about a user account for an Connect Customer instance.
+Contains information about a user account for a Connect Customer instance.
 
 ## Contents
 <a name="API_User_Contents"></a>

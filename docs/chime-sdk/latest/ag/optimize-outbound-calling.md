@@ -4,6 +4,19 @@ source_url: https://docs.aws.amazon.com/chime-sdk/latest/ag/optimize-outbound-ca
 
 # Optimize your outbound calling reputation
 
+**Important**
+End of support notice: On January 15, 2028, AWS will end support for Calling Name (CNAM) on Amazon Chime SDK Voice Connector. After January 15, 2028, AWS will no longer apply or update CNAM names for your phone numbers.
+
+After careful consideration, we decided to end support for Calling Name (CNAM) on Amazon Chime SDK Voice Connector, effective January 15, 2028. Starting January 14, 2027, CNAM is no longer available to new customers.
+
+**What continues until end of support:** No action is required. If you have CNAM names set today, your existing configurations stay in place and continue to work until January 15, 2028. After that date, AWS no longer manages CNAM updates or applies new CNAM names. Removing CNAM affects only the caller name that may display to the called party. It doesn't affect call connectivity or any other Voice Connector functionality.
+
+**Why we're making this change:** Whether a caller name displays depends on the terminating carrier, and most carriers don't consistently honor legacy CNAM, so results are best-effort. The industry has moved to STIR/SHAKEN attestation and branded calling, which provide verified caller identity.
+
+**Alternatives:** For verified caller identity, you can use branded calling through third-party providers such as First Orion and Neustar. If you use Amazon Connect Customer, you can use its managed outbound calling reputation optimization. Branded calling is a paid third-party service that requires enrollment. The providers set the pricing.
+
+If you have questions, contact AWS Support.
+
 When making outbound business calls, one of the most difficult tasks is understanding why customers don't answer calls when you dial out. Is the customer deliberately not answering, or are they busy on a work call or answering the door? For businesses it's impossible to know, but you can take action to help increase call success.
 
 The following topics recommend ways to improve your outbound call answer rates.

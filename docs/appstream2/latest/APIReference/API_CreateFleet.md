@@ -80,7 +80,7 @@ Required: No
 
  ** [DisconnectTimeoutInSeconds](#API_CreateFleet_RequestSyntax) **   <a name="WorkSpacesApplications-CreateFleet-request-DisconnectTimeoutInSeconds"></a>
 The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.
-Specify a value between 60 and 36000.
+Specify a value between 60 and 432000.
 Type: Integer
 Required: No
 

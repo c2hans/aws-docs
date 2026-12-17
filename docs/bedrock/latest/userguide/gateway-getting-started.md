@@ -107,8 +107,8 @@ The new gateway has no active policy version, so it serves no requests yet.
 
 Save the following policy as `policy.json`. It does three things:
 + **Authorizer.** Callers sign requests with SigV4. The gateway labels each caller's IAM role ARN as `caller_id` and each role session as `session_id`.
-+ **Provider.** Amazon Bedrock models are served through the `us` system inference profiles. Passthrough defaults to `false` at `models.user_models.allow_provider_model_passthrough` and at each provider when both are omitted. A connector or custom provider may set the same optional field; its explicit value wins over the top-level value, so providers can independently opt in or out. For Amazon Bedrock, an effectively enabled provider serves direct inference profiles only for the exact `geo` it declares; an undeclared or disabled geo is refused before model lookup. With passthrough on, callers can name any system inference profile they can use, such as `us.anthropic.claude-haiku-4-5`.
-+ **Limit.** Each role session can spend $10 a day (UTC).
++ **Provider.** Amazon Bedrock models are served through the `us` system inference profiles. Passthrough is set on each resource provider, and a provider that omits `allow_provider_model_passthrough` doesn't serve direct model names. There's no policy-wide setting, so providers independently opt in or out. For Amazon Bedrock, an enabled provider serves direct inference profiles only for the exact `geo` it declares; an undeclared or disabled geo is refused before model lookup. With passthrough on, callers can name any system inference profile they can use, such as `us.anthropic.claude-haiku-4-5`.
++ **Limit.** Each role session can spend $10 a day (UTC). To set a limit for each IAM user or role and report billed costs, see [Set a spending limit and report costs by IAM principal](gateway-cost-by-principal.md).
 
 ```json
 {
@@ -127,9 +127,9 @@ Save the following policy as `policy.json`. It does three things:
   },
   "models": {
     "resource_providers": [
-      { "provider_id": "bedrock-us", "type": "connector", "connector_id": "bedrock-runtime", "geo": "us" }
+      { "provider_id": "bedrock-us", "type": "connector", "connector_id": "bedrock-runtime", "geo": "us", "allow_provider_model_passthrough": true }
     ],
-    "user_models": { "allow_provider_model_passthrough": true, "model_groups": [] },
+    "user_models": { "model_groups": [] },
     "limits": [
       {
         "id": "per-session-daily",
@@ -145,6 +145,9 @@ Save the following policy as `policy.json`. It does three things:
 ```
 
 Amounts are JSON strings, such as `"10"`, not numbers.
+
+**Note**
+This authorizer accepts SigV4 only, which is what the `curl` requests in this tutorial send. Coding tools authenticate with an Amazon Bedrock API key or with an OIDC token instead, so a gateway they will use needs `api_key` in `credential_types`, or a `CUSTOM_JWT` authorizer. Add it before you point a tool at the gateway in [Send requests through a gateway](gateway-send-requests.md); for the credential each authorizer accepts, see [Authenticate callers to a gateway](gateway-authentication.md).
 
 ## Step 3: Validate the policy
 <a name="gateway-getting-started-validate"></a>
@@ -345,7 +348,7 @@ Delete the gateway. Deleting a gateway deletes its policy versions and turns off
 curl -sS "${SIGN[@]}" -X DELETE "$CP/gateways/$GW"
 ```
 
-The call returns HTTP 202 with the status `DELETING`. Deletion finishes in the background; until it does, `GetGateway` returns the gateway with the status `DELETING`.
+The call returns HTTP 202 with the status `DELETING`. The gateway is gone by then: `GetGateway` returns `404` `ResourceNotFoundException`, `ListGateways` no longer lists it, and a repeated delete returns `404`. There is no readable `DELETING` state to poll for.
 
 ## Next steps
 <a name="gateway-getting-started-next"></a>

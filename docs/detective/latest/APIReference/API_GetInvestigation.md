@@ -32,14 +32,14 @@ The request accepts the following data in JSON format.
  ** [GraphArn](#API_GetInvestigation_RequestSyntax) **   <a name="detective-GetInvestigation-request-GraphArn"></a>
 The Amazon Resource Name (ARN) of the behavior graph.
 Type: String
-Pattern: `^arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?$`
+Pattern: `arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?`
 Required: Yes
 
  ** [InvestigationId](#API_GetInvestigation_RequestSyntax) **   <a name="detective-GetInvestigation-request-InvestigationId"></a>
 The investigation ID of the investigation report.
 Type: String
 Length Constraints: Fixed length of 21.
-Pattern: `^[0-9]+$`
+Pattern: `[0-9]+`
 Required: Yes
 
 ## Response Syntax
@@ -77,7 +77,7 @@ Type: Timestamp
  ** [EntityArn](#API_GetInvestigation_ResponseSyntax) **   <a name="detective-GetInvestigation-response-EntityArn"></a>
 The unique Amazon Resource Name (ARN). Detective supports IAM user ARNs and IAM role ARNs.
 Type: String
-Pattern: `^arn:.*`
+Pattern: `arn:.*`
 
  ** [EntityType](#API_GetInvestigation_ResponseSyntax) **   <a name="detective-GetInvestigation-response-EntityType"></a>
 Type of entity. For example, AWS accounts, such as an IAM user and/or IAM role.
@@ -87,13 +87,13 @@ Valid Values: `IAM_ROLE | IAM_USER`
  ** [GraphArn](#API_GetInvestigation_ResponseSyntax) **   <a name="detective-GetInvestigation-response-GraphArn"></a>
 The Amazon Resource Name (ARN) of the behavior graph.
 Type: String
-Pattern: `^arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?$`
+Pattern: `arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?`
 
  ** [InvestigationId](#API_GetInvestigation_ResponseSyntax) **   <a name="detective-GetInvestigation-response-InvestigationId"></a>
 The investigation ID of the investigation report.
 Type: String
 Length Constraints: Fixed length of 21.
-Pattern: `^[0-9]+$`
+Pattern: `[0-9]+`
 
  ** [ScopeEndTime](#API_GetInvestigation_ResponseSyntax) **   <a name="detective-GetInvestigation-response-ScopeEndTime"></a>
 The data and time when the investigation began. The value is an UTC ISO8601 formatted string. For example, `2021-08-18T16:35:56.284Z`.
@@ -132,7 +132,7 @@ The SDK default explanation of why access was denied.
  ** SubErrorCode **
 The error code associated with the access denied exception.
  ** SubErrorCodeReason **
- An explanation of why access was denied.
+An explanation of why access was denied.
 HTTP Status Code: 403
 
  ** InternalServerException **
@@ -152,7 +152,7 @@ The request parameters are invalid.
  ** ErrorCode **
 The error code associated with the validation failure.
  ** ErrorCodeReason **
- An explanation of why validation failed.
+An explanation of why validation failed.
 HTTP Status Code: 400
 
 ## See Also

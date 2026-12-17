@@ -33,7 +33,13 @@ https://bedrock-runtime.<region>.amazonaws.com/gateway/<gatewayId>/<api_namespac
 | List models (OpenAI format) | GET /gateway/<gatewayId>/openai/v1/models | OpenAI model list, or the Codex model catalog when the request carries a client\_version query parameter |
 | List models (Anthropic format) | GET /gateway/<gatewayId>/anthropic/v1/models | Anthropic model list |
 
+When you configure multiple clients to use the same gateway, use the same Region and gateway ID in each client. Choose the base URL for the API the client calls. The client appends the operation path when it sends a request.
++ In Cursor, set the OpenAI base URL to `https://bedrock-runtime.<region>.amazonaws.com/gateway/<gatewayId>/openai/v1`. Cursor appends `/chat/completions` for Chat Completions or `/responses` for Responses.
++ In Claude Code, set `ANTHROPIC_BASE_URL` to `https://bedrock-runtime.<region>.amazonaws.com/gateway/<gatewayId>/anthropic`. Claude Code appends `/v1/messages` for Messages requests.
+
 Any other path under `/gateway/<gatewayId>/` is refused with `400 validation_error` and the message "No API is served under a gateway on this path." This includes Messages token counting (`/v1/messages/count_tokens`), single-model lookups (`/v1/models/{id}`), embeddings, and image generation. The model listing paths accept only `GET`.
+
+The path is checked first, before the gateway is looked up and before any credential is checked. A request on an unserved path is refused with that `400` whatever credential it carries, and even when the gateway ID names a gateway that no longer exists. So a client pointed at the wrong base URL never reaches the `401` that would report a credential problem, and a request that is wrong in both ways reports only the path. Correct the path first, then read the next error.
 
 The following aren't supported through a gateway:
 + **Background requests.** A Responses request with `"background": true` is refused with `400 validation_error`.
@@ -43,6 +49,8 @@ The following aren't supported through a gateway:
 <a name="gateway-send-requests-bodies"></a>
 
 A gateway doesn't reshape requests or responses. Bodies use the format of the API you call. Streaming (`"stream": true`) works on all three inference APIs and returns the provider's own server-sent events.
+
+A model is served only on the APIs it supports in Amazon Bedrock. Anthropic Claude models are served on Messages; OpenAI models on Responses and Chat Completions. Naming a model on an API it doesn't support is refused with `400 gateway_model_not_served`, whether you name the model directly or through an alias, because the gateway doesn't translate between APIs. For each model's APIs, see [API compatibility](models-api-compatibility.md).
 
 There is one exception for Anthropic Messages. When a request's `anthropic-beta` header contains `advanced-tool-use-2025-11-20`, and an Amazon Bedrock model serves the request, the gateway sends Amazon Bedrock's equivalent tool search beta, `tool-search-tool-2025-10-19`.
 
@@ -75,15 +83,16 @@ Every authorization check made for a gateway request carries the `bedrock:Gatewa
 
 A request names a model in its `model` field. A gateway serves Amazon Bedrock models only through system inference profiles. A request can name one of the following:
 + **An alias that the gateway's policy defines**, such as `claude-eng-default`. The gateway resolves the alias to its model. For more information, see [Route requests through a gateway](gateway-routing.md). An administrator can name an alias exactly as a Amazon Bedrock model ID, such as `openai.gpt-5.4`, so that existing callers can keep sending that ID.
-+ **A system inference profile ID**, such as `us.anthropic.claude-haiku-4-5` or `global.openai.gpt-oss-120b`, or the profile's ARN. This works when the policy sets `allow_provider_model_passthrough` to `true`, which is not the default, and declares at least one `bedrock-runtime` provider. Every such provider declares a `geo`, such as `us` or `global`. A profile whose geo matches a declared provider counts as that provider for target filtering and limits. You can name a profile of another geo, but only rules and limits that apply to every provider (`"provider": "*"`) or that use no provider selector reach it.
-+ **A model served by a third-party provider that the policy declares**, when passthrough is on.
++ **A system inference profile ID**, such as `us.anthropic.claude-haiku-4-5` or `global.openai.gpt-oss-120b`, or the profile's ARN. A `bedrock-runtime` provider must match the profile's `geo` and set `allow_provider_model_passthrough` to `true`. For example, a provider with `geo` set to `us` can serve the first profile. The gateway uses the matching provider for target filtering and limits.
++ **A model served by a third-party provider that the policy declares**, when that provider sets `allow_provider_model_passthrough` to `true`.
 
 A gateway refuses the following:
 + A bare Amazon Bedrock model ID that no alias names, such as `anthropic.claude-haiku-4-5` or `gpt-5.4`, gets `400 gateway_model_not_served`. Name its inference profile, such as `us.anthropic.claude-haiku-4-5`, or ask the gateway administrator for an alias.
-+ An inference profile that isn't offered in the Region, or isn't available to the caller, gets `404` with "The model '<name>' does not exist".
++ An **in-Region inference profile ID**, such as `us-east-1.anthropic.claude-haiku-4-5`, gets `404` with "The model '<name>' does not exist". A gateway serves Amazon Bedrock models only through system inference profiles, whose IDs name a geography rather than a Region, such as `us.` or `global.`.
++ An inference profile that isn't offered in the Region, or isn't available to the caller, gets `404` with "The model '<name>' does not exist". A profile ID also has to match the form the gateway serves the model under, and that form varies by model: some models are served under a dated ID such as `us.anthropic.claude-sonnet-4-5-20250929-v1:0` and others under a short one such as `us.anthropic.claude-haiku-4-5`. An ID that `ListInferenceProfiles` returns can still get `404` here, so take the IDs you send from the gateway's own model listing rather than composing them.
 + A model that the policy's target filtering removes for the caller gets `400 gateway_unroutable_request`.
-+ An inference profile ID or ARN sent when `allow_provider_model_passthrough` is `false`, or when the policy declares no `bedrock-runtime` provider, gets `400 gateway_model_not_served`. This happens before the model is looked up.
-+ An alias gets `400 gateway_model_not_served` when any of its Amazon Bedrock targets, including a failover backup, is an inference profile that the caller can't use at the request's service tier. The message names the alias, not the profile.
++ A system inference profile ID or ARN whose `geo` matches no `bedrock-runtime` provider with passthrough enabled gets `400 gateway_model_not_served`. This happens before the model is looked up.
++ An alias gets `400 gateway_model_not_served` when any of its Amazon Bedrock targets, including a failover backup, is an inference profile that Amazon Bedrock doesn't offer your AWS account at the request's service tier. The message names the alias, not the profile. A caller whose own IAM policy denies the requested tier is a separate case: that is checked after this one, as it is on the Amazon Bedrock Runtime APIs, and answered `403 access_denied`. See `bedrock:ServiceTier` in [Identity and access management for gateways](gateway-iam.md).
 + An application inference profile ARN gets `400 validation_error`, "Application inference profiles are not supported on Gateway routes." A system inference profile ARN for another partition, Region, or account gets `400 validation_error`, "The provided model identifier is invalid."
 
 To see the exact names a caller can use, list the gateway's models.
@@ -98,7 +107,14 @@ curl -sS --aws-sigv4 "aws:amz:us-east-1:bedrock" \
   "https://bedrock-runtime.us-east-1.amazonaws.com/gateway/gw_EXAMPLE1234567890abcd/openai/v1/models"
 ```
 
-The list is specific to the caller. It includes the policy's aliases and, when passthrough is on, every inference profile the caller can use on that API after target filtering. It never includes bare Amazon Bedrock model IDs. Spend limits don't hide models: a model whose limit is used up stays listed, and requests to it are refused with `429`.
+The list is specific to the caller. It includes the policy's aliases and the inference profiles that Amazon Bedrock offers the caller for each `geo` whose provider enables passthrough, after target filtering. It never includes bare Amazon Bedrock model IDs.
+
+The list reflects the gateway's policy, not the caller's IAM permissions, so it can include a name whose request is then refused:
++ A model the caller isn't allowed `bedrock:InvokeModel` on stays listed, and the request is refused with `403` `access_denied`.
++ Choose a listed alias whose target model supports the API you call. If the target model does not support that API, the gateway returns HTTP 400 `gateway_model_not_served`.
++ A model whose spend limit is used up stays listed, and the request is refused with `429`.
+
+Each API's list carries its own fields:
 + The Anthropic list (`/anthropic/v1/models`) includes `display_name`, `max_input_tokens`, and `max_tokens` for each model.
 + The OpenAI list (`/openai/v1/models`) includes `id`, `object`, `created`, and `owned_by`.
 + Neither list is paginated.
@@ -202,7 +218,11 @@ For a gateway with a `CUSTOM_JWT` authorizer, pass your identity provider's toke
 ## Response headers
 <a name="gateway-send-requests-headers"></a>
 
-Every response to a request the gateway governed carries `x-amzn-gateway-arn`, whether the request was served or refused. When a spend or rate limit applied, the response also reports the binding limit.
+Every response to a request the gateway admitted carries `x-amzn-gateway-arn`, whether the request was then served or returned an error. When a spend or rate limit applied, the response also reports the binding limit.
+
+Two kinds of response carry no `x-amzn-gateway-arn`:
++ **A request refused before the gateway admitted it.** This includes `gateway_not_configured`, when the gateway has no active policy version, `gateway_model_not_served`, when the gateway serves no model with that name, a path the gateway doesn't serve, and a request body the route rejects. These responses still carry `x-amzn-gateway-refusal` where a refusal code applies. To tell which gateway refused the request, read the gateway ID from the request path.
++ **A caller who isn't shown the limit.** A caller from another AWS account sees the gateway and its limit only for limits grouped by an identity label. Otherwise the response carries no gateway ARN, and a refusal carries only `retry-after` and `x-should-retry`.
 
 | Header | Meaning |
 | --- | --- |
@@ -222,12 +242,12 @@ Limit headers only appear for callers who are allowed to see the limit. For call
 
 Other headers can appear, depending on the policy:
 + **Retries:** `x-amzn-gateway-retries`, `x-amzn-gateway-retries-effective`, `x-amzn-gateway-retry-reason`, and `retry-after-ms`. To lower the number of retries for a single request, send the request header `x-amzn-gateway-max-retries`. It can lower the retry count but never raise it. For more information, see [Improve reliability with retries, failover, and circuit breakers](gateway-reliability.md).
-+ **Provider routing:** `x-amzn-gateway-provider` names the provider that served the request, and is shown only to callers in the gateway owner's account. `x-amzn-gateway-circuit` is `open` or `probe` when a circuit breaker affected the request.
++ **Provider routing:** `x-amzn-gateway-provider` names the provider that answered the request. It goes only to callers in the gateway owner's account, and only when a circuit breaker moved or probed the request, a `stay` rule moved it, or a failover backup served it. A request that its primary provider answered with none of those in play carries no provider header, so don't use the header to confirm that failover happened. Use the `GatewayFailovers` metric for that. `x-amzn-gateway-circuit` is `open` or `probe` when a circuit breaker affected the request, and goes to every caller.
 + **Third-party providers:** `x-amzn-gateway-provider-request-id` is the provider's own request ID. The provider's `x-ratelimit-*` headers are passed through.
 + **Anthropic route:** `anthropic-ratelimit-unified-*` headers that mirror the binding limit.
 + **Codex:** `x-codex-primary-used-percent`, `x-codex-primary-window-minutes`, and `x-codex-primary-reset-at`, for requests that Codex sends.
 
-Browser clients can read every gateway header. They are all exposed through CORS.
+Browser clients can read the gateway report's headers, the retry and circuit breaker headers, and `x-amzn-gateway-refusal`. Those are the ones CORS exposes. A provider's own headers, such as `x-amzn-gateway-provider-request-id` and the `x-ratelimit-*` headers passed through from a third-party provider, aren't exposed, so read them from a server-side client rather than a browser.
 
 For a full description of refusals, see [Troubleshoot gateway errors](gateway-troubleshooting.md).
 
@@ -239,7 +259,7 @@ Claude Code calls the gateway's Anthropic namespace. It adds `/v1/messages` and 
 Before you start, make sure of the following:
 + The gateway's authorizer accepts the credential Claude Code will send. That is either a Amazon Bedrock API key (`AWS_IAM` with `api_key`) or an OIDC token from your identity provider (`CUSTOM_JWT`).
 + The caller is allowed `bedrock:InvokeModel` and `bedrock:ListGatewayModels` on the gateway, and `bedrock:InvokeModel` on the models.
-+ The policy defines aliases, or turns on passthrough, for the Claude models you want to use. Claude Code only shows model IDs that contain `claude` or `anthropic`, so name your aliases accordingly.
++ The policy defines aliases, or turns on passthrough, for the Claude models you want to use. Claude Code lists only model IDs that contain `claude` or `anthropic`. An Amazon Bedrock model ID such as `us.anthropic.claude-sonnet-4-5-20250929-v1:0` satisfies that and Claude Code resolves it to the model behind it, so aliases that keep the Amazon Bedrock ID need nothing further. For an alias named anything else, list it in a `modelPicker` row or in `ANTHROPIC_CUSTOM_MODEL_OPTION` rather than renaming the alias, because the alias name also appears in the gateway's model listing for every client, in gateway log records, and in the `ProviderId` and `TargetModelId` metric dimensions.
 
 **To configure Claude Code**
 
@@ -257,10 +277,11 @@ Before you start, make sure of the following:
      "env": {
        "ANTHROPIC_BASE_URL": "https://bedrock-runtime.us-east-1.amazonaws.com/gateway/gw_EXAMPLE1234567890abcd/anthropic",
        "ANTHROPIC_AUTH_TOKEN": "<your Amazon Bedrock API key>",
-       "ANTHROPIC_MODEL": "us.anthropic.claude-sonnet-4-5",
+       "ANTHROPIC_MODEL": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
        "ANTHROPIC_DEFAULT_OPUS_MODEL": "us.anthropic.claude-opus-4-7",
-       "ANTHROPIC_DEFAULT_SONNET_MODEL": "us.anthropic.claude-sonnet-4-5",
+       "ANTHROPIC_DEFAULT_SONNET_MODEL": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
        "ANTHROPIC_DEFAULT_HAIKU_MODEL": "us.anthropic.claude-haiku-4-5",
+       "CLAUDE_CODE_USE_GATEWAY": "1",
        "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1",
        "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1"
      }
@@ -269,7 +290,7 @@ Before you start, make sure of the following:
 
    Replace the model names with names from the list in step 1.
 
-1. Don't set `CLAUDE_CODE_USE_BEDROCK` or any other `CLAUDE_CODE_USE_*` variable. Bedrock mode calls the Amazon Bedrock Runtime InvokeModel API, which doesn't go through a gateway.
+1. Don't set `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, or `CLAUDE_CODE_USE_FOUNDRY`. Each of them selects a provider's own API: Bedrock mode calls the Amazon Bedrock Runtime InvokeModel API, which doesn't go through a gateway. `CLAUDE_CODE_USE_GATEWAY`, in step 2, selects no provider.
 
 1. Don't also set `ANTHROPIC_API_KEY`. If it holds a different value, the gateway sees two credentials and refuses the request with `401`. Run `/logout` to remove any stored Anthropic Console key.
 
@@ -278,6 +299,8 @@ Before you start, make sure of the following:
 + **Disable experimental betas.** Without `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`, Claude Code can send `anthropic-beta` values that Amazon Bedrock models refuse with `400`.
 + **Use a token from your identity provider.** If the gateway uses a `CUSTOM_JWT` authorizer, replace `ANTHROPIC_AUTH_TOKEN` with an `apiKeyHelper` script that prints a current token from your identity provider. Set `CLAUDE_CODE_API_KEY_HELPER_TTL_MS` shorter than the token's lifetime. Claude Code sends the helper's value in both `Authorization` and `x-api-key`, which the gateway accepts as one credential.
 + **Model list caching.** Claude Code caches the model list in `~/.claude/cache/gateway-models.json` and keeps it if a later fetch fails. After the administrator changes the policy, delete that file to refresh the list.
++ **Aliases Claude Code doesn't recognize.** For a model ID it can't resolve to a Claude model, Claude Code assumes a context window of 1M tokens and compacts the conversation to fit, and it doesn't assume the model's capabilities. To give an alias the window and capabilities of the model behind it, map that model's Anthropic ID to your alias with a `modelOverrides` entry in the settings you distribute, such as `"claude-opus-4-6": "my-gateway-opus"`, or set `behavesAs` on the alias's `modelPicker` row. Use an Anthropic model ID as the key, not a family name such as `opus`.
++ **Usage display.** `CLAUDE_CODE_USE_GATEWAY` tells Claude Code that the base URL is a gateway, and Claude Code then reads the gateway's `anthropic-ratelimit-unified-*` headers: `/usage` shows a spend limit bar with the percentage of the binding limit used and when it resets, and Claude Code warns as the limit passes 75% and then 95%. Claude Code reads the variable only when `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN` are both set, and needs Claude Code 2.1.266 or later. Anthropic doesn't list the variable among its documented environment variables. The dollar amounts that the bar can show come from a separate request that a gateway doesn't serve, so the bar shows a percentage and no amount.
 + **Limit refusals.** When a spend or rate limit is used up, Claude Code shows a rate-limit error. The `retry-after` value can be long for a daily limit.
 
 ## Use Codex with a gateway

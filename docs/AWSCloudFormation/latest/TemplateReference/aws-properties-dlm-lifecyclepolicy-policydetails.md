@@ -21,6 +21,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   "[Actions](#cfn-dlm-lifecyclepolicy-policydetails-actions)" : {{[ Action, ... ]}},
   "[CopyTags](#cfn-dlm-lifecyclepolicy-policydetails-copytags)" : {{Boolean}},
   "[CreateInterval](#cfn-dlm-lifecyclepolicy-policydetails-createinterval)" : {{Integer}},
+  "[CrossRegionCopyConfiguration](#cfn-dlm-lifecyclepolicy-policydetails-crossregioncopyconfiguration)" : {{CrossRegionCopyConfiguration}},
   "[CrossRegionCopyTargets](#cfn-dlm-lifecyclepolicy-policydetails-crossregioncopytargets)" : {{[ CrossRegionCopyTarget, ... ]}},
   "[EventSource](#cfn-dlm-lifecyclepolicy-policydetails-eventsource)" : {{EventSource}},
   "[Exclusions](#cfn-dlm-lifecyclepolicy-policydetails-exclusions)" : {{Exclusions}},
@@ -45,6 +46,8 @@ To declare this entity in your CloudFormation template, use the following syntax
     - Action}}
   [CopyTags](#cfn-dlm-lifecyclepolicy-policydetails-copytags): {{Boolean}}
   [CreateInterval](#cfn-dlm-lifecyclepolicy-policydetails-createinterval): {{Integer}}
+  [CrossRegionCopyConfiguration](#cfn-dlm-lifecyclepolicy-policydetails-crossregioncopyconfiguration): {{
+    CrossRegionCopyConfiguration}}
   [CrossRegionCopyTargets](#cfn-dlm-lifecyclepolicy-policydetails-crossregioncopytargets): {{
     - CrossRegionCopyTarget}}
   [EventSource](#cfn-dlm-lifecyclepolicy-policydetails-eventsource): {{
@@ -92,6 +95,12 @@ Default: 1
 *Required*: No
 *Type*: Integer
 *Minimum*: `1`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`CrossRegionCopyConfiguration`  <a name="cfn-dlm-lifecyclepolicy-policydetails-crossregioncopyconfiguration"></a>
+**[MultiAvailabilityZone policies only]** Specifies the cross-Region copy settings for the policy, including the copy interval and destination Regions.
+*Required*: No
+*Type*: [CrossRegionCopyConfiguration](aws-properties-dlm-lifecyclepolicy-crossregioncopyconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `CrossRegionCopyTargets`  <a name="cfn-dlm-lifecyclepolicy-policydetails-crossregioncopytargets"></a>

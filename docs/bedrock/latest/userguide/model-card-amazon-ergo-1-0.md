@@ -17,6 +17,7 @@ Amazon Ergo-1.0 is an open-weight model built for agentic coding and professiona
 + **Model lifecycle:** Active
 + **Context window:** 1M tokens
 + **Max output tokens:** 128K tokens (131,072)
++ **Reasoning:** Amazon Ergo-1.0 always reasons at a fixed effort level. Reasoning effort values from `low` to `max` are accepted but don't change how much the model reasons. A reasoning effort of `none` returns a 400 error.
 + **Knowledge cutoff:** June 2026
 + **End User License Agreements and Terms of Use:** your existing AWS Agreement, including AWS Service Terms
 + **Zero data retention:** On Amazon Bedrock, Amazon Ergo-1.0 runs with Zero Data Retention (ZDR) and Zero Operator Access (ZOA), so your data is never accessed or used to train models.
@@ -119,10 +120,10 @@ Geo inference ID: `us.amazon.ergo-1.0`
 
 | **Source Region** | **Destination Regions** |
 | --- | --- |
-| us-east-1 (N. Virginia) | us-east-2 (Ohio) |
-| us-east-2 (Ohio) | us-east-2 (Ohio) |
-| us-west-1 (N. California) | us-east-2 (Ohio) |
-| us-west-2 (Oregon) | us-east-2 (Ohio) |
+| us-east-1 (N. Virginia) | us-east-1 (N. Virginia), us-east-2 (Ohio), us-west-1 (N. California), us-west-2 (Oregon) |
+| us-east-2 (Ohio) | us-east-1 (N. Virginia), us-east-2 (Ohio), us-west-1 (N. California), us-west-2 (Oregon) |
+| us-west-1 (N. California) | us-east-1 (N. Virginia), us-east-2 (Ohio), us-west-1 (N. California), us-west-2 (Oregon) |
+| us-west-2 (Oregon) | us-east-1 (N. Virginia), us-east-2 (Ohio), us-west-1 (N. California), us-west-2 (Oregon) |
 
 ## Quotas and Limits
 <a name="model-card-amazon-ergo-1-0-quotas"></a>
@@ -197,7 +198,7 @@ resp = client.chat.completions.create(
         {"role": "system", "content": "You are a helpful coding assistant."},
         {"role": "user", "content": "Write a Python function that reverses a string."},
     ],
-    reasoning_effort="medium",    # low | medium | high | xhigh | max ("none" returns 400)
+    reasoning_effort="medium",    # accepted: low | medium | high | xhigh | max; effort is fixed ("none" returns 400)
     max_completion_tokens=8192,   # reasoning uses part of this; keep >= 8192
 )
 print(resp.choices[0].message.content)

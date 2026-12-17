@@ -48,7 +48,7 @@ Required: Yes
 The field to use to group the statistics.
 Type: Array of strings
 Array Members: Minimum number of 1 item. Maximum number of 2 items.
-Valid Values: `QUEUE_ID | FLEET_ID | JOB_ID | USER_ID | USAGE_TYPE | INSTANCE_TYPE | LICENSE_PRODUCT`
+Valid Values: `QUEUE_ID | FLEET_ID | JOB_ID | USER_ID | USAGE_TYPE | INSTANCE_TYPE | LICENSE_PRODUCT | REGION`
 Required: Yes
 
  ** [period](#API_StartSessionsStatisticsAggregation_RequestSyntax) **   <a name="deadlinecloud-StartSessionsStatisticsAggregation-request-period"></a>

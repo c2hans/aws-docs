@@ -121,6 +121,11 @@ The release date of the public base image. For private images, this date is the 
 Type: Timestamp
 Required: No
 
+ ** RootVolumeConfig **   <a name="WorkSpacesApplications-Type-Image-RootVolumeConfig"></a>
+The configuration of the root volume for the image, including the storage size in GB.
+Type: [VolumeConfig](API_VolumeConfig.md) object
+Required: No
+
  ** State **   <a name="WorkSpacesApplications-Type-Image-State"></a>
 The image starts in the `PENDING` state. If image creation succeeds, the state is `AVAILABLE`. If image creation fails, the state is `FAILED`.
 Type: String

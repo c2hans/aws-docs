@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateIn
 
 # CreateIntegrationAssociation
 
-Creates an AWS resource association with an Connect Customer instance.
+Creates an AWS resource association with a Connect Customer instance.
 
 ## Request Syntax
 <a name="API_CreateIntegrationAssociation_RequestSyntax"></a>

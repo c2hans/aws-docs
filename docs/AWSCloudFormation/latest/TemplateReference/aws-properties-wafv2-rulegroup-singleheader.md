@@ -10,7 +10,7 @@ Inspect one of the headers in the web request, identified by name, for example, 
 
 You can filter and inspect all headers with the `FieldToMatch` setting `Headers`.
 
-This is used to indicate the web request component to inspect, in the [FieldToMatch](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/aws-properties-wafv2-rulegroup-regexpatternsetreferencestatement.html#cfn-wafv2-rulegroup-regexpatternsetreferencestatement-fieldtomatch) specification.
+This is used to indicate the web request component to inspect, in the [FieldToMatch](https://docs.aws.amazon.com/waf/latest/APIReference/API_FieldToMatch.html) specification.
 
 Example JSON: `"SingleHeader": { "Name": "haystack" }`
 

@@ -46,6 +46,7 @@ Required: No
  ** Settings **   <a name="WorkSpacesApplications-Type-AgentAccessConfigForUpdate-Settings"></a>
 The list of agent access settings that define permissions for each agent action. The merged settings must have at least one agent action enabled.
 Type: Array of [AgentAccessSetting](API_AgentAccessSetting.md) objects
+Array Members: Minimum number of 1 item.
 Required: No
 
  ** UserControlMode **   <a name="WorkSpacesApplications-Type-AgentAccessConfigForUpdate-UserControlMode"></a>

@@ -11,7 +11,9 @@ Ends the specified contact. Use this API to stop queued callbacks. It does not w
 + EXTERNAL\_OUTBOUND
 + MONITOR
 
-Chat and task contacts can be terminated in any state, regardless of initiation method.
+For voice contacts that use these initiation methods, `StopContact` returns `InvalidRequestException`. If the contact has already disconnected, `StopContact` may result in receiving its contact record more than once. For more information, see *Important things to know* in [Data model for contact records](https://docs.aws.amazon.com/connect/latest/adminguide/ctr-data-model.html).
+
+You can end chat and task contacts in any state, regardless of initiation method.
 
 ## Request Syntax
 <a name="API_StopContact_RequestSyntax"></a>

@@ -21,7 +21,8 @@ To declare this entity in your CloudFormation template, use the following syntax
   "[Regions](#cfn-observabilityadmin-organizationcentralizationrule-centralizationrulesource-regions)" : {{[ String, ... ]}},
   "[Scope](#cfn-observabilityadmin-organizationcentralizationrule-centralizationrulesource-scope)" : {{String}},
   "[SourceLogsConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-centralizationrulesource-sourcelogsconfiguration)" : {{SourceLogsConfiguration}},
-  "[SourceMetricsConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-centralizationrulesource-sourcemetricsconfiguration)" : {{SourceMetricsConfiguration}}
+  "[SourceMetricsConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-centralizationrulesource-sourcemetricsconfiguration)" : {{SourceMetricsConfiguration}},
+  "[SourceProfilesConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-centralizationrulesource-sourceprofilesconfiguration)" : {{SourceProfilesConfiguration}}
 }
 ```
 
@@ -36,6 +37,8 @@ To declare this entity in your CloudFormation template, use the following syntax
     SourceLogsConfiguration}}
   [SourceMetricsConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-centralizationrulesource-sourcemetricsconfiguration): {{
     SourceMetricsConfiguration}}
+  [SourceProfilesConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-centralizationrulesource-sourceprofilesconfiguration): {{
+    SourceProfilesConfiguration}}
 ```
 
 ## Properties
@@ -66,4 +69,10 @@ Log specific configuration for centralization source log groups.
 Metric specific configuration for centralization source metrics.
 *Required*: No
 *Type*: [SourceMetricsConfiguration](aws-properties-observabilityadmin-organizationcentralizationrule-sourcemetricsconfiguration.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`SourceProfilesConfiguration`  <a name="cfn-observabilityadmin-organizationcentralizationrule-centralizationrulesource-sourceprofilesconfiguration"></a>
+Profile-specific configuration for centralization source profiles.
+*Required*: No
+*Type*: [SourceProfilesConfiguration](aws-properties-observabilityadmin-organizationcentralizationrule-sourceprofilesconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

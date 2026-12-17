@@ -23,6 +23,15 @@ We strongly recommend that you never put confidential or sensitive information, 
 + Metadata doesn’t include customer information (such as PII).
 + Metrics and logs are stored in CloudWatch.
 
+ **AgentCore Evaluations-specific considerations**
+
+The following considerations apply to data that you provide to AgentCore Evaluations:
++ AgentCore Evaluations accepts inputs from customers for evaluator definitions, datasets, and agent traces, which can potentially contain personally identifiable information (PII).
++ Customer content is not used for model training or service improvement.
++ Customer data and metadata are encrypted at rest either with an AWS owned key or a customer-managed KMS key. For more information, see [Encryption at rest for AgentCore Evaluations](evaluations-encryption.md) and [Dataset encryption](datasets-encryption.md).
++ Metrics and logs are stored in CloudWatch.
++ Service logs don’t include sensitive customer data (such as PII).
+
 **Topics**
 + [Data encryption](data-encryption.md)
 + [Protecting your data using VPC and AWS PrivateLink](vpc.md)

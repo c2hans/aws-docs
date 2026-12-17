@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::NetworkFirewall::ContainerAssociation ContainerMonitoringConfiguration
 
-Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and optional attribute filters to narrow which containers are tracked.
+Contains the monitoring configuration for a single cluster in a container association. Specifies the cluster ARN and either optional attribute filters or optional attribute filter groups to narrow which containers are tracked.
 
 ## Syntax
 <a name="aws-properties-networkfirewall-containerassociation-containermonitoringconfiguration-syntax"></a>
@@ -36,7 +36,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-networkfirewall-containerassociation-containermonitoringconfiguration-properties"></a>
 
 `AttributeFilters`  <a name="cfn-networkfirewall-containerassociation-containermonitoringconfiguration-attributefilters"></a>
-Key-value pairs that filter which containers are tracked. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+Specifies key-value pairs that filter which containers Network Firewall tracks. Network Firewall tracks a container only if it matches every filter in the list. You can specify either `AttributeFilters` or `AttributeFilterGroups`, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
 Attribute values can contain wildcard patterns, for example `payments-*`. Attribute keys must match exactly.
 *Required*: No
 *Type*: Array of [ContainerAttribute](aws-properties-networkfirewall-containerassociation-containerattribute.md)

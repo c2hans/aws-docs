@@ -33,6 +33,7 @@ You can log network activity events for the following services:
 + AWS AppConfig
 + aws assurance
 + AWS B2B Data Interchange
++ AWS Batch
 + AWS BCM Pricing Calculator
 + AWS Billing
 + AWS Cloud Map
@@ -136,6 +137,7 @@ The following advanced event selector fields are required to log network activit
   + `aws-external-anthropic.amazonaws.com`
   + `b2bi.amazonaws.com`
   + `backup-gateway.amazonaws.com`
+  + `batch.amazonaws.com`
   + `bcm-data-exports.amazonaws.com`
   + `bcm-pricing-calculator.amazonaws.com`
   + `bedrock-agentcore.amazonaws.com`

@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::NetworkFirewall::ContainerAssociation ContainerAttribute
 
-A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked. The key must match exactly. The value can be an exact value or a wildcard pattern.
+A key-value filter pair used in container association monitoring configurations to narrow which containers are tracked. The key must match exactly, except that the Amazon EKS key `namespace` isn't case sensitive. The value can be an exact value or a wildcard pattern.
 
 ## Syntax
 <a name="aws-properties-networkfirewall-containerassociation-containerattribute-syntax"></a>
@@ -35,8 +35,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-networkfirewall-containerassociation-containerattribute-properties"></a>
 
 `Key`  <a name="cfn-networkfirewall-containerassociation-containerattribute-key"></a>
-The attribute key to filter on. For Amazon EKS, specify `namespace` to filter by namespace, or specify a Kubernetes label key. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards.
-Valid characters are letters, numbers, spaces, hyphens (`-`), underscores (`_`), periods (`.`), forward slashes (`/`), and colons (`:`).
+The attribute key to filter on. For Amazon EKS, specify `namespace` to filter by namespace, or specify a Kubernetes label key. The key `namespace` isn't case sensitive, and label keys are case sensitive. For Amazon ECS, specify a container instance attribute name. Keys don't support wildcards.
+The key can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (`-`), underscores (`_`), periods (`.`), and forward slashes (`/`).
 *Required*: Yes
 *Type*: String
 *Pattern*: `^\S+$`
@@ -46,7 +46,7 @@ Valid characters are letters, numbers, spaces, hyphens (`-`), underscores (`_`),
 
 `Value`  <a name="cfn-networkfirewall-containerassociation-containerattribute-value"></a>
 The attribute value to match. You can specify an exact value, such as `payments-api`, or a wildcard pattern, such as `payments-*`.
-Valid characters are letters, numbers, spaces, hyphens (`-`), underscores (`_`), periods (`.`), forward slashes (`/`), colons (`:`), asterisks (`*`), and backslashes (`\`).
+The value can be 1-256 characters. Valid characters are letters (A-Z, a-z), numbers, hyphens (`-`), underscores (`_`), periods (`.`), forward slashes (`/`), colons (`:`), asterisks (`*`), and backslashes (`\`).
 Network Firewall evaluates the value using the following rules:
 + An asterisk (`*`) matches zero or more characters. For example, `payments-*` matches `payments-`, `payments-api`, and `payments-api-v2`, and `*-prod` matches `web-prod`.
 + The pattern must match the entire value. For example, `payments-*` doesn't match `my-payments-api`. To match a value that contains `payments` anywhere, use `*payments*`.

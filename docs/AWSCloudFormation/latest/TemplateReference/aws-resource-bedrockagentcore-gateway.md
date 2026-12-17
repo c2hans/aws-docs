@@ -34,7 +34,7 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[Name](#cfn-bedrockagentcore-gateway-name)" : {{String}},
       "[PolicyEngineConfiguration](#cfn-bedrockagentcore-gateway-policyengineconfiguration)" : {{GatewayPolicyEngineConfiguration}},
       "[ProtocolConfiguration](#cfn-bedrockagentcore-gateway-protocolconfiguration)" : {{GatewayProtocolConfiguration}},
-      "[ProtocolType](#cfn-bedrockagentcore-gateway-protocoltype)" : {{}},
+      "[ProtocolType](#cfn-bedrockagentcore-gateway-protocoltype)" : {{String}},
       "[RoleArn](#cfn-bedrockagentcore-gateway-rolearn)" : {{String}},
       "[Tags](#cfn-bedrockagentcore-gateway-tags)" : {{{{{Key}}: {{Value}}, ...}}},
       "[WafConfiguration](#cfn-bedrockagentcore-gateway-wafconfiguration)" : {{WafConfiguration}},
@@ -64,8 +64,7 @@ Properties:
     GatewayPolicyEngineConfiguration}}
   [ProtocolConfiguration](#cfn-bedrockagentcore-gateway-protocolconfiguration): {{
     GatewayProtocolConfiguration}}
-  [ProtocolType](#cfn-bedrockagentcore-gateway-protocoltype): {{
-    }}
+  [ProtocolType](#cfn-bedrockagentcore-gateway-protocoltype): {{String}}
   [RoleArn](#cfn-bedrockagentcore-gateway-rolearn): {{String}}
   [Tags](#cfn-bedrockagentcore-gateway-tags): {{
     {{Key}}: {{Value}}}}
@@ -150,7 +149,8 @@ The protocol configuration for the gateway target.
 `ProtocolType`  <a name="cfn-bedrockagentcore-gateway-protocoltype"></a>
 The protocol type used by the gateway.
 *Required*: No
-*Type*:
+*Type*: String
+*Allowed values*: `MCP`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `RoleArn`  <a name="cfn-bedrockagentcore-gateway-rolearn"></a>

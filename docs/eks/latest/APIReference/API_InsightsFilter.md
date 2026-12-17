@@ -13,8 +13,9 @@ The criteria to use for the insights.
 The categories to use to filter insights. The following lists the available categories:
 +  `UPGRADE_READINESS`: Amazon EKS identifies issues that could impact your ability to upgrade to new versions of Kubernetes. These are called upgrade insights.
 +  `MISCONFIGURATION`: Amazon EKS identifies misconfiguration in your EKS Hybrid Nodes setup that could impair functionality of your cluster or workloads. These are called configuration insights.
++  `CA_ROTATION`: Amazon EKS identifies issues that could impact your ability to complete a cluster certificate authority (CA) rotation. These are called CA rotation insights.
 Type: Array of strings
-Valid Values: `UPGRADE_READINESS | MISCONFIGURATION | ROLLBACK_READINESS`
+Valid Values: `UPGRADE_READINESS | MISCONFIGURATION | ROLLBACK_READINESS | CA_ROTATION`
 Required: No
 
  ** kubernetesVersions **   <a name="AmazonEKS-Type-InsightsFilter-kubernetesVersions"></a>

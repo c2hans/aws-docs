@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_ReleaseP
 
 # ReleasePhoneNumber
 
-Releases a phone number previously claimed to an Connect Customer instance or traffic distribution group. You can call this API only in the AWS Region where the number was claimed.
+Releases a phone number previously claimed to a Connect Customer instance or traffic distribution group. You can call this API only in the AWS Region where the number was claimed.
 
 **Important**
 To release phone numbers from a traffic distribution group, use the `ReleasePhoneNumber` API, not the Connect Customer admin website.

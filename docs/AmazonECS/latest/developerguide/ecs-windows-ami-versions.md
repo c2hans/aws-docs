@@ -28,10 +28,11 @@ The following table lists the current and previous versions of the Amazon ECS-op
 
 |  Amazon ECS-optimized Windows Server 2025 Full AMI  |  Amazon ECS container agent version  |  Docker version  |  Visibility  |
 | --- | --- | --- | --- |
+| **Windows\_Server-2025-English-Full-ECS\_Optimized-2026.12.11** | `1.108.3` | `25.0.16 (Docker CE)` | Public |
+| **Windows\_Server-2025-English-Full-ECS\_Optimized-2026.11.14** | `1.108.3` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2025-English-Full-ECS\_Optimized-2026.10.16** | `1.108.0` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2025-English-Full-ECS\_Optimized-2026.09.12** | `1.106.2` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2025-English-Full-ECS\_Optimized-2026.08.15** | `1.106.1` | `25.0.16 (Docker CE)` | Public |
-| **Windows\_Server-2025-English-Full-ECS\_Optimized-2026.07.18** | `1.105.1` | `25.0.16 (Docker CE)` | Public |
 
 Use the following AWS CLI command to retrieve the current Amazon ECS-optimized Windows Server 2025 Full AMI.
 
@@ -46,10 +47,11 @@ The following table lists the current and previous versions of the Amazon ECS-op
 
 |  Amazon ECS-optimized Windows Server 2025 Core AMI  |  Amazon ECS container agent version  |  Docker version  |  Visibility  |
 | --- | --- | --- | --- |
+| **Windows\_Server-2025-English-Core-ECS\_Optimized-2026.12.11** | `1.108.3` | `25.0.16 (Docker CE)` | Public |
+| **Windows\_Server-2025-English-Core-ECS\_Optimized-2026.11.14** | `1.108.3` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2025-English-Core-ECS\_Optimized-2026.10.16** | `1.108.0` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2025-English-Core-ECS\_Optimized-2026.09.12** | `1.106.2` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2025-English-Core-ECS\_Optimized-2026.08.15** | `1.106.1` | `25.0.16 (Docker CE)` | Public |
-| **Windows\_Server-2025-English-Core-ECS\_Optimized-2026.07.18** | `1.105.1` | `25.0.16 (Docker CE)` | Public |
 
 Use the following AWS CLI command to retrieve the current Amazon ECS-optimized Windows Server 2025 Core AMI.
 
@@ -64,10 +66,11 @@ The following table lists the current and previous versions of the Amazon ECS-op
 
 |  Amazon ECS-optimized Windows Server 2022 Full AMI  |  Amazon ECS container agent version  |  Docker version  |  Visibility  |
 | --- | --- | --- | --- |
+| **Windows\_Server-2022-English-Full-ECS\_Optimized-2026.12.11** | `1.108.3` | `25.0.16 (Docker CE)` | Public |
+| **Windows\_Server-2022-English-Full-ECS\_Optimized-2026.11.14** | `1.108.3` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2022-English-Full-ECS\_Optimized-2026.10.16** | `1.108.0` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2022-English-Full-ECS\_Optimized-2026.09.12** | `1.106.2` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2022-English-Full-ECS\_Optimized-2026.08.15** | `1.106.1` | `25.0.16 (Docker CE)` | Public |
-| **Windows\_Server-2022-English-Full-ECS\_Optimized-2026.07.18** | `1.105.1` | `25.0.16 (Docker CE)` | Public |
 
 Use the following AWS CLI command to retrieve the current Amazon ECS-optimized Windows Server 2022 Full AMI.
 
@@ -82,10 +85,11 @@ The following table lists the current and previous versions of the Amazon ECS-op
 
 |  Amazon ECS-optimized Windows Server 2022 Core AMI  |  Amazon ECS container agent version  |  Docker version  |  Visibility  |
 | --- | --- | --- | --- |
+| **Windows\_Server-2022-English-Core-ECS\_Optimized-2026.12.11** | `1.108.3` | `25.0.16 (Docker CE)` | Public |
+| **Windows\_Server-2022-English-Core-ECS\_Optimized-2026.11.14** | `1.108.3` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2022-English-Core-ECS\_Optimized-2026.10.16** | `1.108.0` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2022-English-Core-ECS\_Optimized-2026.09.12** | `1.106.2` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2022-English-Core-ECS\_Optimized-2026.08.15** | `1.106.1` | `25.0.16 (Docker CE)` | Public |
-| **Windows\_Server-2022-English-Core-ECS\_Optimized-2026.07.18** | `1.105.1` | `25.0.16 (Docker CE)` | Public |
 
 Use the following AWS CLI command to retrieve the current Amazon ECS-optimized Windows Server 2022 Full AMI.
 
@@ -100,10 +104,11 @@ The following table lists the current and previous versions of the Amazon ECS-op
 
 |  Amazon ECS-optimized Windows Server 2019 Full AMI  |  Amazon ECS container agent version  |  Docker version  |  Visibility  |
 | --- | --- | --- | --- |
+| **Windows\_Server-2019-English-Full-ECS\_Optimized-2026.12.11** | `1.108.3` | `25.0.16 (Docker CE)` | Public |
+| **Windows\_Server-2019-English-Full-ECS\_Optimized-2026.11.14** | `1.108.3` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2019-English-Full-ECS\_Optimized-2026.10.16** | `1.108.0` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2019-English-Full-ECS\_Optimized-2026.09.12** | `1.106.2` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2019-English-Full-ECS\_Optimized-2026.08.15** | `1.106.1` | `25.0.16 (Docker CE)` | Public |
-| **Windows\_Server-2019-English-Full-ECS\_Optimized-2026.07.18** | `1.105.1` | `25.0.16 (Docker CE)` | Public |
 
 Use the following AWS CLI command to retrieve the current Amazon ECS-optimized Windows Server 2019 Full AMI.
 
@@ -118,10 +123,11 @@ The following table lists the current and previous versions of the Amazon ECS-op
 
 |  Amazon ECS-optimized Windows Server 2019 Core AMI  |  Amazon ECS container agent version  |  Docker version  |  Visibility  |
 | --- | --- | --- | --- |
+| **Windows\_Server-2019-English-Core-ECS\_Optimized-2026.12.11** | `1.108.3` | `25.0.16 (Docker CE)` | Public |
+| **Windows\_Server-2019-English-Core-ECS\_Optimized-2026.11.14** | `1.108.3` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2019-English-Core-ECS\_Optimized-2026.10.16** | `1.108.0` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2019-English-Core-ECS\_Optimized-2026.09.12** | `1.106.2` | `25.0.16 (Docker CE)` | Public |
 | **Windows\_Server-2019-English-Core-ECS\_Optimized-2026.08.15** | `1.106.1` | `25.0.16 (Docker CE)` | Public |
-| **Windows\_Server-2019-English-Core-ECS\_Optimized-2026.07.18** | `1.105.1` | `25.0.16 (Docker CE)` | Public |
 
 Use the following AWS CLI command to retrieve the current Amazon ECS-optimized Windows Server 2019 Full AMI.
 
@@ -143,10 +149,11 @@ The following table lists the current and previous versions of the Amazon ECS-op
 
 |  Amazon ECS-optimized Windows Server 2016 Full AMI  |  Amazon ECS container agent version  |  Docker version  |  Visibility  |
 | --- | --- | --- | --- |
+| **Windows\_Server-2016-English-Full-ECS\_Optimized-2026.12.11** | `1.108.3` | `20.10.23 (Docker CE)` | Public |
+| **Windows\_Server-2016-English-Full-ECS\_Optimized-2026.11.14** | `1.108.3` | `20.10.23 (Docker CE)` | Public |
 | **Windows\_Server-2016-English-Full-ECS\_Optimized-2026.10.16** | `1.108.0` | `20.10.23 (Docker CE)` | Public |
 | **Windows\_Server-2016-English-Full-ECS\_Optimized-2026.09.12** | `1.106.2` | `20.10.23 (Docker CE)` | Public |
 | **Windows\_Server-2016-English-Full-ECS\_Optimized-2026.08.15** | `1.106.1` | `20.10.23 (Docker CE)` | Public |
-| **Windows\_Server-2016-English-Full-ECS\_Optimized-2026.07.18** | `1.105.1` | `20.10.23 (Docker CE)` | Public |
 
 Use the following AWS CLI Amazon ECS-optimized Windows Server 2016 Full AMI.
 

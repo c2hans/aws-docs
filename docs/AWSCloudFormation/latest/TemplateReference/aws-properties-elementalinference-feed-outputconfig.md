@@ -47,7 +47,7 @@ Specifies that this is a clipping output.
 
 `Cropping`  <a name="cfn-elementalinference-feed-outputconfig-cropping"></a>
 Specifies that this is a cropping output. Enter empty brace brackets {} as the value.
-You might be creating this feed in order to pass it to AWS Elemental MediaLive, because you are using MediaLive to implement cropping. In this case, MediaLive will insert the cropping output in the feed that you pass. Don't include the output yourself when you create the feed.
+You might be creating this feed in order to pass it to AWS Elemental MediaLive, because you are using MediaLive to implement cropping. In this case, you can include a cropping output when you create the feed, or you can omit it. If the feed doesn't have a cropping output, MediaLive inserts one in the feed that you pass. If the feed has an enabled cropping output, MediaLive uses that output.
 *Required*: No
 *Type*: [CroppingConfig](aws-properties-elementalinference-feed-croppingconfig.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

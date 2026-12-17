@@ -33,7 +33,7 @@ Pattern: `^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(([+-]\d\d:\d\d)|Z)$`
 Required: No
 
  ** [MaxResults](#API_ListCostCategoryDefinitions_RequestSyntax) **   <a name="awscostmanagement-ListCostCategoryDefinitions-request-MaxResults"></a>
-The number of entries a paginated response contains.
+The number of entries a paginated response contains. The default is 100. To get the next page of results, use `NextToken`.
 Type: Integer
 Valid Range: Minimum value of 1. Maximum value of 100.
 Required: No

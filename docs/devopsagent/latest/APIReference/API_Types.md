@@ -85,6 +85,8 @@ The following data types are supported:
 +  [NewRelicApiKeyConfig](API_NewRelicApiKeyConfig.md)
 +  [NewRelicServiceAuthorizationConfig](API_NewRelicServiceAuthorizationConfig.md)
 +  [NewRelicServiceDetails](API_NewRelicServiceDetails.md)
++  [NotificationFilter](API_NotificationFilter.md)
++  [NotificationPolicy](API_NotificationPolicy.md)
 +  [OAuthAdditionalStepDetails](API_OAuthAdditionalStepDetails.md)
 +  [OrgSourceDeploymentState](API_OrgSourceDeploymentState.md)
 +  [OrgSourceIssue](API_OrgSourceIssue.md)

@@ -19,6 +19,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```json
 {
   "[AdvertiseTrustStoreCaNames](#cfn-elasticloadbalancingv2-listener-mutualauthentication-advertisetruststorecanames)" : {{String}},
+  "[ClientCertificateIdentityFilters](#cfn-elasticloadbalancingv2-listener-mutualauthentication-clientcertificateidentityfilters)" : {{[ ClientCertificateIdentityFilter, ... ]}},
   "[IgnoreClientCertificateExpiry](#cfn-elasticloadbalancingv2-listener-mutualauthentication-ignoreclientcertificateexpiry)" : {{Boolean}},
   "[Mode](#cfn-elasticloadbalancingv2-listener-mutualauthentication-mode)" : {{String}},
   "[TrustStoreArn](#cfn-elasticloadbalancingv2-listener-mutualauthentication-truststorearn)" : {{String}}
@@ -30,6 +31,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```yaml
   [AdvertiseTrustStoreCaNames](#cfn-elasticloadbalancingv2-listener-mutualauthentication-advertisetruststorecanames): {{String}}
+  [ClientCertificateIdentityFilters](#cfn-elasticloadbalancingv2-listener-mutualauthentication-clientcertificateidentityfilters): {{
+    - ClientCertificateIdentityFilter}}
   [IgnoreClientCertificateExpiry](#cfn-elasticloadbalancingv2-listener-mutualauthentication-ignoreclientcertificateexpiry): {{Boolean}}
   [Mode](#cfn-elasticloadbalancingv2-listener-mutualauthentication-mode): {{String}}
   [TrustStoreArn](#cfn-elasticloadbalancingv2-listener-mutualauthentication-truststorearn): {{String}}
@@ -43,6 +46,15 @@ Indicates whether trust store CA certificate names are advertised.
 *Required*: No
 *Type*: String
 *Allowed values*: `on | off`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`ClientCertificateIdentityFilters`  <a name="cfn-elasticloadbalancingv2-listener-mutualauthentication-clientcertificateidentityfilters"></a>
+The client certificate identity filters admit connections from client certificates with specific attributes. The load balancer applies the filters after trust store validation passes. You can specify filters only when `Mode` is `verify`. The maximum size of the list is 100.
+Filters use `OR` logic, so a connection is admitted if the client certificate matches at least one filter. If you don't specify any filters, the load balancer admits all client certificates that pass trust store validation and revocation checks.
+For more information, see [Client certificate identity filters](https://docs.aws.amazon.com/elasticloadbalancing/latest/network/client-certificate-filters.html) in the *Network Load Balancers Guide*.
+*Required*: No
+*Type*: Array of [ClientCertificateIdentityFilter](aws-properties-elasticloadbalancingv2-listener-clientcertificateidentityfilter.md)
+*Maximum*: `100`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `IgnoreClientCertificateExpiry`  <a name="cfn-elasticloadbalancingv2-listener-mutualauthentication-ignoreclientcertificateexpiry"></a>

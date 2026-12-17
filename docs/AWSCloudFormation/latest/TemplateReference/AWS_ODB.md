@@ -7,6 +7,8 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 # Oracle Database@AWS
 
 **Resource types**
++ [AWS::ODB::AutonomousDatabase](aws-resource-odb-autonomousdatabase.md)
++ [AWS::ODB::AutonomousDatabaseBackup](aws-resource-odb-autonomousdatabasebackup.md)
 + [AWS::ODB::CloudAutonomousVmCluster](aws-resource-odb-cloudautonomousvmcluster.md)
 + [AWS::ODB::CloudExadataInfrastructure](aws-resource-odb-cloudexadatainfrastructure.md)
 + [AWS::ODB::CloudVmCluster](aws-resource-odb-cloudvmcluster.md)

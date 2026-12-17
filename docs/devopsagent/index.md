@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/devopsagent/index.html
 title: 'AWS Ops Agent (formerly DevOps Agent)'
 canonical_url: https://docs.aws.amazon.com/devopsagent/
 source: aws-documentation
-generated_on: 2026-12-12
+generated_on: 2026-12-17
 ---
 
 # AWS Ops Agent (formerly DevOps Agent)

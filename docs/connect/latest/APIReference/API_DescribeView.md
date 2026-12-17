@@ -10,7 +10,7 @@ The view identifier can be supplied as a ViewId or ARN.
 
  `$SAVED` needs to be supplied if a view is unpublished.
 
-The view identifier can contain an optional qualifier, for example, `<view-id>:$SAVED`, which is either an actual version number or an Connect Customer managed qualifier `$SAVED | $LATEST`. If it is not supplied, then `$LATEST` is assumed for customer managed views and an error is returned if there is no published content available. Version 1 is assumed for AWS managed views.
+The view identifier can contain an optional qualifier, for example, `<view-id>:$SAVED`, which is either an actual version number or a Connect Customer managed qualifier `$SAVED | $LATEST`. If it is not supplied, then `$LATEST` is assumed for customer managed views and an error is returned if there is no published content available. Version 1 is assumed for AWS managed views.
 
 ## Request Syntax
 <a name="API_DescribeView_RequestSyntax"></a>

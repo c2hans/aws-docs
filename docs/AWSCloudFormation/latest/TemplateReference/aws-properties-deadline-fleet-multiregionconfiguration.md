@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::Deadline::Fleet MultiRegionConfiguration
 
-<a name="aws-properties-deadline-fleet-multiregionconfiguration-description"></a>The `MultiRegionConfiguration` property type specifies Property description not available. for an [AWS::Deadline::Fleet](aws-resource-deadline-fleet.md).
+Defines how a multi-Region service managed Amazon EC2 fleet selects the AWS Regions in which it launches workers.
 
 ## Syntax
 <a name="aws-properties-deadline-fleet-multiregionconfiguration-syntax"></a>
@@ -34,7 +34,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-deadline-fleet-multiregionconfiguration-properties"></a>
 
 `RegionSelection`  <a name="cfn-deadline-fleet-multiregionconfiguration-regionselection"></a>
-Property description not available.
+Specifies the AWS Regions in which the fleet can launch workers in addition to the Region of the fleet's farm.
 *Required*: Yes
 *Type*: [RegionSelectionConfiguration](aws-properties-deadline-fleet-regionselectionconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

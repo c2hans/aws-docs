@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchRe
 
 # SearchResourceTags
 
-Searches tags used in an Connect Customer instance using optional search criteria.
+Searches tags used in a Connect Customer instance using optional search criteria.
 
 ## Request Syntax
 <a name="API_SearchResourceTags_RequestSyntax"></a>

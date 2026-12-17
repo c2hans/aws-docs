@@ -95,6 +95,9 @@ Aurora DSQL supports the following PostgreSQL TCL commands.
 | `START TRANSACTION` | [`ISOLATION LEVEL REPEATABLE READ`]<br />[`READ WRITE` \| `READ ONLY`] |  |
 | `ROLLBACK` | [`WORK` \| `TRANSACTION`]<br />[`AND NO CHAIN`] | `ABORT` |
 | `SET CONSTRAINTS` | {`ALL` \| `{{name}} [, ...]`}<br />{`DEFERRED` \| `IMMEDIATE`} |  |
+| `SAVEPOINT` | `{{savepoint_name}}` |  |
+| `RELEASE` | `RELEASE` [`SAVEPOINT`] `{{savepoint_name}}` |  |
+| `ROLLBACK TO` | `ROLLBACK` [`WORK` \| `TRANSACTION`] `TO` [`SAVEPOINT`] `{{savepoint_name}}` |  |
 
 ## Utility commands
 <a name="dsql-utility"></a>

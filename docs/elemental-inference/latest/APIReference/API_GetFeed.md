@@ -19,7 +19,7 @@ GET /v1/feed/{{id}} HTTP/1.1
 The request uses the following URI parameters.
 
  ** [id](#API_GetFeed_RequestSyntax) **   <a name="elementalinference-GetFeed-request-uri-id"></a>
-The ID of the feed to query.
+The ID of the feed to query. If the ID isn't a valid feed ID, the request fails with ValidationException (HTTP status code 400).
 Pattern: `[a-z0-9]{19}`
 Required: Yes
 
@@ -129,6 +129,7 @@ HTTP Status Code: 404
 
  ** TooManyRequestException **
 The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of requests and use exponential backoff when retrying.
+The error code in a throttling response can be TooManyRequestsException instead of TooManyRequestException. To identify a throttling error, check for HTTP status code 429.
 HTTP Status Code: 429
 
 ## See Also

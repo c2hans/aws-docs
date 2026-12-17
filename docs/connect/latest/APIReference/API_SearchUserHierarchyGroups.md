@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchUs
 
 # SearchUserHierarchyGroups
 
-Searches UserHierarchyGroups in an Connect Customer instance, with optional filtering.
+Searches UserHierarchyGroups in a Connect Customer instance, with optional filtering.
 
 **Important**
 The UserHierarchyGroup with `"LevelId": "0"` is the foundation for building levels on top of an instance. It is not user-definable, nor is it visible in the UI.

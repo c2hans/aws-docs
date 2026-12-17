@@ -121,7 +121,7 @@ Key Length Constraints: Minimum length of 1. Maximum length of 4096.
 Required: No
 
  ** [RelatedContactId](#API_StartWebRTCContact_RequestSyntax) **   <a name="connect-StartWebRTCContact-request-RelatedContactId"></a>
-The unique identifier for an Connect Customer contact. This identifier is related to the contact starting.
+The unique identifier for a Connect Customer contact. This identifier is related to the contact starting.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
 Required: No

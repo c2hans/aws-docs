@@ -69,7 +69,7 @@ The instance market options for the service managed EC2 fleet.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `MultiRegionConfiguration`  <a name="cfn-deadline-fleet-servicemanagedec2fleetconfiguration-multiregionconfiguration"></a>
-Property description not available.
+The multi-Region configuration for the service managed Amazon EC2 fleet, which controls the AWS Regions in which the fleet can launch workers.
 *Required*: No
 *Type*: [MultiRegionConfiguration](aws-properties-deadline-fleet-multiregionconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

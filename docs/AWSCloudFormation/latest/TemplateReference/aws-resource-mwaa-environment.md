@@ -26,6 +26,7 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[EndpointManagement](#cfn-mwaa-environment-endpointmanagement)" : {{String}},
       "[EnvironmentClass](#cfn-mwaa-environment-environmentclass)" : {{String}},
       "[ExecutionRoleArn](#cfn-mwaa-environment-executionrolearn)" : {{String}},
+      "[IdentityCenterConfiguration](#cfn-mwaa-environment-identitycenterconfiguration)" : {{IdentityCenterConfiguration}},
       "[KmsKey](#cfn-mwaa-environment-kmskey)" : {{String}},
       "[LoggingConfiguration](#cfn-mwaa-environment-loggingconfiguration)" : {{LoggingConfiguration}},
       "[MaxWebservers](#cfn-mwaa-environment-maxwebservers)" : {{Integer}},
@@ -43,6 +44,7 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[StartupScriptS3ObjectVersion](#cfn-mwaa-environment-startupscripts3objectversion)" : {{String}},
       "[StartupScriptS3Path](#cfn-mwaa-environment-startupscripts3path)" : {{String}},
       "[Tags](#cfn-mwaa-environment-tags)" : {{[ [`Tag`](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-resource-tags.html), ... ]}},
+      "[Teams](#cfn-mwaa-environment-teams)" : {{{{{Key}}: {{Value}}, ...}}},
       "[WebserverAccessMode](#cfn-mwaa-environment-webserveraccessmode)" : {{String}},
       "[WeeklyMaintenanceWindowStart](#cfn-mwaa-environment-weeklymaintenancewindowstart)" : {{String}},
       "[WorkerReplacementStrategy](#cfn-mwaa-environment-workerreplacementstrategy)" : {{String}}
@@ -62,6 +64,8 @@ Properties:
   [EndpointManagement](#cfn-mwaa-environment-endpointmanagement): {{String}}
   [EnvironmentClass](#cfn-mwaa-environment-environmentclass): {{String}}
   [ExecutionRoleArn](#cfn-mwaa-environment-executionrolearn): {{String}}
+  [IdentityCenterConfiguration](#cfn-mwaa-environment-identitycenterconfiguration): {{
+    IdentityCenterConfiguration}}
   [KmsKey](#cfn-mwaa-environment-kmskey): {{String}}
   [LoggingConfiguration](#cfn-mwaa-environment-loggingconfiguration): {{
     LoggingConfiguration}}
@@ -82,6 +86,8 @@ Properties:
   [StartupScriptS3Path](#cfn-mwaa-environment-startupscripts3path): {{String}}
   [Tags](#cfn-mwaa-environment-tags): {{
     - [`Tag`](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-resource-tags.html)}}
+  [Teams](#cfn-mwaa-environment-teams): {{
+    {{Key}}: {{Value}}}}
   [WebserverAccessMode](#cfn-mwaa-environment-webserveraccessmode): {{String}}
   [WeeklyMaintenanceWindowStart](#cfn-mwaa-environment-weeklymaintenancewindowstart): {{String}}
   [WorkerReplacementStrategy](#cfn-mwaa-environment-workerreplacementstrategy): {{String}}
@@ -108,7 +114,7 @@ If you specify a newer version number for an existing environment, the version u
 
 `DagS3Path`  <a name="cfn-mwaa-environment-dags3path"></a>
 The relative path to the DAGs folder on your Amazon S3 bucket. For example, `dags`. To learn more, see [Adding or updating DAGs](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-dag-folder.html).
-*Required*: No
+*Required*: Yes
 *Type*: String
 *Pattern*: `.*`
 *Maximum*: `1024`
@@ -131,17 +137,23 @@ The environment class type. Valid values: `mw1.micro`, `mw1.small`, `mw1.medium`
 
 `ExecutionRoleArn`  <a name="cfn-mwaa-environment-executionrolearn"></a>
 The Amazon Resource Name (ARN) of the execution role in IAM that allows MWAA to access AWS resources in your environment. For example, `arn:aws:iam::123456789:role/my-execution-role`. To learn more, see [Amazon MWAA Execution role](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-create-role.html).
-*Required*: No
+*Required*: Yes
 *Type*: String
 *Pattern*: `^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b)(-[a-z]+)?:iam::\d{12}:role/?[a-zA-Z_0-9+=,.@\-_/]+$`
 *Maximum*: `1224`
 *Update requires*: [Some interruptions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-some-interrupt)
 
+`IdentityCenterConfiguration`  <a name="cfn-mwaa-environment-identitycenterconfiguration"></a>
+The AWS IAM Identity Center configuration used to authenticate users to the Apache Airflow web UI for your environment.
+*Required*: No
+*Type*: [IdentityCenterConfiguration](aws-properties-mwaa-environment-identitycenterconfiguration.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
 `KmsKey`  <a name="cfn-mwaa-environment-kmskey"></a>
 The AWS Key Management Service (KMS) key to encrypt and decrypt the data in your environment. You can use an AWS KMS key managed by MWAA, or a customer-managed KMS key (advanced).
 *Required*: No
 *Type*: String
-*Pattern*: `^(((arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b)(-[a-z]+)?:kms:[a-z]{2}-[a-z]+-\d:\d+:)?key\/)?[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}|(arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):kms:[a-z]{2}-[a-z]+-\d:\d+:)?alias/.+)$`
+*Pattern*: `^(((arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b)(-[a-z]+)?:kms:[a-z]{2}(-[a-z]+)+-\d:\d+:)?key\/)?[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}|(arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b):kms:[a-z]{2}(-[a-z]+)+-\d:\d+:)?alias/.+)$`
 *Maximum*: `1224`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
@@ -192,7 +204,7 @@ The name of your Amazon MWAA environment.
 
 `NetworkConfiguration`  <a name="cfn-mwaa-environment-networkconfiguration"></a>
 The VPC networking components used to secure and enable network traffic between the AWS resources for your environment. To learn more, see [About networking on Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/networking-about.html).
-*Required*: No
+*Required*: Yes
 *Type*: [NetworkConfiguration](aws-properties-mwaa-environment-networkconfiguration.md)
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
@@ -237,7 +249,7 @@ The number of schedulers that you want to run in your environment. Valid values:
 
 `SourceBucketArn`  <a name="cfn-mwaa-environment-sourcebucketarn"></a>
 The Amazon Resource Name (ARN) of the Amazon S3 bucket where your DAG code and supporting files are stored. For example, `arn:aws:s3:::my-airflow-bucket-unique-name`. To learn more, see [Create an Amazon S3 bucket for Amazon MWAA](https://docs.aws.amazon.com/mwaa/latest/userguide/mwaa-s3-bucket.html).
-*Required*: No
+*Required*: Yes
 *Type*: String
 *Pattern*: `^arn:(aws|aws-us-gov|aws-cn|aws-iso|aws-iso-b)(-[a-z]+)?:s3:::[a-z0-9.\-]+$`
 *Minimum*: `1`
@@ -269,6 +281,12 @@ If you specify new tags for an existing environment, the update requires service
 *Required*: No
 *Type*: Array of [`Tag`](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/aws-properties-resource-tags.html)
 *Update requires*: [Some interruptions](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-some-interrupt)
+
+`Teams`  <a name="cfn-mwaa-environment-teams"></a>
+The teams configured for Apache Airflow multi-team support on your Amazon MWAA environment. Each entry maps a team name to its API\_TeamConfig settings, which define the Amazon S3 location of that team's DAG code. Each team name matches the display name of the AWS IAM Identity Center group associated with the team. For more information, refer to [Apache Airflow multi-team environments](https://docs.aws.amazon.com/mwaa/latest/userguide/multi-team-environments.html).
+*Required*: No
+*Type*: Object of [TeamConfig](aws-properties-mwaa-environment-teamconfig.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `WebserverAccessMode`  <a name="cfn-mwaa-environment-webserveraccessmode"></a>
 The Apache Airflow *Web server* access mode. To learn more, see [Apache Airflow access modes](https://docs.aws.amazon.com/mwaa/latest/userguide/configuring-networking.html). Valid values: `PRIVATE_ONLY`, `PUBLIC_ONLY`, or `PUBLIC_AND_PRIVATE`.

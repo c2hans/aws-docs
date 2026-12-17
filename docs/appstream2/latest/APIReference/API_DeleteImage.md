@@ -88,6 +88,9 @@ Required: Yes
       "Name": "string",
       "Platform": "string",
       "PublicBaseImageReleasedDate": number,
+      "RootVolumeConfig": {
+         "VolumeSizeInGb": number
+      },
       "State": "string",
       "StateChangeReason": {
          "Code": "string",

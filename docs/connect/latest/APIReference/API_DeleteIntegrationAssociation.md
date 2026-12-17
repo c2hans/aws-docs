@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_DeleteIn
 
 # DeleteIntegrationAssociation
 
-Deletes an AWS resource association from an Connect Customer instance. The association must not have any use cases associated with it.
+Deletes an AWS resource association from a Connect Customer instance. The association must not have any use cases associated with it.
 
 ## Request Syntax
 <a name="API_DeleteIntegrationAssociation_RequestSyntax"></a>

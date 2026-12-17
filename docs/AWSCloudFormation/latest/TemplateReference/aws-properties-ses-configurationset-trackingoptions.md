@@ -23,7 +23,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```json
 {
   "[CustomRedirectDomain](#cfn-ses-configurationset-trackingoptions-customredirectdomain)" : {{String}},
-  "[HttpsPolicy](#cfn-ses-configurationset-trackingoptions-httpspolicy)" : {{String}}
+  "[HttpsPolicy](#cfn-ses-configurationset-trackingoptions-httpspolicy)" : {{String}},
+  "[MessageThreading](#cfn-ses-configurationset-trackingoptions-messagethreading)" : {{MessageThreading}}
 }
 ```
 
@@ -33,6 +34,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```yaml
   [CustomRedirectDomain](#cfn-ses-configurationset-trackingoptions-customredirectdomain): {{String}}
   [HttpsPolicy](#cfn-ses-configurationset-trackingoptions-httpspolicy): {{String}}
+  [MessageThreading](#cfn-ses-configurationset-trackingoptions-messagethreading): {{
+    MessageThreading}}
 ```
 
 ## Properties
@@ -49,4 +52,10 @@ The name of the configuration set used when sent through a configuration set wit
 *Required*: No
 *Type*: String
 *Pattern*: `REQUIRE|REQUIRE_OPEN_ONLY|OPTIONAL`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`MessageThreading`  <a name="cfn-ses-configurationset-trackingoptions-messagethreading"></a>
+An object that defines the message threading options for emails that you send using the configuration set. When you enable message threading, Amazon SES API v2 adds a `Reply-To` header and an `X-SES-CONVERSATION-ID` header to each email. Replies from your recipients go to the Mail Manager rule set that you specify.
+*Required*: No
+*Type*: [MessageThreading](aws-properties-ses-configurationset-messagethreading.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

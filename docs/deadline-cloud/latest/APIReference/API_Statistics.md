@@ -69,6 +69,12 @@ Type: String
 Pattern: `queue-[0-9a-f]{32}`
 Required: No
 
+ ** region **   <a name="deadlinecloud-Type-Statistics-region"></a>
+The AWS Region (for example, `us-west-2`) in which the usage occurred.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 64.
+Required: No
+
  ** usageType **   <a name="deadlinecloud-Type-Statistics-usageType"></a>
 The type of usage for the statistics.
 Type: String

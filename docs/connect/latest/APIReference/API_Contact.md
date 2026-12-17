@@ -15,7 +15,7 @@ Type: [AdditionalEmailRecipients](API_AdditionalEmailRecipients.md) object
 Required: No
 
  ** AgentInfo **   <a name="connect-Type-Contact-AgentInfo"></a>
-Information about the agent who accepted the contact.
+This field contains information about the agent who connected to the contact or, for outbound campaign contacts in preview dialing mode, the agent who accepted the contact.
 Type: [AgentInfo](API_AgentInfo.md) object
 Required: No
 

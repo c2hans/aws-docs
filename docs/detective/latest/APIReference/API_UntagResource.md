@@ -20,14 +20,14 @@ The request uses the following URI parameters.
 
  ** [ResourceArn](#API_UntagResource_RequestSyntax) **   <a name="detective-UntagResource-request-uri-ResourceArn"></a>
 The ARN of the behavior graph to remove the tags from.
-Pattern: `^arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?$`
+Pattern: `arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?`
 Required: Yes
 
  ** [TagKeys](#API_UntagResource_RequestSyntax) **   <a name="detective-UntagResource-request-uri-TagKeys"></a>
 The tag keys of the tags to remove from the behavior graph. You can remove up to 50 tags at a time.
 Array Members: Minimum number of 1 item. Maximum number of 50 items.
 Length Constraints: Minimum length of 1. Maximum length of 128.
-Pattern: `^(?!aws:)[a-zA-Z+-=._:/]+$`
+Pattern: `(?!aws:)[a-zA-Z+-=._:/]+`
 Required: Yes
 
 ## Request Body
@@ -61,7 +61,7 @@ The SDK default explanation of why access was denied.
  ** SubErrorCode **
 The error code associated with the access denied exception.
  ** SubErrorCodeReason **
- An explanation of why access was denied.
+An explanation of why access was denied.
 HTTP Status Code: 403
 
  ** InternalServerException **
@@ -77,7 +77,7 @@ The request parameters are invalid.
  ** ErrorCode **
 The error code associated with the validation failure.
  ** ErrorCodeReason **
- An explanation of why validation failed.
+An explanation of why validation failed.
 HTTP Status Code: 400
 
 ## Examples

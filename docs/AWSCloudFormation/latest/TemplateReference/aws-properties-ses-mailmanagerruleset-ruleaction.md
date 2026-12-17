@@ -31,6 +31,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   "[PublishToSns](#cfn-ses-mailmanagerruleset-ruleaction-publishtosns)" : {{SnsAction}},
   "[Relay](#cfn-ses-mailmanagerruleset-ruleaction-relay)" : {{RelayAction}},
   "[ReplaceRecipient](#cfn-ses-mailmanagerruleset-ruleaction-replacerecipient)" : {{ReplaceRecipientAction}},
+  "[Reply](#cfn-ses-mailmanagerruleset-ruleaction-reply)" : {{ReplyAction}},
   "[Send](#cfn-ses-mailmanagerruleset-ruleaction-send)" : {{SendAction}},
   "[WriteToS3](#cfn-ses-mailmanagerruleset-ruleaction-writetos3)" : {{S3Action}}
 }
@@ -59,6 +60,8 @@ To declare this entity in your CloudFormation template, use the following syntax
     RelayAction}}
   [ReplaceRecipient](#cfn-ses-mailmanagerruleset-ruleaction-replacerecipient): {{
     ReplaceRecipientAction}}
+  [Reply](#cfn-ses-mailmanagerruleset-ruleaction-reply): {{
+    ReplyAction}}
   [Send](#cfn-ses-mailmanagerruleset-ruleaction-send): {{
     SendAction}}
   [WriteToS3](#cfn-ses-mailmanagerruleset-ruleaction-writetos3): {{
@@ -126,6 +129,12 @@ This action relays the email to another SMTP server.
 The action replaces certain or all recipients with a different set of recipients.
 *Required*: No
 *Type*: [ReplaceRecipientAction](aws-properties-ses-mailmanagerruleset-replacerecipientaction.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`Reply`  <a name="cfn-ses-mailmanagerruleset-ruleaction-reply"></a>
+Property description not available.
+*Required*: No
+*Type*: [ReplyAction](aws-properties-ses-mailmanagerruleset-replyaction.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Send`  <a name="cfn-ses-mailmanagerruleset-ruleaction-send"></a>

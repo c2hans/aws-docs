@@ -34,13 +34,13 @@ The request accepts the following data in JSON format.
  ** [EntityArn](#API_StartInvestigation_RequestSyntax) **   <a name="detective-StartInvestigation-request-EntityArn"></a>
 The unique Amazon Resource Name (ARN) of the IAM user and IAM role.
 Type: String
-Pattern: `^arn:.*`
+Pattern: `arn:.*`
 Required: Yes
 
  ** [GraphArn](#API_StartInvestigation_RequestSyntax) **   <a name="detective-StartInvestigation-request-GraphArn"></a>
 The Amazon Resource Name (ARN) of the behavior graph.
 Type: String
-Pattern: `^arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?$`
+Pattern: `arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?`
 Required: Yes
 
  ** [ScopeEndTime](#API_StartInvestigation_RequestSyntax) **   <a name="detective-StartInvestigation-request-ScopeEndTime"></a>
@@ -76,7 +76,7 @@ The following data is returned in JSON format by the service.
 The investigation ID of the investigation report.
 Type: String
 Length Constraints: Fixed length of 21.
-Pattern: `^[0-9]+$`
+Pattern: `[0-9]+`
 
 ## Errors
 <a name="API_StartInvestigation_Errors"></a>
@@ -92,7 +92,7 @@ The SDK default explanation of why access was denied.
  ** SubErrorCode **
 The error code associated with the access denied exception.
  ** SubErrorCodeReason **
- An explanation of why access was denied.
+An explanation of why access was denied.
 HTTP Status Code: 403
 
  ** InternalServerException **
@@ -112,7 +112,7 @@ The request parameters are invalid.
  ** ErrorCode **
 The error code associated with the validation failure.
  ** ErrorCodeReason **
- An explanation of why validation failed.
+An explanation of why validation failed.
 HTTP Status Code: 400
 
 ## See Also

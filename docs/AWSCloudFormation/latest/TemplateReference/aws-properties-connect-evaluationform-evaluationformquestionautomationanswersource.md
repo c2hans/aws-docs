@@ -39,5 +39,5 @@ The automation answer source type. Valid values:
 + `CONDITION` - The answer is determined by evaluating the conditions defined in the automation rules of the question.
 *Required*: Yes
 *Type*: String
-*Allowed values*: `CONTACT_LENS_DATA | GEN_AI`
+*Allowed values*: `CONTACT_LENS_DATA | GEN_AI | CONDITION`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

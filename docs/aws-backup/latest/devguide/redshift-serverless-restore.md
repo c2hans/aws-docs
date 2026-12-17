@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/aws-backup/latest/devguide/redshift-serverless-restore.html
 ---
 
-# Amazon Redshift Serverless restore
+# Restoring an Amazon Redshift Serverless namespace
 
 You can restore manual snapshots of databases or tables using the AWS Backup console or AWS CLI.
 

@@ -27,7 +27,15 @@ Content-type: application/json
          ]
       }
    },
-   "configuration": { ... }
+   "configuration": { ... },
+   "notificationPolicy": {
+      "delivery": "{{string}}",
+      "filter": {
+         "excludedTriageOutcomes": [ "{{string}}" ],
+         "priorities": [ "{{string}}" ],
+         "sourceAssociationIds": [ "{{string}}" ]
+      }
+   }
 }
 ```
 
@@ -64,6 +72,11 @@ Type: [ServiceConfiguration](API_ServiceConfiguration.md) object
  **Note: **This object is a Union. Only one member of this object can be specified or returned.
 Required: Yes
 
+ ** [notificationPolicy](#API_UpdateAssociation_RequestSyntax) **   <a name="devopsagent-UpdateAssociation-request-notificationPolicy"></a>
+The notification policy to set on the association. It replaces the stored policy: a policy without `delivery` turns notifications on, and one without `filter` removes the filter. If you omit this field, the stored policy doesn't change.
+Type: [NotificationPolicy](API_NotificationPolicy.md) object
+Required: No
+
 ## Response Syntax
 <a name="API_UpdateAssociation_ResponseSyntax"></a>
 
@@ -90,6 +103,14 @@ Content-type: application/json
       },
       "configuration": { ... },
       "createdAt": "string",
+      "notificationPolicy": {
+         "delivery": "string",
+         "filter": {
+            "excludedTriageOutcomes": [ "string" ],
+            "priorities": [ "string" ],
+            "sourceAssociationIds": [ "string" ]
+         }
+      },
       "serviceId": "string",
       "status": "string",
       "updatedAt": "string"

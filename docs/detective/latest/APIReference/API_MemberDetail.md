@@ -13,14 +13,14 @@ Details about a member account in a behavior graph.
 The AWS account identifier for the member account.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^[0-9]+$`
+Pattern: `[0-9]+`
 Required: No
 
  ** AdministratorId **   <a name="detective-Type-MemberDetail-AdministratorId"></a>
 The AWS account identifier of the administrator account for the behavior graph.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^[0-9]+$`
+Pattern: `[0-9]+`
 Required: No
 
  ** DatasourcePackageIngestStates **   <a name="detective-Type-MemberDetail-DatasourcePackageIngestStates"></a>
@@ -43,13 +43,13 @@ Required: No
 The AWS account root user email address for the member account.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 64.
-Pattern: `^.+@(?:(?:(?!-)[A-Za-z0-9-]{1,62})?[A-Za-z0-9]{1}\.)+[A-Za-z]{2,63}$`
+Pattern: `.+@(?:(?:(?!-)[A-Za-z0-9-]{1,62})?[A-Za-z0-9]{1}\.)+[A-Za-z]{2,63}`
 Required: No
 
  ** GraphArn **   <a name="detective-Type-MemberDetail-GraphArn"></a>
 The ARN of the behavior graph.
 Type: String
-Pattern: `^arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?$`
+Pattern: `arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?`
 Required: No
 
  ** InvitationType **   <a name="detective-Type-MemberDetail-InvitationType"></a>
@@ -70,7 +70,7 @@ Required: No
 The AWS account identifier of the administrator account for the behavior graph.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^[0-9]+$`
+Pattern: `[0-9]+`
 Required: No
 
  ** PercentOfGraphUtilization **   <a name="detective-Type-MemberDetail-PercentOfGraphUtilization"></a>

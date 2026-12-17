@@ -386,7 +386,7 @@ The identifier of the source Status.
 Type: Integer
 
  ** [status](#API_GetCodeFinding_ResponseSyntax) **   <a name="continuum-GetCodeFinding-response-status"></a>
-The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.
+The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT\_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.
 Type: String
 Valid Values: `SUBMITTED | VALIDATING | CONFIRMED | DISCARDED | NOT_PURSUED`
 

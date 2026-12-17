@@ -13,7 +13,7 @@ Information about the Detective administrator account for an organization.
 The AWS account identifier of the Detective administrator account for the organization.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^[0-9]+$`
+Pattern: `[0-9]+`
 Required: No
 
  ** DelegationTime **   <a name="detective-Type-Administrator-DelegationTime"></a>
@@ -24,7 +24,7 @@ Required: No
  ** GraphArn **   <a name="detective-Type-Administrator-GraphArn"></a>
 The ARN of the organization behavior graph.
 Type: String
-Pattern: `^arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?$`
+Pattern: `arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?`
 Required: No
 
 ## See Also

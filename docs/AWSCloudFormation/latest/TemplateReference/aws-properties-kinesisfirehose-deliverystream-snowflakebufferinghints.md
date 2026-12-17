@@ -6,6 +6,9 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::KinesisFirehose::DeliveryStream SnowflakeBufferingHints
 
+**Important**
+End of support notice: Snowflake as a destination in Amazon Data Firehose (Firehose) will no longer be available to new customers starting January 14, 2027. Existing customers can continue to use Snowflake as a destination in Firehose until December 15, 2027. After December 15, 2027, customers will no longer be able to use Snowflake as a destination in Firehose. For more information and guidance on alternatives, see [Amazon Data Firehose Snowflake as a destination end of support](https://docs.aws.amazon.com/firehose/latest/dev/firehose-snowflake-end-of-support.html).
+
  Describes the buffering to perform before delivering data to the Snowflake destination. If you do not specify any value, Firehose uses the default values.
 
 ## Syntax

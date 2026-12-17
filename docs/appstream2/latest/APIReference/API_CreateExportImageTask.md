@@ -116,6 +116,12 @@ The resource cannot be created because your AWS account is suspended. For assist
 The error message in the exception.
 HTTP Status Code: 400
 
+ ** InvalidParameterCombinationException **
+Indicates an incorrect combination of parameters, or a missing parameter.
+ ** Message **
+The error message in the exception.
+HTTP Status Code: 400
+
  ** InvalidRoleException **
 The specified role is invalid.
  ** Message **
@@ -130,6 +136,12 @@ HTTP Status Code: 400
 
  ** OperationNotPermittedException **
 The attempted operation is not permitted.
+ ** Message **
+The error message in the exception.
+HTTP Status Code: 400
+
+ ** RequestLimitExceededException **
+WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.
  ** Message **
 The error message in the exception.
 HTTP Status Code: 400

@@ -16,7 +16,7 @@ Valid Values: `COMPETITOR`
 Required: Yes
 
  ** values **   <a name="elementalinference-Type-SearchFilter-values"></a>
-An array of values to match in the dimension that you specified in name. You can specify up to 10 values. A fixture appears in the results if it matches at least one of these values.
+An array of values to match in the dimension that you specified in name. You can specify up to 10 values. If the array contains values, the filter matches a fixture that matches at least one of them. If the array is empty, the filter matches every fixture.
 Type: Array of strings
 Array Members: Minimum number of 0 items. Maximum number of 10 items.
 Length Constraints: Minimum length of 1. Maximum length of 256.

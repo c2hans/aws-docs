@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchPr
 
 # SearchPrompts
 
-Searches prompts in an Connect Customer instance, with optional filtering.
+Searches prompts in a Connect Customer instance, with optional filtering.
 
 ## Request Syntax
 <a name="API_SearchPrompts_RequestSyntax"></a>

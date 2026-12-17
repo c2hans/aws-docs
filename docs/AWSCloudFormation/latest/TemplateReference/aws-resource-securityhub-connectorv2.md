@@ -8,6 +8,8 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 Grants permission to create a connectorV2 based on input parameters.
 
+If the Security Hub Essentials plan isn't enabled for your account, creating an Azure connector returns an `AccessDeniedException`.
+
 ## Syntax
 <a name="aws-resource-securityhub-connectorv2-syntax"></a>
 

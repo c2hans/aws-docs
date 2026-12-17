@@ -6,14 +6,14 @@ source_url: https://docs.aws.amazon.com//solutions/distributed-load-testing-on-a
 title: 'Distributed Load Testing on AWS'
 canonical_url: https://docs.aws.amazon.com/solutions/distributed-load-testing-on-aws/
 source: aws-documentation
-generated_on: 2026-12-12
+generated_on: 2026-12-17
 ---
 
 # Distributed Load Testing on AWS
 
 Automate performance testing at scale for better reliability and efficiency
 
-- **Version**: 4.3.8
+- **Version**: 4.3.9
 - **Released**: 12/2026
 - **Est. deployment time**: 15 mins
 - **Estimated cost**: [See details](/solutions/latest/distributed-load-testing-on-aws/cost.html)

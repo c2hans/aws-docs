@@ -6,6 +6,8 @@ source_url: https://docs.aws.amazon.com/elemental-inference/latest/APIReference/
 
 Associates the specified tags to the resource identified by the specified resourceArn in the current region. If existing tags on a resource are not specified in the request parameters, they are not changed. When a resource is deleted, the tags associated with that resource are also deleted.
 
+If the resource doesn't exist, TagResource returns HTTP status code 404 with the error code NotFoundException, not ResourceNotFoundException. When TagResource rejects the resource ARN or a tag, it returns HTTP status code 400 with the error code BadRequestException, not ValidationException.
+
 ## Request Syntax
 <a name="API_TagResource_RequestSyntax"></a>
 
@@ -27,6 +29,7 @@ The request uses the following URI parameters.
 
  ** [resourceArn](#API_TagResource_RequestSyntax) **   <a name="elementalinference-TagResource-request-uri-resourceArn"></a>
 The ARN of the resource where you want to add tags.
+If you call the REST API directly, URL-encode the ARN in the request URI. For example, send the slash (`/`) in a feed ARN as `%2F`.
 Pattern: `arn:aws[a-z\-]*:elemental-inference[a-z\-]*:[a-z0-9\-]+:[0-9]{12}:[a-z\-]+/[a-zA-Z0-9]{1,19}`
 Required: Yes
 
@@ -36,7 +39,7 @@ Required: Yes
 The request accepts the following data in JSON format.
 
  ** [tags](#API_TagResource_RequestSyntax) **   <a name="elementalinference-TagResource-request-tags"></a>
-A list of tags to add to the resource.
+A list of tags to add to the resource. Specify at least one tag. Tag keys can't begin with `aws:`, which is reserved for AWS use. A feed can have up to 50 tags, including the tags that it already has.
 Type: String to string map
 Key Length Constraints: Minimum length of 1. Maximum length of 128.
 Value Length Constraints: Minimum length of 0. Maximum length of 256.
@@ -77,6 +80,7 @@ HTTP Status Code: 404
 
  ** TooManyRequestException **
 The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of requests and use exponential backoff when retrying.
+The error code in a throttling response can be TooManyRequestsException instead of TooManyRequestException. To identify a throttling error, check for HTTP status code 429.
 HTTP Status Code: 429
 
  ** ValidationException **

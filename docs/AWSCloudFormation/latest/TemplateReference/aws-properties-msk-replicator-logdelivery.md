@@ -8,6 +8,11 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 Configuration for log delivery to customer destinations.
 
+If you omit `LogDelivery` when you update the replicator, the replicator keeps its current log delivery settings. The same behavior applies during a rollback.
+
+**Note**
+`LogDelivery` cannot be updated in the same request as `TopicReplication` or `ConsumerGroupReplication`. Update either `LogDelivery` or `TopicReplication` and `ConsumerGroupReplication` in separate requests.
+
 ## Syntax
 <a name="aws-properties-msk-replicator-logdelivery-syntax"></a>
 

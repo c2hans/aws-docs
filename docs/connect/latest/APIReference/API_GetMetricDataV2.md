@@ -933,7 +933,7 @@ Length Constraints: Minimum length of 1. Maximum length of 2500.
 Required: No
 
  ** [ResourceArn](#API_GetMetricDataV2_RequestSyntax) **   <a name="connect-GetMetricDataV2-request-ResourceArn"></a>
-The Amazon Resource Name (ARN) of the resource. This includes the `instanceId` an Connect Customer instance.
+The Amazon Resource Name (ARN) of the resource. This includes the `instanceId` a Connect Customer instance.
 Type: String
 Required: Yes
 

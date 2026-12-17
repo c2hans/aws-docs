@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/elemental-inference/latest/APIReference/
 
 # DisassociateFeed
 
-Releases the resource (the source media) that is associated with this feed. The outputs in the feed become DISABLED.
+Releases the resource (the source media) that is associated with this feed. The status of the feed becomes ARCHIVED, and the outputs in the feed become DISABLED.
 
 ## Request Syntax
 <a name="API_DisassociateFeed_RequestSyntax"></a>
@@ -35,7 +35,7 @@ Required: Yes
 The request accepts the following data in JSON format.
 
  ** [associatedResourceName](#API_DisassociateFeed_RequestSyntax) **   <a name="elementalinference-DisassociateFeed-request-associatedResourceName"></a>
-The name of the resource currently associated with the feed.
+The name of the resource currently associated with the feed. Specify the value of association.associatedResourceName in the GetFeed response. If the request doesn't specify that name, the request fails with ValidationException, and the feed remains associated.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 2048.
 Pattern: `[\w \-\.',@:;/]*`
@@ -99,6 +99,7 @@ HTTP Status Code: 404
 
  ** TooManyRequestException **
 The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of requests and use exponential backoff when retrying.
+The error code in a throttling response can be TooManyRequestsException instead of TooManyRequestException. To identify a throttling error, check for HTTP status code 429.
 HTTP Status Code: 429
 
  ** ValidationException **

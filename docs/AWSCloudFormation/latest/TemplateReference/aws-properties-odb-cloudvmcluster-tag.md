@@ -44,7 +44,7 @@ The key name of the tag. You can specify a value that's 1 to 128 Unicode charact
 
 `Value`  <a name="cfn-odb-cloudvmcluster-tag-value"></a>
 The value for the tag. You can specify a value that's 1 to 256 characters in length. You can use any of the following characters: the set of Unicode letters, digits, whitespace, `_`, `.`, `/`, `=`, `+`, and `-`.
-*Required*: No
+*Required*: Yes
 *Type*: String
 *Minimum*: `0`
 *Maximum*: `256`

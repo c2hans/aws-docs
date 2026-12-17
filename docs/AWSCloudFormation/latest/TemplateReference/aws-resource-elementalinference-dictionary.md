@@ -45,7 +45,11 @@ Properties:
 <a name="aws-resource-elementalinference-dictionary-properties"></a>
 
 `Entries`  <a name="cfn-elementalinference-dictionary-entries"></a>
-Property description not available.
+The custom words and phrases for the dictionary, as a string that contains a JSON array. Each entry in the array is an object with a `content` field, which contains the word or phrase, and an optional `sounds_like` field, which contains an array of pronunciation hints. For example, in YAML:
+ `Entries: '[{"content":"AnyCompany","sounds_like":["any company"]},{"content":"MediaLive"}]'`
+To remove all the entries from the dictionary, set `Entries` to an empty JSON array, for example `Entries: '[]'` in YAML. If you remove the `Entries` property from the template, the dictionary keeps its current entries.
+This property is write-only, so CloudFormation can't detect drift on it. To view the entries that are stored in the dictionary, use the [ExportDictionaryEntries](https://docs.aws.amazon.com/elemental-inference/latest/APIReference/API_ExportDictionaryEntries.html) operation.
+For more information about the format of the entries, see [Managing dictionaries](https://docs.aws.amazon.com/elemental-inference/latest/userguide/create-feed-outputs.html#create-feed-console-dictionaries) in the *Elemental Inference User Guide*.
 *Required*: No
 *Type*: String
 *Maximum*: `40960`
@@ -78,6 +82,10 @@ Property description not available.
 
 ### Ref
 <a name="aws-resource-elementalinference-dictionary-return-values-ref"></a>
+
+When you pass the logical ID of this resource to the intrinsic `Ref` function, `Ref` returns the ID of the dictionary.
+
+For more information about using the `Ref` function, see [`Ref`](https://docs.aws.amazon.com/AWSCloudFormation/latest/TemplateReference/intrinsic-function-reference-ref.html).
 
 ### Fn::GetAtt
 <a name="aws-resource-elementalinference-dictionary-return-values-fn--getatt"></a>

@@ -32,7 +32,7 @@ Pattern: `arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+`
 Required: No
 
  ** [MaxResults](#API_ListCostCategoryResourceAssociations_RequestSyntax) **   <a name="awscostmanagement-ListCostCategoryResourceAssociations-request-MaxResults"></a>
- The number of entries a paginated response contains.
+ The number of entries a paginated response contains. The default is 100. To get the next page of results, use `NextToken`.
 Type: Integer
 Valid Range: Minimum value of 1. Maximum value of 100.
 Required: No

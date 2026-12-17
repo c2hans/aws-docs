@@ -18,6 +18,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
+  "[JobParameters](#cfn-cleanrooms-intermediatetable-populationanalysisconfiguration-jobparameters)" : {{PopulationAnalysisJobParameters}},
   "[SqlParameters](#cfn-cleanrooms-intermediatetable-populationanalysisconfiguration-sqlparameters)" : {{PopulationAnalysisSqlParameters}}
 }
 ```
@@ -26,12 +27,20 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-cleanrooms-intermediatetable-populationanalysisconfiguration-syntax.yaml"></a>
 
 ```yaml
+  [JobParameters](#cfn-cleanrooms-intermediatetable-populationanalysisconfiguration-jobparameters): {{
+    PopulationAnalysisJobParameters}}
   [SqlParameters](#cfn-cleanrooms-intermediatetable-populationanalysisconfiguration-sqlparameters): {{
     PopulationAnalysisSqlParameters}}
 ```
 
 ## Properties
 <a name="aws-properties-cleanrooms-intermediatetable-populationanalysisconfiguration-properties"></a>
+
+`JobParameters`  <a name="cfn-cleanrooms-intermediatetable-populationanalysisconfiguration-jobparameters"></a>
+Specifies the PySpark job parameters for the population analysis. Use `jobParameters` instead of `sqlParameters` when you populate the intermediate table with results from a PySpark job.
+*Required*: No
+*Type*: [PopulationAnalysisJobParameters](aws-properties-cleanrooms-intermediatetable-populationanalysisjobparameters.md)
+*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `SqlParameters`  <a name="cfn-cleanrooms-intermediatetable-populationanalysisconfiguration-sqlparameters"></a>
 The SQL parameters for the population analysis, including the query string or analysis template ARN.

@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::Deadline::Queue MultiRegionJobAttachmentSettings
 
-<a name="aws-properties-deadline-queue-multiregionjobattachmentsettings-description"></a>The `MultiRegionJobAttachmentSettings` property type specifies Property description not available. for an [AWS::Deadline::Queue](aws-resource-deadline-queue.md).
+Describes where a queue's job attachments data is stored across additional AWS Regions for use with a multi-Region fleet.
 
 ## Syntax
 <a name="aws-properties-deadline-queue-multiregionjobattachmentsettings-syntax"></a>
@@ -34,7 +34,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-deadline-queue-multiregionjobattachmentsettings-properties"></a>
 
 `Regions`  <a name="cfn-deadline-queue-multiregionjobattachmentsettings-regions"></a>
-Property description not available.
+The per-Region job attachment storage settings. When the queue is associated with a multi-Region fleet, every additional Region of the fleet must have an entry.
 *Required*: Yes
 *Type*: Array of [RegionalJobAttachmentSetting](aws-properties-deadline-queue-regionaljobattachmentsetting.md)
 *Minimum*: `1`

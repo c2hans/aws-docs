@@ -11,9 +11,9 @@ Use the split charge rule to split the cost of one cost category value across se
 
  ** Method **   <a name="awscostmanagement-Type-CostCategorySplitChargeRule-Method"></a>
 The method that's used to define how to split your source costs across your targets.
- `Proportional` - Allocates charges across your targets based on the proportional weighted cost of each target.
- `Fixed` - Allocates charges across your targets based on your defined allocation percentage.
->`Even` - Allocates costs evenly across all targets.
+ `Proportional` – Allocates charges across your targets based on the proportional weighted cost of each target.
+ `Fixed` – Allocates charges across your targets based on your defined allocation percentage.
+ `Even` – Allocates costs evenly across all targets.
 Type: String
 Valid Values: `FIXED | PROPORTIONAL | EVEN`
 Required: Yes
@@ -35,6 +35,7 @@ Required: Yes
 
  ** Parameters **   <a name="awscostmanagement-Type-CostCategorySplitChargeRule-Parameters"></a>
 The parameters for a split charge method. This is only required for the `FIXED` method.
+For the `FIXED` method, specify one `ALLOCATION_PERCENTAGES` parameter with one value for each target, in the same order as `Targets`. Each value must be a positive number, and the values must add up to 100. Use `ALLOCATION_PERCENTAGES` only with the `FIXED` method.
 Type: Array of [CostCategorySplitChargeRuleParameter](API_CostCategorySplitChargeRuleParameter.md) objects
 Array Members: Minimum number of 1 item. Maximum number of 10 items.
 Required: No

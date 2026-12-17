@@ -70,7 +70,7 @@ Properties:
 <a name="aws-resource-connect-securityprofile-properties"></a>
 
 `AllowedAccessControlHierarchyGroupId`  <a name="cfn-connect-securityprofile-allowedaccesscontrolhierarchygroupid"></a>
-The identifier of the hierarchy group that a security profile uses to restrict access to resources in Connect Customer.
+The identifier of the hierarchy group that a security profile uses to restrict access to resources in Connect Customer. When set, overrides the user's assigned hierarchy group. To use the user's assigned hierarchy group again, set this to an empty string.
 *Required*: No
 *Type*: String
 *Pattern*: `^[a-zA-Z0-9-]*$`

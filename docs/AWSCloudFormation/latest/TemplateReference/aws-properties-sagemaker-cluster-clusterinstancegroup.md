@@ -21,6 +21,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   "[AutoPatchConfig](#cfn-sagemaker-cluster-clusterinstancegroup-autopatchconfig)" : {{AutoPatchConfig}},
   "[CapacityRequirements](#cfn-sagemaker-cluster-clusterinstancegroup-capacityrequirements)" : {{ClusterCapacityRequirements}},
   "[CurrentCount](#cfn-sagemaker-cluster-clusterinstancegroup-currentcount)" : {{Integer}},
+  "[DeploymentConfig](#cfn-sagemaker-cluster-clusterinstancegroup-deploymentconfig)" : {{DeploymentConfig}},
   "[ExecutionRole](#cfn-sagemaker-cluster-clusterinstancegroup-executionrole)" : {{String}},
   "[ImageId](#cfn-sagemaker-cluster-clusterinstancegroup-imageid)" : {{String}},
   "[ImageReleaseVersion](#cfn-sagemaker-cluster-clusterinstancegroup-imagereleaseversion)" : {{String}},
@@ -51,6 +52,8 @@ To declare this entity in your CloudFormation template, use the following syntax
   [CapacityRequirements](#cfn-sagemaker-cluster-clusterinstancegroup-capacityrequirements): {{
     ClusterCapacityRequirements}}
   [CurrentCount](#cfn-sagemaker-cluster-clusterinstancegroup-currentcount): {{Integer}}
+  [DeploymentConfig](#cfn-sagemaker-cluster-clusterinstancegroup-deploymentconfig): {{
+    DeploymentConfig}}
   [ExecutionRole](#cfn-sagemaker-cluster-clusterinstancegroup-executionrole): {{String}}
   [ImageId](#cfn-sagemaker-cluster-clusterinstancegroup-imageid): {{String}}
   [ImageReleaseVersion](#cfn-sagemaker-cluster-clusterinstancegroup-imagereleaseversion): {{String}}
@@ -100,6 +103,12 @@ The number of instances that are currently in the instance group of a SageMaker 
 *Required*: No
 *Type*: Integer
 *Minimum*: `0`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`DeploymentConfig`  <a name="cfn-sagemaker-cluster-clusterinstancegroup-deploymentconfig"></a>
+Property description not available.
+*Required*: No
+*Type*: [DeploymentConfig](aws-properties-sagemaker-cluster-deploymentconfig.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `ExecutionRole`  <a name="cfn-sagemaker-cluster-clusterinstancegroup-executionrole"></a>

@@ -9,7 +9,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 Creates a Amazon Route 53 Resolver on an Outpost.
 
 **Note**
-This operation applies to first-generation AWS Outposts only. On second-generation AWS Outposts, Resolver is enabled by default and managed automatically by AWS, so you don't need to create it.
+This operation applies to first-generation AWS Outposts only. By default, AWS doesn't set up Resolver on second-generation AWS Outposts. To use Resolver on a second-generation Outpost, contact AWS Support. If your second-generation Outpost already has Resolver, it keeps it.
 
 ## Syntax
 <a name="aws-resource-route53resolver-outpostresolver-syntax"></a>

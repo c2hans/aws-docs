@@ -97,6 +97,9 @@ For more information about using the `Fn::GetAtt` intrinsic function, see [`Fn::
 `Arn`  <a name="Arn-fn::getatt"></a>
 Returns the Amazon Resource Name (ARN) for the specified `AWS::ECR::PublicRepository` resource. For example, `arn:aws:ecr-public::123456789012:repository/test-repository`.
 
+`RepositoryUri`  <a name="RepositoryUri-fn::getatt"></a>
+Property description not available.
+
 ## Examples
 <a name="aws-resource-ecr-publicrepository--examples"></a>
 

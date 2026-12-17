@@ -11,6 +11,7 @@ Sets the time at which a schedule action runs once. This is a type of ScheduleAc
 
  ** scheduledAt **   <a name="elementalinference-Type-FixedModeScheduleActionStartSettings-scheduledAt"></a>
 The UTC time at which the action runs. Specify the time in whole seconds. For the range of times that you can specify, see the AWS Elemental Inference User Guide.
+In the JSON body of a REST API request, specify the time as a number of seconds since 00:00:00 UTC on January 1, 1970, not as a date-time string. Responses return the time in the same form.
 This time is approximate. The change can take a few minutes to take effect on the media that the feed is processing.
 Type: Timestamp
 Required: Yes

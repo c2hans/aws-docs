@@ -21,8 +21,7 @@ The request uses the following URI parameters.
  ** [maxResults](#API_ListFeeds_RequestSyntax) **   <a name="elementalinference-ListFeeds-request-uri-maxResults"></a>
 The maximum number of results to return per API request.
 For example, you submit a list request with MaxResults set at 5. Although 20 items match your request, the service returns no more than the first 5 items. (The service also returns a NextToken value that you can use to fetch the next batch of results.)
-The service might return fewer results than the MaxResults value. If MaxResults is not included in the request, the service defaults to pagination with a maximum of 10 results per page.
-Valid Range: Minimum value of 1. Maximum value of 1000.
+The service might return fewer results than the MaxResults value. If you omit MaxResults, a page can contain more than 10 results. To control the number of results in each page, specify MaxResults.
 Valid Range: Minimum value of 1. Maximum value of 100.
 
  ** [nextToken](#API_ListFeeds_RequestSyntax) **   <a name="elementalinference-ListFeeds-request-uri-nextToken"></a>
@@ -91,6 +90,7 @@ HTTP Status Code: 404
 
  ** TooManyRequestException **
 The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of requests and use exponential backoff when retrying.
+The error code in a throttling response can be TooManyRequestsException instead of TooManyRequestException. To identify a throttling error, check for HTTP status code 429.
 HTTP Status Code: 429
 
  ** ValidationException **

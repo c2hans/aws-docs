@@ -29,7 +29,7 @@ Required: No
  ** summaryGeneration **   <a name="elementalinference-Type-ContextualMetadataConfig-summaryGeneration"></a>
 Specifies whether Elemental Inference generates a descriptive summary of the media content for this output, along with the objects and actions that it detects. This setting is independent of `extendedAnalysis`.
 Valid values:
-+ ENABLED (default) – Elemental Inference populates the summary, objects, and actions fields, along with the IAB taxonomy and GARM suitability classifications.
++ ENABLED (default) – Elemental Inference populates the summary, objects, and actions fields.
 + DISABLED – Elemental Inference doesn't populate the summary, objects, and actions fields.
 Type: String
 Valid Values: `ENABLED | DISABLED`

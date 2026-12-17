@@ -26,6 +26,7 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[Description](#cfn-iam-role-description)" : {{String}},
       "[ManagedPolicyArns](#cfn-iam-role-managedpolicyarns)" : {{[ String, ... ]}},
       "[MaxSessionDuration](#cfn-iam-role-maxsessionduration)" : {{Integer}},
+      "[MaxSigninSessionDuration](#cfn-iam-role-maxsigninsessionduration)" : {{Integer}},
       "[Path](#cfn-iam-role-path)" : {{String}},
       "[PermissionsBoundary](#cfn-iam-role-permissionsboundary)" : {{String}},
       "[Policies](#cfn-iam-role-policies)" : {{[ Policy, ... ]}},
@@ -46,6 +47,7 @@ Properties:
   [ManagedPolicyArns](#cfn-iam-role-managedpolicyarns): {{
     - String}}
   [MaxSessionDuration](#cfn-iam-role-maxsessionduration): {{Integer}}
+  [MaxSigninSessionDuration](#cfn-iam-role-maxsigninsessionduration): {{Integer}}
   [Path](#cfn-iam-role-path): {{String}}
   [PermissionsBoundary](#cfn-iam-role-permissionsboundary): {{String}}
   [Policies](#cfn-iam-role-policies): {{
@@ -86,6 +88,14 @@ Anyone who assumes the role from the AWS CLI or API can use the `DurationSeconds
 *Type*: Integer
 *Minimum*: `3600`
 *Maximum*: `43200`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`MaxSigninSessionDuration`  <a name="cfn-iam-role-maxsigninsessionduration"></a>
+The maximum AWS Sign-In duration (in seconds) for users who authenticate with the specified role through OAuth-based flows (`signin:CreateOAuth2Token`), such as the AWS CLI (`aws login`), AWS SDKs, and MCP clients. This setting does not affect AWS Management Console browser sessions or traditional STS sessions. This setting is independent of `MaxSessionDuration`. If this setting is not set, the existing session duration behavior applies.
+*Required*: No
+*Type*: Integer
+*Minimum*: `3600`
+*Maximum*: `7776000`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Path`  <a name="cfn-iam-role-path"></a>

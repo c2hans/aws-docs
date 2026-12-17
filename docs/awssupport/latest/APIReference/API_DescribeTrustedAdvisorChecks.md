@@ -15,6 +15,10 @@ The names and descriptions for Trusted Advisor checks are subject to change. We 
 
 To call the AWS Trusted Advisor operations in the AWS Support API, you must use the US East (N. Virginia) endpoint. Currently, the US West (Oregon) and Europe (Ireland) endpoints don't support the Trusted Advisor operations. For more information, see [About the AWS Support API](https://docs.aws.amazon.com/awssupport/latest/user/about-support-api.html#endpoint) in the * AWS Support User Guide*.
 
+You can call the Trusted Advisor operations in the AWS Support API only over the AWS Support endpoint. The AWS Support service interface VPC endpoint (AWS PrivateLink, `com.amazonaws.us-east-1.support`) doesn't serve the Trusted Advisor operations. If you call the AWS Support API through an interface VPC endpoint that has private DNS enabled, requests to the Trusted Advisor operations return an `UnknownOperationException` error.
+
+To call these operations from a VPC, send them to the AWS Support endpoint instead of through the interface VPC endpoint. To access Trusted Advisor over AWS PrivateLink, use the [Trusted Advisor API](https://docs.aws.amazon.com/trustedadvisor/latest/APIReference/Welcome.html), which supports interface VPC endpoints (`com.amazonaws.region.trustedadvisor`).
+
 ## Request Syntax
 <a name="API_DescribeTrustedAdvisorChecks_RequestSyntax"></a>
 

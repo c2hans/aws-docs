@@ -37,7 +37,7 @@ The request accepts the following data in JSON format.
  ** [GraphArn](#API_ListMembers_RequestSyntax) **   <a name="detective-ListMembers-request-GraphArn"></a>
 The ARN of the behavior graph for which to retrieve the list of member accounts.
 Type: String
-Pattern: `^arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?$`
+Pattern: `arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?`
 Required: Yes
 
  ** [MaxResults](#API_ListMembers_RequestSyntax) **   <a name="detective-ListMembers-request-MaxResults"></a>
@@ -123,7 +123,7 @@ The SDK default explanation of why access was denied.
  ** SubErrorCode **
 The error code associated with the access denied exception.
  ** SubErrorCodeReason **
- An explanation of why access was denied.
+An explanation of why access was denied.
 HTTP Status Code: 403
 
  ** InternalServerException **
@@ -139,7 +139,7 @@ The request parameters are invalid.
  ** ErrorCode **
 The error code associated with the validation failure.
  ** ErrorCodeReason **
- An explanation of why validation failed.
+An explanation of why validation failed.
 HTTP Status Code: 400
 
 ## Examples

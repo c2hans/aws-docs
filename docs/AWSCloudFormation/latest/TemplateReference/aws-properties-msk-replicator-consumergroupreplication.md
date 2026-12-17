@@ -8,6 +8,8 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 Details about consumer group replication.
 
+If you omit an updatable optional property when you update the replicator, the replicator keeps the property's current value. The same behavior applies during a rollback. To clear `ConsumerGroupsToExclude`, specify an empty list.
+
 ## Syntax
 <a name="aws-properties-msk-replicator-consumergroupreplication-syntax"></a>
 

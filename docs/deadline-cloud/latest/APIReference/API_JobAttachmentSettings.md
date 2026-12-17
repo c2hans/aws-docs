@@ -22,6 +22,11 @@ Type: String
 Length Constraints: Minimum length of 1. Maximum length of 255.
 Required: Yes
 
+ ** multiRegionSettings **   <a name="deadlinecloud-Type-JobAttachmentSettings-multiRegionSettings"></a>
+The job attachment storage for additional AWS Regions when the queue is associated with a multi-Region fleet. Workers in each additional Region read job attachments data from the bucket configured for that Region instead of accessing the home Region's bucket. If not provided, the queue has no additional-Region job attachment storage and can't be associated with a multi-Region fleet.
+Type: [MultiRegionJobAttachmentSettings](API_MultiRegionJobAttachmentSettings.md) object
+Required: No
+
 ## See Also
 <a name="API_JobAttachmentSettings_SeeAlso"></a>
 

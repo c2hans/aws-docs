@@ -22,7 +22,7 @@ Valid Range: Minimum value of 0.
 Required: No
 
  ** destinationArn **   <a name="CWL-Type-SubscriptionFilter-destinationArn"></a>
-The Amazon Resource Name (ARN) of the destination.
+The Amazon Resource Name (ARN) of the destination. This is absent for subscription filters that deliver to an OTLP endpoint. For those, see `otlpDestination`.
 Type: String
 Length Constraints: Minimum length of 1.
 Required: No
@@ -62,6 +62,11 @@ The name of the log group.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 512.
 Pattern: `[\.\-_/#A-Za-z0-9]+`
+Required: No
+
+ ** otlpDestination **   <a name="CWL-Type-SubscriptionFilter-otlpDestination"></a>
+The configuration of the OTLP endpoint that this subscription filter delivers log events to. This is present only for subscription filters created with `otlpDestination`. For these filters, `destinationArn`, `roleArn`, and `distribution` are absent. Secret values are never returned, only the ARNs of the secrets.
+Type: [OtlpDestinationConfiguration](API_OtlpDestinationConfiguration.md) object
 Required: No
 
  ** roleArn **   <a name="CWL-Type-SubscriptionFilter-roleArn"></a>

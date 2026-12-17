@@ -58,8 +58,6 @@ Properties:
 Allowed operations for the grant.
 *Required*: No
 *Type*: Array of String
-*Minimum*: `1`
-*Maximum*: `8`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `GrantName`  <a name="cfn-licensemanager-grant-grantname"></a>
@@ -88,15 +86,12 @@ The grant principals. You can specify one of the following as an Amazon Resource
 + An organization, which will include all accounts across your organization.
 *Required*: No
 *Type*: Array of String
-*Minimum*: `1`
-*Maximum*: `1`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Status`  <a name="cfn-licensemanager-grant-status"></a>
 Granted license status.
 *Required*: No
 *Type*: String
-*Allowed values*: `AVAILABLE | PENDING_AVAILABLE | DEACTIVATED | SUSPENDED | EXPIRED | PENDING_DELETE | DELETED`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Tags`  <a name="cfn-licensemanager-grant-tags"></a>

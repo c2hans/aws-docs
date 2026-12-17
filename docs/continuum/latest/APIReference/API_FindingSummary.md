@@ -59,7 +59,7 @@ Length Constraints: Minimum length of 1. Maximum length of 1024.
 Required: Yes
 
  ** status **   <a name="continuum-Type-FindingSummary-status"></a>
-The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED and DISCARDED are terminal states — a CONFIRMED finding is promoted into a separate Issue (not yet implemented), which owns the subsequent remediation lifecycle; the finding's own status does not change after that.
+The lifecycle status of a finding as it moves through Continuum's processing pipeline. CONFIRMED, DISCARDED, and NOT\_PURSUED are terminal states. A CONFIRMED finding is associated with an issue, which owns the subsequent remediation lifecycle. The finding's own status doesn't change after that.
 Type: String
 Valid Values: `SUBMITTED | VALIDATING | CONFIRMED | DISCARDED | NOT_PURSUED`
 Required: Yes

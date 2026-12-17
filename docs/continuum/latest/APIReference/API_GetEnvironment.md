@@ -78,6 +78,24 @@ Content-type: application/json
                }
             ]
          }
+      },
+      "pentestConfiguration": {
+         "awsResources": {
+            "iamRoles": [ "string" ],
+            "lambdaFunctionArns": [ "string" ],
+            "logGroups": [ "string" ],
+            "s3Buckets": [ "string" ],
+            "secretArns": [ "string" ],
+            "vpcs": [
+               {
+                  "securityGroupArns": [ "string" ],
+                  "subnetArns": [ "string" ],
+                  "vpcArn": "string"
+               }
+            ]
+         },
+         "targetDomainIds": [ "string" ],
+         "updatedAt": "string"
       }
    },
    "createdAt": "string",
@@ -87,9 +105,6 @@ Content-type: application/json
    "status": "string",
    "statusMessage": "string",
    "statusUpdatedAt": "string",
-   "tags": {
-      "string" : "string"
-   },
    "updatedAt": "string"
 }
 ```
@@ -140,13 +155,6 @@ Length Constraints: Minimum length of 1. Maximum length of 1024.
  ** [statusUpdatedAt](#API_GetEnvironment_ResponseSyntax) **   <a name="continuum-GetEnvironment-response-statusUpdatedAt"></a>
 The status Updated At.
 Type: Timestamp
-
- ** [tags](#API_GetEnvironment_ResponseSyntax) **   <a name="continuum-GetEnvironment-response-tags"></a>
-The tags on a resource, as a map of tag keys to tag values. A resource carries at most 50 tags of your own, plus up to 3 `aws:cloudformation:` tags when a CloudFormation stack creates it.
-Type: String to string map
-Map Entries: Minimum number of 0 items. Maximum number of 53 items.
-Key Length Constraints: Minimum length of 1. Maximum length of 128.
-Value Length Constraints: Minimum length of 0. Maximum length of 256.
 
  ** [updatedAt](#API_GetEnvironment_ResponseSyntax) **   <a name="continuum-GetEnvironment-response-updatedAt"></a>
 The timestamp when the resource was last updated.

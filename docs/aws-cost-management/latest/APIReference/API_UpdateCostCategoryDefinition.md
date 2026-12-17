@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/
 
 # UpdateCostCategoryDefinition
 
-Updates an existing cost category. Changes made to the cost category rules will be used to categorize the current month’s expenses and future expenses. This won’t change categorization for the previous months.
+Updates an existing cost category. Changes apply from `EffectiveStart`, or from the first day of the current month if you don't specify it. To apply changes to earlier months, set `EffectiveStart` to the first day of a month in the previous 12 months.
 
 ## Request Syntax
 <a name="API_UpdateCostCategoryDefinition_RequestSyntax"></a>

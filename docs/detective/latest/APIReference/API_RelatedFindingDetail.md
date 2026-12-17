@@ -12,7 +12,7 @@ Details related activities associated with a potential security event. Lists all
  ** Arn **   <a name="detective-Type-RelatedFindingDetail-Arn"></a>
 The Amazon Resource Name (ARN) of the related finding.
 Type: String
-Pattern: `^arn:.*`
+Pattern: `arn:.*`
 Required: No
 
  ** IpAddress **   <a name="detective-Type-RelatedFindingDetail-IpAddress"></a>

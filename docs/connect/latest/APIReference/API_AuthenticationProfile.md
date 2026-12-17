@@ -48,7 +48,7 @@ Length Constraints: Minimum length of 1. Maximum length of 100.
 Required: No
 
  ** IsDefault **   <a name="connect-Type-AuthenticationProfile-IsDefault"></a>
-Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in an Connect Customer instance, unless overridden by another authentication profile.
+Shows whether the authentication profile is the default authentication profile for the Connect Customer instance. The default authentication profile applies to all agents in a Connect Customer instance, unless overridden by another authentication profile.
 Type: Boolean
 Required: No
 

@@ -13,7 +13,7 @@ The following product attribute keys are available for each supported service:
   +  `inferenceType` - The type of inference usage, such as `Input tokens` or `Output tokens`.
   +  `feature` - The feature that was used, such as `On-demand Inference` or `Reranker`.
 
-The following operations support product attributes: `GetCostAndUsage`, `GetCostAndUsageWithResources`, `GetDimensionValues` (in the `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`.
+The following operations support product attributes: `GetCostAndUsage`, `GetCostAndUsageWithResources`, `GetDimensionValues` (in the `COST_AND_USAGE` context), `GetTags`, and `GetCostCategories`. Cost category rules also support product attributes. For more information, see [CostCategoryRule](https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/API_CostCategoryRule.html).
 
 Product attribute data is available for time periods that start on or after September 1, 2026. Requests for earlier time periods that use product attributes fail with a `DataUnavailableException`.
 

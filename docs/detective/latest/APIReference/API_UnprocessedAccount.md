@@ -13,7 +13,7 @@ A member account that was included in a request but for which the request could 
 The AWS account identifier of the member account that was not processed.
 Type: String
 Length Constraints: Fixed length of 12.
-Pattern: `^[0-9]+$`
+Pattern: `[0-9]+`
 Required: No
 
  ** Reason **   <a name="detective-Type-UnprocessedAccount-Reason"></a>

@@ -28,6 +28,14 @@ Content-type: application/json
       }
    },
    "configuration": { ... },
+   "notificationPolicy": {
+      "delivery": "{{string}}",
+      "filter": {
+         "excludedTriageOutcomes": [ "{{string}}" ],
+         "priorities": [ "{{string}}" ],
+         "sourceAssociationIds": [ "{{string}}" ]
+      }
+   },
    "serviceId": "{{string}}"
 }
 ```
@@ -58,6 +66,11 @@ The configuration that directs how AgentSpace interacts with the given service.
 Type: [ServiceConfiguration](API_ServiceConfiguration.md) object
  **Note: **This object is a Union. Only one member of this object can be specified or returned.
 Required: Yes
+
+ ** [notificationPolicy](#API_AssociateService_RequestSyntax) **   <a name="devopsagent-AssociateService-request-notificationPolicy"></a>
+The notification policy to set on the new association. If you omit it, the association receives every notification.
+Type: [NotificationPolicy](API_NotificationPolicy.md) object
+Required: No
 
  ** [serviceId](#API_AssociateService_RequestSyntax) **   <a name="devopsagent-AssociateService-request-serviceId"></a>
 The unique identifier of the service.
@@ -92,6 +105,14 @@ Content-type: application/json
       },
       "configuration": { ... },
       "createdAt": "string",
+      "notificationPolicy": {
+         "delivery": "string",
+         "filter": {
+            "excludedTriageOutcomes": [ "string" ],
+            "priorities": [ "string" ],
+            "sourceAssociationIds": [ "string" ]
+         }
+      },
       "serviceId": "string",
       "status": "string",
       "updatedAt": "string"

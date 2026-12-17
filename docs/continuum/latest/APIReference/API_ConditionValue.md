@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/continuum/latest/APIReference/API_Condit
 
 # ConditionValue
 
-The value of a condition. Specify exactly one member, matching the signal and operator: `packageIdentity` for PACKAGE\_IDENTITY with MATCHES, `severity` for INSPECTOR\_SEVERITY with AT\_LEAST, EQUALS, or NOT\_EQUALS, `stringValue` for EQUALS or NOT\_EQUALS, and `stringSet` for IN.
+The value of a condition. Specify exactly one member, matching the signal and operator: `packageIdentity` for PACKAGE\_IDENTITY with MATCHES, `severity` for INSPECTOR\_SEVERITY with AT\_LEAST, EQUALS, or NOT\_EQUALS, and `stringSet` for INSPECTOR\_SEVERITY with IN. No signal takes `stringValue`.
 
 ## Contents
 <a name="API_ConditionValue_Contents"></a>
@@ -31,7 +31,7 @@ Length Constraints: Minimum length of 1. Maximum length of 256.
 Required: No
 
  ** stringValue **   <a name="continuum-Type-ConditionValue-stringValue"></a>
-A single value, for the EQUALS and NOT\_EQUALS operators.
+A single string value. No signal accepts it, so a condition that sets `stringValue` returns `ValidationException`. For one severity, use `severity`.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 256.
 Required: No

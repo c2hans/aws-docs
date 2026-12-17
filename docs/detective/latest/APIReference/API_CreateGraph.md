@@ -41,8 +41,8 @@ The tags to assign to the new behavior graph. You can add up to 50 tags. For eac
 Type: String to string map
 Map Entries: Maximum number of 50 items.
 Key Length Constraints: Minimum length of 1. Maximum length of 128.
-Key Pattern: `^(?!aws:)[a-zA-Z+-=._:/]+$`
-Value Length Constraints: Maximum length of 256.
+Key Pattern: `(?!aws:)[a-zA-Z+-=._:/]+`
+Value Length Constraints: Minimum length of 0. Maximum length of 256.
 Required: No
 
 ## Response Syntax
@@ -67,7 +67,7 @@ The following data is returned in JSON format by the service.
  ** [GraphArn](#API_CreateGraph_ResponseSyntax) **   <a name="detective-CreateGraph-response-GraphArn"></a>
 The ARN of the new behavior graph.
 Type: String
-Pattern: `^arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?$`
+Pattern: `arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?`
 
 ## Errors
 <a name="API_CreateGraph_Errors"></a>
@@ -83,7 +83,7 @@ The SDK default explanation of why access was denied.
  ** SubErrorCode **
 The error code associated with the access denied exception.
  ** SubErrorCodeReason **
- An explanation of why access was denied.
+An explanation of why access was denied.
 HTTP Status Code: 403
 
  ** ConflictException **

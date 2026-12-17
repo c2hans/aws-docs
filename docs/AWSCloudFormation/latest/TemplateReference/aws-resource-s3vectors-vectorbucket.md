@@ -20,17 +20,33 @@ The required permissions for CloudFormation to use are based on the operations t
 + Create
   + s3vectors:CreateVectorBucket
   + s3vectors:GetVectorBucket
+  + s3vectors:TagResource
+  + s3vectors:PutVectorBucketLogging (if using LoggingConfiguration)
+  + s3:ListBucket (if using LoggingConfiguration)
+  + s3:GetBucketLocation (if using LoggingConfiguration)
+  + s3:GetEncryptionConfiguration (if using LoggingConfiguration)
+  + s3:GetBucketObjectLockConfiguration (if using LoggingConfiguration)
   + kms:GenerateDataKey (if using KMS encryption)
 + Read
   + s3vectors:GetVectorBucket
-  + kms:GenerateDataKey (if using KMS encryption)
+  + s3vectors:GetVectorBucketLogging
+  + s3vectors:ListTagsForResource
++ Update
+  + s3vectors:GetVectorBucket
+  + s3vectors:TagResource
+  + s3vectors:UntagResource
+  + s3vectors:ListTagsForResource
+  + s3vectors:GetVectorBucketLogging
+  + s3vectors:PutVectorBucketLogging
+  + s3:ListBucket
+  + s3:GetBucketLocation
+  + s3:GetEncryptionConfiguration
+  + s3:GetBucketObjectLockConfiguration
 + Delete
   + s3vectors:DeleteVectorBucket
   + s3vectors:GetVectorBucket
-  + kms:GenerateDataKey (if using KMS encryption)
 + List
   + s3vectors:ListVectorBuckets
-  + kms:GenerateDataKey (if using KMS encryption)
 
 ## Syntax
 <a name="aws-resource-s3vectors-vectorbucket-syntax"></a>
@@ -45,6 +61,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   "Type" : "AWS::S3Vectors::VectorBucket",
   "Properties" : {
       "[EncryptionConfiguration](#cfn-s3vectors-vectorbucket-encryptionconfiguration)" : {{EncryptionConfiguration}},
+      "[LoggingConfiguration](#cfn-s3vectors-vectorbucket-loggingconfiguration)" : {{LoggingConfiguration}},
       "[Tags](#cfn-s3vectors-vectorbucket-tags)" : {{[ Tag, ... ]}},
       "[VectorBucketName](#cfn-s3vectors-vectorbucket-vectorbucketname)" : {{String}}
     }
@@ -59,6 +76,8 @@ Type: AWS::S3Vectors::VectorBucket
 Properties:
   [EncryptionConfiguration](#cfn-s3vectors-vectorbucket-encryptionconfiguration): {{
     EncryptionConfiguration}}
+  [LoggingConfiguration](#cfn-s3vectors-vectorbucket-loggingconfiguration): {{
+    LoggingConfiguration}}
   [Tags](#cfn-s3vectors-vectorbucket-tags): {{
     - Tag}}
   [VectorBucketName](#cfn-s3vectors-vectorbucket-vectorbucketname): {{String}}
@@ -72,6 +91,12 @@ The encryption configuration for the vector bucket.
 *Required*: No
 *Type*: [EncryptionConfiguration](aws-properties-s3vectors-vectorbucket-encryptionconfiguration.md)
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
+`LoggingConfiguration`  <a name="cfn-s3vectors-vectorbucket-loggingconfiguration"></a>
+Where server access logs for the vector bucket are delivered and how the log objects are named. To turn off logging, remove this property. Before you turn on logging, add a bucket policy to the target bucket that grants s3:PutObject to logging.s3.amazonaws.com. CloudFormation doesn't add this policy. For more information, see [Server access logging for vector buckets](https://docs.aws.amazon.com/AmazonS3/latest/userguide/s3-vectors-server-logs.html) in the *Amazon Simple Storage Service User Guide*.
+*Required*: No
+*Type*: [LoggingConfiguration](aws-properties-s3vectors-vectorbucket-loggingconfiguration.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Tags`  <a name="cfn-s3vectors-vectorbucket-tags"></a>
 Property description not available.

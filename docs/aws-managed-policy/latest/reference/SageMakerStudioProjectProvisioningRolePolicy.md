@@ -17,13 +17,13 @@ You can attach `SageMakerStudioProjectProvisioningRolePolicy` to your users, gro
 <a name="SageMakerStudioProjectProvisioningRolePolicy-details"></a>
 + **Type**: Service role policy
 + **Creation time**: November 20, 2024, 21:58 UTC
-+ **Edited time:** November 17, 2026, 21:17 UTC
++ **Edited time:** December 16, 2026, 22:27 UTC
 + **ARN**: `arn:aws:iam::aws:policy/service-role/SageMakerStudioProjectProvisioningRolePolicy`
 
 ## Policy version
 <a name="SageMakerStudioProjectProvisioningRolePolicy-version"></a>
 
-**Policy version:** v86 (default)
+**Policy version:** v87 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request.
 
@@ -168,7 +168,7 @@ The policy's default version is the version that defines the permissions for the
       "Resource" : "arn:aws:s3:::amazon-sagemaker-cf-templates*/*"
     },
     {
-      "Sid" : "DataZoneEnvironmentResources",
+      "Sid" : "DZEnvResources",
       "Effect" : "Allow",
       "Action" : [
         "datazone:*Connection",
@@ -1345,6 +1345,7 @@ The policy's default version is the version that defines the permissions for the
         "redshift-serverless:ListTagsForResource",
         "redshift-serverless:ListSnapshotCopyConfigurations",
         "redshift-serverless:GetNamespace",
+        "redshift-serverless:GetExpressConfiguration",
         "redshift-serverless:GetWorkgroup"
       ],
       "Resource" : [
@@ -1359,7 +1360,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "RedshiftDataShare",
+      "Sid" : "RSDataShare",
       "Effect" : "Allow",
       "Action" : [
         "redshift:AssociateDataShareConsumer",
@@ -1503,7 +1504,10 @@ The policy's default version is the version that defines the permissions for the
         "ec2:DescribeRouteTables",
         "ec2:DescribeSubnets",
         "ec2:DescribeAccountAttributes",
-        "ec2:DescribeAvailabilityZones"
+        "ec2:DescribeAvailabilityZones",
+        "ec2:DescribeNetworkInterfaces",
+        "ec2:DetachNetworkInterface",
+        "ec2:DeleteNetworkInterface"
       ],
       "Resource" : "*"
     },
@@ -1822,6 +1826,19 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
+      "Sid" : "AthenaKms",
+      "Effect" : "Allow",
+      "Action" : [
+        "kms:GenerateDataKey"
+      ],
+      "Resource" : "*",
+      "Condition" : {
+        "StringLike" : {
+          "kms:ViaService" : "athena.*.amazonaws.com"
+        }
+      }
+    },
+    {
       "Sid" : "BRSecret",
       "Effect" : "Allow",
       "Action" : [
@@ -2017,13 +2034,18 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "EmrSMng",
+      "Sid" : "ProjectPermission",
       "Effect" : "Allow",
       "Action" : [
         "emr-serverless:DeleteApplication",
         "emr-serverless:GetApplication",
         "emr-serverless:StopApplication",
-        "emr-serverless:UpdateApplication"
+        "emr-serverless:UpdateApplication",
+        "aoss:CreateCollection",
+        "aoss:UpdateCollection",
+        "aoss:DeleteCollection",
+        "aoss:TagResource",
+        "aoss:ListTagsForResource"
       ],
       "Resource" : "*",
       "Condition" : {
@@ -2116,7 +2138,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "MLFlowServerlessDescribeDelete",
+      "Sid" : "MLFlowSlsDescDel",
       "Effect" : "Allow",
       "Action" : [
         "sagemaker:DeleteMlflowApp",
@@ -2168,25 +2190,6 @@ The policy's default version is the version that defines the permissions for the
       "Action" : "aoss:BatchGetCollection",
       "Resource" : "*",
       "Condition" : {
-        "StringEquals" : {
-          "aws:ResourceAccount" : "${aws:PrincipalAccount}"
-        }
-      }
-    },
-    {
-      "Sid" : "AossCollections",
-      "Effect" : "Allow",
-      "Action" : [
-        "aoss:CreateCollection",
-        "aoss:UpdateCollection",
-        "aoss:DeleteCollection",
-        "aoss:TagResource"
-      ],
-      "Resource" : "*",
-      "Condition" : {
-        "Null" : {
-          "aws:ResourceTag/AmazonDataZoneProject" : "false"
-        },
         "StringEquals" : {
           "aws:ResourceAccount" : "${aws:PrincipalAccount}"
         }
@@ -2748,7 +2751,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "QuickSightResources",
+      "Sid" : "QSResources",
       "Effect" : "Allow",
       "Action" : [
         "quicksight:DescribeAccountSubscription",
@@ -2883,7 +2886,7 @@ The policy's default version is the version that defines the permissions for the
       }
     },
     {
-      "Sid" : "ResourceTagsUnTagPermissions",
+      "Sid" : "UntagRes",
       "Effect" : "Allow",
       "Action" : [
         "bedrock:UntagResource",

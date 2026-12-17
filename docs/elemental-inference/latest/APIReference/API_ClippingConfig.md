@@ -10,7 +10,7 @@ A type of OutputConfig, used when the output in a feed is for the clip feature.
 <a name="API_ClippingConfig_Contents"></a>
 
  ** callbackMetadata **   <a name="elementalinference-Type-ClippingConfig-callbackMetadata"></a>
-A string that you want Elemental Inference to always include in the event clipping metadata for this output. The string might identify the sports event in the source media, for example.
+A string that Elemental Inference sends in the `detail.callbackMetadata` field of each Clip Metadata Generated event for this output. The string might identify the sports event in the source media, for example. You can filter these events on this value in an EventBridge rule. The clip items that GetMetadata returns don't include the `callbackMetadata` field.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `[\w \-\.',@:;]*`

@@ -35,6 +35,7 @@ The request accepts the following data in JSON format.
 
  ** [policy](#API_PutFeedPolicy_RequestSyntax) **   <a name="elementalinference-PutFeedPolicy-request-policy"></a>
 The resource-based policy document to attach to the feed.
+The maximum length of 2,048 characters includes any whitespace in the document.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 2048.
 Required: Yes
@@ -74,6 +75,7 @@ HTTP Status Code: 404
 
  ** TooManyRequestException **
 The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of requests and use exponential backoff when retrying.
+The error code in a throttling response can be TooManyRequestsException instead of TooManyRequestException. To identify a throttling error, check for HTTP status code 429.
 HTTP Status Code: 429
 
  ** ValidationException **

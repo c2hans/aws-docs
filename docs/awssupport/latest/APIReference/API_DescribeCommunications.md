@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/awssupport/latest/APIReference/API_Descr
 
 Returns communications and attachments for one or more support cases. Use the `afterTime` and `beforeTime` parameters to filter by date. You can use the `caseId` parameter to restrict the results to a specific case.
 
-Case data is available for 24 months after creation. If a case was created more than 24 months ago, a request for data might cause an error.
+Case data is available for 5 years after creation. Cases created more than 5 years ago aren't returned: results are truncated to the most recent 5 years even if you specify an earlier `afterTime` value, and a request for such a case might return an error.
 
 You can use the `maxResults` and `nextToken` parameters to control the pagination of the results. Set `maxResults` to the number of cases that you want to display on each page, and use `nextToken` to specify the resumption of pagination.
 
@@ -42,11 +42,13 @@ For information about the parameters that are common to all actions, see [Common
 The request accepts the following data in JSON format.
 
  ** [afterTime](#API_DescribeCommunications_RequestSyntax) **   <a name="AWSSupport-DescribeCommunications-request-afterTime"></a>
-The start date for a filtered date search on support case communications. Case communications are available for 24 months after creation.
+The start date for a filtered date search on support case communications. Case communications are available for 5 years after creation. If you specify a date more than 5 years in the past, results are truncated to the most recent 5 years.
+Default: the current date minus 5 years.
 Type: String
 
  ** [beforeTime](#API_DescribeCommunications_RequestSyntax) **   <a name="AWSSupport-DescribeCommunications-request-beforeTime"></a>
-The end date for a filtered date search on support case communications. Case communications are available for 24 months after creation.
+The end date for a filtered date search on support case communications. Case communications are available for 5 years after creation.
+Default: the current date.
 Type: String
 
  ** [caseId](#API_DescribeCommunications_RequestSyntax) **   <a name="AWSSupport-DescribeCommunications-request-caseId"></a>

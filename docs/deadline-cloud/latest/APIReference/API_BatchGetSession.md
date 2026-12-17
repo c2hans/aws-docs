@@ -73,7 +73,8 @@ Content-type: application/json
             "ipAddresses": {
                "ipV4Addresses": [ "string" ],
                "ipV6Addresses": [ "string" ]
-            }
+            },
+            "region": "string"
          },
          "jobId": "string",
          "lifecycleStatus": "string",

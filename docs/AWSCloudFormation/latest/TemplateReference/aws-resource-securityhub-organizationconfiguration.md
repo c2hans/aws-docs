@@ -96,6 +96,7 @@ The organization configuration identifier, formatted as `AccountId/Region/securi
 
 `Status`  <a name="Status-fn::getatt"></a>
  Describes whether central configuration could be enabled as the `ConfigurationType` for the organization. If your `ConfigurationType` is local configuration, then the value of `Status` is always `ENABLED`.
+ If the value of `Status` is `DISABLED`, central configuration is disabled because the organization is managed by Security Hub CSPM policies in AWS Organizations.
 
 `StatusMessage`  <a name="StatusMessage-fn::getatt"></a>
  Provides an explanation if the value of `Status` is equal to `FAILED` when `ConfigurationType` is equal to `CENTRAL`.

@@ -95,6 +95,12 @@ The resource cannot be created because your AWS account is suspended. For assist
 The error message in the exception.
 HTTP Status Code: 400
 
+ ** InvalidParameterCombinationException **
+Indicates an incorrect combination of parameters, or a missing parameter.
+ ** Message **
+The error message in the exception.
+HTTP Status Code: 400
+
  ** InvalidRoleException **
 The specified role is invalid.
  ** Message **

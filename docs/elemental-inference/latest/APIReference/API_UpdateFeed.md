@@ -10,6 +10,8 @@ UpdateFeed is a PUT operation, which means that the payload that you specify com
 
 This means that if you want to touch the array of outputs, you must pass in the full new list. So you must omit outputs you want to delete, and include outputs you want to add or modify.
 
+You can't change the type of an existing output, for example, from cropping to contextual metadata. To replace an output with an output of a different type, omit the existing output and include the new output with a different name.
+
 If you want to patch the array of outputs to make selective additions, use AssociateFeed.
 
 ## Request Syntax
@@ -51,6 +53,7 @@ The request accepts the following data in JSON format.
 
  ** [accessRoleArn](#API_UpdateFeed_RequestSyntax) **   <a name="elementalinference-UpdateFeed-request-accessRoleArn"></a>
 The ARN of an IAM role that Elemental Inference assumes to access resources in your account on your behalf. You can specify the existing role (to leave it unchanged) or a new role. You specify one access role for each feed.
+GetFeed returns the existing role in accessRoleArn. If you omit this parameter, the update removes the role from the feed. However, if an output in the request needs an access role, such as a smart crop output that uses graphic composition or a function output whose function invokes a model, a request that omits the role fails with ValidationException and the feed doesn't change.
 Type: String
 Length Constraints: Minimum length of 32. Maximum length of 255.
 Pattern: `arn:aws[a-z\-]*:iam::[0-9]{12}:role/.+`
@@ -64,6 +67,7 @@ Required: Yes
 
  ** [outputs](#API_UpdateFeed_RequestSyntax) **   <a name="elementalinference-UpdateFeed-request-outputs"></a>
 Required. You can specify the existing array of outputs (to leave outputs unchanged) or you can specify a new array.
+Each output in the array must have a different name.
 Type: Array of [UpdateOutput](API_UpdateOutput.md) objects
 Required: Yes
 
@@ -176,6 +180,7 @@ HTTP Status Code: 402
 
  ** TooManyRequestException **
 The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of requests and use exponential backoff when retrying.
+The error code in a throttling response can be TooManyRequestsException instead of TooManyRequestException. To identify a throttling error, check for HTTP status code 429.
 HTTP Status Code: 429
 
  ** ValidationException **

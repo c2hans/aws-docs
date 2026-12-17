@@ -91,6 +91,7 @@ Indicates whether screenshot uploads to Amazon S3 are enabled for agent sessions
 The list of agent access settings that define permissions for each agent action. You must specify at least one setting, and at least one agent action must be enabled.
 *Required*: Yes
 *Type*: Array of [AgentAccessSetting](aws-properties-appstream-stack-agentaccesssetting.md)
+*Minimum*: `1`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `UserControlMode`  <a name="cfn-appstream-stack-agentaccessconfig-usercontrolmode"></a>

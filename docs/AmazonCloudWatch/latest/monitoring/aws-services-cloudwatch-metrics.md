@@ -100,7 +100,6 @@ source_url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/aws-s
 | AWS Glue | `Glue` | [Monitoring AWS Glue Using CloudWatch Metrics](https://docs.aws.amazon.com/glue/latest/dg/monitoring-awsglue-with-cloudwatch-metrics.html) |
 | AWS Ground Station | `AWS/GroundStation` | [Metrics Using Amazon CloudWatch](https://docs.aws.amazon.com/ground-station/latest/ug/metrics.html) |
 | AWS HealthLake | `AWS/HealthLake` | [ Monitoring HealthLake with CloudWatch](https://docs.aws.amazon.com/healthlake/latest/devguide/monitoring-cloudwatch.html) |
-| Amazon Inspector | `AWS/Inspector` | [Monitoring Amazon Inspector Using CloudWatch](https://docs.aws.amazon.com/inspector/latest/userguide/using-cloudwatch.html) |
 | Amazon Interactive Video Service | `AWS/IVS` | [Monitoring Amazon IVS with Amazon CloudWatch](https://docs.aws.amazon.com/ivs/latest/userguide/ivs-metrics.html) |
 | Amazon Interactive Video Service Chat | `AWS/IVSChat` | [Monitoring Amazon IVS with Amazon CloudWatch](https://docs.aws.amazon.com/ivs/latest/userguide/ivs-metrics.html) |
 | AWS IoT | `AWS/IoT` | [AWS IoT Metrics and Dimensions](https://docs.aws.amazon.com/iot/latest/developerguide/metrics_dimensions.html) |
@@ -118,7 +117,6 @@ source_url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/aws-s
 | Amazon Lex | `AWS/Lex` | [ Monitoring Amazon Lex with Amazon CloudWatch](https://docs.aws.amazon.com/lex/latest/dg/monitoring-aws-lex-cloudwatch.html) |
 | AWS License Manager | `AWSLicenseManager/licenseUsage`<br />`AWS/LicenseManager/LinuxSubscriptions` | [ Monitoring license usage with Amazon CloudWatch](https://docs.aws.amazon.com/license-manager/latest/userguide/monitoring-cloudwatch.html)<br />[ Usage metrics and Amazon CloudWatch alarms for Linux subscriptions](https://docs.aws.amazon.com/license-manager/latest/userguide/linux-subscriptions-usage-alarms.html) |
 | Amazon Location Service | `AWS/Location` | [ Amazon Location Service metrics exported to Amazon CloudWatch](https://docs.aws.amazon.com/location/latest/developerguide/monitoring-using-cloudwatch.html#metrics-exported-to-cloudwatch) |
-| Amazon Lookout for Equipment | `AWS/lookoutequipment` | [ Monitoring Lookout for Equipment with Amazon CloudWatch](https://docs.aws.amazon.com/lookout-for-equipment/latest/ug/monitoring-cloudwatch.html) |
 | AWS Mainframe Modernization | `` | [ Monitoring AWS Mainframe Modernization with Amazon CloudWatch](https://docs.aws.amazon.com/m2/latest/userguide/monitoring-cloudwatch.html) |
 | Amazon Machine Learning | `AWS/ML` | [Monitoring Amazon ML with CloudWatch Metrics](https://docs.aws.amazon.com/machine-learning/latest/dg/cw-doc.html) |
 | Amazon Managed Blockchain | `AWS/managedblockchain` | [ Use Hyperledger Fabric Peer Node Metrics on Amazon Managed Blockchain](https://docs.aws.amazon.com/managed-blockchain/latest/hyperledger-fabric-dev/managed-blockchain-peer-node-metrics.html) |

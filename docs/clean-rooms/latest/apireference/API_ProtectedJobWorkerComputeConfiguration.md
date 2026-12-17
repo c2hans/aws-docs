@@ -18,7 +18,7 @@ Required: Yes
  ** type **   <a name="API-Type-ProtectedJobWorkerComputeConfiguration-type"></a>
 The worker compute configuration type.
 Type: String
-Valid Values: `CR.1X | CR.4X`
+Valid Values: `CR.1X | CR.4X | CR.8X`
 Required: Yes
 
  ** properties **   <a name="API-Type-ProtectedJobWorkerComputeConfiguration-properties"></a>

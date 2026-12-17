@@ -25,7 +25,8 @@ If you stop a run before it finishes, you pay for the task hours that accrued un
 With the free trial, you can evaluate penetration testing before you commit to paid usage. New customers get a 2-month free trial that starts with their first penetration test run.
 
 **Important**
-Each trial month includes up to 400 task hours. Standard pricing applies to usage beyond that limit and after the trial ends, so you incur charges after you exceed the free allotment.
+The free trial applies to your payer account, the account that pays your AWS bill. All accounts that the payer account pays for share one free trial. The trial starts when any of these accounts starts its first penetration test run, and it ends on the same date for all of them.
+Each trial month includes up to 400 task hours, shared by all accounts under the payer account. Standard pricing applies to usage beyond that limit and after the trial ends, so you incur charges after you exceed the free allotment.
 
 You aren't charged for the first three revalidations of each finding. Additional revalidations are charged by task hours. For more information about revalidating findings, see [Revalidating penetration test findings](pt-revalidating-findings.md).
 

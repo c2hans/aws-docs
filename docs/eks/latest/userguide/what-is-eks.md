@@ -53,7 +53,7 @@ Amazon EKS provides the following high-level features:
 EKS offers multiple interfaces to provision, manage, and maintain clusters, including AWS Management Console, Amazon EKS API/SDKs, CDK, AWS CLI, eksctl CLI, AWS CloudFormation, and Terraform. For more information, see [Get started with Amazon EKS](getting-started.md) and [Amazon EKS cluster lifecycle and configuration](clusters.md).
 
  **Access control tools**
-EKS relies on both Kubernetes and AWS Identity and Access Management (AWS IAM) features to [manage access](cluster-auth.md) from users and workloads. For more information, see [Grant IAM users and roles access to Kubernetes APIs](grant-k8s-access.md) and [Grant Kubernetes workloads access to AWS using Kubernetes Service Accounts](service-accounts.md).
+EKS relies on both Kubernetes and AWS Identity and Access Management (AWS IAM) features to [manage access](cluster-auth.md) from users and workloads. For more information, see [Grant IAM users and roles access to Kubernetes APIs](grant-k8s-access.md) and [Granting Kubernetes workloads access to AWS using service accounts](service-accounts.md).
 
  **Compute resources**
 For [compute resources](eks-compute.md), EKS allows the full range of Amazon EC2 instance types and AWS innovations such as Nitro and Graviton with Amazon EKS for you to optimize the compute for your workloads. For more information, see [Manage compute resources by using nodes](eks-compute.md).
@@ -74,7 +74,7 @@ Use the [observability dashboard](observability-dashboard.md) to monitor Amazon 
 EKS provides managed cluster capabilities for continuous deployment, cloud resource management, and resource composition based on open source innovations. EKS installs Kubernetes APIs in your clusters, but controllers and other components run in EKS and are fully managed, providing automated patching, scaling, and monitoring. For more information, see [EKS Capabilities](capabilities.md).
 
  **Kubernetes compatibility and support**
-Amazon EKS is certified Kubernetes-conformant, so you can deploy Kubernetes-compatible applications without refactoring and use Kubernetes community tooling and plugins. EKS offers both [standard support](kubernetes-versions-standard.md) and [extended support](kubernetes-versions-extended.md) for Kubernetes. For more information, see [Understand the Kubernetes version lifecycle on EKS](kubernetes-versions.md).
+Amazon EKS is certified Kubernetes-conformant, so you can deploy Kubernetes-compatible applications without refactoring and use Kubernetes community tooling and plugins. EKS offers both [standard support](kubernetes-versions-standard.md) and [extended support](kubernetes-versions-extended.md) for Kubernetes. For more information, see [Understanding the Kubernetes version lifecycle on Amazon EKS](kubernetes-versions.md).
 
 ## Related services
 <a name="eks-related-services"></a>

@@ -6,11 +6,12 @@ source_url: https://docs.aws.amazon.com/elemental-inference/latest/APIReference/
 
 Associates a resource with the feed. The resource provides the input that Elemental Inference needs in order to perform an Elemental Inference feature, such as cropping video. You always provide the resource by associating it with a feed. You can associate only one resource with each feed. With an association, a specific source media is claiming ownership of the feed.
 
-AssociateFeed is a PATCH operation, which means that you can include only parameters that you want to change. Parameters that you don't include will not be affected by the operation.
+An existing output that the request leaves out isn't changed. For an existing output that the request includes, see the following list.
 
 Specifically:
-+ You can add more outputs to the existing outputs. New outputs will be appended.
-+ You can't modify an existing output (for example to change its name). Instead, use UpdateFeed.
++ You can add more outputs to the existing outputs. An output whose name isn't already in the feed is appended to the existing outputs.
++ If an output in the request has the same name and the same type as an output that's already in the feed, Elemental Inference doesn't append a second output with that name. The feed keeps one output with that name, and that output has fromAssociation set to True. If you specify a description for the output in the request, the output then has the description that you specify. If you don't specify a description, the output no longer has one, even if it had a description before. To keep the existing description, include it in the output in the request.
++ To change an existing output (for example, to change its name), use UpdateFeed.
 + You can't delete an existing output. Instead, use UpdateFeed.
 
 Also note that you can't change the feed name with AssociateFeed. Instead, use UpdateFeed.
@@ -66,7 +67,7 @@ Type: Boolean
 Required: No
 
  ** [outputs](#API_AssociateFeed_RequestSyntax) **   <a name="elementalinference-AssociateFeed-request-outputs"></a>
-An array of one or more outputs that you want to add to this feed now, to supplement any outputs that you specified when you created or updated the feed.
+An array of outputs that you want to include in this feed now. An output whose name isn't already in the feed is appended to the feed's existing outputs. If an output has the same name and the same type as an output that's already in the feed, the feed keeps one output with that name, and that output has fromAssociation set to True. That output has the description that you specify for it in this array; if you omit the description, the existing description is removed. Outputs that are already in the feed and that you don't include in this array aren't affected. To associate the resource without adding outputs, specify an empty array.
 Type: Array of [CreateOutput](API_CreateOutput.md) objects
 Required: Yes
 
@@ -126,6 +127,7 @@ HTTP Status Code: 402
 
  ** TooManyRequestException **
 The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of requests and use exponential backoff when retrying.
+The error code in a throttling response can be TooManyRequestsException instead of TooManyRequestException. To identify a throttling error, check for HTTP status code 429.
 HTTP Status Code: 429
 
  ** ValidationException **

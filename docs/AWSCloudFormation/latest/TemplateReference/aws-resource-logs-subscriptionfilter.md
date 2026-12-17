@@ -68,7 +68,7 @@ If this value is `true`, the subscription filter is applied on the transformed v
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `DestinationArn`  <a name="cfn-logs-subscriptionfilter-destinationarn"></a>
-The Amazon Resource Name (ARN) of the destination.
+The Amazon Resource Name (ARN) of the destination. This is absent for subscription filters that deliver to an OTLP endpoint. For those, see `otlpDestination`.
 *Required*: Yes
 *Type*: String
 *Minimum*: `1`

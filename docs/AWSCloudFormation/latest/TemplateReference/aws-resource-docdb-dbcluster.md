@@ -130,6 +130,9 @@ Constraints:
 Example: `my-cluster`
 *Required*: No
 *Type*: String
+*Pattern*: `[a-zA-Z][a-zA-Z0-9]*(-[a-zA-Z0-9]+)*`
+*Minimum*: `1`
+*Maximum*: `63`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `DBClusterParameterGroupName`  <a name="cfn-docdb-dbcluster-dbclusterparametergroupname"></a>
@@ -203,6 +206,8 @@ Constraints:
 + Cannot be a reserved word for the chosen database engine.
 *Required*: Conditional
 *Type*: String
+*Minimum*: `1`
+*Maximum*: `63`
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `MasterUserPassword`  <a name="cfn-docdb-dbcluster-masteruserpassword"></a>
@@ -210,6 +215,8 @@ The password for the master database user. This password can contain any printab
 Constraints: Must contain from 8 to 100 characters.
 *Required*: Conditional
 *Type*: String
+*Minimum*: `8`
+*Maximum*: `99`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `MasterUserSecretKmsKeyId`  <a name="cfn-docdb-dbcluster-masterusersecretkmskeyid"></a>
@@ -377,6 +384,9 @@ The connection endpoint for the cluster, such as `sample-cluster.cluster-cozrlsf
 
 `Port`  <a name="Port-fn::getatt"></a>
 The port number on which the cluster accepts connections. For example: `27017`.
+
+`PortAsString`  <a name="PortAsString-fn::getatt"></a>
+Property description not available.
 
 `ReadEndpoint`  <a name="ReadEndpoint-fn::getatt"></a>
 The reader endpoint for the cluster. For example: `sample-cluster.cluster-ro-cozrlsfrcjoc.us-east-1.docdb.amazonaws.com`.

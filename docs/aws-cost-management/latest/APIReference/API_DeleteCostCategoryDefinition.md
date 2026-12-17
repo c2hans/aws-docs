@@ -53,7 +53,7 @@ Length Constraints: Minimum length of 20. Maximum length of 2048.
 Pattern: `arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:[-a-zA-Z0-9/:_]+`
 
  ** [EffectiveEnd](#API_DeleteCostCategoryDefinition_ResponseSyntax) **   <a name="awscostmanagement-DeleteCostCategoryDefinition-response-EffectiveEnd"></a>
-The effective end date of the cost category as a result of deleting it. No costs after this date is categorized by the deleted cost category.
+The effective end date of the cost category after you delete it. The deleted cost category doesn't categorize costs after this date.
 Type: String
 Length Constraints: Minimum length of 20. Maximum length of 25.
 Pattern: `^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(([+-]\d\d:\d\d)|Z)$`

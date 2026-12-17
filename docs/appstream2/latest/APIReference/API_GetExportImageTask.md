@@ -25,7 +25,7 @@ The request accepts the following data in JSON format.
  ** [TaskId](#API_GetExportImageTask_RequestSyntax) **   <a name="WorkSpacesApplications-GetExportImageTask-request-TaskId"></a>
 The unique identifier of the export image task to retrieve information about.
 Type: String
-Pattern: `[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}`
+Pattern: `^[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$`
 Required: No
 
 ## Response Syntax

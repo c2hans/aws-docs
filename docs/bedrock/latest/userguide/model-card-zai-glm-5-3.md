@@ -68,6 +68,12 @@ Set the effort with the parameter for the API that you call:
 + Converse API — `reasoning_effort` in `additionalModelRequestFields`
 + InvokeModel API — `reasoning_effort` in the request body
 
+**Reasoning summaries**
+
+GLM 5.3 returns a summary of its reasoning. On the Responses API, `reasoning.summary` accepts `auto`, `concise`, or `detailed`. If you don't set `reasoning.summary`, a summary is returned by default and the response's reasoning object reports it as `summary: detailed`. Summaries are returned as reasoning output items with `summary_text`, and when you stream the response they arrive as `response.reasoning_summary_text.delta` events. Encrypted reasoning content remains available by passing `include: ["reasoning.encrypted_content"]`.
+
+On the Converse and ConverseStream operations (`bedrock-runtime`), the summary is returned in `reasoningContent.reasoningText`, and you can send it back in later turns. The Chat Completions API does not return reasoning.
+
 ## Pricing
 <a name="model-card-zai-glm-5-3-pricing"></a>
 

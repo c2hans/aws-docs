@@ -16,7 +16,7 @@ Valid Values: `ALLOCATION_PERCENTAGES`
 Required: Yes
 
  ** Values **   <a name="awscostmanagement-Type-CostCategorySplitChargeRuleParameter-Values"></a>
-The parameter values.
+The parameter values. For `ALLOCATION_PERCENTAGES`, specify one percentage for each target, in the same order as `Targets`. The percentages must add up to 100.
 Type: Array of strings
 Array Members: Minimum number of 1 item. Maximum number of 500 items.
 Length Constraints: Minimum length of 0. Maximum length of 1024.

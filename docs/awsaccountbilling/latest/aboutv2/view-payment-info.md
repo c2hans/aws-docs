@@ -17,7 +17,7 @@ This shows the amount you currently owe, including any invoice amounts that are 
 **Total unapplied funds**
 This is the total amount of unused funds that are currently available in your AWS account. This might include **unapplied cash**, **credit memos**, or **Advance Pay** balance. Advance Pay balance is automatically used to pay for your invoices. For more information, see [Using Advance Pay](manage-advancepay.md).
 Your account might have unapplied funds or credit memos for various reasons, such as past overpayments, missing remittance advice, or billing adjustments. To use unapplied funds or credit memos towards your invoice payments or refund this amount, send the AWS remittance instructions using the email address in your invoice. You can also contact Support by following the instructions in [Contacting Support](billing-get-answers.md#billing-support). After you request to use your unapplied funds, you can pay the total outstanding balance excluding the unapplied funds amount.
-**Total unapplied funds** do not include AWS Credits. For more information, see [Applying AWS credits](useconsolidatedbilling-credits.md).
+**Total unapplied funds** do not include AWS Credits. For more information, see [How AWS applies credits](useconsolidatedbilling-credits.md).
 
 You can search and filter the **Payments due**, **Unapplied funds**, and **Transactions** tables described in the following procedures. Choose the gear icon to change the default columns and customize other table settings. Download items individually by choosing the appropriate ID, or choose **Download**, and then ** Download CSV** to download a CSV file of the table for reporting purposes.
 

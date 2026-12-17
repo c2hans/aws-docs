@@ -72,7 +72,8 @@ Content-type: application/json
             "ipAddresses": {
                "ipV4Addresses": [ "string" ],
                "ipV6Addresses": [ "string" ]
-            }
+            },
+            "region": "string"
          },
          "log": {
             "error": "string",

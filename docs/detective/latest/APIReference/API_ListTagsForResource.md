@@ -20,7 +20,7 @@ The request uses the following URI parameters.
 
  ** [ResourceArn](#API_ListTagsForResource_RequestSyntax) **   <a name="detective-ListTagsForResource-request-uri-ResourceArn"></a>
 The ARN of the behavior graph for which to retrieve the tag values.
-Pattern: `^arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?$`
+Pattern: `arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?`
 Required: Yes
 
 ## Request Body
@@ -54,8 +54,8 @@ The tag values that are assigned to the behavior graph. The request returns up t
 Type: String to string map
 Map Entries: Maximum number of 50 items.
 Key Length Constraints: Minimum length of 1. Maximum length of 128.
-Key Pattern: `^(?!aws:)[a-zA-Z+-=._:/]+$`
-Value Length Constraints: Maximum length of 256.
+Key Pattern: `(?!aws:)[a-zA-Z+-=._:/]+`
+Value Length Constraints: Minimum length of 0. Maximum length of 256.
 
 ## Errors
 <a name="API_ListTagsForResource_Errors"></a>
@@ -71,7 +71,7 @@ The SDK default explanation of why access was denied.
  ** SubErrorCode **
 The error code associated with the access denied exception.
  ** SubErrorCodeReason **
- An explanation of why access was denied.
+An explanation of why access was denied.
 HTTP Status Code: 403
 
  ** InternalServerException **
@@ -87,7 +87,7 @@ The request parameters are invalid.
  ** ErrorCode **
 The error code associated with the validation failure.
  ** ErrorCodeReason **
- An explanation of why validation failed.
+An explanation of why validation failed.
 HTTP Status Code: 400
 
 ## Examples

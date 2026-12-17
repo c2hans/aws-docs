@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-efs.html
 ---
 
-# Restore an Amazon EFS file system
+# Restoring an Amazon EFS file system
 
 If you are restoring an Amazon Elastic File System (Amazon EFS) instance, you can perform a full restore or an item-level restore.
 

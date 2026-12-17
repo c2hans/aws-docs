@@ -28,7 +28,7 @@ The request accepts the following data in JSON format.
  ** [AppBlockArn](#API_DescribeAppBlockBuilderAppBlockAssociations_RequestSyntax) **   <a name="WorkSpacesApplications-DescribeAppBlockBuilderAppBlockAssociations-request-AppBlockArn"></a>
 The ARN of the app block.
 Type: String
-Pattern: `^arn:aws(?:\-cn|\-iso\-b|\-iso|\-us\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$`
+Pattern: `^arn:aws(?:\-cn|\-iso\-b|\-iso|\-us\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:app-block/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}`
 Required: No
 
  ** [AppBlockBuilderName](#API_DescribeAppBlockBuilderAppBlockAssociations_RequestSyntax) **   <a name="WorkSpacesApplications-DescribeAppBlockBuilderAppBlockAssociations-request-AppBlockBuilderName"></a>

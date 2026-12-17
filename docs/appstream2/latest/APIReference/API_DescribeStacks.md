@@ -83,6 +83,9 @@ Required: No
          "EmbedHostDomains": [ "string" ],
          "FeedbackURL": "string",
          "Name": "string",
+         "NetworkOptimizerConfiguration": {
+            "Status": "string"
+         },
          "RedirectURL": "string",
          "StackErrors": [
             {

@@ -62,7 +62,7 @@ Required: No
  ** EmbedHostDomains **   <a name="WorkSpacesApplications-Type-Stack-EmbedHostDomains"></a>
 The domains where WorkSpaces Applications streaming sessions can be embedded in an iframe. You must approve the domains that you want to host embedded WorkSpaces Applications streaming sessions.
 Type: Array of strings
-Array Members: Minimum number of 1 item. Maximum number of 20 items.
+Array Members: Minimum number of 1 item. Maximum number of 3000 items.
 Length Constraints: Maximum length of 128.
 Pattern: `(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]`
 Required: No
@@ -71,6 +71,11 @@ Required: No
 The URL that users are redirected to after they click the Send Feedback link. If no URL is specified, no Send Feedback link is displayed.
 Type: String
 Length Constraints: Maximum length of 1000.
+Required: No
+
+ ** NetworkOptimizerConfiguration **   <a name="WorkSpacesApplications-Type-Stack-NetworkOptimizerConfiguration"></a>
+The network optimization configuration of the stack. This value is returned only if network optimization is configured for the stack. If it isn't returned, the AWS default applies.
+Type: [NetworkOptimizerConfiguration](API_NetworkOptimizerConfiguration.md) object
 Required: No
 
  ** RedirectURL **   <a name="WorkSpacesApplications-Type-Stack-RedirectURL"></a>
@@ -85,7 +90,7 @@ Type: Array of [StackError](API_StackError.md) objects
 Required: No
 
  ** StorageConnectorAuthentication **   <a name="WorkSpacesApplications-Type-Stack-StorageConnectorAuthentication"></a>
-Specifies whether users' cloud storage authentication persists across streaming sessions. When this attribute is FORCE\_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. The default is REUSE\_CREDENTIALS.
+Indicates whether users' cloud storage authentication persists across streaming sessions. When this attribute is FORCE\_REAUTHENTICATION, WorkSpaces Applications removes the stored authentication for the stack's OneDrive and Google Drive connectors when a user's session ends. The user links their cloud storage again on their next session. The default is REUSE\_CREDENTIALS.
 Type: String
 Valid Values: `FORCE_REAUTHENTICATION | REUSE_CREDENTIALS`
 Required: No

@@ -40,6 +40,11 @@ Valid characters: a-z, A-Z, 0-9, spaces, and .\_-:/()\#,@[]\+=&;{}\!$\*
 Type: String
 Required: Yes
 
+ **MaxRules**
+The maximum number of inbound or outbound rules for the security group. Use this parameter to set a limit that differs from your quota for inbound or outbound rules per security group. The value applies separately to IPv4 inbound, IPv4 outbound, IPv6 inbound, and IPv6 outbound rules. The value must be at least 1 and can't exceed your quota for security group rules per network interface.
+Type: Integer
+Required: No
+
  **TagSpecification.N**
 The tags to assign to the security group.
 Type: Array of [TagSpecification](API_TagSpecification.md) objects
@@ -58,6 +63,10 @@ The following elements are returned by the service.
  **groupId**
 The ID of the security group.
 Type: String
+
+ **maxRules**
+The maximum number of inbound or outbound rules for the security group.
+Type: Integer
 
  **requestId**
 The ID of the request.

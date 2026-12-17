@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchHo
 
 # SearchHoursOfOperations
 
-Searches the hours of operation in an Connect Customer instance, with optional filtering.
+Searches the hours of operation in a Connect Customer instance, with optional filtering.
 
 ## Request Syntax
 <a name="API_SearchHoursOfOperations_RequestSyntax"></a>

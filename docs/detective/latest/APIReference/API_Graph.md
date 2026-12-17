@@ -12,7 +12,7 @@ A behavior graph in Detective.
  ** Arn **   <a name="detective-Type-Graph-Arn"></a>
 The ARN of the behavior graph.
 Type: String
-Pattern: `^arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?$`
+Pattern: `arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?`
 Required: No
 
  ** CreatedTime **   <a name="detective-Type-Graph-CreatedTime"></a>

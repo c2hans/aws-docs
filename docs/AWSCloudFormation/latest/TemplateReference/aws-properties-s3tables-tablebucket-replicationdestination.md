@@ -18,7 +18,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
-  "[DestinationTableBucketARN](#cfn-s3tables-tablebucket-replicationdestination-destinationtablebucketarn)" : {{String}}
+  "[DestinationTableBucketARN](#cfn-s3tables-tablebucket-replicationdestination-destinationtablebucketarn)" : {{String}},
+  "[Metrics](#cfn-s3tables-tablebucket-replicationdestination-metrics)" : {{ReplicationMetrics}}
 }
 ```
 
@@ -27,6 +28,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```yaml
   [DestinationTableBucketARN](#cfn-s3tables-tablebucket-replicationdestination-destinationtablebucketarn): {{String}}
+  [Metrics](#cfn-s3tables-tablebucket-replicationdestination-metrics): {{
+    ReplicationMetrics}}
 ```
 
 ## Properties
@@ -37,4 +40,10 @@ The Amazon Resource Name (ARN) of the destination table bucket where tables will
 *Required*: Yes
 *Type*: String
 *Pattern*: `(arn:aws[-a-z0-9]*:[a-z0-9]+:[-a-z0-9]*:[0-9]{12}:bucket/[a-z0-9_-]{3,63})`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`Metrics`  <a name="cfn-s3tables-tablebucket-replicationdestination-metrics"></a>
+Property description not available.
+*Required*: No
+*Type*: [ReplicationMetrics](aws-properties-s3tables-tablebucket-replicationmetrics.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

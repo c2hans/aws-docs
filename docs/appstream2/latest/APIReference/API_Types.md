@@ -48,6 +48,7 @@ The following data types are supported:
 +  [ImageStateChangeReason](API_ImageStateChangeReason.md)
 +  [LastReportGenerationExecutionError](API_LastReportGenerationExecutionError.md)
 +  [NetworkAccessConfiguration](API_NetworkAccessConfiguration.md)
++  [NetworkOptimizerConfiguration](API_NetworkOptimizerConfiguration.md)
 +  [ResourceError](API_ResourceError.md)
 +  [RuntimeValidationConfig](API_RuntimeValidationConfig.md)
 +  [S3Location](API_S3Location.md)

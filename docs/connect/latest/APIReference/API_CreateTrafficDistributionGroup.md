@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_CreateTr
 
 # CreateTrafficDistributionGroup
 
-Creates a traffic distribution group given an Connect Customer instance that has been replicated.
+Creates a traffic distribution group given a Connect Customer instance that has been replicated.
 
 **Note**
 The `SignInConfig` distribution is available only on a default `TrafficDistributionGroup` (see the `IsDefault` parameter in the [TrafficDistributionGroup](https://docs.aws.amazon.com/connect/latest/APIReference/API_TrafficDistributionGroup.html) data type). If you call `UpdateTrafficDistribution` with a modified `SignInConfig` and a non-default `TrafficDistributionGroup`, an `InvalidRequestException` is returned.

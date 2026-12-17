@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_Associat
 
 This API is in preview release for Connect Customer and is subject to change.
 
-Associates an approved origin to an Connect Customer instance.
+Associates an approved origin to a Connect Customer instance.
 
 ## Request Syntax
 <a name="API_AssociateApprovedOrigin_RequestSyntax"></a>

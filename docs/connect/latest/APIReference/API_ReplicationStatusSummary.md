@@ -16,6 +16,11 @@ Length Constraints: Minimum length of 8. Maximum length of 31.
 Pattern: `[a-z]{2}(-[a-z]+){1,2}(-[0-9])?`
 Required: No
 
+ ** RegionalAccessUrl **   <a name="connect-Type-ReplicationStatusSummary-RegionalAccessUrl"></a>
+The URL that you use to access your Connect Customer instance in this Region. This value is returned only when `ReplicationStatus` is `INSTANCE_REPLICATION_COMPLETE`.
+Type: String
+Required: No
+
  ** ReplicationStatus **   <a name="connect-Type-ReplicationStatusSummary-ReplicationStatus"></a>
 The state of the replication.
 Type: String

@@ -48,6 +48,9 @@ Creates a stack to start streaming applications to users. A stack consists of an
    "EmbedHostDomains": [ "{{string}}" ],
    "FeedbackURL": "{{string}}",
    "Name": "{{string}}",
+   "NetworkOptimizerConfiguration": {
+      "Status": "{{string}}"
+   },
    "RedirectURL": "{{string}}",
    "StorageConnectorAuthentication": "{{string}}",
    "StorageConnectors": [
@@ -121,7 +124,7 @@ Required: No
  ** [EmbedHostDomains](#API_CreateStack_RequestSyntax) **   <a name="WorkSpacesApplications-CreateStack-request-EmbedHostDomains"></a>
 The domains where WorkSpaces Applications streaming sessions can be embedded in an iframe. You must approve the domains that you want to host embedded WorkSpaces Applications streaming sessions.
 Type: Array of strings
-Array Members: Minimum number of 1 item. Maximum number of 20 items.
+Array Members: Minimum number of 1 item. Maximum number of 3000 items.
 Length Constraints: Maximum length of 128.
 Pattern: `(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9][a-z0-9-]{0,61}[a-z0-9]`
 Required: No
@@ -137,6 +140,11 @@ The name of the stack.
 Type: String
 Pattern: `^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,100}$`
 Required: Yes
+
+ ** [NetworkOptimizerConfiguration](#API_CreateStack_RequestSyntax) **   <a name="WorkSpacesApplications-CreateStack-request-NetworkOptimizerConfiguration"></a>
+The network optimization configuration for the stack. If you omit this parameter, the AWS default applies. The AWS default is currently disabled.
+Type: [NetworkOptimizerConfiguration](API_NetworkOptimizerConfiguration.md) object
+Required: No
 
  ** [RedirectURL](#API_CreateStack_RequestSyntax) **   <a name="WorkSpacesApplications-CreateStack-request-RedirectURL"></a>
 The URL that users are redirected to after their streaming session ends.
@@ -231,6 +239,9 @@ Required: No
       "EmbedHostDomains": [ "string" ],
       "FeedbackURL": "string",
       "Name": "string",
+      "NetworkOptimizerConfiguration": {
+         "Status": "string"
+      },
       "RedirectURL": "string",
       "StackErrors": [
          {

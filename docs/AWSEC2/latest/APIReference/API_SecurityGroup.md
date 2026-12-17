@@ -34,6 +34,16 @@ The outbound rules associated with the security group.
 Type: Array of [IpPermission](API_IpPermission.md) objects
 Required: No
 
+ ** maxRules **
+The maximum number of inbound or outbound rules for the security group.
+Type: Integer
+Required: No
+
+ ** maxRulesUpdate **
+The status of the most recent update to `MaxRules` for the security group. This information is present while an update is in progress and for a limited time after it completes or fails. Setting `MaxRules` when you create a security group also counts as an update. To find the current value, check `maxRules`.
+Type: [MaxRulesUpdate](API_MaxRulesUpdate.md) object
+Required: No
+
  ** ownerId **
 The AWS account ID of the owner of the security group.
 Type: String

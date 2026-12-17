@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchCo
 
 # SearchContactEvaluations
 
-Searches contact evaluations in an Connect Customer instance, with optional filtering.
+Searches contact evaluations in a Connect Customer instance, with optional filtering.
 
  **Use cases**
 

@@ -60,6 +60,14 @@ Content-type: application/json
       },
       "configuration": { ... },
       "createdAt": "string",
+      "notificationPolicy": {
+         "delivery": "string",
+         "filter": {
+            "excludedTriageOutcomes": [ "string" ],
+            "priorities": [ "string" ],
+            "sourceAssociationIds": [ "string" ]
+         }
+      },
       "serviceId": "string",
       "status": "string",
       "updatedAt": "string"

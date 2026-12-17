@@ -61,14 +61,14 @@ Required: No
  ** [Description](#API_CreateImportedImage_RequestSyntax) **   <a name="WorkSpacesApplications-CreateImportedImage-request-Description"></a>
 An optional description for the imported image. The description must match approved regex patterns and can be up to 256 characters.
 Type: String
-Length Constraints: Maximum length of 256.
+Length Constraints: Minimum length of 0. Maximum length of 256.
 Pattern: `^[a-zA-Z0-9_.() -]+$`
 Required: No
 
  ** [DisplayName](#API_CreateImportedImage_RequestSyntax) **   <a name="WorkSpacesApplications-CreateImportedImage-request-DisplayName"></a>
 An optional display name for the imported image. The display name must match approved regex patterns and can be up to 100 characters.
 Type: String
-Length Constraints: Maximum length of 100.
+Length Constraints: Minimum length of 0. Maximum length of 100.
 Pattern: `^[a-zA-Z0-9_.() -]+$`
 Required: No
 
@@ -177,6 +177,9 @@ Required: No
       "Name": "string",
       "Platform": "string",
       "PublicBaseImageReleasedDate": number,
+      "RootVolumeConfig": {
+         "VolumeSizeInGb": number
+      },
       "State": "string",
       "StateChangeReason": {
          "Code": "string",
@@ -196,7 +199,7 @@ If the action is successful, the service sends back an HTTP 200 response.
 The following data is returned in JSON format by the service.
 
  ** [Image](#API_CreateImportedImage_ResponseSyntax) **   <a name="WorkSpacesApplications-CreateImportedImage-response-Image"></a>
-Describes an image.
+Information about the image.
 Type: [Image](API_Image.md) object
 
 ## Errors
@@ -246,8 +249,20 @@ The attempted operation is not permitted.
 The error message in the exception.
 HTTP Status Code: 400
 
+ ** RequestLimitExceededException **
+WorkSpaces Applications can't process the request right now because this operation is being throttled. Try again later.
+ ** Message **
+The error message in the exception.
+HTTP Status Code: 400
+
  ** ResourceAlreadyExistsException **
 The specified resource already exists.
+ ** Message **
+The error message in the exception.
+HTTP Status Code: 400
+
+ ** ResourceNotAvailableException **
+The specified resource exists and is not in use, but isn't available.
  ** Message **
 The error message in the exception.
 HTTP Status Code: 400

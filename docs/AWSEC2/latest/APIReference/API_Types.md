@@ -584,6 +584,7 @@ The following data types are supported:
 +  [MaintenanceDetails](API_MaintenanceDetails.md)
 +  [ManagedPrefixList](API_ManagedPrefixList.md)
 +  [ManagedResourceVisibilitySettings](API_ManagedResourceVisibilitySettings.md)
++  [MaxRulesUpdate](API_MaxRulesUpdate.md)
 +  [MediaAcceleratorInfo](API_MediaAcceleratorInfo.md)
 +  [MediaDeviceInfo](API_MediaDeviceInfo.md)
 +  [MediaDeviceMemoryInfo](API_MediaDeviceMemoryInfo.md)

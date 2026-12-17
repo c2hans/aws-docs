@@ -23,13 +23,17 @@ Pattern: `[\S\s]*`
 Required: Yes
 
  ** Type **   <a name="awscostmanagement-Type-CostAllocationTag-Type"></a>
-The type of cost allocation tag. You can use `AWSGenerated` or `UserDefined` type tags. `AWSGenerated` type tags are tags that AWS defines and applies to support AWS resources for cost allocation purposes. `UserDefined` type tags are tags that you define, create, and apply to resources.
+The tag type depends on the key:
+ `AWSGenerated`
+The key starts with `aws:`. AWS defines and applies these tags to supported AWS resources for cost allocation purposes.
+ `UserDefined`
+The key doesn't start with `aws:`.
 Type: String
 Valid Values: `AWSGenerated | UserDefined`
 Required: Yes
 
  ** LastUpdatedDate **   <a name="awscostmanagement-Type-CostAllocationTag-LastUpdatedDate"></a>
-The last date that the tag was either activated or deactivated.
+The tag status last changed on this date. This field is empty if the tag status has never changed.
 Type: String
 Length Constraints: Minimum length of 20. Maximum length of 25.
 Pattern: `^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d(([+-]\d\d:\d\d)|Z)$`

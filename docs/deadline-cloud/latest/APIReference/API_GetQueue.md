@@ -50,6 +50,15 @@ Content-type: application/json
    "displayName": "string",
    "farmId": "string",
    "jobAttachmentSettings": {
+      "multiRegionSettings": {
+         "regions": [
+            {
+               "region": "string",
+               "rootPrefix": "string",
+               "s3BucketName": "string"
+            }
+         ]
+      },
       "rootPrefix": "string",
       "s3BucketName": "string"
    },

@@ -122,7 +122,7 @@ Indicates whether Instance Metadata Service Version 1 (IMDSv1) is disabled for t
 
 `DisconnectTimeoutInSeconds`  <a name="cfn-appstream-fleet-disconnecttimeoutinseconds"></a>
 The amount of time that a streaming session remains active after users disconnect. If users try to reconnect to the streaming session after a disconnection or network interruption within this time interval, they are connected to their previous session. Otherwise, they are connected to a new session with a new streaming instance.
-Specify a value between 60 and 36000.
+Specify a value between 60 and 432000.
 *Required*: No
 *Type*: Integer
 *Minimum*: `60`
@@ -289,7 +289,7 @@ A unique name for the fleet.
 The platform of the fleet. Platform is a required setting for Elastic fleets, and is not used for other fleet types.
 *Required*: No
 *Type*: String
-*Allowed values*: `WINDOWS | WINDOWS_SERVER_2016 | WINDOWS_SERVER_2019 | WINDOWS_SERVER_2022 | WINDOWS_SERVER_2025 | WINDOWS_11 | AMAZON_LINUX2 | RHEL8 | ROCKY_LINUX8 | UBUNTU_PRO_2404`
+*Allowed values*: `WINDOWS | WINDOWS_SERVER_2016 | WINDOWS_SERVER_2019 | WINDOWS_SERVER_2022 | WINDOWS_SERVER_2025 | WINDOWS_10 | WINDOWS_11 | AMAZON_LINUX2 | RHEL7 | RHEL8 | RHEL9 | ROCKY_LINUX8 | ROCKY_LINUX9 | UBUNTU2404 | UBUNTU_PRO_2404`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `RootVolumeConfig`  <a name="cfn-appstream-fleet-rootvolumeconfig"></a>

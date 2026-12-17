@@ -14,6 +14,11 @@ The code Configuration.
 Type: [CodeConfigurationDetails](API_CodeConfigurationDetails.md) object
 Required: No
 
+ ** pentestConfiguration **   <a name="continuum-Type-EnvironmentConfigurationDetails-pentestConfiguration"></a>
+The environment's pentest configuration. Omitted when the environment has no pentest configuration.
+Type: [PentestConfigurationDetails](API_PentestConfigurationDetails.md) object
+Required: No
+
 ## See Also
 <a name="API_EnvironmentConfigurationDetails_SeeAlso"></a>
 

@@ -4,19 +4,20 @@ source_url: https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference
 
 # PutSubscriptionFilter
 
-Creates or updates a subscription filter and associates it with the specified log group. With subscription filters, you can subscribe to a real-time stream of log events ingested through [PutLogEvents](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html) and have them delivered to a specific destination. When log events are sent to the receiving service, they are Base64 encoded and compressed with the GZIP format.
+Creates or updates a subscription filter and associates it with the specified log group. With subscription filters, you can subscribe to a real-time stream of log events ingested through [PutLogEvents](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutLogEvents.html) and have them delivered to a specific destination. CloudWatch Logs Base64 encodes log events and compresses them with the GZIP format before it sends them to an AWS destination. For an OpenTelemetry Protocol (OTLP) endpoint, CloudWatch Logs sends OTLP protobuf payloads compressed with the GZIP format.
 
 The following destinations are supported for subscription filters:
 + An Amazon Kinesis data stream belonging to the same account as the subscription filter, for same-account delivery.
 + A logical destination created with [PutDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html) that belongs to a different account, for cross-account delivery. We currently support Kinesis Data Streams and Firehose as logical destinations.
 + An Amazon Kinesis Data Firehose delivery stream that belongs to the same account as the subscription filter, for same-account delivery.
 + An AWS Lambda function that belongs to the same account as the subscription filter, for same-account delivery.
++ An HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a third-party observability platform. Specify it with `otlpDestination` instead of `destinationArn`.
 
 Each log group can have up to five subscription filters associated with it. If you are updating an existing filter, you must specify the correct name in `filterName`.
 
 Using regular expressions in filter patterns is supported. For these filters, there is a quota of two regular expression patterns within a single filter pattern. There is also a quota of five regular expression patterns per log group. For more information about using regular expressions in filter patterns, see [ Filter pattern syntax for metric filters, subscription filters, filter log events, and Live Tail](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html).
 
-To perform a `PutSubscriptionFilter` operation for any destination except a Lambda function, you must also have the `iam:PassRole` permission.
+To perform a `PutSubscriptionFilter` operation for any destination except a Lambda function or an OTLP endpoint, you must also have the `iam:PassRole` permission. For an OTLP endpoint, you don't need `iam:PassRole`. Instead, you must also have permission to read the secret referenced in `otlpDestination`: `secretsmanager:GetSecretValue` on the secret and `kms:Decrypt` on its key.
 
 ## Request Syntax
 <a name="API_PutSubscriptionFilter_RequestSyntax"></a>
@@ -31,6 +32,16 @@ To perform a `PutSubscriptionFilter` operation for any destination except a Lamb
    "filterName": "{{string}}",
    "filterPattern": "{{string}}",
    "logGroupName": "{{string}}",
+   "otlpDestination": {
+      "authentication": { ... },
+      "endpoint": "{{string}}",
+      "headers": {
+         "{{string}}" : "{{string}}"
+      },
+      "logsEndpoint": "{{string}}",
+      "maxPayloadSizeInBytes": {{number}},
+      "tracesEndpoint": "{{string}}"
+   },
    "roleArn": "{{string}}"
 }
 ```
@@ -49,7 +60,7 @@ Type: Boolean
 Required: No
 
  ** [destinationArn](#API_PutSubscriptionFilter_RequestSyntax) **   <a name="CWL-PutSubscriptionFilter-request-destinationArn"></a>
-The ARN of the destination to deliver matching log events to. Currently, the supported destinations are:
+The ARN of the destination to deliver matching log events to. You must specify exactly one of `destinationArn` and `otlpDestination`. The supported destinations for `destinationArn` are:
 + An Amazon Kinesis stream belonging to the same account as the subscription filter, for same-account delivery.
 + A logical destination (specified using an ARN) belonging to a different account, for cross-account delivery.
 
@@ -58,21 +69,22 @@ The ARN of the destination to deliver matching log events to. Currently, the sup
 + A Lambda function belonging to the same account as the subscription filter, for same-account delivery.
 Type: String
 Length Constraints: Minimum length of 1.
-Required: Yes
+Required: No
 
  ** [distribution](#API_PutSubscriptionFilter_RequestSyntax) **   <a name="CWL-PutSubscriptionFilter-request-distribution"></a>
-The method used to distribute log data to the destination. By default, log data is grouped by log stream, but the grouping can be set to random for a more even distribution. This property is only applicable when the destination is an Amazon Kinesis data stream.
+The method used to distribute log data to the destination. By default, log data is grouped by log stream, but the grouping can be set to random for a more even distribution. This property is only applicable when the destination is an Amazon Kinesis data stream. It is ignored with `otlpDestination`.
 Type: String
 Valid Values: `Random | ByLogStream`
 Required: No
 
  ** [emitSystemFields](#API_PutSubscriptionFilter_RequestSyntax) **   <a name="CWL-PutSubscriptionFilter-request-emitSystemFields"></a>
-A list of system fields to include in the log events sent to the subscription destination. Valid values are `@aws.account`, `@aws.region`, and `@source.log`. These fields provide source information for centralized log data in the forwarded payload.
+A list of system fields to include in the log events sent to the subscription destination. Valid values are `@aws.account`, `@aws.region`, and `@source.log`. These fields provide source information for centralized log data in the forwarded payload. Don't specify `emitSystemFields` with `otlpDestination`.
 Type: Array of strings
 Required: No
 
  ** [fieldSelectionCriteria](#API_PutSubscriptionFilter_RequestSyntax) **   <a name="CWL-PutSubscriptionFilter-request-fieldSelectionCriteria"></a>
 A filter expression that specifies which log events should be processed by this subscription filter based on system fields such as source account and source region. Uses selection criteria syntax with operators like `=`, `!=`, `AND`, `OR`, `IN`, `NOT IN`. Example: `@aws.region NOT IN ["cn-north-1"]` or `@aws.account = "123456789012" AND @aws.region = "us-east-1"`. Maximum length: 2000 characters.
+With `otlpDestination`, you can also select on `@data_format`. For example, `@data_format = "AWS-OTEL-TRACE-V1"` delivers only spans, and `@data_format != "AWS-OTEL-TRACE-V1"` delivers only log events. You can't use `@data_format` with `destinationArn`.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 2000.
 Required: No
@@ -97,8 +109,15 @@ Length Constraints: Minimum length of 1. Maximum length of 512.
 Pattern: `[\.\-_/#A-Za-z0-9]+`
 Required: Yes
 
+ ** [otlpDestination](#API_PutSubscriptionFilter_RequestSyntax) **   <a name="CWL-PutSubscriptionFilter-request-otlpDestination"></a>
+The configuration for delivering matching log events to an HTTPS endpoint that accepts OpenTelemetry Protocol (OTLP) data, such as a third-party observability platform. You must specify exactly one of `destinationArn` and `otlpDestination`.
+When you specify `otlpDestination`, don't specify `roleArn` or `emitSystemFields`. The request fails if you do. `distribution` doesn't apply.
+Each time you create or update the subscription filter, CloudWatch Logs validates the configuration. It checks that both you and CloudWatch Logs can read the secret referenced in `authentication`. It then sends a small test record to the URL of each signal that the filter delivers. Each URL must respond with a 2xx status. The request succeeds only if all of these checks succeed. The test record might appear in your observability platform.
+Type: [OtlpDestinationConfiguration](API_OtlpDestinationConfiguration.md) object
+Required: No
+
  ** [roleArn](#API_PutSubscriptionFilter_RequestSyntax) **   <a name="CWL-PutSubscriptionFilter-request-roleArn"></a>
-The ARN of an IAM role that grants CloudWatch Logs permissions to deliver ingested log events to the destination stream. You don't need to provide the ARN when you are working with a logical destination for cross-account delivery.
+The ARN of an IAM role that grants CloudWatch Logs permissions to deliver ingested log events to the destination stream. You don't need to provide the ARN when you are working with a logical destination for cross-account delivery. Don't specify `roleArn` with `otlpDestination`.
 Type: String
 Length Constraints: Minimum length of 1.
 Required: No

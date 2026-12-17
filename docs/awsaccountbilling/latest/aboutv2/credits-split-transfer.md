@@ -119,6 +119,6 @@ Your management account has a $1,000,000 credit. You split it into a $600,000 cr
 
 ## Related topics
 <a name="credits-split-transfer-related"></a>
-+ [Applying AWS credits](useconsolidatedbilling-credits.md)
++ [How AWS applies credits](useconsolidatedbilling-credits.md)
 + [Customizing your Billing preferences](billing-pref.md)
 + [Organizing costs using AWS Cost Categories](manage-cost-categories.md)

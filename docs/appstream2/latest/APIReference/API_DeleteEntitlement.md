@@ -63,12 +63,6 @@ The attempted operation is not permitted.
 The error message in the exception.
 HTTP Status Code: 400
 
- ** OperationNotPermittedException **
-The attempted operation is not permitted.
- ** Message **
-The error message in the exception.
-HTTP Status Code: 400
-
  ** ResourceNotFoundException **
 The specified resource was not found.
  ** Message **

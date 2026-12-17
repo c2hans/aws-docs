@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/aws-backup/latest/devguide/restoring-nep.html
 ---
 
-# Restore a Neptune cluster
+# Restoring a Neptune cluster
 
 ## Use the AWS Backup console to restore Amazon Neptune recovery points
 <a name="nep-restore-console"></a>

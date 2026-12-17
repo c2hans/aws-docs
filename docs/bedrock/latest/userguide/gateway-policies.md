@@ -78,9 +78,27 @@ A version's `status` is one of the following:
 | CREATING | Amazon Bedrock is setting the version up. Wait for READY before you activate it. |
 | READY | The version can be activated. |
 | FAILED | Setting the version up failed. statusReason says why. Delete it; it counts toward the version quota until you do. |
-| DELETING | The version is being deleted. |
+| DELETING | Returned only by DeleteGatewayPolicyVersion, in its own answer. A read never returns this status, because the version is already gone. |
 
 `ListGatewayPolicyVersions` returns versions newest first, up to `maxResults` (1 to 1,000, default 100) per page. A page can hold fewer items even when more remain, so keep calling with `nextToken` until it is absent.
+
+To list a gateway's policy versions:
+
+```http
+GET /gateways/gw_EXAMPLE1234567890abcd/policy-versions?maxResults=100
+Host: bedrock.us-east-1.amazonaws.com
+```
+
+The response holds `policyVersionSummaries`, each with the version's number, its status, and when it was created, and a `nextToken` while more pages remain.
+
+To see which version the gateway enforces:
+
+```http
+GET /gateways/gw_EXAMPLE1234567890abcd
+Host: bedrock.us-east-1.amazonaws.com
+```
+
+The response's `activePolicyVersion` names it. The field is absent until you activate a version, so a gateway that has never had one serves no requests.
 
 ## Validate a policy
 <a name="gateway-policies-validate"></a>
@@ -151,6 +169,7 @@ Activating a new version keeps each caller's running balance, unless the change 
 + **Raising a cap** doesn't add the difference to a running balance. A caller who was refused stays refused until the cap refills or its period ends.
 + **Lowering a cap** clamps balances to the new amount, and a balance that is already overdrawn stays overdrawn.
 + **Changing a limit's `id`, `group_by`, period, `refill`, unit, or entry `match`**, or the authorizer's settings, starts new buckets at full capacity.
++ **Leaving a limit out** removes it along with its balances. If a later version has the limit again, including a rollback to a version that had it, the limit is treated as new, and every bucket starts full. Keep a limit in every version you activate, interim versions included, and raise its amount rather than removing it when you need to relax it for a while.
 
 For details and how to unblock a caller, see [Set spend and rate limits](gateway-spend.md).
 
@@ -262,7 +281,7 @@ The response's `policyWarnings` lists the policy's own warnings, as a dry run wo
 DELETE /gateways/gw_EXAMPLE1234567890abcd/policy-versions/1
 ```
 + You can delete any version except the active one, whatever its status. Deleting the active version fails with `ConflictException`; activate another version first.
-+ The call returns HTTP 202 with the status `DELETING`. Until deletion finishes, the version is still returned with that status and still counts toward the version quota.
++ The call returns HTTP 202 with the status `DELETING`. The version is gone by then: `GetGatewayPolicyVersion` returns `404` `ResourceNotFoundException`, `ListGatewayPolicyVersions` no longer lists it, a repeated delete returns `404`, and it no longer counts toward the version quota. There is no readable `DELETING` state to poll for.
 + The version number is never reused.
 + If the version is the only one that uses a particular `CUSTOM_JWT` authorizer configuration, wait about a minute after you activate another version before you delete it.
 

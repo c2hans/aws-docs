@@ -74,6 +74,18 @@ Aurora DSQL publishes the following metrics for audit logging in the `AWS/Aurora
 | AuditLogMeteredBytes | Audit log metered bytes | bytes | The number of audit record bytes that Aurora DSQL metered for billing. |
 | AuditLogDeliveryNotConfigured | Audit log delivery not configured | none | The number of transactions that didn't generate audit records because audit log delivery isn't set up for the cluster. |
 
+## Point-in-time recovery metrics
+<a name="pitr-metrics"></a>
+
+Aurora DSQL publishes the following metrics for point-in-time recovery (PITR) in the `AWS/AuroraDSQL` namespace. These metrics use the `ClusterId` dimension. For more information about point-in-time recovery, see [Point-in-time recovery for Amazon Aurora DSQL](point-in-time-recovery.md). For more information about how Aurora DSQL bills PITR storage and restores, see [Point-in-time recovery billing](billing-metering.md#billing-pitr).
+
+| CloudWatch metric name | Metric | Unit | Description |
+| --- |--- |--- |--- |
+| PITRStorageBytes | PITR storage bytes | bytes | The PITR storage for the cluster: its cluster storage plus the incremental writes in its current recovery window. |
+| PITRClusterStorageBytes | PITR cluster storage bytes | bytes | The cluster storage part of PITRStorageBytes. |
+| PITRIncrementalStorageBytes | PITR incremental storage bytes | bytes | The incremental writes part of PITRStorageBytes: the writes in the cluster's current recovery window. |
+| RestoreBytes | Restore bytes | bytes | The bytes of data in a cluster restored to a point in time. Aurora DSQL publishes this metric once, on the new cluster. |
+
 ## Setting DPU cost alarms
 <a name="dpu-cost-alarms"></a>
 

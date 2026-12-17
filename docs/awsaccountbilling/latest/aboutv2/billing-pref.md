@@ -254,7 +254,7 @@ Contacts are optional only for `CUSTOM`. For every other procurement portal, you
 ## Credit sharing preferences
 <a name="credit-sharing-preferences"></a>
 
-Use the **Credit sharing preferences** section to activate credit sharing for accounts and to choose a group sharing mode for credits. For how credit sharing works, including credit-level sharing preferences, see [Step 4: Sharing AWS credits](useconsolidatedbilling-credits.md#credit-sharing).
+Use the **Credit sharing preferences** section to activate credit sharing for accounts and to choose a group sharing mode for credits. For how credit sharing works, including credit-level sharing preferences, see [Credit sharing](useconsolidatedbilling-credits.md#credit-sharing).
 
 <a name="credit-group-sharing"></a>
 

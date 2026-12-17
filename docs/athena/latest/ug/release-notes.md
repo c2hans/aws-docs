@@ -21,6 +21,11 @@ Describes Amazon Athena features, improvements, and bug fixes by release date.
 ## Athena release notes for 2026
 <a name="release-notes-2026"></a>
 
+### December 14, 2026
+<a name="release-note-2026-12-14"></a>
+
+AWS releases Amazon Athena ODBC driver version 2.7.0.0. This release fixes SageMaker Unified Studio connections to projects with more than one Athena connection, checks query status more often so short queries return sooner, and makes numeric conversions follow the ODBC specification. Some numeric conversions, some Windows proxy and certificate settings, and malformed connection option values return different results. Review the action required notes in the release notes before you upgrade. This driver version is available in all AWS Regions where Athena is supported. For more information about this version of the driver, see [Amazon Athena ODBC 2.x release notes](odbc-v2-driver-release-notes.md). To download the ODBC 2.x driver, see [ODBC 2.x driver download](odbc-v2-driver.md#odbc-v2-driver-download).
+
 ### December 10, 2026
 <a name="release-note-2026-12-10"></a>
 

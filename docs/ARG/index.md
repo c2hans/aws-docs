@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/ARG/index.html
 title: 'AWS Resource Management Documentation'
 canonical_url: https://docs.aws.amazon.com/ARG/
 source: aws-documentation
-generated_on: 2026-12-12
+generated_on: 2026-12-17
 ---
 
 # AWS Resource Management Documentation

@@ -82,7 +82,7 @@ If the action is successful, the service sends back an HTTP 200 response.
 The following data is returned in JSON format by the service.
 
  ** [AppBlockBuilder](#API_StartAppBlockBuilder_ResponseSyntax) **   <a name="WorkSpacesApplications-StartAppBlockBuilder-response-AppBlockBuilder"></a>
-Describes an app block builder.
+The app block builder.
 Type: [AppBlockBuilder](API_AppBlockBuilder.md) object
 
 ## Errors

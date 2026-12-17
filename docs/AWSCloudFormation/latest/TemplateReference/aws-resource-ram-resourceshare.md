@@ -30,6 +30,7 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[AllowExternalPrincipals](#cfn-ram-resourceshare-allowexternalprincipals)" : {{Boolean}},
       "[Name](#cfn-ram-resourceshare-name)" : {{String}},
       "[PermissionArns](#cfn-ram-resourceshare-permissionarns)" : {{[ String, ... ]}},
+      "[PermissionTemplateParameters](#cfn-ram-resourceshare-permissiontemplateparameters)" : {{[ PermissionArnTemplateParameters, ... ]}},
       "[Principals](#cfn-ram-resourceshare-principals)" : {{[ String, ... ]}},
       "[ResourceArns](#cfn-ram-resourceshare-resourcearns)" : {{[ String, ... ]}},
       "[ResourceShareConfiguration](#cfn-ram-resourceshare-resourceshareconfiguration)" : {{ResourceShareConfiguration}},
@@ -49,6 +50,8 @@ Properties:
   [Name](#cfn-ram-resourceshare-name): {{String}}
   [PermissionArns](#cfn-ram-resourceshare-permissionarns): {{
     - String}}
+  [PermissionTemplateParameters](#cfn-ram-resourceshare-permissiontemplateparameters): {{
+    - PermissionArnTemplateParameters}}
   [Principals](#cfn-ram-resourceshare-principals): {{
     - String}}
   [ResourceArns](#cfn-ram-resourceshare-resourcearns): {{
@@ -80,6 +83,12 @@ Specifies the name of the resource share.
 Specifies the [Amazon Resource Names (ARNs)](https://docs.aws.amazon.com/general/latest/gr/aws-arns-and-namespaces.html) of the AWS RAM permission to associate with the resource share. If you do not specify an ARN for the permission, AWS RAM automatically attaches the default version of the permission for each resource type. You can associate only one permission with each resource type included in the resource share.
 *Required*: No
 *Type*: Array of String
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`PermissionTemplateParameters`  <a name="cfn-ram-resourceshare-permissiontemplateparameters"></a>
+Property description not available.
+*Required*: No
+*Type*: Array of [PermissionArnTemplateParameters](aws-properties-ram-resourceshare-permissionarntemplateparameters.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Principals`  <a name="cfn-ram-resourceshare-principals"></a>

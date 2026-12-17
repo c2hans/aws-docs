@@ -10,7 +10,7 @@ When you create or update a cost category, you can define the `CostCategoryRule`
 <a name="API_CostCategoryInheritedValueDimension_Contents"></a>
 
  ** DimensionKey **   <a name="awscostmanagement-Type-CostCategoryInheritedValueDimension-DimensionKey"></a>
-The key to extract cost category values.
+The key to extract cost category values. When `DimensionName` is `TAG`, you must specify `DimensionKey` as the tag key. The tag key can be up to 128 characters. Don't specify `DimensionKey` when `DimensionName` is `LINKED_ACCOUNT_NAME`.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `[\S\s]*`

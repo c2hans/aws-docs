@@ -12,7 +12,7 @@ Behavior graphs that could not be processed in the request.
  ** GraphArn **   <a name="detective-Type-UnprocessedGraph-GraphArn"></a>
 The ARN of the organization behavior graph.
 Type: String
-Pattern: `^arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?$`
+Pattern: `arn:aws[-\w]{0,10}?:detective:[-\w]{2,20}?:\d{12}?:graph:[abcdef\d]{32}?`
 Required: No
 
  ** Reason **   <a name="detective-Type-UnprocessedGraph-Reason"></a>

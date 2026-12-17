@@ -14,6 +14,11 @@ The code Configuration.
 Type: [CreateCodeConfiguration](API_CreateCodeConfiguration.md) object
 Required: No
 
+ ** pentestConfiguration **   <a name="continuum-Type-CreateEnvironmentConfiguration-pentestConfiguration"></a>
+Configuration for pentesting. An empty object is rejected.
+Type: [PentestConfigurationInput](API_PentestConfigurationInput.md) object
+Required: No
+
 ## See Also
 <a name="API_CreateEnvironmentConfiguration_SeeAlso"></a>
 

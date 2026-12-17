@@ -20,6 +20,15 @@ Content-type: application/json
    "description": "{{string}}",
    "displayName": "{{string}}",
    "jobAttachmentSettings": {
+      "multiRegionSettings": {
+         "regions": [
+            {
+               "region": "{{string}}",
+               "rootPrefix": "{{string}}",
+               "s3BucketName": "{{string}}"
+            }
+         ]
+      },
       "rootPrefix": "{{string}}",
       "s3BucketName": "{{string}}"
    },

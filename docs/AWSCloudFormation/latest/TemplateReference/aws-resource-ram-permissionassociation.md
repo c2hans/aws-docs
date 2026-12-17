@@ -21,6 +21,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   "Type" : "AWS::RAM::PermissionAssociation",
   "Properties" : {
       "[PermissionArn](#cfn-ram-permissionassociation-permissionarn)" : {{String}},
+      "[PermissionTemplateParameters](#cfn-ram-permissionassociation-permissiontemplateparameters)" : {{[ PermissionTemplateParameter, ... ]}},
       "[Replace](#cfn-ram-permissionassociation-replace)" : {{Boolean}},
       "[ResourceShareArn](#cfn-ram-permissionassociation-resourcesharearn)" : {{String}}
     }
@@ -34,6 +35,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 Type: AWS::RAM::PermissionAssociation
 Properties:
   [PermissionArn](#cfn-ram-permissionassociation-permissionarn): {{String}}
+  [PermissionTemplateParameters](#cfn-ram-permissionassociation-permissiontemplateparameters): {{
+    - PermissionTemplateParameter}}
   [Replace](#cfn-ram-permissionassociation-replace): {{Boolean}}
   [ResourceShareArn](#cfn-ram-permissionassociation-resourcesharearn): {{String}}
 ```
@@ -46,6 +49,12 @@ Specifies the [Amazon Resource Name (ARN)](https://docs.aws.amazon.com/general/l
 *Required*: Yes
 *Type*: String
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
+`PermissionTemplateParameters`  <a name="cfn-ram-permissionassociation-permissiontemplateparameters"></a>
+Property description not available.
+*Required*: No
+*Type*: Array of [PermissionTemplateParameter](aws-properties-ram-permissionassociation-permissiontemplateparameter.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Replace`  <a name="cfn-ram-permissionassociation-replace"></a>
 Specifies whether to replace the existing permission on the resource share. Use `true` to replace the current permission. Use `false` to add the permission when no permission is currently associated. The default value is `false`.

@@ -68,6 +68,16 @@ Required: No
          "filterName": "string",
          "filterPattern": "string",
          "logGroupName": "string",
+         "otlpDestination": {
+            "authentication": { ... },
+            "endpoint": "string",
+            "headers": {
+               "string" : "string"
+            },
+            "logsEndpoint": "string",
+            "maxPayloadSizeInBytes": number,
+            "tracesEndpoint": "string"
+         },
          "roleArn": "string"
       }
    ]

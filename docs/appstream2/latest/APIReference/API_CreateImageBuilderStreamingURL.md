@@ -70,6 +70,12 @@ The attempted operation is not permitted.
 The error message in the exception.
 HTTP Status Code: 400
 
+ ** ResourceNotAvailableException **
+The specified resource exists and is not in use, but isn't available.
+ ** Message **
+The error message in the exception.
+HTTP Status Code: 400
+
  ** ResourceNotFoundException **
 The specified resource was not found.
  ** Message **

@@ -101,6 +101,12 @@ The image can't be updated because it's not compatible for updates.
 The error message in the exception.
 HTTP Status Code: 400
 
+ ** InvalidParameterCombinationException **
+Indicates an incorrect combination of parameters, or a missing parameter.
+ ** Message **
+The error message in the exception.
+HTTP Status Code: 400
+
  ** InvalidRoleException **
 The specified role is invalid.
  ** Message **

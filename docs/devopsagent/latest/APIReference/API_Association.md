@@ -51,6 +51,11 @@ Type: String to [CapabilityConfiguration](API_CapabilityConfiguration.md) object
 Valid Keys: `RELEASE_READINESS_REVIEW | RELEASE_READINESS_REVIEW_AUTOMATED_TESTING | CODE_CHANGE_RISK_ANALYSIS | CODE_CHANGE_RISK_ANALYSIS_AUTOMATED_TESTING`
 Required: No
 
+ ** notificationPolicy **   <a name="devopsagent-Type-Association-notificationPolicy"></a>
+The notification policy stored on the association, if it has one.
+Type: [NotificationPolicy](API_NotificationPolicy.md) object
+Required: No
+
  ** status **   <a name="devopsagent-Type-Association-status"></a>
 Validation status
 Type: String

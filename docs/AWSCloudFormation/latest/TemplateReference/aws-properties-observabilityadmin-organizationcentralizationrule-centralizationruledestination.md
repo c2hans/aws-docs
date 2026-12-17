@@ -21,6 +21,7 @@ To declare this entity in your CloudFormation template, use the following syntax
   "[Account](#cfn-observabilityadmin-organizationcentralizationrule-centralizationruledestination-account)" : {{String}},
   "[DestinationLogsConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-centralizationruledestination-destinationlogsconfiguration)" : {{DestinationLogsConfiguration}},
   "[DestinationMetricsConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-centralizationruledestination-destinationmetricsconfiguration)" : {{DestinationMetricsConfiguration}},
+  "[DestinationProfilesConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-centralizationruledestination-destinationprofilesconfiguration)" : {{DestinationProfilesConfiguration}},
   "[Region](#cfn-observabilityadmin-organizationcentralizationrule-centralizationruledestination-region)" : {{String}}
 }
 ```
@@ -34,6 +35,8 @@ To declare this entity in your CloudFormation template, use the following syntax
     DestinationLogsConfiguration}}
   [DestinationMetricsConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-centralizationruledestination-destinationmetricsconfiguration): {{
     DestinationMetricsConfiguration}}
+  [DestinationProfilesConfiguration](#cfn-observabilityadmin-organizationcentralizationrule-centralizationruledestination-destinationprofilesconfiguration): {{
+    DestinationProfilesConfiguration}}
   [Region](#cfn-observabilityadmin-organizationcentralizationrule-centralizationruledestination-region): {{String}}
 ```
 
@@ -59,6 +62,12 @@ Log specific configuration for centralization destination log groups.
 Metric specific configuration for centralization destination metrics.
 *Required*: No
 *Type*: [DestinationMetricsConfiguration](aws-properties-observabilityadmin-organizationcentralizationrule-destinationmetricsconfiguration.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`DestinationProfilesConfiguration`  <a name="cfn-observabilityadmin-organizationcentralizationrule-centralizationruledestination-destinationprofilesconfiguration"></a>
+Profile-specific configuration for centralization destination profiles.
+*Required*: No
+*Type*: [DestinationProfilesConfiguration](aws-properties-observabilityadmin-organizationcentralizationrule-destinationprofilesconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Region`  <a name="cfn-observabilityadmin-organizationcentralizationrule-centralizationruledestination-region"></a>

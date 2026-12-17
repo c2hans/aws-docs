@@ -24,12 +24,14 @@ To declare this entity in your CloudFormation template, use the following syntax
   "Properties" : {
       "[CopyTags](#cfn-dlm-lifecyclepolicy-copytags)" : {{Boolean}},
       "[CreateInterval](#cfn-dlm-lifecyclepolicy-createinterval)" : {{Integer}},
+      "[CrossRegionCopyConfiguration](#cfn-dlm-lifecyclepolicy-crossregioncopyconfiguration)" : {{CrossRegionCopyConfiguration}},
       "[CrossRegionCopyTargets](#cfn-dlm-lifecyclepolicy-crossregioncopytargets)" : {{[ CrossRegionCopyTarget, ... ]}},
       "[DefaultPolicy](#cfn-dlm-lifecyclepolicy-defaultpolicy)" : {{String}},
       "[Description](#cfn-dlm-lifecyclepolicy-description)" : {{String}},
       "[Exclusions](#cfn-dlm-lifecyclepolicy-exclusions)" : {{Exclusions}},
       "[ExecutionRoleArn](#cfn-dlm-lifecyclepolicy-executionrolearn)" : {{String}},
       "[ExtendDeletion](#cfn-dlm-lifecyclepolicy-extenddeletion)" : {{Boolean}},
+      "[PolicyClass](#cfn-dlm-lifecyclepolicy-policyclass)" : {{String}},
       "[PolicyDetails](#cfn-dlm-lifecyclepolicy-policydetails)" : {{PolicyDetails}},
       "[RetainInterval](#cfn-dlm-lifecyclepolicy-retaininterval)" : {{Integer}},
       "[State](#cfn-dlm-lifecyclepolicy-state)" : {{String}},
@@ -46,6 +48,8 @@ Type: AWS::DLM::LifecyclePolicy
 Properties:
   [CopyTags](#cfn-dlm-lifecyclepolicy-copytags): {{Boolean}}
   [CreateInterval](#cfn-dlm-lifecyclepolicy-createinterval): {{Integer}}
+  [CrossRegionCopyConfiguration](#cfn-dlm-lifecyclepolicy-crossregioncopyconfiguration): {{
+    CrossRegionCopyConfiguration}}
   [CrossRegionCopyTargets](#cfn-dlm-lifecyclepolicy-crossregioncopytargets): {{
     - CrossRegionCopyTarget}}
   [DefaultPolicy](#cfn-dlm-lifecyclepolicy-defaultpolicy): {{String}}
@@ -54,6 +58,7 @@ Properties:
     Exclusions}}
   [ExecutionRoleArn](#cfn-dlm-lifecyclepolicy-executionrolearn): {{String}}
   [ExtendDeletion](#cfn-dlm-lifecyclepolicy-extenddeletion): {{Boolean}}
+  [PolicyClass](#cfn-dlm-lifecyclepolicy-policyclass): {{String}}
   [PolicyDetails](#cfn-dlm-lifecyclepolicy-policydetails): {{
     PolicyDetails}}
   [RetainInterval](#cfn-dlm-lifecyclepolicy-retaininterval): {{Integer}}
@@ -78,6 +83,12 @@ Default: 1
 *Required*: No
 *Type*: Integer
 *Minimum*: `1`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`CrossRegionCopyConfiguration`  <a name="cfn-dlm-lifecyclepolicy-crossregioncopyconfiguration"></a>
+**[MultiAvailabilityZone policies only]** Specifies the cross-Region copy settings for a MultiAvailabilityZone policy, including the copy interval and destination Regions.
+*Required*: No
+*Type*: [CrossRegionCopyConfiguration](aws-properties-dlm-lifecyclepolicy-crossregioncopyconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `CrossRegionCopyTargets`  <a name="cfn-dlm-lifecyclepolicy-crossregioncopytargets"></a>
@@ -134,6 +145,13 @@ Default: false
 *Type*: Boolean
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
+`PolicyClass`  <a name="cfn-dlm-lifecyclepolicy-policyclass"></a>
+The class of the lifecycle policy. Returned only for policies that have a class. Currently, the only value returned is `MULTI_AVAILABILITY_ZONE_POLICY`.
+*Required*: No
+*Type*: String
+*Allowed values*: `MULTI_AVAILABILITY_ZONE_POLICY`
+*Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
+
 `PolicyDetails`  <a name="cfn-dlm-lifecyclepolicy-policydetails"></a>
 The configuration details of the lifecycle policy.
 If you create a default policy, you can specify the request parameters either in the request body, or in the PolicyDetails request structure, but not both.
@@ -185,6 +203,15 @@ For more information about using the `Fn::GetAtt` intrinsic function, see [`Fn::
 
 `Arn`  <a name="Arn-fn::getatt"></a>
 The Amazon Resource Name (ARN) of the lifecycle policy.
+
+`PolicyDetails.CrossRegionCopyConfiguration.CopyInterval.Interval`  <a name="PolicyDetails.CrossRegionCopyConfiguration.CopyInterval.Interval-fn::getatt"></a>
+Property description not available.
+
+`PolicyDetails.CrossRegionCopyConfiguration.CopyInterval.IntervalUnit`  <a name="PolicyDetails.CrossRegionCopyConfiguration.CopyInterval.IntervalUnit-fn::getatt"></a>
+Property description not available.
+
+`PolicyDetails.CrossRegionCopyConfiguration.Destinations`  <a name="PolicyDetails.CrossRegionCopyConfiguration.Destinations-fn::getatt"></a>
+Property description not available.
 
 `PolicyId`  <a name="PolicyId-fn::getatt"></a>
 The identifier of the lifecycle policy.

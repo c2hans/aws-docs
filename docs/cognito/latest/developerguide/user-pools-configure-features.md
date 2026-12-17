@@ -2,9 +2,9 @@
 source_url: https://docs.aws.amazon.com/cognito/latest/developerguide/user-pools-configure-features.html
 ---
 
-# Messaging and analytics
+# Messaging
 
-Configure email and SMS messaging for your user pool, and set up Amazon Pinpoint analytics to track user engagement.
+Configure email and SMS messaging for your user pool.
 
 **Topics**
 + [Email settings for Amazon Cognito user pools](user-pool-email.md)

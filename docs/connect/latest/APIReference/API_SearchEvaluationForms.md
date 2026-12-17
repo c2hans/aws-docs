@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchEv
 
 # SearchEvaluationForms
 
-Searches evaluation forms in an Connect Customer instance, with optional filtering.
+Searches evaluation forms in a Connect Customer instance, with optional filtering.
 
  **Use cases**
 

@@ -12,7 +12,7 @@ Describes an application in the application catalog.
  ** AppBlockArn **   <a name="WorkSpacesApplications-Type-Application-AppBlockArn"></a>
 The app block ARN of the application.
 Type: String
-Pattern: `^arn:aws(?:\-cn|\-iso\-b|\-iso|\-us\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9][A-Za-z0-9:_/+=,@.\\-]{0,1023}$`
+Pattern: `^arn:aws(?:\-cn|\-iso\-b|\-iso|\-us\-gov)?:[A-Za-z0-9][A-Za-z0-9_/.-]{0,62}:[A-Za-z0-9_/.-]{0,63}:[A-Za-z0-9_/.-]{0,63}:app-block/[A-Za-z0-9][A-Za-z0-9_.-]{0,100}`
 Required: No
 
  ** Arn **   <a name="WorkSpacesApplications-Type-Application-Arn"></a>

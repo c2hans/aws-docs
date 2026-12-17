@@ -38,7 +38,8 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[OrganizationConfigRuleName](#cfn-config-organizationconfigrule-organizationconfigrulename)" : {{String}},
       "[OrganizationCustomPolicyRuleMetadata](#cfn-config-organizationconfigrule-organizationcustompolicyrulemetadata)" : {{OrganizationCustomPolicyRuleMetadata}},
       "[OrganizationCustomRuleMetadata](#cfn-config-organizationconfigrule-organizationcustomrulemetadata)" : {{OrganizationCustomRuleMetadata}},
-      "[OrganizationManagedRuleMetadata](#cfn-config-organizationconfigrule-organizationmanagedrulemetadata)" : {{OrganizationManagedRuleMetadata}}
+      "[OrganizationManagedRuleMetadata](#cfn-config-organizationconfigrule-organizationmanagedrulemetadata)" : {{OrganizationManagedRuleMetadata}},
+      "[Tags](#cfn-config-organizationconfigrule-tags)" : {{[ Tag, ... ]}}
     }
 }
 ```
@@ -58,6 +59,8 @@ Properties:
     OrganizationCustomRuleMetadata}}
   [OrganizationManagedRuleMetadata](#cfn-config-organizationconfigrule-organizationmanagedrulemetadata): {{
     OrganizationManagedRuleMetadata}}
+  [Tags](#cfn-config-organizationconfigrule-tags): {{
+    - Tag}}
 ```
 
 ## Properties
@@ -96,6 +99,13 @@ An `OrganizationCustomRuleMetadata` object.
 An `OrganizationManagedRuleMetadata` object.
 *Required*: No
 *Type*: [OrganizationManagedRuleMetadata](aws-properties-config-organizationconfigrule-organizationmanagedrulemetadata.md)
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`Tags`  <a name="cfn-config-organizationconfigrule-tags"></a>
+Property description not available.
+*Required*: No
+*Type*: Array of [Tag](aws-properties-config-organizationconfigrule-tag.md)
+*Maximum*: `50`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 ## Return values

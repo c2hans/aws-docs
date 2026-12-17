@@ -302,7 +302,7 @@ Type: String
 Required: No
 
  ** GlobalClusterIdentifier **
-The global cluster ID of an Aurora cluster that becomes the primary cluster in the new global database cluster.
+The identifier of the Aurora global database that this DB cluster joins. If the global database doesn't have any member DB clusters, this DB cluster becomes the primary cluster. If the global database already has a primary cluster, this DB cluster becomes a secondary cluster.
 Valid for Cluster Type: Aurora DB clusters only
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 255.

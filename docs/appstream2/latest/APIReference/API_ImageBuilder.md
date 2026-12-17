@@ -153,7 +153,7 @@ Valid Values: `TRUE | FALSE`
 Required: No
 
  ** NetworkAccessConfiguration **   <a name="WorkSpacesApplications-Type-ImageBuilder-NetworkAccessConfiguration"></a>
-Describes the network details of the fleet or image builder instance.
+The network details for the image builder.
 Type: [NetworkAccessConfiguration](API_NetworkAccessConfiguration.md) object
 Required: No
 

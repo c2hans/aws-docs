@@ -59,7 +59,7 @@ Type: String
 Pattern: `[a-z0-9]{19}`
 
  ** [status](#API_DeleteFeed_ResponseSyntax) **   <a name="elementalinference-DeleteFeed-response-status"></a>
-The current status of the feed. When deletion of the feed has succeeded, the status will be DELETED.
+The status of the feed. A successful request returns DELETING. To confirm that the feed is deleted, call GetFeed until it returns ResourceNotFoundException.
 Type: String
 Valid Values: `CREATING | AVAILABLE | ACTIVE | UPDATING | DELETING | DELETED | ARCHIVED`
 
@@ -86,6 +86,7 @@ HTTP Status Code: 404
 
  ** TooManyRequestException **
 The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of requests and use exponential backoff when retrying.
+The error code in a throttling response can be TooManyRequestsException instead of TooManyRequestException. To identify a throttling error, check for HTTP status code 429.
 HTTP Status Code: 429
 
  ** ValidationException **

@@ -115,6 +115,7 @@ For general considerations, see [Considerations for working with Amazon Aurora D
   + A transaction can include only 1 DDL statement
   + A transaction can modify up to 3,000 rows, regardless of the number of secondary indexes
   + The 3,000-row limit applies to all DML statements (`INSERT`, `UPDATE`, `DELETE`)
+  + Rows that you undo with `ROLLBACK TO SAVEPOINT` don't count toward the row limit. For more information, see [`ROLLBACK TO SAVEPOINT`](rollback-to-savepoint-syntax-support.md).
 + Database connections time out after 1 hour.
 + Aurora DSQL manages permissions through schema-level grants. Admin users create schemas using `CREATE SCHEMA` and grant access using `GRANT USAGE ON SCHEMA`. Admin users manage objects in the public schema, while non-admin users create objects in user-created schemas for clear ownership boundaries. For more information, see [Authorizing database roles to use SQL in your database](using-database-and-iam-roles.md#using-database-and-iam-roles-custom-database-roles-sql).
 

@@ -20,6 +20,7 @@ The request uses the following URI parameters.
 
  ** [fixtureId](#API_GetFixture_RequestSyntax) **   <a name="elementalinference-GetFixture-request-uri-fixtureId"></a>
 The ID of the fixture to retrieve, as returned by SearchFixtures.
+If no fixture has this ID, GetFixture returns HTTP status code 400 with the error code ValidationException, not ResourceNotFoundException. To get the ID of a fixture, use SearchFixtures.
 Length Constraints: Minimum length of 1. Maximum length of 128.
 Required: Yes
 
@@ -110,6 +111,7 @@ HTTP Status Code: 503
 
  ** TooManyRequestException **
 The request was denied due to request throttling. Too many requests have been made within a given time period. Reduce the frequency of requests and use exponential backoff when retrying.
+The error code in a throttling response can be TooManyRequestsException instead of TooManyRequestException. To identify a throttling error, check for HTTP status code 429.
 HTTP Status Code: 429
 
  ** ValidationException **

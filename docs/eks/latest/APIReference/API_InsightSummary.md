@@ -12,7 +12,7 @@ The summarized description of the insight.
  ** category **   <a name="AmazonEKS-Type-InsightSummary-category"></a>
 The category of the insight.
 Type: String
-Valid Values: `UPGRADE_READINESS | MISCONFIGURATION | ROLLBACK_READINESS`
+Valid Values: `UPGRADE_READINESS | MISCONFIGURATION | ROLLBACK_READINESS | CA_ROTATION`
 Required: No
 
  ** description **   <a name="AmazonEKS-Type-InsightSummary-description"></a>

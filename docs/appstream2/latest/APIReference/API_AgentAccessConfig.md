@@ -24,6 +24,7 @@ Required: Yes
  ** Settings **   <a name="WorkSpacesApplications-Type-AgentAccessConfig-Settings"></a>
 The list of agent access settings that define permissions for each agent action. You must specify at least one setting, and at least one agent action must be enabled.
 Type: Array of [AgentAccessSetting](API_AgentAccessSetting.md) objects
+Array Members: Minimum number of 1 item.
 Required: Yes
 
  ** KmsKeyArn **   <a name="WorkSpacesApplications-Type-AgentAccessConfig-KmsKeyArn"></a>

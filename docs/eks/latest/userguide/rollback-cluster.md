@@ -362,7 +362,7 @@ Rollback readiness insights only check EKS-managed add-on versions. For self-man
 ## Related resources
 <a name="rollback-related-resources"></a>
 +  [Rollback EKS Auto Mode clusters](rollback-automode.md)
-+  [Update existing cluster to new Kubernetes version](update-cluster.md)
++  [Updating an existing cluster to a new Kubernetes version](update-cluster.md)
 +  [Prepare for Kubernetes version upgrades and troubleshoot misconfigurations with cluster insights](cluster-insights.md)
 +  [Understand the Kubernetes version lifecycle on Amazon EKS](https://docs.aws.amazon.com/eks/latest/userguide/kubernetes-versions.html)
 +  [Update a managed node group](https://docs.aws.amazon.com/eks/latest/userguide/update-managed-node-group.html)

@@ -10,7 +10,7 @@ Contains configuration information about one output in a feed. It is used in the
 <a name="API_UpdateOutput_Contents"></a>
 
  ** name **   <a name="elementalinference-Type-UpdateOutput-name"></a>
-The name of the output.
+The name of the output. The name can be up to 128 characters. It must start and end with a letter or a digit, and can contain only the letters A-Z and a-z, the digits 0-9, hyphens, and underscores.
 Type: String
 Pattern: `[a-zA-Z0-9]([a-zA-Z0-9-_]{0,126}[a-zA-Z0-9])?`
 Required: Yes
@@ -28,15 +28,15 @@ Valid Values: `ENABLED | DISABLED`
 Required: Yes
 
  ** description **   <a name="elementalinference-Type-UpdateOutput-description"></a>
-A description of the output.
+A description of the output. The description can contain only the letters A-Z and a-z, the digits 0-9, underscores, spaces, and the following characters: `- . ' , @ : ;`.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `[\w \-\.',@:;]*`
 Required: No
 
  ** fromAssociation **   <a name="elementalinference-Type-UpdateOutput-fromAssociation"></a>
-Elemental Inference originally sets this parameter to True if this output was created by AssociateFeed or to False if this output was created by CreateFeed or UpdateFeed.
-You must not change this value. Therefore, use GetFeed to determine the current value. Then in the UpdateFeed request, if the current value is True, include this parameter with a value of True. If it's False, omit the parameter.
+Elemental Inference sets this parameter to True for an output that was specified in an AssociateFeed request. Other outputs don't have this parameter.
+You must not change this value. Therefore, use GetFeed to determine the current value. Then in the UpdateFeed request, if the current value is True, include this parameter with a value of True. If GetFeed doesn't return the parameter for the output, omit it. Don't specify False.
 Type: Boolean
 Required: No
 

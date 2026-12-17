@@ -67,6 +67,7 @@ Content-type: application/json
          "jobName": "string",
          "licenseProduct": "string",
          "queueId": "string",
+         "region": "string",
          "runtimeInSeconds": {
             "avg": number,
             "max": number,

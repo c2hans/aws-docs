@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_SearchRu
 
 # SearchRules
 
-Searches rules in an Connect Customer instance, with optional filtering.
+Searches rules in a Connect Customer instance, with optional filtering.
 
 ## Request Syntax
 <a name="API_SearchRules_RequestSyntax"></a>

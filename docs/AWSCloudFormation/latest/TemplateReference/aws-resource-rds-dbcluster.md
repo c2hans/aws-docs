@@ -71,7 +71,9 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[EnableGlobalWriteForwarding](#cfn-rds-dbcluster-enableglobalwriteforwarding)" : {{Boolean}},
       "[EnableHttpEndpoint](#cfn-rds-dbcluster-enablehttpendpoint)" : {{Boolean}},
       "[EnableIAMDatabaseAuthentication](#cfn-rds-dbcluster-enableiamdatabaseauthentication)" : {{Boolean}},
+      "[EnableInternetAccessGateway](#cfn-rds-dbcluster-enableinternetaccessgateway)" : {{Boolean}},
       "[EnableLocalWriteForwarding](#cfn-rds-dbcluster-enablelocalwriteforwarding)" : {{Boolean}},
+      "[EnableVPCNetworking](#cfn-rds-dbcluster-enablevpcnetworking)" : {{Boolean}},
       "[Engine](#cfn-rds-dbcluster-engine)" : {{String}},
       "[EngineLifecycleSupport](#cfn-rds-dbcluster-enginelifecyclesupport)" : {{String}},
       "[EngineMode](#cfn-rds-dbcluster-enginemode)" : {{String}},
@@ -146,7 +148,9 @@ Properties:
   [EnableGlobalWriteForwarding](#cfn-rds-dbcluster-enableglobalwriteforwarding): {{Boolean}}
   [EnableHttpEndpoint](#cfn-rds-dbcluster-enablehttpendpoint): {{Boolean}}
   [EnableIAMDatabaseAuthentication](#cfn-rds-dbcluster-enableiamdatabaseauthentication): {{Boolean}}
+  [EnableInternetAccessGateway](#cfn-rds-dbcluster-enableinternetaccessgateway): {{Boolean}}
   [EnableLocalWriteForwarding](#cfn-rds-dbcluster-enablelocalwriteforwarding): {{Boolean}}
+  [EnableVPCNetworking](#cfn-rds-dbcluster-enablevpcnetworking): {{Boolean}}
   [Engine](#cfn-rds-dbcluster-engine): {{String}}
   [EngineLifecycleSupport](#cfn-rds-dbcluster-enginelifecyclesupport): {{String}}
   [EngineMode](#cfn-rds-dbcluster-enginemode): {{String}}
@@ -402,9 +406,27 @@ Valid for: Aurora DB clusters only
 *Type*: Boolean
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
+`EnableInternetAccessGateway`  <a name="cfn-rds-dbcluster-enableinternetaccessgateway"></a>
+Specifies whether the DB cluster uses an internet access gateway. With an internet access gateway, you connect to the DB cluster over the internet without a VPC.
+Set to `true` only when you set `EnableVPCNetworking` to `false`. A DB cluster can't use VPC networking and an internet access gateway at the same time.
+Default: `false`. With `WithExpressConfiguration`, the default is `true`. To create a DB cluster with express configuration in a VPC, set this parameter to `false`.
+Valid for Cluster Type: Aurora PostgreSQL DB clusters only
+*Required*: No
+*Type*: Boolean
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
 `EnableLocalWriteForwarding`  <a name="cfn-rds-dbcluster-enablelocalwriteforwarding"></a>
 Specifies whether read replicas can forward write operations to the writer DB instance in the DB cluster. By default, write operations aren't allowed on reader DB instances.
 Valid for: Aurora DB clusters only
+*Required*: No
+*Type*: Boolean
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`EnableVPCNetworking`  <a name="cfn-rds-dbcluster-enablevpcnetworking"></a>
+Specifies whether VPC networking is enabled for the DB cluster. Set to `false` to create a DB cluster without VPC networking.
+A DB cluster without VPC networking needs an internet access gateway and IAM database authentication. Set `EnableInternetAccessGateway` and `EnableIAMDatabaseAuthentication` to `true`, and set `MasterUserAuthenticationType` to `iam-db-auth`.
+Default: `true`. With `WithExpressConfiguration`, the default is `false`.
+Valid for Cluster Type: Aurora PostgreSQL DB clusters only
 *Required*: No
 *Type*: Boolean
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

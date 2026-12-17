@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/aws-cost-management/latest/APIReference/
 
 # ListCostAllocationTags
 
-Get a list of cost allocation tags. All inputs in the API are optional and serve as filters. By default, all cost allocation tags are returned.
+Lists cost allocation tags. All inputs in the API are optional and serve as filters. By default, the operation returns all cost allocation tags.
 
 ## Request Syntax
 <a name="API_ListCostAllocationTags_RequestSyntax"></a>
@@ -46,7 +46,7 @@ Valid Values: `Active | Inactive`
 Required: No
 
  ** [TagKeys](#API_ListCostAllocationTags_RequestSyntax) **   <a name="awscostmanagement-ListCostAllocationTags-request-TagKeys"></a>
-The list of cost allocation tag keys that are returned for this request.
+The request returns only the cost allocation tag keys in this list. Each key must match exactly, including case and any prefix. List each key only once. Otherwise, the request fails with a `ValidationException`.
 Type: Array of strings
 Array Members: Minimum number of 1 item. Maximum number of 100 items.
 Length Constraints: Minimum length of 0. Maximum length of 1024.
@@ -54,7 +54,11 @@ Pattern: `[\S\s]*`
 Required: No
 
  ** [Type](#API_ListCostAllocationTags_RequestSyntax) **   <a name="awscostmanagement-ListCostAllocationTags-request-Type"></a>
-The type of `CostAllocationTag` object that are returned for this request. The `AWSGenerated` type tags are tags that AWS defines and applies to support AWS resources for cost allocation purposes. The `UserDefined` type tags are tags that you define, create, and apply to resources.
+The request returns only `CostAllocationTag` objects of this type. The tag type depends on the key:
+ `AWSGenerated`
+The key starts with `aws:`. AWS defines and applies these tags to supported AWS resources for cost allocation purposes.
+ `UserDefined`
+The key doesn't start with `aws:`.
 Type: String
 Valid Values: `AWSGenerated | UserDefined`
 Required: No
