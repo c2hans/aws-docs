@@ -10,7 +10,7 @@ Contains the configuration details for a service of type AgentSpace that has bee
 <a name="API_RegisteredAgentSpaceServiceDetails_Contents"></a>
 
  ** assumableRoleArn **   <a name="devopsagent-Type-RegisteredAgentSpaceServiceDetails-assumableRoleArn"></a>
-The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.
+The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 255.
 Pattern: `arn:(aws|aws-cn|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+`

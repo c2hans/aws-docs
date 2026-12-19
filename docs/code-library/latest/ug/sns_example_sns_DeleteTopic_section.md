@@ -13,6 +13,7 @@ Action examples are code excerpts from larger programs and must be run in contex
 +  [Getting started with configuration management](sns_example_config_service_GettingStarted_053_section.md)
 +  [Getting started with internet of things device protection](sns_example_iot_GettingStarted_079_section.md)
 +  [Publish messages to queues](sns_example_sqs_Scenario_TopicsAndQueues_section.md)
++  [Send a notification when a CloudWatch alarm fires](sns_example_sns_Scenario_CloudWatchAlarmNotification_section.md)
 
 ------
 #### [ .NET ]

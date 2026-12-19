@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::MediaConnect::RouterInput FailoverRouterInputIndexedStreamDetails
 
-<a name="aws-properties-mediaconnect-routerinput-failoverrouterinputindexedstreamdetails-description"></a>The `FailoverRouterInputIndexedStreamDetails` property type specifies Property description not available. for an [AWS::MediaConnect::RouterInput](aws-resource-mediaconnect-routerinput.md).
+Configuration details for an indexed stream in a failover router input setup.
 
 ## Syntax
 <a name="aws-properties-mediaconnect-routerinput-failoverrouterinputindexedstreamdetails-syntax"></a>
@@ -36,13 +36,13 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-mediaconnect-routerinput-failoverrouterinputindexedstreamdetails-properties"></a>
 
 `RtmpPush`  <a name="cfn-mediaconnect-routerinput-failoverrouterinputindexedstreamdetails-rtmppush"></a>
-Property description not available.
+The RTMP stream details for this indexed stream, including the application and stream names.
 *Required*: No
 *Type*: [RtmpPushStreamDetails](aws-properties-mediaconnect-routerinput-rtmppushstreamdetails.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `SourceIndex`  <a name="cfn-mediaconnect-routerinput-failoverrouterinputindexedstreamdetails-sourceindex"></a>
-Property description not available.
+The index number (0 or 1) assigned to this source in the failover configuration.
 *Required*: Yes
 *Type*: Integer
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

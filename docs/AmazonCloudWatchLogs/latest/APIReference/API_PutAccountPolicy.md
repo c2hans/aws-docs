@@ -23,7 +23,7 @@ For field index policies, you can configure indexed fields as *facets* to enable
 
 To use this operation, you must be signed on with the correct permissions depending on the type of policy that you are creating.
 + To create a data protection policy, you must have the `logs:PutDataProtectionPolicy` and `logs:PutAccountPolicy` permissions.
-+ To create a subscription filter policy, you must have the `logs:PutSubscriptionFilter` and `logs:PutAccountPolicy` permissions.
++ To create a subscription filter policy, you must have the `logs:PutSubscriptionFilter` and `logs:PutAccountPolicy` permissions. For a policy that delivers to an OpenTelemetry Protocol (OTLP) endpoint, you must also have `secretsmanager:GetSecretValue` permission on the secret that the policy references. You must also have `kms:Decrypt` permission on its key. If you can't read the secret, the request fails with `AccessDeniedException`.
 + To create a transformer policy, you must have the `logs:PutTransformer` and `logs:PutAccountPolicy` permissions.
 + To create a field index policy, you must have the `logs:PutIndexPolicy` and `logs:PutAccountPolicy` permissions.
 + To configure facets for field index policies, you must have the `logs:PutIndexPolicy` and `logs:PutAccountPolicy` permissions.
@@ -49,15 +49,16 @@ The `PutAccountPolicy` operation applies to all log groups in the account. You c
 
  **Subscription filter policy**
 
-A subscription filter policy sets up a real-time feed of log events from CloudWatch Logs to other AWS services. Account-level subscription filter policies apply to both existing log groups and log groups that are created later in this account. Supported destinations are Kinesis Data Streams, Firehose, and Lambda. When log events are sent to the receiving service, they are Base64 encoded and compressed with the GZIP format.
+A subscription filter policy sets up a real-time feed of log events from CloudWatch Logs to other AWS services or to an OTLP endpoint. Account-level subscription filter policies apply to both existing log groups and log groups that are created later in this account. CloudWatch Logs Base64 encodes log events and compresses them with the GZIP format before it sends them to an AWS destination. For an OTLP endpoint, CloudWatch Logs sends OTLP protobuf payloads compressed with the GZIP format.
 
 The following destinations are supported for subscription filters:
 + An Kinesis Data Streams data stream in the same account as the subscription policy, for same-account delivery.
 + An Firehose data stream in the same account as the subscription policy, for same-account delivery.
 + A Lambda function in the same account as the subscription policy, for same-account delivery.
 + A logical destination in a different account created with [PutDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html), for cross-account delivery. Kinesis Data Streams and Firehose are supported as logical destinations.
++ An HTTPS endpoint that accepts OTLP data, such as a third-party observability platform. Specify it with `OtlpDestination` instead of `DestinationArn`.
 
-Each account can have one account-level subscription filter policy per Region. If you are updating an existing filter, you must specify the correct name in `PolicyName`. To perform a `PutAccountPolicy` subscription filter operation for any destination except a Lambda function, you must also have the `iam:PassRole` permission.
+Each account can have one account-level subscription filter policy per Region. If you are updating an existing filter, you must specify the correct name in `PolicyName`. To perform a `PutAccountPolicy` subscription filter operation for any destination except a Lambda function or an OTLP endpoint, you must also have the `iam:PassRole` permission.
 
  **Transformer policy**
 
@@ -221,14 +222,22 @@ In addition to the two JSON blocks, the `policyDocument` can also include `Name`
 The JSON specified in `policyDocument` can be up to 30,720 characters long.
  **Subscription filter policy**
 A subscription filter policy can include the following attributes in a JSON block:
-+  **DestinationArn** The ARN of the destination to deliver log events to. Supported destinations are:
++  **DestinationArn** The ARN of the destination to deliver log events to. Specify either `DestinationArn` or `OtlpDestination`, not both. Supported destinations are:
   + An Kinesis Data Streams data stream in the same account as the subscription policy, for same-account delivery.
   + An Firehose data stream in the same account as the subscription policy, for same-account delivery.
   + A Lambda function in the same account as the subscription policy, for same-account delivery.
   + A logical destination in a different account created with [PutDestination](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutDestination.html), for cross-account delivery. Kinesis Data Streams and Firehose are supported as logical destinations.
-+  **RoleArn** The ARN of an IAM role that grants CloudWatch Logs permissions to deliver ingested log events to the destination stream. You don't need to provide the ARN when you are working with a logical destination for cross-account delivery.
++  **RoleArn** The ARN of an IAM role that grants CloudWatch Logs permissions to deliver ingested log events to the destination stream. You don't need to provide the ARN when you are working with a logical destination for cross-account delivery. Don't specify `RoleArn` with `OtlpDestination`.
++  **OtlpDestination** The OTLP endpoint to deliver log events to, instead of `DestinationArn`. It takes the same fields as [OtlpDestinationConfiguration](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_OtlpDestinationConfiguration.html), with names that start with an uppercase letter:
+  +  `Endpoint`, `LogsEndpoint`, and `TracesEndpoint`.
+  +  `MaxPayloadSizeInBytes`.
+  +  `Headers`. The keys are header names, which you specify as you want them sent.
+  +  `Authentication`, with exactly one of `ApiKey` (with `HeaderName` and `SecretArn`), `BearerToken` (with `SecretArn`), or `HttpBasic` (with `Username` and `SecretArn`).
+
+  The same rules apply as for `otlpDestination` in [PutSubscriptionFilter](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_PutSubscriptionFilter.html). The secret and its key must allow CloudWatch Logs to read them, as described in [HttpAuthentication](https://docs.aws.amazon.com/AmazonCloudWatchLogs/latest/APIReference/API_HttpAuthentication.html). Before it creates the policy, CloudWatch Logs validates the configuration, checks that both you and CloudWatch Logs can read the secret, and sends a test request to each endpoint. The policy is created only if all checks succeed.
 +  **FilterPattern** A filter pattern for subscribing to a filtered stream of log events.
 +  **Distribution** The method used to distribute log data to the destination. By default, log data is grouped by log stream, but the grouping can be set to `Random` for a more even distribution. This property is only applicable when the destination is an Kinesis Data Streams data stream.
++  **FieldSelectionCriteria** To send only some signals to an OTLP endpoint, test `@data_format` in this field. For example, `@data_format = "AWS-OTEL-TRACE-V1"` sends only spans. If you specify only a `LogsEndpoint` or only a `TracesEndpoint`, this field is required and must exclude the signal that has no endpoint. `EmitSystemFields` can't be used with `OtlpDestination`.
  **Transformer policy**
 A transformer policy must include one JSON block with the array of processors and their configurations. For more information about available processors, see [ Processors that you can use](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/CloudWatch-Logs-Transformation.html).
  **Field index policy**
@@ -540,13 +549,50 @@ X-Amz-Target: Logs_20140328.PutAccountPolicy
 }
 ```
 
-### To create an account-wide field index policy
+### To create an account-wide subscription filter policy that delivers to an OTLP endpoint
 <a name="API_PutAccountPolicy_Example_5"></a>
+
+The following example creates an account-wide subscription filter policy that delivers all log events to an OTLP endpoint. CloudWatch Logs authenticates with a bearer token stored in AWS Secrets Manager. The policy applies to all log groups in the account except for `LogGroupToExclude1`. Replace the endpoint with the OTLP endpoint of your observability platform.
+
+#### Sample Request
+<a name="API_PutAccountPolicy_Example_5_Request"></a>
+
+```
+POST / HTTP/1.1
+Host: logs.<region>.<domain>
+X-Amz-Date: <DATE>
+Authorization: AWS4-HMAC-SHA256 Credential=<Credential>, SignedHeaders=content-type;date;host;user-agent;x-amz-date;x-amz-target;x-amzn-requestid, Signature=<Signature>
+User-Agent: <UserAgentString>
+Accept: application/json
+Content-Type: application/x-amz-json-1.1
+Content-Length: <PayloadSizeBytes>
+Connection: Keep-Alive
+X-Amz-Target: Logs_20140328.PutAccountPolicy
+{
+    "policyName": "ExampleOtlpPolicy",
+    "policyType": "SUBSCRIPTION_FILTER_POLICY",
+    "policyDocument": {
+        "OtlpDestination": {
+            "Endpoint": "https://otlp.example.com",
+            "Authentication": {
+                "BearerToken": {
+                    "SecretArn": "arn:aws:secretsmanager:region:111122223333:secret:otlp-endpoint-token-AbCdEf"
+                }
+            }
+        },
+        "FilterPattern": ""
+    },
+    "selectionCriteria": 'LogGroupName NOT IN ["LogGroupToExclude1"]'
+}
+```
+
+### To create an account-wide field index policy
+<a name="API_PutAccountPolicy_Example_6"></a>
 
 The following example creates an account-wide field index policy for log groups with names that start with `lambda`.
 
 #### Sample Request
-<a name="API_PutAccountPolicy_Example_5_Request"></a>
+<a name="API_PutAccountPolicy_Example_6_Request"></a>
 
 ```
 POST / HTTP/1.1
@@ -571,12 +617,12 @@ X-Amz-Target: Logs_20140328.PutAccountPolicy
 ```
 
 ### To preview and create an account-level retention policy
-<a name="API_PutAccountPolicy_Example_6"></a>
+<a name="API_PutAccountPolicy_Example_7"></a>
 
 The following example previews the impact of a retention policy that sets a 90-day retention period for log groups with names that start with `/aws/lambda`. To create the policy, send the same request without `dryRun`.
 
 #### Sample Request
-<a name="API_PutAccountPolicy_Example_6_Request"></a>
+<a name="API_PutAccountPolicy_Example_7_Request"></a>
 
 ```
 POST / HTTP/1.1

@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::MediaConnect::RouterInput RtmpPushRouterInputConfiguration
 
-<a name="aws-properties-mediaconnect-routerinput-rtmppushrouterinputconfiguration-description"></a>The `RtmpPushRouterInputConfiguration` property type specifies Property description not available. for an [AWS::MediaConnect::RouterInput](aws-resource-mediaconnect-routerinput.md).
+The configuration settings for a router input using the RTMP (Real-Time Messaging Protocol) protocol.
 
 ## Syntax
 <a name="aws-properties-mediaconnect-routerinput-rtmppushrouterinputconfiguration-syntax"></a>
@@ -38,20 +38,20 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-mediaconnect-routerinput-rtmppushrouterinputconfiguration-properties"></a>
 
 `NamingConfiguration`  <a name="cfn-mediaconnect-routerinput-rtmppushrouterinputconfiguration-namingconfiguration"></a>
-Property description not available.
+The configuration settings for the application and stream names.
 *Required*: Yes
 *Type*: [RtmpPushNamingConfiguration](aws-properties-mediaconnect-routerinput-rtmppushnamingconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `NamingType`  <a name="cfn-mediaconnect-routerinput-rtmppushrouterinputconfiguration-namingtype"></a>
-Property description not available.
+The naming type. If you specify it, it must match the naming configuration.
 *Required*: No
 *Type*: String
 *Allowed values*: `MANUAL | AUTOMATIC`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Port`  <a name="cfn-mediaconnect-routerinput-rtmppushrouterinputconfiguration-port"></a>
-Property description not available.
+The port number for the RTMP protocol. The only valid value is `1935`.
 *Required*: Yes
 *Type*: Integer
 *Minimum*: `1935`

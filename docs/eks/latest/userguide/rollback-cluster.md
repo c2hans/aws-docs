@@ -86,7 +86,9 @@ Amazon EKS automatically evaluates your cluster against a set of point-in-time r
 
 1. Select your cluster.
 
-1. Choose the **Upgrade insights** tab. Rollback readiness insights appear here after an upgrade.
+1. On the cluster details page, choose the **Monitor cluster** button.
+
+1. On the **Cluster monitoring** page, choose the **Cluster insights** tab. Rollback readiness insights appear in the **Rollback readiness insights** group after an upgrade.
 
 1. Review any insights with ERROR or WARNING status.
 

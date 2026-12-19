@@ -90,7 +90,7 @@ Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: Yes
 
  ** [fields](#API_connect-cases_BatchUpdateCase_RequestSyntax) **   <a name="connect-connect-cases_BatchUpdateCase-request-fields"></a>
-An array of objects, each with a `fieldIdentifier` and a `value`. You can identify each field by its ID or by its name; identifying a field by name is supported only in `BatchUpdateCase`. The same field values are applied to every case in the request. This field must be present, but can be an empty list when you provide the top-level `title`, `status`, or `customerId` parameters. Do not include `title`, `status`, or `customerId` in this list; set those values only through their top-level parameters. Duplicating them in `fields` results in a validation error.
+An array of objects, each with a `fieldIdentifier` and a `value`. You can identify each field by its ID or by its name. The same field values are applied to every case in the request. This field must be present, but can be an empty list when you provide the top-level `title`, `status`, or `customerId` parameters. Do not include `title`, `status`, or `customerId` in this list; set those values only through their top-level parameters. Duplicating them in `fields` results in a validation error.
 Type: Array of [FieldValueInput](API_connect-cases_FieldValueInput.md) objects
 Array Members: Minimum number of 0 items. Maximum number of 220 items.
 Required: Yes

@@ -38,7 +38,8 @@ Content-type: application/json
       {
          "fieldIds": [
             {
-               "id": "{{string}}"
+               "id": "{{string}}",
+               "name": "{{string}}"
             }
          ],
          "sourceCaseId": "{{string}}"

@@ -24,7 +24,7 @@ Pattern: `[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F
 Required: Yes
 
  ** webIdentityRoleArn **   <a name="devopsagent-Type-RegisteredAzureIdentityDetails-webIdentityRoleArn"></a>
-The role ARN to be assumed by DevOps Agent for requesting Web Identity Token.
+The role ARN to be assumed by AWS Ops Agent for requesting Web Identity Token.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 255.
 Pattern: `arn:(aws|aws-cn|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+`

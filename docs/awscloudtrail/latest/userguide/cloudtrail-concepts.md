@@ -378,6 +378,7 @@ You can log network activity events for the following services:
 + Amazon HealthLake
 + Amazon Lookout for Equipment
 + Amazon Lookout for Vision
++ Amazon MQ
 + Amazon Q Subscriptions
 + Amazon QuickSight
 + Amazon Rekognition
@@ -392,6 +393,7 @@ You can log network activity events for the following services:
 + Athena
 + AWS Agent Registry
 + AWS AppConfig
++ AWS AppSync
 + aws assurance
 + AWS B2B Data Interchange
 + AWS Batch

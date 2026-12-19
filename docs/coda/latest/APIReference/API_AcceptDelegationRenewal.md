@@ -47,13 +47,11 @@ Required: Yes
       "AcceptedAt": number,
       "CreatedAt": number,
       "DelegationArn": "string",
-      "Description": "string",
       "ExpiresAt": number,
       "PackageArn": "string",
       "RenewalStatus": "string",
       "RevokedAt": number,
       "Status": "string",
-      "StatusReason": "string",
       "Target": { ... },
       "TargetAccountId": "string",
       "UpdatedAt": number

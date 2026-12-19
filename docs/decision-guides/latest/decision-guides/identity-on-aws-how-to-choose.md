@@ -10,7 +10,8 @@ source_url: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/i
 | --- |--- |
 | **Time to read** |  10 minutes  |
 | **Purpose** | Help determine which AWS identity service is the best fit for your organization. |
-| **Last updated** | November 24, 2026 |
+| **Last updated** | December 18, 2026 |
+| **Services covered** |  +  [AWS Identity and Access Management (IAM)](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) <br />+  [AWS IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html) <br />+  [IAM Access Analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html) <br />+  [AWS Directory Service](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html) <br />+  [IAM Roles Anywhere](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html) <br />+  [Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html) <br />+  [Amazon Verified Permissions](https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/what-is-avp.html) <br />+  [Amazon Bedrock AgentCore Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html)   |
 
 ## Introduction
 <a name="intro"></a>
@@ -21,13 +22,9 @@ source_url: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/i
 
 As shown in the preceding diagram, identity is the unique identification of an entity, authentication is the process of verifying the identity, and authorization is the process of determining what the authenticated entity is allowed to do.
 
- AWS offers multiple services that help you manage access to your resources on AWS. These include the following:
+AWS offers several services that help you manage access to your resources on AWS. Though there are similarities between some of them, these services address different scenarios. If you are a cloud or identity administrator or developer, this decision guide helps you get started and choose the right AWS identity service for your use case. For the full set of services this guide covers, see the preceding At a glance table.
 
-|  |  |
-| --- |--- |
-| **Services covered** |  +  [AWS Identity and Access Management (IAM)](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) <br />+  [AWS IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html) <br />+  [IAM Access Analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html) <br />+  [AWS Directory Service](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html) <br />+  [IAM Roles Anywhere](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html) <br />+  [Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html) <br />+  [Amazon Verified Permissions](https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/what-is-avp.html)   |
-
- Though there are similarities between some identity services, these services address different scenarios. This decision guide helps you get started and choose the right AWS identity service for your use case.
+ Though there are similarities between some identity services, these services address different scenarios.
 
 ## Understand AWS identity and access management
 <a name="understand"></a>
@@ -38,6 +35,16 @@ Principals, including human users, workloads, federated users, and assumed roles
 
 By carefully crafting IAM policies, you can ensure that the permissions available to an IAM role allow access only to the resources needed to fulfill a task: a concept known as *least privilege*.
 
+When AWS denies a request, the access-denied message can include the type and Amazon Resource Name (ARN) of the policy responsible for the denial. This helps you find the source of the denial. For more information, see [Troubleshoot access denied error messages](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.html). IAM also provides [Access Troubleshooter (Preview)](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied-authorization-id.html), which gives you the full authorization context behind a denied request.
+
+### How AWS identity services fit together
+<a name="how-identity-services-fit-together"></a>
+
+Many of these services work together in a single access flow, rather than being alternatives to one another:
++ **Workforce access to data:** Your external identity provider connects to IAM Identity Center, which can propagate your users' identities to AWS analytics and data services through trusted identity propagation. Those services then authorize access to your data based on each user's directory identity.
++ **Application access:** Amazon Cognito (or another identity provider) authenticates your users and issues tokens. OAuth 2.0 scopes give coarse-grained access. Amazon Verified Permissions (Verified Permissions) then makes fine-grained, resource-level authorization decisions for your application, using the Cedar policy language.
++ **Agent access:** Amazon Bedrock AgentCore Identity manages the identities and credentials your AI agents use, authenticating callers to your agents and supplying credentials to reach downstream services. It can also issue an agent a token to act on behalf of a user. Amazon Bedrock AgentCore uses the Cedar policy language to control which tools an agent can invoke at the AgentCore Gateway. Your agents use IAM roles to access AWS resources, and Verified Permissions can provide fine-grained authorization at the resource level, including non-AWS resources.
+
 [![AWS Videos](https://img.youtube.com/vi/oshxAJGrwMU/0.jpg)](https://www.youtube.com/watch?v=oshxAJGrwMU&t=515s)
 
 The preceding video is from a re:Inforce 2024 session by Lucas Wagner, a senior applied science manager at AWS, and Sean McLaughlin, a principal applied scientist at AWS. They provide a quick overview of AWS authorization and how AWS Identity and Access Management works, in a roughly four-minute excerpt (08:35-12:30).
@@ -46,37 +53,46 @@ The preceding video is from a re:Inforce 2024 session by Lucas Wagner, a senior 
 <a name="consider"></a>
 
  Choosing the right AWS services depends on your needs, and on the following considerations:
-+ **Who requires access** - you and your workforce, a machine and your workloads, or the applications you build.
-+ **What they want to access** - AWS accounts; AWS applications and services, and the data in them; or data in the applications you build.
-+ **Where they want to access it from** - from within AWS, from your on-premises environment, from another cloud environment, or from AWS IoT devices.
++ **Who needs access** – you and your workforce, a machine or your workloads, the applications you build, or the AI agents you build.
++ **What they need to access** – AWS accounts, AWS applications and services and their data, or data in the applications you build.
++ **Where they need to access it from** – from within AWS, from your on-premises environment, from another cloud environment, or from AWS IoT devices. This also includes whether your workloads in AWS need to access services outside of AWS.
 
 ## Choose which AWS identity services to use
 <a name="choose"></a>
 
-**Note**
-AWS publishes recommended practices for securing workforce access with IAM Identity Center at the organization level. For more information about security best practices, see [Security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) in the IAM User Guide.
+The following table maps common objectives to AWS identity services, grouped by who needs access: your workforce, your workloads, the customer end-users of applications you build, and AI agents. A final group lists cross-cutting capabilities that complement a chosen identity service. Consider the additional services and capabilities alongside the service you choose.
 
-The following table helps you find recommended AWS services for your use cases. For best results, consider the additional services and capabilities recommended for your objective.
+**AWS recommendation for workforce access**
+For workforce access, AWS recommends that you secure access with IAM Identity Center. For more information, see [Security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) in the IAM User Guide and [What is IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html).
 
-| I am a... | I want to... | AWS identity service | Additional services and capabilities to consider |
-| --- | --- | --- | --- |
-| Cloud/Identity administrator | Make it easier for my team to grant and audit access to AWS applications, such as Amazon Q and Amazon SageMaker AI.<br />Make it easier for data owners to grant data access by workforce user or group. | [IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html) | [Trusted identity propagation in IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html)<br />[AWS Lake Formation](https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-tutorial-lf.html)<br />[Amazon S3 Access Grants](https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-tutorial-s3.html) |
-| Cloud/Identity administrator<br />OR<br />Developer | Configure workforce access to AWS accounts and the resources in them, such as Amazon S3 buckets. | Connect your workforce through IAM Identity Center at the organization level, then assign access based on how you manage roles:<br />[IAM account access manager](https://docs.aws.amazon.com/IAM/latest/UserGuide/account-access-manager.html) is suited when you create and manage your own IAM roles.<br />IAM Identity Center [permission sets](https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html) are suited when you want AWS to provision and maintain standardized roles across accounts.<br />[IAM federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html#id_roles_providers_iam) can be a good fit for existing per-account setups or multi-tenant SaaS that needs account isolation. It does not use IAM Identity Center. | [AWS Control Tower](https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html)<br />[Centralize root access for member accounts](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-enable-root-access.html)<br />[Temporary security credentials in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html) |
-| Cloud/Identity administrator | Run Active Directory dependent workloads in AWS. | [AWS Directory Service for Microsoft Active Directory](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html), also known as AWS Managed Microsoft AD | [Integrations with AWS services and applications](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html) |
-| Cloud/Identity administrator | Join my AWS workloads to my on-premises Microsoft Active Directory Domain Services. | [AWS Directory Service for Microsoft Active Directory](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html), also known as AWS Managed Microsoft AD | [Integrations with AWS services and applications](https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html) |
-| Cloud/Identity administrator | Configure the access of my workloads to AWS resources. | [IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html) | [AWS Resource Access Manager](https://docs.aws.amazon.com/ram/latest/userguide/what-is.html) |
-| Cloud/Identity administrator | Establish a data perimeter to enforce my organization's security requirements. | [IAM permissions guardrails using data perimeters](https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_data-perimeters.html) | [Data perimeters on AWS](https://aws.amazon.com/identity/data-perimeters-on-aws/) |
-| Cloud/Identity administrator | Verify which IAM roles and users within my organization have access to critical AWS resources. | [IAM Access Analyzer internal access analysis](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html#what-is-access-analyzer-internal-access-analysis) |  |
-| Cloud/Identity administrator | Analyze and refine permissions to drive towards least privilege. | [IAM Access Analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html) |  |
-| Cloud/Identity administrator | Grant on-premises workloads access to AWS. | [IAM Roles Anywhere](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html)<br />(requires PKI, the ability to issue and manage certificates) |  |
-| Cloud/Identity administrator | Grant an IoT device access to AWS. | [AWS IoT Device Management](https://docs.aws.amazon.com/iot/latest/developerguide/iot-thing-management.html) |  |
-| Developer | Grant code in any external-to-AWS cloud environment access to AWS. | [AWS Security Token Service`AssumeRoleWithWebIdentity`](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html) | [Temporary security credentials in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html)<br />[AWS Security Token Service CLI V2 Reference](https://docs.aws.amazon.com/cli/latest/reference/sts/) |
-| Developer | Perform service-to-service authentication and authorization in my application running solely in AWS. | [Amazon VPC Lattice](https://docs.aws.amazon.com/vpc-lattice/latest/ug/what-is-vpc-lattice.html) | [Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) with [AWS Signature Version 4 authentication](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html)<br />[AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html) |
-| Developer | Perform service-to-service authentication and authorization in my application with components in various cloud environments. | [Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/federation-endpoints-oauth-grants.html) | [Amazon Verified Permissions](https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/what-is-avp.html) |
-| Developer | Enable your customers to access your AI application and manage the identities of AI agents. | [Amazon Bedrock AgentCore Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html) | [Amazon Bedrock AgentCore](https://aws.amazon.com/bedrock/agentcore/) |
-| Developer | Build and manage IoT device software on AWS. | [AWS IoT Greengrass](https://docs.aws.amazon.com/greengrass/v2/developerguide/what-is-iot-greengrass.html) |  |
-| Developer | Build an authentication mechanism into my own application. | [Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html) |  |
-| Developer | Build an authorization mechanism into an application. | [Amazon Verified Permissions](https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/what-is-avp.html) |  |
+<table>
+<thead>
+  <tr><th>I am a...</th><th>I want to...</th><th>AWS identity service</th><th>Additional services and capabilities to consider</th></tr>
+</thead>
+<tbody>
+  <tr><td colspan="4"><b>Workforce</b></td></tr>
+  <tr><td>Cloud/Identity administrator</td><td>Configure workforce access to AWS accounts and the resources in them, such as Amazon S3 buckets.</td><td>Federate your workforce with <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html">IAM Identity Center</a> (organization instance). Then assign access with one of the following:<br />The IAM roles you create and manage, through <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/account-access-manager.html">account access manager</a>.<br />Roles that AWS provisions and maintains, through <a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html">permission sets</a>.<br />For existing per-account setups and multi-tenant SaaS that needs account isolation, keep <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html#id_roles_providers_iam">Federation with IAM</a>.</td><td><a href="https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html">AWS Control Tower</a><br /><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-enable-root-access.html">Centralize root access for member accounts</a></td></tr>
+  <tr><td>Cloud/Identity administrator</td><td>Grant and audit workforce access to AWS applications, such as Amazon Q and Amazon SageMaker AI, and let data owners grant data access by workforce user or group.</td><td><a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html">IAM Identity Center</a></td><td><a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html">Trusted identity propagation in IAM Identity Center</a><br /><a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-tutorial-lf.html">AWS Lake Formation</a><br /><a href="https://docs.aws.amazon.com/singlesignon/latest/userguide/tip-tutorial-s3.html">Amazon S3 Access Grants</a></td></tr>
+  <tr><td>Cloud/Identity administrator</td><td>Use an existing Microsoft Active Directory as a workforce identity source, or run Active Directory dependent workloads in AWS.</td><td><a href="https://docs.aws.amazon.com/directoryservice/latest/admin-guide/directory_microsoft_ad.html">AWS Directory Service for Microsoft Active Directory</a>, also known as AWS Managed Microsoft AD</td><td><a href="https://docs.aws.amazon.com/directoryservice/latest/admin-guide/what_is.html">Integrations with AWS services and applications</a></td></tr>
+  <tr><td colspan="4"><b>Workloads</b></td></tr>
+  <tr><td>Cloud/Identity administrator</td><td>Configure the access of my workloads running in AWS to AWS resources.</td><td><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html">IAM</a></td><td><a href="https://docs.aws.amazon.com/ram/latest/userguide/what-is.html">AWS Resource Access Manager</a></td></tr>
+  <tr><td>Cloud/Identity administrator</td><td>Grant on-premises or hybrid workloads access to AWS using X.509 certificates.</td><td><a href="https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html">IAM Roles Anywhere</a> (requires PKI, the ability to issue and manage certificates)</td><td></td></tr>
+  <tr><td>Developer</td><td>Grant code in another cloud or external-to-AWS environment access to AWS.</td><td><a href="https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html">AWS Security Token Service AssumeRoleWithWebIdentity</a></td><td><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html">Temporary security credentials in IAM</a></td></tr>
+  <tr><td>Developer</td><td>Let my AWS workloads access external services, other clouds, or SaaS platforms using short-lived tokens, without storing long-term secrets.</td><td><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound.html">IAM outbound identity federation</a></td><td><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_credentials_temp.html">Temporary security credentials in IAM</a></td></tr>
+  <tr><td>Cloud/Identity administrator</td><td>Grant an IoT device access to AWS.</td><td><a href="https://docs.aws.amazon.com/iot/latest/developerguide/iot-thing-management.html">AWS IoT Device Management</a></td><td></td></tr>
+  <tr><td>Developer</td><td>Perform service-to-service authentication and authorization in my application running solely in AWS.</td><td><a href="https://docs.aws.amazon.com/vpc-lattice/latest/ug/what-is-vpc-lattice.html">Amazon VPC Lattice</a></td><td><a href="https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html">Amazon API Gateway</a> with <a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_sigv.html">AWS Signature Version 4 authentication</a><br /><a href="https://docs.aws.amazon.com/vpc/latest/privatelink/what-is-privatelink.html">AWS PrivateLink</a></td></tr>
+  <tr><td>Developer</td><td>Perform service-to-service authentication and authorization in my application with components in various cloud environments.</td><td><a href="https://docs.aws.amazon.com/cognito/latest/developerguide/federation-endpoints-oauth-grants.html">Amazon Cognito</a></td><td><a href="https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/what-is-avp.html">Amazon Verified Permissions</a></td></tr>
+  <tr><td colspan="4"><b>Customer end-users (applications you build)</b></td></tr>
+  <tr><td>Developer</td><td>Build sign-up, sign-in, and access control for customers into my own web or mobile application.</td><td><a href="https://docs.aws.amazon.com/cognito/latest/developerguide/cognito-user-pools.html">Amazon Cognito</a></td><td></td></tr>
+  <tr><td>Developer</td><td>Add fine-grained authorization to my applications.</td><td><a href="https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/what-is-avp.html">Amazon Verified Permissions</a></td><td></td></tr>
+  <tr><td colspan="4"><b>AI agents</b></td></tr>
+  <tr><td>Developer</td><td>Give your customers access to your AI application, and manage the identities of AI agents.</td><td><a href="https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html">Amazon Bedrock AgentCore Identity</a></td><td><a href="https://aws.amazon.com/bedrock/agentcore/">Amazon Bedrock AgentCore</a></td></tr>
+  <tr><td colspan="4"><b>Cross-cutting complements</b><br />The following capabilities complement a chosen identity service rather than being alternatives to it. Use them together with the service you choose.</td></tr>
+  <tr><td>Cloud/Identity administrator</td><td>Apply account-level guardrails and governance across my organization.</td><td><a href="https://docs.aws.amazon.com/organizations/latest/userguide/orgs_manage_policies.html">AWS Organizations</a> service control policies (SCPs) and resource control policies (RCPs)</td><td><a href="https://docs.aws.amazon.com/controltower/latest/userguide/what-is-control-tower.html">AWS Control Tower</a><br /><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/id_root-enable-root-access.html">Centralize root access for member accounts</a><br /><a href="https://docs.aws.amazon.com/ram/latest/userguide/what-is.html">AWS Resource Access Manager</a></td></tr>
+  <tr><td>Cloud/Identity administrator</td><td>Analyze and refine permissions toward least privilege, and verify who can access critical AWS resources.</td><td><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html">IAM Access Analyzer</a></td><td></td></tr>
+  <tr><td>Cloud/Identity administrator</td><td>Establish a data perimeter to enforce my organization's security requirements.</td><td><a href="https://docs.aws.amazon.com/IAM/latest/UserGuide/access_policies_data-perimeters.html">IAM permissions guardrails using data perimeters</a></td><td><a href="https://aws.amazon.com/identity/data-perimeters-on-aws/">Data perimeters on AWS</a></td></tr>
+</tbody>
+</table>
 
 ## Use AWS identity services
 <a name="use"></a>
@@ -93,12 +109,18 @@ With IAM Identity Center, AWS applications such as Amazon Q can provide your use
 
 An [*organization instance*](https://docs.aws.amazon.com/singlesignon/latest/userguide/organization-instances-identity-center.html) of IAM Identity Center can help you manage your workforce access to AWS accounts as well. It lets you assign permissions to users and provision the permissions to multiple accounts from a central place. For more information, see [AWS account access](https://docs.aws.amazon.com/singlesignon/latest/userguide/manage-your-accounts.html) in the AWS IAM Identity Center User Guide.
 
+To assign account access, you can use the IAM roles that you create and manage through [account access manager](https://docs.aws.amazon.com/IAM/latest/UserGuide/account-access-manager.html). You can also use roles that AWS provisions and maintains through [permission sets](https://docs.aws.amazon.com/singlesignon/latest/userguide/permissionsetsconcept.html). You can use them on their own or together. For more information about securing workforce access, see [Security best practices](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html) in the IAM User Guide.
+
+You can use AWS Directory Service as an identity source for IAM Identity Center, so your workforce can sign in with their existing Microsoft Active Directory credentials.
+
+IAM Identity Center supports multi-Region directory replication, which keeps your workforce sign-in and access available if a Region is impaired. With a multi-Region instance, trusted identity propagation also works across the Regions where you replicate the instance. A user who authenticates in one Region can then reach AWS services in other Regions for cross-Region data access. For more information, see [Deploying and managing applications across multiple AWS Regions](https://docs.aws.amazon.com/singlesignon/latest/userguide/multi-region-application-use.html).
+
+To control the network paths used to reach IAM Identity Center, you can use Amazon VPC endpoints and network access controls.
+
 #### Federation with IAM
 <a name="federation-with-iam"></a>
 
 You can also use IAM to federate workforce users through your identity provider to specific AWS accounts. Users assume IAM roles to perform scoped actions on the AWS resources in the account. You can federate with an identity provider that provides identity information using either OpenID Connect (OIDC) or SAML 2.0. For more information, see [Identity providers and federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html).
-
-If you already federate your identity provider directly into [IAM roles in each account](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html#id_roles_providers_iam), that configuration remains supported and requires no migration. You can run it in parallel with IAM Identity Center and adopt central management later, at your own pace.
 
 ### For your workloads
 <a name="for-your-workloads"></a>
@@ -107,6 +129,8 @@ If you already federate your identity provider directly into [IAM roles in each 
 <a name="for-your-workloads-iam"></a>
 
 IAM lets your workload assume IAM roles with temporary security credentials to use AWS APIs and perform scoped actions on AWS resources. For example, they let workloads run code on compute services such as Amazon EC2 or Lambda. For more information, see [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html) in the IAM User Guide.
+
+When a request is denied, IAM helps you diagnose the cause. The access-denied message can include the type and Amazon Resource Name (ARN) of the policy responsible for the denial, such as a service control policy. For the full authorization context behind a denied request, you can use IAM Access Troubleshooter (Preview). For more information, see [Troubleshoot access denied error messages](https://docs.aws.amazon.com/IAM/latest/UserGuide/troubleshoot_access-denied.html).
 
 #### IAM Access Analyzer
 <a name="for-your-workloads-access-analyzer"></a>
@@ -131,6 +155,15 @@ The following image shows unused access findings in the IAM Access Analyzer dash
 
 IAM Roles Anywhere extends the capabilities of IAM to on-premises and hybrid cloud workloads. Use it to get temporary security credentials and to use the same IAM policies and IAM roles that you use for AWS workloads.
 
+Choose IAM Roles Anywhere when your workload runs outside AWS and can present X.509 certificates from your public key infrastructure (PKI). If your workload instead presents OpenID Connect (OIDC) or SAML tokens, use AWS Security Token Service web identity federation. If your workload runs in AWS and must call an external service, another cloud, or a SaaS platform, use IAM outbound identity federation. The following section, [Federation between AWS and external environments](#for-your-workloads-federation), describes these federation directions.
+
+#### Federation between AWS and external environments
+<a name="for-your-workloads-federation"></a>
+
+You can federate identities in two directions, depending on which way the access flows:
++ **Into AWS (inbound):** To let code in another cloud or external environment access AWS, your workload presents a token from an external identity provider. It then calls [AWS Security Token Service AssumeRoleWithWebIdentity](https://docs.aws.amazon.com/STS/latest/APIReference/API_AssumeRoleWithWebIdentity.html) to assume an IAM role and receive temporary security credentials.
++ **Out of AWS (outbound):** To let your AWS workloads access external services, other clouds, or SaaS platforms, use IAM outbound identity federation. Your workload requests a short-lived, cryptographically signed JSON Web Token (JWT) that asserts its AWS identity. You don't store long-term secrets, such as API keys. The external service verifies the token and makes its own authentication and authorization decisions. You control which workloads can request tokens and the token properties with IAM policies, and CloudTrail logs token requests. For more information, see [Federating AWS identities to external services](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound.html).
+
 #### AWS Directory Service
 <a name="for-your-workloads-ad"></a>
 
@@ -144,20 +177,33 @@ AWS Directory Service for Microsoft Active Directory, also known as AWS Managed 
 
 Amazon Cognito helps your developers implement customer identity and access management (CIAM) in the web and mobile applications that they develop. It is a scalable service they can use in your applications to manage users, authenticate, and authorize their access. In addition to CIAM, Amazon Cognito supports service-to-service authentication and authorization within your applications. It scales to millions of users across devices, and processes more than 100 billion authentications per month.
 
+Amazon Cognito supports modern sign-in experiences, including passwordless sign-in with one-time passwords and passkeys. It also offers managed login, a hosted web front end for sign-up, sign-in, and password reset. For service-to-service and application integrations, Amazon Cognito supports OAuth 2.0 flows, including token exchange, and user pool session management. For more information, see [Configure authentication methods for managed login](https://docs.aws.amazon.com/cognito/latest/developerguide/authentication-flows-selection-managedlogin.html).
+
 #### Verified Permissions
 <a name="for-your-applications-verified-permissions"></a>
 
-Verified Permissions is a fully managed authorization service, which uses the easy-to-understand [Cedar policy language](https://www.cedarpolicy.com/en) for fine-grained permissions. Authorization decisions are verified formally by using automated reasoning. With Verified Permissions, developers can externalize authorization, align it with [Zero Trust principles](https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-zero-trust-architecture/zero-trust-principles.html), and centralize policy management. Security and audit teams can better analyze and audit who has access to what within your applications.
+Amazon Verified Permissions is a fully managed authorization service, which uses the easy-to-understand [Cedar policy language](https://www.cedarpolicy.com/en) for fine-grained permissions. Authorization decisions are verified formally by using automated reasoning. With Verified Permissions, developers can externalize authorization, align it with [Zero Trust principles](https://docs.aws.amazon.com/prescriptive-guidance/latest/strategy-zero-trust-architecture/zero-trust-principles.html), and centralize policy management. Security and audit teams can better analyze and audit who has access to what within your applications.
+
+To manage policies at scale, Verified Permissions provides [policy templates and template-linked policies](https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/policy-templates.html). With a template, you define a policy once and apply it to many principals and resources, and you can name templates for easier reference. This helps simplify policy management for multi-tenant applications. For AI agents, two complementary layers work together. Amazon Bedrock AgentCore uses the Cedar policy language to control which tools an agent can invoke at the AgentCore Gateway. It evaluates each agent-to-tool request under a default-deny model. Verified Permissions provides fine-grained, resource-level authorization for your application, evaluating one principal, an action, a resource, and context in each Cedar authorization request.
 
 The following image shows an example of permissions policy details from Verified Permissions and to whom the policy grants access.
 
 ![An AWS policy configuration showing a permission that allows SalesTeam members to maintain customer account data.](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/images/customer-data-policy.png)
+
+### For AI agents
+<a name="for-ai-agents"></a>
+
+#### Amazon Bedrock AgentCore Identity
+<a name="for-ai-agents-agentcore-identity"></a>
+
+Amazon Bedrock AgentCore Identity helps you manage authentication and authorization for AI agents and the tools they call. It provides identity-aware access and a secure token vault for storing credentials. For inbound access, it controls how callers authenticate to your agents using AWS IAM or JSON Web Tokens (JWTs) from an external identity provider. For outbound access, it manages the credentials that agents use to call downstream AWS services and external services. You can integrate it with identity providers such as Amazon Cognito. For more information, see [Amazon Bedrock AgentCore Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html).
 
 ## Explore other AWS services
 <a name="explore"></a>
 
 This section suggests additional services you should consider.
 + [AWS Control Tower](https://aws.amazon.com/controltower) - Lets you set up a well-architected, multi-account AWS environment based on security and compliance best practices, and to manage it at scale.
++ [AWS Organizations](https://aws.amazon.com/organizations) - Helps you centrally manage and govern multiple AWS accounts, and apply policies across your organization.
 + [AWS Resource Access Manager](https://aws.amazon.com/ram) - Helps you share your resources across AWS accounts.
 + [Amazon VPC Lattice](https://aws.amazon.com/vpc/lattice) - Lets you connect, secure, and monitor services and resources for your application.
 + [Amazon API Gateway](https://aws.amazon.com/api-gateway) - Lets you create, publish, maintain, monitor, and secure REST, HTTP, and WebSocket APIs.
@@ -170,12 +216,12 @@ This section suggests additional services you should consider.
  User guides with specific deployment guidance for AWS identity services:
 + [AWS Identity and Access Management (IAM)](https://docs.aws.amazon.com/IAM/latest/UserGuide/introduction.html)
   + [IAM roles](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles.html)
-  + [IAM account access manager](https://docs.aws.amazon.com/IAM/latest/UserGuide/account-access-manager.html)
   + [IAM federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers.html#id_roles_providers_iam)
-  + [Security best practices in IAM](https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html)
+  + [Federating AWS identities to external services](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_outbound.html)
   + [AWS STS API Reference](https://docs.aws.amazon.com/STS/latest/APIReference/welcome.html)
 + [AWS IAM Identity Center](https://docs.aws.amazon.com/singlesignon/latest/userguide/what-is.html)
   + [Trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/trustedidentitypropagation-overview.html)
+  + [Deploying and managing applications across multiple AWS Regions](https://docs.aws.amazon.com/singlesignon/latest/userguide/multi-region-application-use.html)
 + [IAM Access Analyzer](https://docs.aws.amazon.com/IAM/latest/UserGuide/what-is-access-analyzer.html)
   + [Policy generation](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-policy-generation.html)
   + [Policy validation](https://docs.aws.amazon.com/IAM/latest/UserGuide/access-analyzer-checks-validating-policies.html)
@@ -186,6 +232,7 @@ This section suggests additional services you should consider.
 + [IAM Roles Anywhere](https://docs.aws.amazon.com/rolesanywhere/latest/userguide/introduction.html)
 + [Amazon Cognito](https://docs.aws.amazon.com/cognito/latest/developerguide/what-is-amazon-cognito.html)
 + [Amazon Verified Permissions](https://docs.aws.amazon.com/verifiedpermissions/latest/userguide/what-is-avp.html)
++ [Amazon Bedrock AgentCore Identity](https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/identity.html)
 
  AWS Security Blog posts with use case specific guidance:
 + [How to use AWS managed applications with IAM Identity Center (Amazon Q)](https://aws.amazon.com/blogs/security/how-to-use-aws-managed-applications-with-iam-identity-center/)

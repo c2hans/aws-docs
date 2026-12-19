@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_Capa
 
 # CapabilityConfiguration
 
-Capability configuration for the AWS DevOps Agent.
+Capability configuration for the AWS Ops Agent.
 
 ## Contents
 <a name="API_CapabilityConfiguration_Contents"></a>

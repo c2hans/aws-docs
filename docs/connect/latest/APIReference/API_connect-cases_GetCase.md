@@ -6,17 +6,20 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-
 
 Returns information about a specific case if it exists.
 
+To return all fields on the case, omit `fields` or provide an empty list. For a case with many fields, the response can be large. If you need only some fields, list them in `fields`.
+
 ## Request Syntax
 <a name="API_connect-cases_GetCase_RequestSyntax"></a>
 
 ```
-POST /domains/{{domainId}}/cases/{{caseId}} HTTP/1.1
+POST /domains/{{domainId}}/cases/{{caseId}}?identifierType={{identifierType}} HTTP/1.1
 Content-type: application/json
 
 {
    "fields": [
       {
-         "id": "{{string}}"
+         "id": "{{string}}",
+         "name": "{{string}}"
       }
    ],
    "nextToken": "{{string}}"
@@ -39,16 +42,20 @@ The unique identifier of the Cases domain.
 Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: Yes
 
+ ** [identifierType](#API_connect-cases_GetCase_RequestSyntax) **   <a name="connect-connect-cases_GetCase-request-uri-identifierType"></a>
+Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
+Valid Values: `ID | NAME`
+
 ## Request Body
 <a name="API_connect-cases_GetCase_RequestBody"></a>
 
 The request accepts the following data in JSON format.
 
  ** [fields](#API_connect-cases_GetCase_RequestSyntax) **   <a name="connect-connect-cases_GetCase-request-fields"></a>
-A list of unique field identifiers.
+A list of unique field identifiers. To return all fields on the case, omit this list or provide an empty list. To return all fields, you must have permission to access every field on the case.
 Type: Array of [FieldIdentifier](API_connect-cases_FieldIdentifier.md) objects
-Array Members: Minimum number of 1 item. Maximum number of 220 items.
-Required: Yes
+Array Members: Minimum number of 0 items. Maximum number of 220 items.
+Required: No
 
  ** [nextToken](#API_connect-cases_GetCase_RequestSyntax) **   <a name="connect-connect-cases_GetCase-request-nextToken"></a>
 The token for the next set of results. Use the value returned in the previous response in the next request to retrieve the next set of results.
@@ -67,6 +74,7 @@ Content-type: application/json
    "fields": [
       {
          "id": "string",
+         "name": "string",
          "value": { ... }
       }
    ],
@@ -88,7 +96,6 @@ The following data is returned in JSON format by the service.
  ** [fields](#API_connect-cases_GetCase_ResponseSyntax) **   <a name="connect-connect-cases_GetCase-response-fields"></a>
 A list of detailed field information.
 Type: Array of [FieldValue](API_connect-cases_FieldValue.md) objects
-Array Members: Minimum number of 0 items. Maximum number of 220 items.
 
  ** [nextToken](#API_connect-cases_GetCase_ResponseSyntax) **   <a name="connect-connect-cases_GetCase-response-nextToken"></a>
 The token for the next set of results. This is null if there are no more results to return.

@@ -10,7 +10,7 @@ Deletes a case rule. In the Connect Customer admin website, case rules are known
 <a name="API_connect-cases_DeleteCaseRule_RequestSyntax"></a>
 
 ```
-DELETE /domains/{{domainId}}/case-rules/{{caseRuleId}} HTTP/1.1
+DELETE /domains/{{domainId}}/case-rules/{{caseRuleId}}?identifierType={{identifierType}} HTTP/1.1
 ```
 
 ## URI Request Parameters
@@ -27,6 +27,10 @@ Required: Yes
 Unique identifier of a Cases domain.
 Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: Yes
+
+ ** [identifierType](#API_connect-cases_DeleteCaseRule_RequestSyntax) **   <a name="connect-connect-cases_DeleteCaseRule-request-uri-identifierType"></a>
+Specifies how to read `caseRuleId`. To identify the case rule by its name, set this to `NAME`. The default is `ID`.
+Valid Values: `ID | NAME`
 
 ## Request Body
 <a name="API_connect-cases_DeleteCaseRule_RequestBody"></a>

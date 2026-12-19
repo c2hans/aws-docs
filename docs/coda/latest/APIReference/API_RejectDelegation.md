@@ -12,8 +12,7 @@ Rejects a delegation that was offered to your account or organization. Only the 
 ```
 {
    "ClientToken": "{{string}}",
-   "DelegationArn": "{{string}}",
-   "StatusReason": "{{string}}"
+   "DelegationArn": "{{string}}"
 }
 ```
 
@@ -38,13 +37,6 @@ Length Constraints: Minimum length of 1. Maximum length of 1011.
 Pattern: `arn:aws[a-z0-9-]*:coda::[0-9]{12}:delegation/[a-z0-9]{1,64}`
 Required: Yes
 
- ** [StatusReason](#API_RejectDelegation_RequestSyntax) **   <a name="CODA-RejectDelegation-request-StatusReason"></a>
-The reason for rejecting the delegation.
-Type: String
-Length Constraints: Minimum length of 0. Maximum length of 1024.
-Pattern: `[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*`
-Required: No
-
 ## Response Syntax
 <a name="API_RejectDelegation_ResponseSyntax"></a>
 
@@ -55,13 +47,11 @@ Required: No
       "AcceptedAt": number,
       "CreatedAt": number,
       "DelegationArn": "string",
-      "Description": "string",
       "ExpiresAt": number,
       "PackageArn": "string",
       "RenewalStatus": "string",
       "RevokedAt": number,
       "Status": "string",
-      "StatusReason": "string",
       "Target": { ... },
       "TargetAccountId": "string",
       "UpdatedAt": number

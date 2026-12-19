@@ -17,6 +17,7 @@ You can log network activity events for the following services:
 + Amazon HealthLake
 + Amazon Lookout for Equipment
 + Amazon Lookout for Vision
++ Amazon MQ
 + Amazon Q Subscriptions
 + Amazon QuickSight
 + Amazon Rekognition
@@ -31,6 +32,7 @@ You can log network activity events for the following services:
 + Athena
 + AWS Agent Registry
 + AWS AppConfig
++ AWS AppSync
 + aws assurance
 + AWS B2B Data Interchange
 + AWS Batch
@@ -125,11 +127,13 @@ The following advanced event selector fields are required to log network activit
   + `acm.amazonaws.com`
   + `aco-automation.amazonaws.com`
   + `agent-registry.amazonaws.com`
+  + `amazonmq.amazonaws.com`
   + `aoss.amazonaws.com`
   + `appconfig.amazonaws.com`
   + `application-signals.amazonaws.com`
   + `appmesh.amazonaws.com`
   + `appstream.amazonaws.com`
+  + `appsync.amazonaws.com`
   + `arc-zonal-shift.amazonaws.com`
   + `assurance.amazonaws.com`
   + `athena.amazonaws.com`

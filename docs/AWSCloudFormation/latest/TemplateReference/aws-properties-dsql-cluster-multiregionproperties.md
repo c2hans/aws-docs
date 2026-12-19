@@ -19,6 +19,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```json
 {
   "[Clusters](#cfn-dsql-cluster-multiregionproperties-clusters)" : {{[ String, ... ]}},
+  "[MultiRegionEnabled](#cfn-dsql-cluster-multiregionproperties-multiregionenabled)" : {{Boolean}},
   "[WitnessRegion](#cfn-dsql-cluster-multiregionproperties-witnessregion)" : {{String}}
 }
 ```
@@ -29,6 +30,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 ```yaml
   [Clusters](#cfn-dsql-cluster-multiregionproperties-clusters): {{
     - String}}
+  [MultiRegionEnabled](#cfn-dsql-cluster-multiregionproperties-multiregionenabled): {{Boolean}}
   [WitnessRegion](#cfn-dsql-cluster-multiregionproperties-witnessregion): {{String}}
 ```
 
@@ -39,6 +41,12 @@ To declare this entity in your CloudFormation template, use the following syntax
 The set of peered clusters that form the multi-Region cluster configuration. Each peered cluster represents a database instance in a different Region.
 *Required*: No
 *Type*: Array of String
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`MultiRegionEnabled`  <a name="cfn-dsql-cluster-multiregionproperties-multiregionenabled"></a>
+Specifies whether to create a multi-Region cluster.
+*Required*: No
+*Type*: Boolean
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `WitnessRegion`  <a name="cfn-dsql-cluster-multiregionproperties-witnessregion"></a>

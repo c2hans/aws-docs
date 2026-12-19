@@ -118,18 +118,13 @@ After you create a user pool, you can't change this setting.
 
 | Your requirement | Alias attributes | Username attributes |
 | --- |--- |--- |
-| Users have multiple sign-in attributes | Yes¹ | No² |
+| Users have multiple sign-in attributes | Yes (username, email address, phone number, and preferred username) | No (users can sign in with an email address or phone number) |
 | Users must verify email address or phone number before they can sign in with it | Yes | No |
-| Sign up users with duplicate email addresses or phone numbers and prevent UsernameExistsException errors³ | Yes | No |
-| Can assign the same email address or phone number attribute value to more than one user | Yes⁴ | No |
+| Sign up users with duplicate email addresses or phone numbers and prevent UsernameExistsException errors (conditions apply) | Yes | No |
+| Can assign the same email address or phone number attribute value to more than one user | Yes (only the last user who has verified the attribute can sign in with it) | No |
 
-¹ Available sign-in attributes are username, email address, phone number, and preferred username.
-
-² Can sign in with email address or phone number.
-
-³ Your user pool doesn't generate `UsernameExistsException` errors when users register with potentially duplicate email addresses or phone numbers, but no username. This behavior is independent of **Prevent username existence errors**, which applies to sign-in, but not sign-up, operations.
-
-⁴ Only the last user who has verified the attribute can sign in with it.
+**Preventing UsernameExistsException errors**
+Your user pool doesn't generate `UsernameExistsException` errors when users register with potentially duplicate email addresses or phone numbers, but no username. This behavior is independent of **Prevent username existence errors**, which applies to sign-in, but not sign-up, operations.
 
 #### Option 1: Multiple sign-in attributes (alias attributes)
 <a name="user-pool-settings-aliases-settings-option-1"></a>

@@ -54,8 +54,6 @@ Amazon Cognito doesn't return the raw secret value in API responses for a manage
 
 **Important**
 Storing and rotating app client secrets in Secrets Manager incurs standard Secrets Manager charges. For more information about pricing, see [AWS Secrets Manager pricing](https://aws.amazon.com/secrets-manager/pricing/).
-
-**Important**
 The following rules apply to managed client secrets.
 You can't provide your own custom secret value and set `PublishSecretsInAWSSecretsManager` to `true` in the same request. Doing so fails with an `InvalidInputException`.
 You can't call [AddUserPoolClientSecret](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_AddUserPoolClientSecret.html) or [DeleteUserPoolClientSecret](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DeleteUserPoolClientSecret.html) for a managed client. These operations fail with an `InvalidInputException`, because Amazon Cognito manages secret rotation for you.
@@ -161,10 +159,8 @@ Secrets Manager encrypts each replica with the AWS managed key (`aws/secretsmana
 **Turn off managed secrets**
 To stop managing the secret in Secrets Manager, set `PublishSecretsInAWSSecretsManager` to `false` on [UpdateUserPoolClient](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_UpdateUserPoolClient.html). Amazon Cognito migrates the secret value back into Amazon Cognito, returns the plaintext `ClientSecret` again, and deletes the secret in Secrets Manager right away, with no recovery window. After that, your apps can't read the secret from Secrets Manager. Get the secret with [DescribeUserPoolClient](https://docs.aws.amazon.com/cognito-user-identity-pools/latest/APIReference/API_DescribeUserPoolClient.html) and update your apps to use it.
 
-**Note**
 To retrieve the current secret, you need `secretsmanager:GetSecretValue` permission for the secret. If the secret uses a customer managed KMS key, you also need `kms:Decrypt` permission for the key.
 
-**Note**
 Managing the client secret in Secrets Manager is independent of refresh token rotation. Managed secret storage applies to the app client's static secret. Refresh token rotation applies to your users' per-session refresh tokens. You can turn on both features. When your app client refreshes tokens under rotation, it still supplies its client secret as usual. Managing that secret in Secrets Manager doesn't change the refresh request.
 
 ## JSON web tokens
@@ -267,7 +263,7 @@ Applications can also register their own app clients with dynamic client registr
 1. Choose an existing user pool from the list, or create a user pool. Both options prompt you to configure an app client with application-specific settings.
 
 1. Choose an **Application type** that reflects your application architecture.
-**Important**
+**Note**
 Your **Application type** selection also sets defaults for other app client settings, including whether Amazon Cognito generates a client secret. The **Traditional web application** and **Machine-to-machine application** types generate a client secret. For more information, see [App client types](#user-pool-settings-client-app-client-types).
 
 1. **Name your application** with a friendly identifier.

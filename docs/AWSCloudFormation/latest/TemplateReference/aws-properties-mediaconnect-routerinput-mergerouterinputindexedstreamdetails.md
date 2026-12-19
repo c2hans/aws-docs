@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::MediaConnect::RouterInput MergeRouterInputIndexedStreamDetails
 
-<a name="aws-properties-mediaconnect-routerinput-mergerouterinputindexedstreamdetails-description"></a>The `MergeRouterInputIndexedStreamDetails` property type specifies Property description not available. for an [AWS::MediaConnect::RouterInput](aws-resource-mediaconnect-routerinput.md).
+Configuration details for an indexed stream in a merge router input setup.
 
 ## Syntax
 <a name="aws-properties-mediaconnect-routerinput-mergerouterinputindexedstreamdetails-syntax"></a>
@@ -33,7 +33,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-mediaconnect-routerinput-mergerouterinputindexedstreamdetails-properties"></a>
 
 `SourceIndex`  <a name="cfn-mediaconnect-routerinput-mergerouterinputindexedstreamdetails-sourceindex"></a>
-Property description not available.
+The index number (0 or 1) assigned to this source in the merge configuration.
 *Required*: Yes
 *Type*: Integer
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

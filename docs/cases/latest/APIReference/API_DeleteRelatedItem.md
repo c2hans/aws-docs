@@ -15,7 +15,7 @@ If the case is the secondary case of a merge that is running, the request fails 
 <a name="API_connect-cases_DeleteRelatedItem_RequestSyntax"></a>
 
 ```
-DELETE /domains/{{domainId}}/cases/{{caseId}}/related-items/{{relatedItemId}} HTTP/1.1
+DELETE /domains/{{domainId}}/cases/{{caseId}}/related-items/{{relatedItemId}}?identifierType={{identifierType}} HTTP/1.1
 ```
 
 ## URI Request Parameters
@@ -33,6 +33,10 @@ Required: Yes
 A unique identifier of the Cases domain.
 Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: Yes
+
+ ** [identifierType](#API_connect-cases_DeleteRelatedItem_RequestSyntax) **   <a name="connect-connect-cases_DeleteRelatedItem-request-uri-identifierType"></a>
+Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
+Valid Values: `ID | NAME`
 
  ** [relatedItemId](#API_connect-cases_DeleteRelatedItem_RequestSyntax) **   <a name="connect-connect-cases_DeleteRelatedItem-request-uri-relatedItemId"></a>
 A unique identifier of a related item.

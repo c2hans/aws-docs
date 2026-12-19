@@ -18,6 +18,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
+  "[AttributeFilterGroups](#cfn-networkfirewall-containerassociation-containermonitoringconfiguration-attributefiltergroups)" : {{[ ContainerAttributeFilterGroup, ... ]}},
   "[AttributeFilters](#cfn-networkfirewall-containerassociation-containermonitoringconfiguration-attributefilters)" : {{[ ContainerAttribute, ... ]}},
   "[ClusterArn](#cfn-networkfirewall-containerassociation-containermonitoringconfiguration-clusterarn)" : {{String}}
 }
@@ -27,6 +28,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-networkfirewall-containerassociation-containermonitoringconfiguration-syntax.yaml"></a>
 
 ```yaml
+  [AttributeFilterGroups](#cfn-networkfirewall-containerassociation-containermonitoringconfiguration-attributefiltergroups): {{
+    - ContainerAttributeFilterGroup}}
   [AttributeFilters](#cfn-networkfirewall-containerassociation-containermonitoringconfiguration-attributefilters): {{
     - ContainerAttribute}}
   [ClusterArn](#cfn-networkfirewall-containerassociation-containermonitoringconfiguration-clusterarn): {{String}}
@@ -34,6 +37,14 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ## Properties
 <a name="aws-properties-networkfirewall-containerassociation-containermonitoringconfiguration-properties"></a>
+
+`AttributeFilterGroups`  <a name="cfn-networkfirewall-containerassociation-containermonitoringconfiguration-attributefiltergroups"></a>
+Specifies groups of key-value filters that select which containers Network Firewall tracks. Network Firewall tracks a container if it matches every filter in at least one group. You can specify up to 10 groups. You can specify either `AttributeFilters` or `AttributeFilterGroups`, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).
+Attribute values can contain wildcard patterns, for example `payments-*`. Attribute keys must match exactly.
+*Required*: No
+*Type*: Array of [ContainerAttributeFilterGroup](aws-properties-networkfirewall-containerassociation-containerattributefiltergroup.md)
+*Maximum*: `10`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `AttributeFilters`  <a name="cfn-networkfirewall-containerassociation-containermonitoringconfiguration-attributefilters"></a>
 Specifies key-value pairs that filter which containers Network Firewall tracks. Network Firewall tracks a container only if it matches every filter in the list. You can specify either `AttributeFilters` or `AttributeFilterGroups`, but not both. For Amazon EKS, you can filter by namespace and Kubernetes labels. For Amazon ECS, you can filter by container instance attributes (EC2 launch type only).

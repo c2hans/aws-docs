@@ -17,7 +17,7 @@ Each log group can have up to five subscription filters associated with it. If y
 
 Using regular expressions in filter patterns is supported. For these filters, there is a quota of two regular expression patterns within a single filter pattern. There is also a quota of five regular expression patterns per log group. For more information about using regular expressions in filter patterns, see [ Filter pattern syntax for metric filters, subscription filters, filter log events, and Live Tail](https://docs.aws.amazon.com/AmazonCloudWatch/latest/logs/FilterAndPatternSyntax.html).
 
-To perform a `PutSubscriptionFilter` operation for any destination except a Lambda function or an OTLP endpoint, you must also have the `iam:PassRole` permission. For an OTLP endpoint, you don't need `iam:PassRole`. Instead, you must also have permission to read the secret referenced in `otlpDestination`: `secretsmanager:GetSecretValue` on the secret and `kms:Decrypt` on its key.
+To perform a `PutSubscriptionFilter` operation for any destination except a Lambda function or an OTLP endpoint, you must also have the `iam:PassRole` permission. For an OTLP endpoint, you don't need `iam:PassRole`. Instead, you must also have permission to read the secret referenced in `otlpDestination`: `secretsmanager:GetSecretValue` on the secret and `kms:Decrypt` on its key. If you can't read the secret, the request fails with `AccessDeniedException`.
 
 ## Request Syntax
 <a name="API_PutSubscriptionFilter_RequestSyntax"></a>

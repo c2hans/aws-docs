@@ -190,10 +190,10 @@ For more information about IDs, see [IAM Identifiers](https://docs.aws.amazon.co
 
 This example shows an embedded policy in the `AWS::IAM::Role`. The policy is specified inline in the `Policies` property of the `AWS::IAM::Role`.
 
-####
-<a name="aws-resource-iam-role--examples--Role_with_Embedded_Policy_and_Instance_Profiles--language_sc3_fgs_qjb"></a>
+#### JSON
+<a name="aws-resource-iam-role--examples--Role_with_Embedded_Policy_and_Instance_Profiles--json"></a>
 
-```language_sc3_fgs_qjb
+```json
 {
     "AWSTemplateFormatVersion": "2010-09-09",
     "Resources": {
@@ -224,8 +224,12 @@ This example shows an embedded policy in the `AWS::IAM::Role`. The policy is spe
                             "Version": "2012-10-17",
                             "Statement": [
                                 {
+                                    "Sid": "IamListAccess",
                                     "Effect": "Allow",
-                                    "Action": "*",
+                                    "Action": [
+                                        "iam:ListRoles",
+                                        "iam:ListUsers"
+                                    ],
                                     "Resource": "*"
                                 }
                             ]
@@ -273,8 +277,11 @@ Resources:
           PolicyDocument:
             Version: "2012-10-17"
             Statement:
-              - Effect: Allow
-                Action: '*'
+              - Sid: IamListAccess
+                Effect: Allow
+                Action:
+                  - 'iam:ListRoles'
+                  - 'iam:ListUsers'
                 Resource: '*'
   RootInstanceProfile:
     Type: 'AWS::IAM::InstanceProfile'
@@ -319,8 +326,12 @@ In this example, the Policy and InstanceProfile resources are specified external
             "PolicyDocument": {
                "Version" : "2012-10-17",
                "Statement": [ {
+                  "Sid": "IamListAccess",
                   "Effect": "Allow",
-                  "Action": "*",
+                  "Action": [
+                      "iam:ListRoles",
+                      "iam:ListUsers"
+                  ],
                   "Resource": "*"
                } ]
             },
@@ -368,8 +379,11 @@ Resources:
       PolicyDocument:
         Version: "2012-10-17"
         Statement:
-          - Effect: "Allow"
-            Action: "*"
+          - Sid: IamListAccess
+            Effect: Allow
+            Action:
+              - 'iam:ListRoles'
+              - 'iam:ListUsers'
             Resource: "*"
       Roles:
         - Ref: "RootRole"

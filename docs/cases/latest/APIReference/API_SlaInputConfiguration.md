@@ -34,10 +34,17 @@ Type: String
 Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: No
 
+ ** fieldName **   <a name="connect-Type-connect-cases_SlaInputConfiguration-fieldName"></a>
+The name of the field that the SLA tracks. You can provide `fieldName` instead of `fieldId`, but not both.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 100.
+Pattern: `.*[\S]`
+Required: No
+
  ** targetFieldValues **   <a name="connect-Type-connect-cases_SlaInputConfiguration-targetFieldValues"></a>
-Represents a list of target field values for the fieldId specified in SlaInputConfiguration. The SLA is considered met if any one of these target field values matches the actual field value.
+Represents a list of target field values for the fieldId specified in SlaInputConfiguration. The SLA is considered met if any one of these target field values matches the actual field value. You can specify up to 50 values. Each value must be an option of the field.
 Type: Array of [FieldValueUnion](API_connect-cases_FieldValueUnion.md) objects
-Array Members: Fixed number of 1 item.
+Array Members: Minimum number of 1 item. Maximum number of 50 items.
 Required: No
 
 ## See Also

@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/coda/latest/APIReference/API_DelegationC
 
 # DelegationCapability
 
-The permissions that a delegation provisions for one capability, shown to the customer before acceptance.
+The permissions that a delegation provisions for one capability.
 
 ## Contents
 <a name="API_DelegationCapability_Contents"></a>
@@ -24,7 +24,7 @@ Pattern: `[^\u0000-\u001F\u007F-\u009F]*`
 Required: No
 
  ** Description **   <a name="CODA-Type-DelegationCapability-Description"></a>
-A description of the capability, shown to the customer before acceptance.
+A description of the capability as it was when the delegation was created. It is returned only to the service provider that created the delegation.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*`

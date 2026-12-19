@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::MediaConnect::RouterOutput FabricSwitchingConfiguration
 
-<a name="aws-properties-mediaconnect-routeroutput-fabricswitchingconfiguration-description"></a>The `FabricSwitchingConfiguration` property type specifies Property description not available. for an [AWS::MediaConnect::RouterOutput](aws-resource-mediaconnect-routeroutput.md).
+The configuration settings for switching between router inputs.
 
 ## Syntax
 <a name="aws-properties-mediaconnect-routeroutput-fabricswitchingconfiguration-syntax"></a>
@@ -36,13 +36,13 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-mediaconnect-routeroutput-fabricswitchingconfiguration-properties"></a>
 
 `Immediate`  <a name="cfn-mediaconnect-routeroutput-fabricswitchingconfiguration-immediate"></a>
-Property description not available.
+The switching configuration where the router output switches to the new router input immediately.
 *Required*: No
 *Type*: Json
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `KeyFrame`  <a name="cfn-mediaconnect-routeroutput-fabricswitchingconfiguration-keyframe"></a>
-Property description not available.
+The switching configuration where the router output waits for a key frame on the new router input before it switches.
 *Required*: No
 *Type*: [KeyFrameFabricSwitchingConfiguration](aws-properties-mediaconnect-routeroutput-keyframefabricswitchingconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

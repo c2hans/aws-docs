@@ -52,7 +52,7 @@ The configuration settings for a router input using the RIST (Reliable Internet 
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `RtmpPush`  <a name="cfn-mediaconnect-routerinput-routerinputprotocolconfiguration-rtmppush"></a>
-Property description not available.
+The configuration settings for a router input that uses the RTMP protocol.
 *Required*: No
 *Type*: [RtmpPushRouterInputConfiguration](aws-properties-mediaconnect-routerinput-rtmppushrouterinputconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

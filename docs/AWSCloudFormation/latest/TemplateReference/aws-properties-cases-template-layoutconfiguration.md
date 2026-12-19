@@ -33,7 +33,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-cases-template-layoutconfiguration-properties"></a>
 
 `DefaultLayout`  <a name="cfn-cases-template-layoutconfiguration-defaultlayout"></a>
- Unique identifier of a layout.
+ Unique identifier of a layout. In a request, provide `defaultLayout` or `defaultLayoutName`, not both.
 *Required*: No
 *Type*: String
 *Minimum*: `1`

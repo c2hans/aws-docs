@@ -41,7 +41,7 @@ For information about the parameters that are common to all actions, see [Common
 The request accepts the following data in JSON format.
 
  ** [Acknowledgments](#API_AcceptDelegation_RequestSyntax) **   <a name="CODA-AcceptDelegation-request-Acknowledgments"></a>
-The acknowledgments that you make when accepting the delegation. The list must contain `POLICY_AND_SCOPE_REVIEWED`; otherwise, the request fails. By providing this value, you confirm that you have reviewed the request description and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.
+The acknowledgments that you make when accepting the delegation. The list must contain `POLICY_AND_SCOPE_REVIEWED`; otherwise, the request fails. By providing this value, you confirm that you have reviewed the delegation and the underlying policies, and that you understand the scope of access being granted. You understand that you are responsible for all actions taken by the delegated party using credentials issued under this delegation.
 Type: Array of strings
 Array Members: Minimum number of 1 item. Maximum number of 10 items.
 Valid Values: `POLICY_AND_SCOPE_REVIEWED`
@@ -77,13 +77,11 @@ Required: Yes
       "AcceptedAt": number,
       "CreatedAt": number,
       "DelegationArn": "string",
-      "Description": "string",
       "ExpiresAt": number,
       "PackageArn": "string",
       "RenewalStatus": "string",
       "RevokedAt": number,
       "Status": "string",
-      "StatusReason": "string",
       "Target": { ... },
       "TargetAccountId": "string",
       "UpdatedAt": number

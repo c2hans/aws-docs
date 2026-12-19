@@ -63,6 +63,6 @@ For an assumed role, the export can identify the session, so several caller ARNs
 ## Check which requests counted toward a limit
 <a name="gateway-cost-by-principal-logs"></a>
 
-Enable gateway request logging with `loggingConfig`. In `bedrock.gateway.request` records, group by `bedrock.identity.caller_id` and sum `gen_ai.usage.input_tokens` and `gen_ai.usage.output_tokens` separately. For log delivery options, see [Monitor a gateway](gateway-monitoring.md).
+Enable gateway request logging with `loggingConfig`. In `bedrock.gateway.request` records, group by `bedrock.identity.caller_id` and sum `gen_ai.usage.input_tokens` and `gen_ai.usage.output_tokens` separately. For log delivery options, see [Configure gateway request logging](gateway-monitoring-logs.md).
 
 To total the dollars counted against the limit, sum `bedrock.request.cost` on those same records. This field is present when a dollar limit counted the request. The gateway uses its model price list for this calculation, so the total can differ from billed cost. See [How cost is calculated](gateway-spend.md#gateway-spend-cost).

@@ -12,8 +12,7 @@ Revokes a delegation. Only the service provider that created the delegation or t
 ```
 {
    "ClientToken": "{{string}}",
-   "DelegationArn": "{{string}}",
-   "StatusReason": "{{string}}"
+   "DelegationArn": "{{string}}"
 }
 ```
 
@@ -38,13 +37,6 @@ Length Constraints: Minimum length of 1. Maximum length of 1011.
 Pattern: `arn:aws[a-z0-9-]*:coda::[0-9]{12}:delegation/[a-z0-9]{1,64}`
 Required: Yes
 
- ** [StatusReason](#API_RevokeDelegation_RequestSyntax) **   <a name="CODA-RevokeDelegation-request-StatusReason"></a>
-The reason for revoking the delegation.
-Type: String
-Length Constraints: Minimum length of 0. Maximum length of 1024.
-Pattern: `[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*`
-Required: No
-
 ## Response Syntax
 <a name="API_RevokeDelegation_ResponseSyntax"></a>
 
@@ -55,13 +47,11 @@ Required: No
       "AcceptedAt": number,
       "CreatedAt": number,
       "DelegationArn": "string",
-      "Description": "string",
       "ExpiresAt": number,
       "PackageArn": "string",
       "RenewalStatus": "string",
       "RevokedAt": number,
       "Status": "string",
-      "StatusReason": "string",
       "Target": { ... },
       "TargetAccountId": "string",
       "UpdatedAt": number

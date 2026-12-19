@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/aurora-dsql/latest/APIReference/API_Crea
 
 # CreateCluster
 
-The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. With the addition of the *multiRegionProperties* parameter, you can create a cluster with witness Region support and establish peer relationships with clusters in other Regions during creation.
+The CreateCluster API allows you to create both single-Region clusters and multi-Region clusters. Use the *multiRegionProperties* parameter to create a multi-Region cluster. A multi-Region cluster has either two peer Regions and a witness Region, or three peer Regions and no witness Region.
 
 **Note**
 Creating multi-Region clusters requires additional IAM permissions beyond those needed for single-Region clusters, as detailed in the **Required permissions** section below.
@@ -64,6 +64,7 @@ Content-type: application/json
    ],
    "multiRegionProperties": {
       "clusters": [ "{{string}}" ],
+      "multiRegionEnabled": {{boolean}},
       "witnessRegion": "{{string}}"
    },
    "policy": "{{string}}",
@@ -117,7 +118,7 @@ Array Members: Minimum number of 0 items. Maximum number of 20 items.
 Required: No
 
  ** [multiRegionProperties](#API_CreateCluster_RequestSyntax) **   <a name="auroradsql-CreateCluster-request-multiRegionProperties"></a>
-The configuration settings when creating a multi-Region cluster, including the witness region and linked cluster properties.
+Specifies the multi-Region cluster configuration for the new cluster, such as the `multiRegionEnabled` setting, a witness Region, or a set of peer clusters. The members you provide depend on the cluster's topology.
 Type: [MultiRegionProperties](API_MultiRegionProperties.md) object
 Required: No
 
@@ -177,6 +178,7 @@ Content-type: application/json
    ],
    "multiRegionProperties": {
       "clusters": [ "string" ],
+      "multiRegionEnabled": boolean,
       "witnessRegion": "string"
    },
    "recoveryDetails": {

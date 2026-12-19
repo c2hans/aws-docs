@@ -4,13 +4,13 @@ source_url: https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_Noti
 
 # NotificationPolicy
 
-Controls the notifications that AWS DevOps Agent posts to an integration: whether it posts, and which investigations it posts. An association without a notification policy receives every notification.
+Controls the notifications that AWS Ops Agent posts to an integration: whether it posts, and which investigations it posts. An association without a notification policy receives every notification.
 
 ## Contents
 <a name="API_NotificationPolicy_Contents"></a>
 
  ** delivery **   <a name="devopsagent-Type-NotificationPolicy-delivery"></a>
-Whether AWS DevOps Agent posts notifications to the integration. `DISABLED` stops investigation updates, mitigation updates, custom agent notifications and triage notices. If you omit this field, notifications are on.
+Whether AWS Ops Agent posts notifications to the integration. `DISABLED` stops investigation updates, mitigation updates, custom agent notifications and triage notices. If you omit this field, notifications are on.
 Type: String
 Valid Values: `ENABLED | DISABLED`
 Required: No

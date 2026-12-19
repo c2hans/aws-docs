@@ -203,13 +203,13 @@ The decryption configuration for the flow source when router integration is enab
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `RtmpPushDetails`  <a name="cfn-mediaconnect-flow-source-rtmppushdetails"></a>
-Property description not available.
+The read-only details for the RTMP (Real-Time Messaging Protocol) source.
 *Required*: No
 *Type*: [RtmpPushDetails](aws-properties-mediaconnect-flow-rtmppushdetails.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `RtmpPushSettings`  <a name="cfn-mediaconnect-flow-source-rtmppushsettings"></a>
-Property description not available.
+The settings for the RTMP (Real-Time Messaging Protocol) source.
 *Required*: No
 *Type*: [RtmpPushSettings](aws-properties-mediaconnect-flow-rtmppushsettings.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

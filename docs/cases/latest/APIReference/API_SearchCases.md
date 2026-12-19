@@ -19,7 +19,8 @@ Content-type: application/json
 {
    "fields": [
       {
-         "id": "{{string}}"
+         "id": "{{string}}",
+         "name": "{{string}}"
       }
    ],
    "filter": { ... },
@@ -100,6 +101,7 @@ Content-type: application/json
          "fields": [
             {
                "id": "string",
+               "name": "string",
                "value": { ... }
             }
          ],

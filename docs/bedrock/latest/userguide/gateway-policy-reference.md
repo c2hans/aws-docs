@@ -93,11 +93,11 @@ A policy with a `CUSTOM_JWT` authorizer must also have a `resource_based_policy`
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | discovery\_url | String | Yes | Your identity provider's discovery document. An https:// URL whose path names /.well-known/openid-configuration or /.well-known/oauth-authorization-server, with no . or .. segment, whitespace, ?, \#, or control character. |
-| allowed\_audience | Array of string | See note | Accepted aud values. No value can contain ", \\, or a control character. |
-| allowed\_clients | Array of string | See note | Accepted client IDs. Same character rule as allowed\_audience. |
-| allowed\_scopes | Array of string | See note | Accepted scopes, each 1 to 255 printable ASCII characters other than space, ", and \\. |
+| allowed\_audience | Array of string | Yes, unless you set allowed\_clients | Accepted aud values. No value can contain ", \\, or a control character. |
+| allowed\_clients | Array of string | Yes, unless you set allowed\_audience | Accepted client IDs. Same character rule as allowed\_audience. |
+| allowed\_scopes | Array of string | No | Accepted scopes, each 1 to 255 printable ASCII characters other than space, ", and \\. |
 | advertised\_scope\_mapping | Object | No | 1 to 50 entries, each mapping a scope to the scope a refusal advertises for it. |
-| custom\_claims | Array of claim rule | See note | Claim rules that a token must all satisfy. See [Custom claim rule](#gateway-policy-reference-claim-rule). |
+| custom\_claims | Array of claim rule | No | Claim rules that a token must all satisfy. See [Custom claim rule](#gateway-policy-reference-claim-rule). |
 | private\_endpoint, private\_endpoint\_overrides |  | No | Refused. The gateway reaches your identity provider over the internet. |
 
 `allowed_audience`, `allowed_clients`, or both are required, so that the authorizer admits only tokens issued to your application. `allowed_scopes` and `custom_claims` only narrow further: neither one is enough on its own, and an authorizer that lists neither `allowed_audience` nor `allowed_clients` is refused with "a `CUSTOM_JWT` authorizer lists `allowed_audience` or `allowed_clients`, so it admits only the tokens issued to them". A list that you include holds at least one item. For the provider-specific notes on which of the two to use, see [Authenticate callers to a gateway](gateway-authentication.md).
@@ -148,7 +148,7 @@ At request time:
 | routing | Array of routing rule | No | How candidates are ordered across providers, and failover. See [`routing`](#gateway-policy-reference-routing). |
 | orchestration | Array | No | Not available. Steps of {id, on\_success, on\_failure}, where id is a limit or routing id, and each outcome names a step, serve, or refuse. |
 | response | Object | No | Not available. {"model\_id": "user\_model" \| "serving\_model" \| "provider\_model"}: which model name a response reports. Without it, a response reports the name the caller sent. |
-| observability |  | No | Refused. Configure gateway logs with loggingConfig on CreateGateway or UpdateGateway. See [Monitor a gateway](gateway-monitoring.md). |
+| observability |  | No | Refused. Configure gateway logs with loggingConfig on CreateGateway or UpdateGateway. See [Configure gateway request logging](gateway-monitoring-logs.md). |
 
 ## Resource providers
 <a name="gateway-policy-reference-providers"></a>
@@ -254,7 +254,7 @@ Every provider names a `credential_provider` except a Amazon Bedrock provider, w
 | on\_status | Array of integer | One or more of 429, 503, and 529, each once. A status appears in at most one entry of a provider. Any other status is an error, because it can mean the provider already ran the request, or that a retry would fail the same way. |
 | max\_retries | Integer | 0 to 2. An entry at 0 never retries and gets a warning. |
 
-An empty `retry` list is an error. A policy can ask for at most 2 retries and 4 attempts in total, and the service limits each request to 1 retry whatever the policy says. On a Amazon Bedrock provider, a retry happens only when Amazon Bedrock refused a streaming request for capacity before starting it, which the gateway reports as 503 on Chat Completions and Responses and 529 on Messages; a listed 429 never fires there and gets a warning. For details, see [Improve reliability with retries, failover, and circuit breakers](gateway-reliability.md).
+An empty `retry` list is an error. A policy can request up to two retries across its entries. At runtime, the gateway currently retries at most once on the same provider. If a failover rule applies, it can then make one attempt on the backup provider. On a Amazon Bedrock provider, a retry happens only when Amazon Bedrock refused a streaming request for capacity before starting it, which the gateway reports as 503 on Chat Completions and Responses and 529 on Messages; a listed 429 never fires there and gets a warning. For details, see [Improve reliability with retries, failover, and circuit breakers](gateway-reliability.md).
 
 ## `user_models`
 <a name="gateway-policy-reference-user-models"></a>
@@ -287,7 +287,7 @@ No group lists models to try in turn. An alias is served by its one model, on wh
 | model | The model that serves the target, such as anthropic.claude-haiku-4-5 |
 | user\_model | The model group the request named, such as claude-latest. A request that names a model directly has no user\_model. |
 | api | messages, chat\_completions, or responses |
-| provider | A declared provider\_id, or \* for every target, including a system inference profile whose geography no declared provider has |
+| provider | A declared provider\_id, or \* for every eligible target. A direct system inference profile is eligible only if a declared Amazon Bedrock provider matches its geo and enables passthrough. See [Requests that name an inference profile](gateway-routing.md#gateway-routing-direct-profiles). |
 
 `geo` and `region` aren't selector keys. To select a geography, select its provider. A key with no value for a request matches nothing, even `*`; of these keys only `user_model` can be absent. A caller with no value for a declared identity label is refused with HTTP 403 `gateway_identity_claim_missing` before any selector runs.
 
@@ -358,7 +358,7 @@ An entry has at least one cap. For each bucket, the matching entry that names th
 | starts | Required with a duration period; not allowed with a named period | Same |
 + `period` is `minute`, `hour`, `day`, `week`, or `month`, each starting at its boundary in UTC (a week on Monday, a month on the 1st), or an ISO 8601 duration of whole days, hours, and minutes from 1 minute to 30 days, such as `PT90M`, `P1DT12H`, or `P10D`.
 + `starts` is an instant such as `2026-12-01T00:00:00Z`. Before it, the cap counts and refuses nothing. A windowed duration's windows start from it.
-+ `refill: windowed` resets the cap to full at the start of each window. `continuous` refills it steadily over the period. A `month` cap must be `windowed`.
++ `refill: windowed` adds the cap's amount at the start of each window, up to the cap's maximum balance. An overdrawn spend cap uses part or all of the refill to cover the overdraft. `continuous` refills it steadily over the period. A `month` cap must be `windowed`.
 + A spend cap refuses a request only once the bucket is overdrawn, because spend is charged after the response. A rate cap charges 1 on admission and refuses the request that would take it below 0.
 
 ## `routing`

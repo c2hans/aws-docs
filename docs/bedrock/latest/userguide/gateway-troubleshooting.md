@@ -77,7 +77,9 @@ The HTTP status is the same on both routes for every refusal code.
 
 | Code | Status | Meaning | What to do |
 | --- | --- | --- | --- |
-| gateway\_model\_not\_served | 400 | "The gateway serves no model named '<name>'." The name isn't an alias in the policy, an inference profile the policy passes through, or a third-party model. It's also returned for an alias when one of its Amazon Bedrock targets can't be used by the caller. | Name an inference profile (us.<model>) instead of a bare model ID, or an alias from the gateway's model list. If passthrough is off, ask the administrator to add an alias. |
+| gateway\_model\_not\_served | 400 | The gateway serves no model named '<name>'. The gateway cannot serve the requested name. For an alias, this can also mean the caller cannot use one of its Amazon Bedrock inference profiles, including a failover target. | Choose an alias or passthrough model from the gateway's model list. For a direct Amazon Bedrock request through the gateway, use a system inference profile whose provider enables passthrough. For an existing alias, check the caller's access to each target profile. |
+| gateway\_model\_not\_served | 400 | The gateway serves '<name>' on no provider for this API. The gateway recognizes the name, but none of its targets serves the requested API. | Use an API the model supports, or ask the administrator to configure the alias with a target that serves this API. |
+| gateway\_model\_not\_served | 400 | The gateway cannot identify the single model target required to continue this response. More than one target matches a request to continue a previous response. | Use a model name that resolves only to the original target, or start a new response without referencing the previous one. |
 | (none) | 404 | "The model '<name>' does not exist." The inference profile isn't offered in this Region or isn't available to the caller. | Pick a name from GET /gateway/<gatewayId>/<namespace>/v1/models. |
 | validation\_error | 400 | "Application inference profiles are not supported on Gateway routes." | Name a system inference profile or an alias. |
 | gateway\_unroutable\_request | 400 | The policy's target filtering removes every target for this caller and model. Callers in the gateway's account also see which filtering rules removed them. | Name another model, or ask the administrator to change target filtering. See [Control model access](gateway-model-access.md). |
@@ -170,6 +172,7 @@ A dollar limit can be overrun by the request that uses it up. Requests are admit
 | 403 naming bedrock:DeleteResourcePolicy when storing a policy version | Storing a policy version requires that action on the gateway. | Grant bedrock:DeleteResourcePolicy on the gateway. See [Identity and access management for gateways](gateway-iam.md). |
 | ConflictException on UpdateGateway | The version isn't READY yet, or expectedPolicyVersion doesn't match the version that's active. | Poll GetGatewayPolicyVersion until READY, and read activePolicyVersion again before retrying. |
 | ConflictException on DeleteGatewayPolicyVersion | You can't delete the active version. | Activate another version first. |
+| HTTP 404 ResourceNotFoundException on UpdateGatewayLimitBalance | The error says the selected policy version has no limit with the requested limitId. | Read the selected version with GetGatewayPolicyVersion and use the ID of the limit whose bucket you want to credit. |
 | ResourceNotFoundException | The gateway or version doesn't exist, or the gateway is being deleted. | Check the ID. Deleted version numbers are never reused. |
 | ValidationException when reusing a clientToken | The same token was sent with a different request. | Use a new token for each distinct request. |
 

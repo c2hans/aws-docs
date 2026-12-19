@@ -23,13 +23,22 @@ A gateway policy has exactly one authorizer, in `gateway.authorizers`. A policy 
 
 `LAMBDA` authorizers are not available. A policy that names one is refused.
 
-Whichever authorizer you choose, callers reach the gateway over the Amazon Bedrock Runtime endpoint (`https://bedrock-runtime.<region>.amazonaws.com`). FIPS endpoints aren't supported. For the preview limitations on AWS PrivateLink access, see [Network access](gateway-iam.md#gateway-iam-network).
+Whichever authorizer you choose, callers reach the gateway over the Amazon Bedrock Runtime endpoint (`https://bedrock-runtime.<region>.amazonaws.com`). FIPS endpoints aren't supported. For details about AWS PrivateLink access, see [Network access](gateway-iam.md#gateway-iam-network).
 
 Each request must carry exactly one credential, and it must be a kind the authorizer accepts. Otherwise the gateway refuses the request with HTTP 401, and the error message says what the gateway accepts. For example:
 
 ```
 This gateway does not take this credential. This gateway takes requests signed with AWS Signature Version 4 for the bedrock service, or a Bedrock API key.
 ```
+
+### Use Amazon Cognito with Okta
+<a name="gateway-authentication-cognito-okta"></a>
+
+When users sign in with Okta through Amazon Cognito, choose the gateway authorizer based on the credential your application sends with each gateway request.
++ **Cognito user pool access token.** The user pool issues and signs the access token after the user signs in with Okta. Configure a `CUSTOM_JWT` authorizer with the user pool's `discovery_url`. Include the Cognito app client ID in `allowed_clients`. Set `allowed_audience` only if the access token contains a matching `aud` claim. Send `Authorization: Bearer <access-token>` and turn off SigV4 signing for that request.
++ **Temporary AWS credentials from a Cognito identity pool.** Configure an `AWS_IAM` authorizer with `sigv4` in `credential_types`. Use the temporary credentials to sign each gateway request for the `bedrock` service in the gateway's Region.
+
+If a request returns HTTP 401, check the scheme in the outgoing `Authorization` header. For the user pool access token, expect `Bearer`. For a request signed with the identity pool credentials, expect `AWS4-HMAC-SHA256`.
 
 ## How identity labels work
 <a name="gateway-authentication-labels"></a>

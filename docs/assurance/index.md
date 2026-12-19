@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/assurance/index.html
 title: 'AWS Assurance'
 canonical_url: https://docs.aws.amazon.com/assurance/
 source: aws-documentation
-generated_on: 2026-12-17
+generated_on: 2026-12-19
 ---
 
 # AWS Assurance

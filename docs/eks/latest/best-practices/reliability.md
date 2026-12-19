@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/eks/latest/best-practices/reliability.html
 ---
 
-# Best Practices for Reliability
+# Best practices for reliability
 
 This section provides guidance about making workloads running on EKS resilient and highly-available
 

@@ -13,6 +13,8 @@ source_url: https://docs.aws.amazon.com/bedrock-agentcore/latest/devguide/using-
 
 For the complete permissions policy associated with `AWSServiceRoleForAgentRegistry`, see [AWSAgentRegistryServiceRolePolicy](https://docs.aws.amazon.com/aws-managed-policy/latest/reference/AWSAgentRegistryServiceRolePolicy.html) in the * AWS Managed Policy Reference Guide*.
 
+For information about changes to this policy, see [AgentCore updates to AWS managed policies](security-iam-awsmanpol.md#security-iam-awsmanpol-updates).
+
 ## Service-linked role permissions for AWS Agent Registry
 <a name="agent-registry-slr-permissions"></a>
 

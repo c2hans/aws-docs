@@ -10,7 +10,7 @@ Updates the properties of an existing field.
 <a name="API_connect-cases_UpdateField_RequestSyntax"></a>
 
 ```
-PUT /domains/{{domainId}}/fields/{{fieldId}} HTTP/1.1
+PUT /domains/{{domainId}}/fields/{{fieldId}}?identifierType={{identifierType}} HTTP/1.1
 Content-type: application/json
 
 {
@@ -34,6 +34,10 @@ Required: Yes
 The unique identifier of a field.
 Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: Yes
+
+ ** [identifierType](#API_connect-cases_UpdateField_RequestSyntax) **   <a name="connect-connect-cases_UpdateField-request-uri-identifierType"></a>
+Specifies how to read `fieldId`. To identify the field by its name, set this to `NAME`. The default is `ID`.
+Valid Values: `ID | NAME`
 
 ## Request Body
 <a name="API_connect-cases_UpdateField_RequestBody"></a>

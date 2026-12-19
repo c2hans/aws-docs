@@ -17,6 +17,8 @@ You use the Amazon Chime SDK console to create Amazon Chime SDK Voice Connectors
 1. Under **Voice connector name**, enter a name for the Voice Connector.
 
 1. Under **Encryption**, select **Enabled** or **Disabled**.
+**Note**
+Enabling encryption configures your Voice Connector to use TLS transport for SIP signaling and Secure RTP (SRTP) for media. Inbound calls use TLS transport, and unencrypted outbound calls are blocked.
 
 1. Under **Network Type**, select **DUAL\_STACK** or **IPV4\_ONLY**.
 
@@ -36,5 +38,5 @@ You use the Amazon Chime SDK console to create Amazon Chime SDK Voice Connectors
 
 1. Choose **Create Voice Connector**.
 
-**Note**
-Enabling encryption configures your Voice Connector to use TLS transport for SIP signaling and Secure RTP (SRTP) for media. Inbound calls use TLS transport, and unencrypted outbound calls are blocked.
+**Important**
+For Voice Connectors that will support fax calling, contact [AWS Support](chime-getting-admin-support.md) to enable your account.

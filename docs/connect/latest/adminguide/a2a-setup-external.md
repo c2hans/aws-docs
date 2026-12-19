@@ -49,6 +49,8 @@ Before you start, confirm that you have the following:
 
   For external collaborators, the bot locale settings depend on audio streaming:
   + **Audio streaming** (`audioStreamingEnabled` is `true`): The bot locale must use Amazon Nova Sonic speech-to-speech and contain a single `AMAZON.QInConnectIntent`. The bot does not perform speech-to-speech for the collaborator. Audio streams directly between Connect Customer and the external agent.
+
+    Because the external agent runs its own speech recognition and speech synthesis, callers can speak any language that the external agent supports, regardless of the bot locale. Use a bot locale that supports Amazon Nova Sonic speech-to-speech, such as `en_US`, even if callers speak a different language. Before the handoff and after the collaborator returns control, Connect Customer recognizes any caller speech in the bot locale and plays any prompts with the voice settings in your flow.
   + **Audio streaming off**: You can use any Amazon Lex speech recognition and text-to-speech settings.
 
 ## Store the external agent's API key

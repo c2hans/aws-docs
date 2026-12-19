@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::MediaConnect::RouterInput RouterInputStreamDetails
 
-<a name="aws-properties-mediaconnect-routerinput-routerinputstreamdetails-description"></a>The `RouterInputStreamDetails` property type specifies Property description not available. for an [AWS::MediaConnect::RouterInput](aws-resource-mediaconnect-routerinput.md).
+Configuration details for the router input stream.
 
 ## Syntax
 <a name="aws-properties-mediaconnect-routerinput-routerinputstreamdetails-syntax"></a>
@@ -46,37 +46,37 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-mediaconnect-routerinput-routerinputstreamdetails-properties"></a>
 
 `DestinationEndpoint`  <a name="cfn-mediaconnect-routerinput-routerinputstreamdetails-destinationendpoint"></a>
-Property description not available.
+Configuration details for a router input stream that is represented by a destination endpoint.
 *Required*: No
 *Type*: Json
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Failover`  <a name="cfn-mediaconnect-routerinput-routerinputstreamdetails-failover"></a>
-Property description not available.
+Configuration details for a failover router input that can automatically switch between two sources.
 *Required*: No
 *Type*: [FailoverRouterInputStreamDetails](aws-properties-mediaconnect-routerinput-failoverrouterinputstreamdetails.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `MediaConnectFlow`  <a name="cfn-mediaconnect-routerinput-routerinputstreamdetails-mediaconnectflow"></a>
-Property description not available.
+Configuration details for a MediaConnect flow when used as a router input source.
 *Required*: No
 *Type*: Json
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `MediaLiveChannel`  <a name="cfn-mediaconnect-routerinput-routerinputstreamdetails-medialivechannel"></a>
-Property description not available.
+Configuration details for a MediaLive channel when used as a router input source.
 *Required*: No
 *Type*: Json
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Merge`  <a name="cfn-mediaconnect-routerinput-routerinputstreamdetails-merge"></a>
-Property description not available.
+Configuration details for a merge router input that combines two input sources.
 *Required*: No
 *Type*: [MergeRouterInputStreamDetails](aws-properties-mediaconnect-routerinput-mergerouterinputstreamdetails.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Standard`  <a name="cfn-mediaconnect-routerinput-routerinputstreamdetails-standard"></a>
-Property description not available.
+Configuration details for a standard router input stream type.
 *Required*: No
 *Type*: [StandardRouterInputStreamDetails](aws-properties-mediaconnect-routerinput-standardrouterinputstreamdetails.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

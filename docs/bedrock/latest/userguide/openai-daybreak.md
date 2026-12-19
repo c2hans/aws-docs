@@ -57,7 +57,7 @@ If you already have access to Daybreak Blue on Amazon Bedrock, you don't need to
 
 Before you start an application, confirm the following:
 + You meet the [Prerequisites](trusted-access-programs.md#tap-prerequisites) for starting an application with a provider, including outbound identity federation.
-+ The AWS account that is billed for your usage (for an organization, the management account) has AWS Business Support or AWS Enterprise Support.
++ The AWS account that is billed for your usage (for an organization, the management account) has AWS Business Support, AWS Business Support\+, or a higher support plan.
 
 ### Apply for Daybreak Blue
 <a name="daybreak-blue-apply"></a>

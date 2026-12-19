@@ -23,3 +23,5 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 + [AWS::IAM::UserPolicy](aws-resource-iam-userpolicy.md)
 + [AWS::IAM::UserToGroupAddition](aws-resource-iam-usertogroupaddition.md)
 + [AWS::IAM::VirtualMFADevice](aws-resource-iam-virtualmfadevice.md)
++ [AWS::IAM::WorkloadIdentityProvider](aws-resource-iam-workloadidentityprovider.md)
++ [AWS::IAM::WorkloadIdentityTemplate](aws-resource-iam-workloadidentitytemplate.md)

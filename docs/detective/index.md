@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/detective/index.html
 title: 'Amazon Detective Documentation'
 canonical_url: https://docs.aws.amazon.com/detective/
 source: aws-documentation
-generated_on: 2026-12-17
+generated_on: 2026-12-19
 ---
 
 # Amazon Detective Documentation

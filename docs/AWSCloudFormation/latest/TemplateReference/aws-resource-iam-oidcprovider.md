@@ -6,26 +6,29 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::IAM::OIDCProvider
 
-Creates or updates an IAM entity to describe an identity provider (IdP) that supports [OpenID Connect (OIDC)](http://openid.net/connect/).
+Creates an IAM entity to describe an identity provider (IdP) that supports [OpenID Connect (OIDC)](http://openid.net/connect/).
 
 The OIDC provider that you create with this operation can be used as a principal in a role's trust policy. Such a policy establishes a trust relationship between AWS and the OIDC provider.
 
+If you are using an OIDC identity provider from Google, Facebook, or Amazon Cognito, you don't need to create a separate IAM identity provider. These OIDC identity providers are already built-in to AWS and are available for your use. Instead, you can move directly to creating new roles using your identity provider. To learn more, see [Creating a role for web identity or OpenID connect federation](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_create_for-idp_oidc.html) in the *IAM User Guide*.
+
 When you create the IAM OIDC provider, you specify the following:
 + The URL of the OIDC identity provider (IdP) to trust
-+ A list of client IDs (also known as audiences) that identify the application or applications that are allowed to authenticate using the OIDC provider
++ A list of client IDs (also known as audiences) that identify the application or applications allowed to authenticate using the OIDC provider
 + A list of tags that are attached to the specified IAM OIDC provider
 + A list of thumbprints of one or more server certificates that the IdP uses
++ A trusted identity propagation context provider that defines how the subject is derived and how keys from the provider's token are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).
++ The ARN of an AWS IAM Identity Center instance to associate with the OIDC provider. If you specify an IAM Identity Center instance, you must also specify a context provider.
 
-You get all of this information from the OIDC IdP that you want to use to access AWS.
+You get the URL, client IDs, and thumbprints from the OIDC IdP you want to use to access AWS.
 
-When you update the IAM OIDC provider, you specify the following:
-+ The URL of the OIDC identity provider (IdP) to trust
-+ A list of client IDs (also known as audiences) that replaces the existing list of client IDs associated with the OIDC IdP
-+ A list of tags that replaces the existing list of tags attached to the specified IAM OIDC provider
-+ A list of thumbprints that replaces the existing list of server certificates thumbprints that the IdP uses
+**Note**
+AWS secures communication with OIDC identity providers (IdPs) using our library of trusted root certificate authorities (CAs) to verify the JSON Web Key Set (JWKS) endpoint's TLS certificate. If your OIDC IdP relies on a certificate that is not signed by one of these trusted CAs, only then we secure communication using the thumbprints set in the IdP's configuration.
 
 **Note**
 The trust for the OIDC provider is derived from the IAM provider that this operation creates. Therefore, it is best to limit access to the [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html) operation to highly privileged users.
+
+To control who can configure trusted identity propagation on an OIDC provider, use the [iam:EnableIdentityPropagation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityPropagation), [iam:EnableIdentityCenterAssociation](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_EnableIdentityCenterAssociation), [iam:RequestIdentityProviderIssuers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityProviderIssuers), [iam:ResourceIdentityProviderIssuers](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityProviderIssuers), [iam:RequestIdentityCenterInstanceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_RequestIdentityCenterInstanceArn), and [iam:ResourceIdentityCenterInstanceArn](https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_iam-condition-keys.html#ck_ResourceIdentityCenterInstanceArn) condition keys in IAM policies. The `Request` keys contain the values in the request. The `Resource` keys contain the values stored on the provider.
 
 ## Syntax
 <a name="aws-resource-iam-oidcprovider-syntax"></a>
@@ -79,14 +82,15 @@ A list of client IDs (also known as audiences) that are associated with the spec
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `ContextProvider`  <a name="cfn-iam-oidcprovider-contextprovider"></a>
-Contains the trusted identity propagation context provider configuration for a SAML or OpenID Connect (OIDC) identity provider. The context provider defines how the subject is derived and how keys from the external identity provider's assertion or token are mapped into trusted context keys.
-This data type is used as a request parameter in the [CreateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateOpenIDConnectProvider.html), [UpdateOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateOpenIDConnectProvider.html), [CreateSAMLProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_CreateSAMLProvider.html), and [UpdateSAMLProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_UpdateSAMLProvider.html) operations, and as a response element in the [GetOpenIDConnectProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetOpenIDConnectProvider.html) and [GetSAMLProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_GetSAMLProvider.html) operations.
+The trusted identity propagation context provider configuration to associate with the OpenID Connect (OIDC) provider. The context provider defines how the subject is derived and how keys from the provider's token are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).
 *Required*: No
 *Type*: [ContextProvider](aws-properties-iam-oidcprovider-contextprovider.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `IdentityCenterInstanceArn`  <a name="cfn-iam-oidcprovider-identitycenterinstancearn"></a>
-Property description not available.
+The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the OpenID Connect (OIDC) provider. If you specify this parameter, you must also specify `ContextProvider`.
+For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the *IAM Identity Center API Reference*.
+You can use this property only in AWS Regions where AWS IAM Identity Center is generally available.
 *Required*: No
 *Type*: String
 *Minimum*: `10`
@@ -140,4 +144,68 @@ For more information about using the `Fn::GetAtt` intrinsic function, see [`Fn::
 Returns the Amazon Resource Name (ARN) for the specified `AWS::IAM::OIDCProvider` resource.
 
 `IdentityStoreArn`  <a name="IdentityStoreArn-fn::getatt"></a>
-Property description not available.
+The Amazon Resource Name (ARN) of the identity store that is resolved from the associated IAM Identity Center instance.
+For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the *IAM Identity Center API Reference*.
+This element is returned only when an IAM Identity Center instance is associated with the OIDC provider.
+
+## Examples
+<a name="aws-resource-iam-oidcprovider--examples"></a>
+
+### To create an OIDC provider with trusted identity propagation
+<a name="aws-resource-iam-oidcprovider--examples--To_create_an_OIDC_provider_with_trusted_identity_propagation"></a>
+
+The following example creates an OIDC provider with a context provider that uses the sub claim as the subject and maps the department claim to a trusted context key. It also associates an IAM Identity Center instance with the provider.
+
+The IAM Identity Center association is optional and is needed only for [group-based access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html). With group-based access, the value of the `sub` claim must match the user's username in the IAM Identity Center identity store.
+
+#### JSON
+<a name="aws-resource-iam-oidcprovider--examples--To_create_an_OIDC_provider_with_trusted_identity_propagation--json"></a>
+
+```json
+{
+    "AWSTemplateFormatVersion": "2010-09-09",
+    "Resources": {
+        "MyOIDCProvider": {
+            "Type": "AWS::IAM::OIDCProvider",
+            "Properties": {
+                "Url": "https://server.example.com",
+                "ClientIdList": [
+                    "my-application-id"
+                ],
+                "ContextProvider": {
+                    "SubjectSourceKey": "sub",
+                    "SubjectTypeValue": "user",
+                    "KeyDefinitionList": [
+                        {
+                            "SourceKey": "department",
+                            "TargetKey": "department"
+                        }
+                    ]
+                },
+                "IdentityCenterInstanceArn": "arn:aws:sso:::instance/ssoins-1234567890abcdef"
+            }
+        }
+    }
+}
+```
+
+#### YAML
+<a name="aws-resource-iam-oidcprovider--examples--To_create_an_OIDC_provider_with_trusted_identity_propagation--yaml"></a>
+
+```yaml
+AWSTemplateFormatVersion: "2010-09-09"
+Resources:
+  MyOIDCProvider:
+    Type: AWS::IAM::OIDCProvider
+    Properties:
+      Url: https://server.example.com
+      ClientIdList:
+        - my-application-id
+      ContextProvider:
+        SubjectSourceKey: sub
+        SubjectTypeValue: user
+        KeyDefinitionList:
+          - SourceKey: department
+            TargetKey: department
+      IdentityCenterInstanceArn: arn:aws:sso:::instance/ssoins-1234567890abcdef
+```

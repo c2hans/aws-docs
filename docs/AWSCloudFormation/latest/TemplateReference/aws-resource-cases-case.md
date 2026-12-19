@@ -11,10 +11,12 @@ If you provide a value for `PerformedBy.UserArn`, you must also have the [connec
 
 Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data types.
 
+You can also set the title, status, and customer profile of the case through the top-level `title`, `status`, and `customerId` parameters. Don't set the same value both at the top level and in `fields`.
+
 When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case.
 
 The following field is always required when creating a case:
-+  `title`
++ `title` - Provide it in `fields` or through the top-level `title` parameter.
 
 The following field may be required depending on the template configuration:
 + `customer_id` - Required only if the template's `requiredFields` list includes `customer_id`. When required, provide the full customer profile ARN in this format: `arn:aws:profile:your_AWS_Region:your_AWS_account_ID:domains/your_profiles_domain_name/profiles/profile_ID`. When not required, the field is optional and can be omitted, added, changed, or removed after case creation.

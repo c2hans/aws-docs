@@ -37,6 +37,7 @@ The following tables list the various Connect Customer feature specifications.
 | Maximum number of supervisors who can monitor the same agent's screen with live screen monitoring at the same time | 2 |
 | Maximum number of agents that one supervisor can monitor with live screen monitoring at the same time | 1 |
 | Contact record retention for all channels and subtypes (voice, email, tasks, and chat, including SMS, WhatsApp, and Apple Messages for Business). | 24 months from the time the associated contact was initiated. <br />You can choose to stream contact records to Kinesis so you can manage retention and perform advanced analysis. |
+| Case data retention | 7 years from the time the case was created. |
 | Maximum size of the returned data in a Lambda function | Less than 128 KB of UTF-8 data |
 | Limit on creating and deleting instances | 100 instances can be created or deleted in 30 days<br />Connect Customer enforces a limit on the **total** number of instances that you can create and delete in 30 days. If you exceed this limit, you will get an error message indicating there has been an excessive number of attempts at creating or deleting instances. You must wait 30 days before you can restart creating and deleting instances in your account.<br />For example, if you create 80 instances and delete 20 over the course of 30 days, you must wait an additional 30 days before you can create or delete any more instances. If you create and delete the same instance 100 times in 30 days, the limit also applies.  |
 | Searchable custom contact attributes | 50 |
@@ -230,7 +231,7 @@ The following table lists feature specifications for Connect Customer Rules.
 | Conditions in a rule  | 20 |
 | Rules with Natural Language condition for OnPostCallAnalysisAvailable event source | 100 |
 | Rules with Natural Language condition for OnPostChatAnalysisAvailable event source | 100 |
-| Rules with Natural Language condition for OnEmailAnalysisAvailable event source | 15 |
+| Rules with Natural Language condition for OnEmailAnalysisAvailable event source | 100 |
 | Rules for OnPostCallAnalysisAvailable event source | 500 |
 | Rules for OnPostChatAnalysisAvailable event source | 500 |
 | Rules for OnRealTimeCallAnalysisAvailable event source | 500 |

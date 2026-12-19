@@ -27,7 +27,6 @@ Offers a package of capabilities to a customer account, or to an organization or
    "DefaultAccessGroupArn": "{{string}}",
    "Description": "{{string}}",
    "ExpiresAt": {{number}},
-   "Message": "{{string}}",
    "PackageArn": "{{string}}",
    "RoleTags": {
       "{{string}}" : "{{string}}"
@@ -68,7 +67,7 @@ Pattern: `arn:aws[a-z0-9-]*:coda::[0-9]{12}:access-group/[a-z0-9]{1,64}`
 Required: Yes
 
  ** [Description](#API_CreateDelegation_RequestSyntax) **   <a name="CODA-CreateDelegation-request-Description"></a>
-A description of the delegation, shown to the customer.
+A description of the delegation. It is returned only to you, the service provider that created the delegation, and cannot be changed after creation.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*`
@@ -78,13 +77,6 @@ Required: No
 The date and time when the delegation and its grants expire. The value must be at least 8 days after the request and no later than 23:59:59 UTC on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29). Both bounds are inclusive.
 Type: Timestamp
 Required: Yes
-
- ** [Message](#API_CreateDelegation_RequestSyntax) **   <a name="CODA-CreateDelegation-request-Message"></a>
-A message delivered to the customer with the offer.
-Type: String
-Length Constraints: Minimum length of 0. Maximum length of 4096.
-Pattern: `[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*`
-Required: No
 
  ** [PackageArn](#API_CreateDelegation_RequestSyntax) **   <a name="CODA-CreateDelegation-request-PackageArn"></a>
 The ARN of the package to delegate. You must own the package.
@@ -139,7 +131,6 @@ Required: No
       "DelegationArn": "string",
       "Description": "string",
       "ExpiresAt": number,
-      "Message": "string",
       "PackageArn": "string",
       "ProposedExpiresAt": number,
       "RenewalStatus": "string",
@@ -148,7 +139,6 @@ Required: No
          "string" : "string"
       },
       "Status": "string",
-      "StatusReason": "string",
       "Tags": {
          "string" : "string"
       },

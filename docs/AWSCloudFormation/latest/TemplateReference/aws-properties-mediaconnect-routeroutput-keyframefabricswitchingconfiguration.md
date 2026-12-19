@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::MediaConnect::RouterOutput KeyFrameFabricSwitchingConfiguration
 
-<a name="aws-properties-mediaconnect-routeroutput-keyframefabricswitchingconfiguration-description"></a>The `KeyFrameFabricSwitchingConfiguration` property type specifies Property description not available. for an [AWS::MediaConnect::RouterOutput](aws-resource-mediaconnect-routeroutput.md).
+The switching configuration where the router output waits for a key frame on the new router input before it switches.
 
 ## Syntax
 <a name="aws-properties-mediaconnect-routeroutput-keyframefabricswitchingconfiguration-syntax"></a>
@@ -33,7 +33,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-mediaconnect-routeroutput-keyframefabricswitchingconfiguration-properties"></a>
 
 `KeyFrameWaitMilliseconds`  <a name="cfn-mediaconnect-routeroutput-keyframefabricswitchingconfiguration-keyframewaitmilliseconds"></a>
-Property description not available.
+The maximum time, in milliseconds, that the router output waits for a key frame on the new input before it switches. Set this value to at least the GOP (Group of Pictures) duration of your content, which your upstream encoder determines. If the wait time is shorter than the GOP duration, MediaConnect makes a best effort to switch without a key frame. The default is 3000.
 *Required*: No
 *Type*: Integer
 *Minimum*: `0`

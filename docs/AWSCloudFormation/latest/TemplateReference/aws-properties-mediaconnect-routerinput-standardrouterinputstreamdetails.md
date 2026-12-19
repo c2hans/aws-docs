@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::MediaConnect::RouterInput StandardRouterInputStreamDetails
 
-<a name="aws-properties-mediaconnect-routerinput-standardrouterinputstreamdetails-description"></a>The `StandardRouterInputStreamDetails` property type specifies Property description not available. for an [AWS::MediaConnect::RouterInput](aws-resource-mediaconnect-routerinput.md).
+Configuration details for a standard router input stream type.
 
 ## Syntax
 <a name="aws-properties-mediaconnect-routerinput-standardrouterinputstreamdetails-syntax"></a>
@@ -34,7 +34,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-mediaconnect-routerinput-standardrouterinputstreamdetails-properties"></a>
 
 `RtmpPush`  <a name="cfn-mediaconnect-routerinput-standardrouterinputstreamdetails-rtmppush"></a>
-Property description not available.
+The RTMP stream details for the standard router input stream, including the application and stream names.
 *Required*: No
 *Type*: [RtmpPushStreamDetails](aws-properties-mediaconnect-routerinput-rtmppushstreamdetails.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

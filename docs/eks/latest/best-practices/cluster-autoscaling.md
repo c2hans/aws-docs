@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/eks/latest/best-practices/cluster-autoscaling.html
 ---
 
-# Best Practices for Cluster Autoscaling
+# Best practices for cluster autoscaling
 
 This guide provides advice about Cluster Autoscaling, including guidance for Auto Mode, Karpenter and Kubernetes Cluster Autoscaler.
 

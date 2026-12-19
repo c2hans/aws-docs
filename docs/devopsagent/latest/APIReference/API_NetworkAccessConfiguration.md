@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_Netw
 
 # NetworkAccessConfiguration
 
-Specifies how AWS DevOps Agent reaches your application using a Release Management Environment
+Specifies how AWS Ops Agent reaches your application using a Release Management Environment
 
 ## Contents
 <a name="API_NetworkAccessConfiguration_Contents"></a>

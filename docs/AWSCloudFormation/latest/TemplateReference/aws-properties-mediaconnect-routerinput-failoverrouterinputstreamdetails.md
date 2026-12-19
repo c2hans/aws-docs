@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::MediaConnect::RouterInput FailoverRouterInputStreamDetails
 
-<a name="aws-properties-mediaconnect-routerinput-failoverrouterinputstreamdetails-description"></a>The `FailoverRouterInputStreamDetails` property type specifies Property description not available. for an [AWS::MediaConnect::RouterInput](aws-resource-mediaconnect-routerinput.md).
+Configuration details for a failover router input that can automatically switch between two sources.
 
 ## Syntax
 <a name="aws-properties-mediaconnect-routerinput-failoverrouterinputstreamdetails-syntax"></a>
@@ -37,13 +37,13 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-mediaconnect-routerinput-failoverrouterinputstreamdetails-properties"></a>
 
 `SourceIndexOneStreamDetails`  <a name="cfn-mediaconnect-routerinput-failoverrouterinputstreamdetails-sourceindexonestreamdetails"></a>
-Property description not available.
+Configuration details for the secondary source (index 1) in the failover setup.
 *Required*: Yes
 *Type*: [FailoverRouterInputIndexedStreamDetails](aws-properties-mediaconnect-routerinput-failoverrouterinputindexedstreamdetails.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `SourceIndexZeroStreamDetails`  <a name="cfn-mediaconnect-routerinput-failoverrouterinputstreamdetails-sourceindexzerostreamdetails"></a>
-Property description not available.
+Configuration details for the primary source (index 0) in the failover setup.
 *Required*: Yes
 *Type*: [FailoverRouterInputIndexedStreamDetails](aws-properties-mediaconnect-routerinput-failoverrouterinputindexedstreamdetails.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

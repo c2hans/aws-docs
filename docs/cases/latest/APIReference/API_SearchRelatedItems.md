@@ -13,7 +13,7 @@ If no filters are provided, this returns all related items associated with a cas
 <a name="API_connect-cases_SearchRelatedItems_RequestSyntax"></a>
 
 ```
-POST /domains/{{domainId}}/cases/{{caseId}}/related-items-search HTTP/1.1
+POST /domains/{{domainId}}/cases/{{caseId}}/related-items-search?identifierType={{identifierType}} HTTP/1.1
 Content-type: application/json
 
 {
@@ -40,6 +40,10 @@ Required: Yes
 The unique identifier of the Cases domain.
 Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: Yes
+
+ ** [identifierType](#API_connect-cases_SearchRelatedItems_RequestSyntax) **   <a name="connect-connect-cases_SearchRelatedItems-request-uri-identifierType"></a>
+Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
+Valid Values: `ID | NAME`
 
 ## Request Body
 <a name="API_connect-cases_SearchRelatedItems_RequestBody"></a>

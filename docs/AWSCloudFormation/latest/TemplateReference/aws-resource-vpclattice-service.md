@@ -27,6 +27,7 @@ To declare this entity in your CloudFormation template, use the following syntax
       "[CustomDomainName](#cfn-vpclattice-service-customdomainname)" : {{String}},
       "[DnsEntry](#cfn-vpclattice-service-dnsentry)" : {{DnsEntry}},
       "[IdleTimeoutSeconds](#cfn-vpclattice-service-idletimeoutseconds)" : {{Integer}},
+      "[MaxRequestDurationSeconds](#cfn-vpclattice-service-maxrequestdurationseconds)" : {{Integer}},
       "[Name](#cfn-vpclattice-service-name)" : {{String}},
       "[Tags](#cfn-vpclattice-service-tags)" : {{[ Tag, ... ]}}
     }
@@ -45,6 +46,7 @@ Properties:
   [DnsEntry](#cfn-vpclattice-service-dnsentry): {{
     DnsEntry}}
   [IdleTimeoutSeconds](#cfn-vpclattice-service-idletimeoutseconds): {{Integer}}
+  [MaxRequestDurationSeconds](#cfn-vpclattice-service-maxrequestdurationseconds): {{Integer}}
   [Name](#cfn-vpclattice-service-name): {{String}}
   [Tags](#cfn-vpclattice-service-tags): {{
     - Tag}}
@@ -90,6 +92,14 @@ Property description not available.
 *Type*: Integer
 *Minimum*: `60`
 *Maximum*: `600`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`MaxRequestDurationSeconds`  <a name="cfn-vpclattice-service-maxrequestdurationseconds"></a>
+Property description not available.
+*Required*: No
+*Type*: Integer
+*Minimum*: `60`
+*Maximum*: `1800`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Name`  <a name="cfn-vpclattice-service-name"></a>

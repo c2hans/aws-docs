@@ -17,7 +17,7 @@ Pattern: `[\p{L}\p{N}\p{P}\p{S}\p{Z}]+`
 Required: Yes
 
  ** networkAccess **   <a name="devopsagent-Type-ReleaseManagementConfiguration-networkAccess"></a>
-Specifies how AWS DevOps Agent reaches your application using a Release Management Environment
+Specifies how AWS Ops Agent reaches your application using a Release Management Environment
 Type: [NetworkAccessConfiguration](API_NetworkAccessConfiguration.md) object
  **Note: **This object is a Union. Only one member of this object can be specified or returned.
 Required: Yes

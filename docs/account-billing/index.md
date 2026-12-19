@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/account-billing/index.html
 title: 'AWS Billing and Cost Management Documentation'
 canonical_url: https://docs.aws.amazon.com/account-billing/
 source: aws-documentation
-generated_on: 2026-12-17
+generated_on: 2026-12-19
 ---
 
 # AWS Billing and Cost Management Documentation
@@ -33,7 +33,6 @@ AWS Billing and Cost Management is a service that provides features that helps y
 ## AWS Flat-Rate Plans
 
 - [AWS Flat-Rate Plans User Guide](/PricingPlanManager/latest/UserGuide/): Describes how to use AWS Flat-Rate Plans.
-- [API Reference for AWS Pricing Plan Manager](/pricingplanmanager/latest/APIReference/): Describes all the API operations for AWS Pricing Plan Manager with descriptions. Provides sample requests, responses, and errors for the supported web services protocols.
 
 ---
 

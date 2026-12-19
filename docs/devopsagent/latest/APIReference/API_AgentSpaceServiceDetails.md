@@ -4,13 +4,13 @@ source_url: https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_Agen
 
 # AgentSpaceServiceDetails
 
-Contains the service details for an AgentSpace integration, including the role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.
+Contains the service details for an AgentSpace integration, including the role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.
 
 ## Contents
 <a name="API_AgentSpaceServiceDetails_Contents"></a>
 
  ** assumableRoleArn **   <a name="devopsagent-Type-AgentSpaceServiceDetails-assumableRoleArn"></a>
-The Amazon Resource Name (ARN) of the IAM role that AWS DevOps Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.
+The Amazon Resource Name (ARN) of the IAM role that AWS Ops Agent assumes as this AgentSpace's identity when it calls linked AgentSpaces.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 255.
 Pattern: `arn:(aws|aws-cn|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+`

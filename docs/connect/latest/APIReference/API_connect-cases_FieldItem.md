@@ -4,16 +4,23 @@ source_url: https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-
 
 # FieldItem
 
-Object for field related information.
+Object for field related information. In a request, identify the field by `id` or `name`.
 
 ## Contents
 <a name="API_connect-cases_FieldItem_Contents"></a>
 
  ** id **   <a name="connect-Type-connect-cases_FieldItem-id"></a>
-Unique identifier of a field.
+Unique identifier of a field. In a request, provide `id` or `name`, not both.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 500.
-Required: Yes
+Required: No
+
+ ** name **   <a name="connect-Type-connect-cases_FieldItem-name"></a>
+The name of the field. In a request, you can provide `name` instead of `id`.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 100.
+Pattern: `.*[\S]`
+Required: No
 
 ## See Also
 <a name="API_connect-cases_FieldItem_SeeAlso"></a>

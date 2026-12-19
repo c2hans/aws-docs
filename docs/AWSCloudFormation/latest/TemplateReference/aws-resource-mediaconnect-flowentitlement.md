@@ -67,7 +67,7 @@ A description of the entitlement. This description appears only on the MediaConn
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Encryption`  <a name="cfn-mediaconnect-flowentitlement-encryption"></a>
- Encryption information.
+ The type of encryption that will be used on the output that is associated with this entitlement.
 *Required*: No
 *Type*: [Encryption](aws-properties-mediaconnect-flowentitlement-encryption.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

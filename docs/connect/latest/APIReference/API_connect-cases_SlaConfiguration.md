@@ -45,9 +45,9 @@ Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: No
 
  ** targetFieldValues **   <a name="connect-Type-connect-cases_SlaConfiguration-targetFieldValues"></a>
-Represents a list of target field values for the fieldId specified in SlaConfiguration.
+The target field values of the SLA, in the order they were provided. The SLA is met when the field reaches any one of these values.
 Type: Array of [FieldValueUnion](API_connect-cases_FieldValueUnion.md) objects
-Array Members: Fixed number of 1 item.
+Array Members: Minimum number of 1 item. Maximum number of 50 items.
 Required: No
 
 ## See Also

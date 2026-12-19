@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/dynamodb/index.html
 title: 'Amazon DynamoDB Documentation'
 canonical_url: https://docs.aws.amazon.com/dynamodb/
 source: aws-documentation
-generated_on: 2026-12-17
+generated_on: 2026-12-19
 ---
 
 # Amazon DynamoDB Documentation

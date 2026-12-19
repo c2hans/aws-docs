@@ -59,4 +59,5 @@ The following code examples show you how to use Amazon CloudWatch with an AWS so
   + [Monitor DynamoDB performance](cloudwatch_example_cross_MonitorDynamoDB_section.md)
   + [Run CPU stress tests on virtual machine instances using fault injection](cloudwatch_example_iam_GettingStarted_069_section.md)
   + [Send OpenTelemetry metrics and alarm on them with PromQL](cloudwatch_example_cloudwatch_Scenario_OTelMetrics_section.md)
+  + [Send a notification when a CloudWatch alarm fires](cloudwatch_example_sns_Scenario_CloudWatchAlarmNotification_section.md)
   + [Using property variables in monitoring dashboards to monitor multiple serverless functions](cloudwatch_example_iam_GettingStarted_032_section.md)

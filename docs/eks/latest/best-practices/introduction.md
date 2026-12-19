@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/eks/latest/best-practices/introduction.html
 ---
 
-# Amazon EKS Best Practices Guide
+# Amazon EKS best practices guide
 
 **Tip**
  [Explore](https://awsworkshop.io/eks?trk=4a9b4147-2490-4c63-bc9f-f8a84b122c8c&sc_channel=el) best practices through Amazon EKS workshops.

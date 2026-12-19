@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::MediaConnect::FlowOutput TlsEncryptionConfiguration
 
-<a name="aws-properties-mediaconnect-flowoutput-tlsencryptionconfiguration-description"></a>The `TlsEncryptionConfiguration` property type specifies Property description not available. for an [AWS::MediaConnect::FlowOutput](aws-resource-mediaconnect-flowoutput.md).
+The configuration settings for TLS encryption.
 
 ## Syntax
 <a name="aws-properties-mediaconnect-flowoutput-tlsencryptionconfiguration-syntax"></a>
@@ -33,7 +33,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-mediaconnect-flowoutput-tlsencryptionconfiguration-properties"></a>
 
 `Public`  <a name="cfn-mediaconnect-flowoutput-tlsencryptionconfiguration-public"></a>
-Property description not available.
+The TLS encryption configuration that validates the destination by using a publicly trusted certificate authority.
 *Required*: Yes
 *Type*: Json
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

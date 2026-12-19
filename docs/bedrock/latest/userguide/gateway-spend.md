@@ -7,7 +7,9 @@ source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-spend.h
 **Note**
 Amazon Bedrock Gateway is in preview release and is subject to change. To request access, complete the [Amazon Bedrock Gateway preview access form](https://pages.awscloud.com/Amazon-Bedrock-Gateway-Preview.html).
 
-Use limits in a gateway policy to cap how much your callers can spend, in US dollars, and how many requests they can send. You can apply a limit to the whole gateway, or keep a separate balance for each user, team, model, or API. A request that a limit has no room for is refused before it reaches a model.
+Use a gateway policy to set dollar and request limits for the whole gateway or for each user, team, model, or API. The gateway checks the applicable limits before admitting a request. When a dollar balance is overdrawn, the gateway refuses new requests covered by that limit before they reach a model. The final cost of a request is known only after it runs. Several requests admitted at the same time can each add to the overdraft. For details, see [When a request is charged](#gateway-spend-charging).
+
+If you use Claude Code or Codex, see [Check your spend limit in a coding tool](#gateway-spend-coding-tools).
 
 ## How limits work
 <a name="gateway-spend-how"></a>
@@ -116,7 +118,7 @@ Token-per-minute caps (`"unit": "tokens"`) are not available. A policy that uses
 
 ### Windowed and continuous refill
 <a name="gateway-spend-refill"></a>
-+ `windowed`: the bucket is full at the start of each period and isn't refilled until the next period starts. A $25 daily windowed cap gives $25 at 00:00 UTC; once it's used, requests are refused until the next day.
++ A `windowed` cap refills at the start of each period, up to the cap's amount. For a spend cap, the refill first pays off any overdraft from the previous period. For `period: day`, the refill occurs at 00:00 UTC.
 + `continuous`: the bucket refills steadily, at `amount` per `period`, up to `amount`. A rate cap of 60 requests per minute refills one request every second, which smooths bursts. Use a continuous spend cap, for example $1 per minute, to stop a burst of traffic from using a whole day's budget at once.
 
 A `month` cap must be `windowed`, because a calendar month has no fixed length.
@@ -143,6 +145,8 @@ A request is checked against your limits before it runs, but its dollar cost is 
 1. **When the request ends**, the balance is corrected to the request's final cost.
 
 As a result, **a dollar limit can go over its amount**. A request that costs more than the remaining balance is still served, and the balance goes negative. The next request is refused until the balance refills back to zero or above. Concurrent requests that were admitted together can each overdraw the balance in the same way. Set dollar amounts with this margin in mind, especially for long-running or high-output requests.
+
+For a windowed spend cap, overspend carries into the next window. For example, if a $100 daily cap ends the day $8 overdrawn, the next day's $100 refill covers the $8 and leaves $92 available.
 
 A rate limit charges each request exactly 1 at admission, never a fraction.
 
@@ -274,23 +278,30 @@ Responses from a gateway, allowed or refused, report the limit that is closest t
 
 These headers let an application show a user their remaining budget without a separate call.
 
-**Coding tools.** On the Anthropic Messages path, the gateway also sends the `anthropic-ratelimit-unified-*` headers that Claude Code reads in gateway mode, so Claude Code shows the limit in `/usage` and shows its own usage warnings (from 75% used) and limit message. For Codex, the gateway sends `x-codex-primary-used-percent`, `x-codex-primary-window-minutes`, and `x-codex-primary-reset-at`. See [Send requests through a gateway](gateway-send-requests.md).
+**Coding tools.** On Messages requests, the gateway also reports limit status in `anthropic-ratelimit-unified-*` headers. For Codex, the gateway sends `x-codex-primary-used-percent`, `x-codex-primary-window-minutes`, and `x-codex-primary-reset-at`.
 
 **Callers from other accounts.** If a caller is from an AWS account other than the gateway owner's, the gateway shows them limit headers and the limit's name only for limits grouped by an identity label, whose balance is theirs alone. For shared limits, such as an organization-wide cap, the caller sees a refusal message that names no limit or gateway.
+
+## Check your spend limit in a coding tool
+<a name="gateway-spend-coding-tools"></a>
+
+These commands show how much of your individual gateway spend limit you've used. They don't show team or organization usage.
++ **Claude Code.** Run `/usage` in your gateway session.
++ **Codex.** Send a prompt through the gateway, then run `/status` in the same session.
 
 ## See what a caller has spent
 <a name="gateway-spend-seeing"></a>
 
 A gateway has no API that reports a balance on demand.
-+ **How much is left right now.** Read the limit headers on a governed response, as described in [Limit headers](#gateway-spend-limit-headers). This is the balance the next request is measured against, but it arrives only on a request the caller is already making.
++ **Headroom at admission.** On an admitted request, `x-amzn-gateway-limit-remaining` shows how much room was available for the reported limit before the current request’s dollar charge. It includes a short-lived estimate of recent usage and displays zero for an overdrawn balance. See [Limit headers](#gateway-spend-limit-headers).
 + **What counted toward a caller's limit.** Query the gateway's log records to see the charges it applied to the limit.
 + **Billed inference costs by IAM principal.** Query your AWS Cost and Usage Report (CUR) 2.0 export as shown in [Set a spending limit and report costs by IAM principal](gateway-cost-by-principal.md).
 
-Turn logging on as described in [Monitor a gateway](gateway-monitoring.md). A request's records reach your Amazon S3 bucket within about a minute of the request ending, and the `year=` through `hour=` folders are Hive-style partitions, so Amazon Athena can prune by time.
+Turn logging on as described in [Configure gateway request logging](gateway-monitoring-logs.md). A request's records reach your Amazon S3 bucket within about a minute of the request ending, and the `year=` through `hour=` folders are Hive-style partitions, so Amazon Athena can prune by time.
 
-Each request that a limit charged writes one `bedrock.gateway.policy` record per limit, alongside the `bedrock.gateway.request` record that carries the caller's identity labels. To attribute spend to a caller, sum `bedrock.limit.request_charge` over a limit's `bedrock.limit.definition_id`, restrict the rows to the window you care about with `bedrock.limit.window_start` and `bedrock.limit.window_end`, and group by the `bedrock.identity.<label>` attribute that names the caller. The cap those charges count against is in the policy document, which `GetGatewayPolicyVersion` returns. For the full record reference, see [What a record contains](gateway-monitoring.md#gateway-monitoring-record-contents).
+Each request that a limit charged writes one `bedrock.gateway.policy` record per limit, alongside the `bedrock.gateway.request` record that carries the caller's identity labels. To attribute spend to a caller, sum `bedrock.limit.request_charge` over a limit's `bedrock.limit.definition_id`, restrict the rows to the window you care about with `bedrock.limit.window_start` and `bedrock.limit.window_end`, and group by the `bedrock.identity.<label>` attribute that names the caller. The cap those charges count against is in the policy document, which `GetGatewayPolicyVersion` returns. For the full record reference, see [What a record contains](gateway-monitoring-logs.md#gateway-monitoring-record-contents).
 
-To watch a limit without querying anything, alarm on the `GatewayLimitUtilization` metric, which carries a `LimitId` dimension. See [CloudWatch metrics](gateway-monitoring.md#gateway-monitoring-metrics).
+To receive a notification when requests approach a limit, configure a CloudWatch alarm as described in [CloudWatch metrics](gateway-monitoring.md#gateway-monitoring-metrics).
 
 **Important**
 Treat a total from the records as a floor rather than an exact balance, for three reasons. A credit added with `UpdateGatewayLimitBalance` raises a balance without writing a charge, so a bucket that was credited holds more than the records imply. Records can be missing: a request made in the first few minutes after you turn logging on or change the destination might have no record, and records are dropped while a destination is broken. And a limit that isn't grouped by an identity label counts every caller in one bucket, so one caller's charges are not that bucket's usage.
@@ -317,18 +328,17 @@ Host: bedrock.us-east-1.amazonaws.com
 ```
 + `dimensions` names one value for each of the limit's `group_by` keys.
 + `cap` identifies the cap in the decisive entry: `kind` is `SPEND` or `RATE`, `unit` is `USD` or `REQUESTS`, and `refill` is `WINDOWED`.
-+ `credit` is either `{ "amount": "<n>" }` or `{ "full": {} }`, which refills the bucket to the cap's amount. A spend credit can have up to 9 decimal places; a rate credit is a whole number.
++ Set `credit` to `{ "amount": "<n>" }` to specify an amount, or to `{ "full": {} }` to request the amount needed to fill the bucket. A single spend credit, including `full`, adds at most $1,000,000. A spend credit can have up to 9 decimal places. A rate credit is a whole number.
 + `result` in the response is `CREDITED`, `NOT_CREDITED` (nothing was applied; you can safely retry), or `UNKNOWN`.
 
 Restrictions:
 + Only `windowed` caps whose period is `day`, `week`, or `month` can be credited. Continuous caps and duration periods can't.
-+ Each bucket of a cap can be credited at most 3 times per daily window and 10 times per weekly or monthly window.
-+ A single credit can add at most $1,000,000.
-+ An `amount` can't be larger than the cap's own amount. A larger one is refused with `400 ValidationException` and the message "The credit amount is above the cap's amount." The $1,000,000 above is a ceiling on top of that, not an amount you can always send. To refill a bucket whatever the cap is, send `{ "full": {} }`; to give a caller more than the cap allows, raise the cap's `amount` in a new policy version.
++ The gateway counts credits separately for each bucket under each cap definition. Each bucket can receive up to 3 credits per daily window or 10 per weekly or monthly window. If you remove a cap and later restore it, each bucket under the restored cap starts a new credit count.
++ An `amount` can't be larger than the cap's own amount. A larger one is refused with `400 ValidationException` and the message "The credit amount is above the cap's amount." To give a caller more than the cap allows, first raise the cap's `amount` in a new policy version. See [Change limits safely](#gateway-spend-change).
 + Each AWS account can make about one balance update a second. A call sent sooner is refused with `429 ThrottlingException` and the message "Too many requests. Retry after a few seconds." Nothing is credited, so send the same request again after a short wait, and leave a few seconds between calls.
 
 **Important**
-A credit pays off an overdrawn balance before it adds anything spendable. A dollar limit can go negative (see [When a request is charged](#gateway-spend-charging)), so crediting $30 to a caller who is $40 overdrawn leaves them $10 overdrawn and still refused, even though `result` is `CREDITED`. Send `{ "full": {} }`, or an amount that covers the overdraft as well, to get the caller running again.
+A credit pays off an overdrawn balance before it adds anything spendable. A dollar limit can go negative (see [When a request is charged](#gateway-spend-charging)), so crediting $30 to a caller who is $40 overdrawn leaves them $10 overdrawn and still refused, even though `result` is `CREDITED`. If the cap allows a $45 credit, applying it to the original $40 overdraft leaves $5 available.
 `dimensions` must match exactly the value the gateway reads for the caller. A value that matches no caller's bucket still returns `CREDITED`, but credits a bucket that no request uses, and the user stays refused.
 For an IAM caller, `aws:PrincipalArn` resolves to the IAM role ARN (including its path), not the STS assumed-role session ARN. `aws:userid` resolves to the role's unique ID and session name, such as `AROAEXAMPLEID:jane`. For an OIDC caller, a claim resolves to the value as the token states it.
 To find the right value, read it from the caller's logs (the `bedrock.identity.<label>` attributes in gateway logs) or run `SimulateGatewayPolicy` with the caller's attributes and read `results[].limits[].checks[].dimensions`. See [Monitor a gateway](gateway-monitoring.md).
@@ -340,7 +350,7 @@ You change limits by creating and activating a new policy version. A new version
 
 | Change | Effect on existing balances |
 | --- | --- |
-| Raise a cap's amount | The current balance is kept; it isn't topped up by the difference. Raising a $50 cap to $100 doesn't add $50 to a user who has used $40. A refused user stays refused until the cap refills. |
+| Raise a cap's amount | The current balance is preserved. For example, if $10 remains when you raise a $50 daily cap to $100, the caller still has $10 for the current window. To increase that balance before the next refill, use [Add to a caller's balance](#gateway-spend-credit). |
 | Lower a cap's amount | The balance is reduced to the new amount if it was higher. An overdrawn balance stays overdrawn. |
 | Change a limit's id, group\_by, an entry's match, or a cap's period, refill, or unit | The limit is treated as new, and every bucket starts full. |
 | Change the authorizer's settings or identity labels | Every bucket starts fresh. Reverting the authorizer makes the old balances apply again. |

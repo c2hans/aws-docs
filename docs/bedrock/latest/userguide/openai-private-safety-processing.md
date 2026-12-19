@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/openai-private-safety-processing.html
 ---
 
-# Private Safety Processing (PSP) for OpenAI models on Amazon Bedrock (preview)
+# Private Safety Processing (PSP) for OpenAI models (preview)
 
 Private Safety Processing (PSP) on Amazon Bedrock enables stronger safeguards for frontier models while giving you control over where retained content is stored and how it is protected. As frontier models become more capable, detecting potential activity that violates AWS's or OpenAI's terms of service or use policies requires expanding automated safety checks from individual requests to patterns across related interactions. For these models, Amazon Bedrock retains inputs and outputs for 30 days when automated safety systems flag them. Automated systems then review the retained content for activities that violate AWS's or OpenAI's terms of service or use policies. PSP on Amazon Bedrock is designed to follow OpenAI retention policies that are consistent across serving platforms.
 
@@ -27,7 +27,7 @@ PSP supports the following model during the preview. If your account isn't enrol
 
 | Model | Model ID | Also requires |
 | --- | --- | --- |
-| [GPT-6 Cyber](model-card-openai-gpt-6-cyber.md) | openai.gpt-6-cyber | [Approval for OpenAIDaybreak Red](openai-daybreak.md#daybreak-red) |
+| [GPT-6 Cyber](model-card-openai-gpt-6-cyber.md) | openai.gpt-6-cyber | [Approval for OpenAI Daybreak Red](openai-daybreak.md#daybreak-red) |
 
 ## How data retention works in PSP
 <a name="psp-how"></a>

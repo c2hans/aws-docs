@@ -10,7 +10,7 @@ Configuration for bidirectional Slack communication.
 <a name="API_SlackBidirectionalConfiguration_Contents"></a>
 
  ** roleArn **   <a name="devopsagent-Type-SlackBidirectionalConfiguration-roleArn"></a>
-IAM role ARN that AWS DevOps Agent assumes to exchange messages with your Slack workspace on behalf of this association.
+IAM role ARN that AWS Ops Agent assumes to exchange messages with your Slack workspace on behalf of this association.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 255.
 Pattern: `arn:(aws|aws-cn|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+`

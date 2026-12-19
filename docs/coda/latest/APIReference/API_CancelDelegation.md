@@ -50,7 +50,6 @@ Required: Yes
       "DelegationArn": "string",
       "Description": "string",
       "ExpiresAt": number,
-      "Message": "string",
       "PackageArn": "string",
       "ProposedExpiresAt": number,
       "RenewalStatus": "string",
@@ -59,7 +58,6 @@ Required: Yes
          "string" : "string"
       },
       "Status": "string",
-      "StatusReason": "string",
       "Tags": {
          "string" : "string"
       },

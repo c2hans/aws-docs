@@ -18,7 +18,7 @@ This action is irreversible. After you delete a case, you cannot recover its dat
 <a name="API_connect-cases_DeleteCase_RequestSyntax"></a>
 
 ```
-DELETE /domains/{{domainId}}/cases/{{caseId}} HTTP/1.1
+DELETE /domains/{{domainId}}/cases/{{caseId}}?identifierType={{identifierType}} HTTP/1.1
 ```
 
 ## URI Request Parameters
@@ -36,6 +36,10 @@ Required: Yes
 A unique identifier of the Cases domain.
 Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: Yes
+
+ ** [identifierType](#API_connect-cases_DeleteCase_RequestSyntax) **   <a name="connect-connect-cases_DeleteCase-request-uri-identifierType"></a>
+Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
+Valid Values: `ID | NAME`
 
 ## Request Body
 <a name="API_connect-cases_DeleteCase_RequestBody"></a>

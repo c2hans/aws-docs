@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/aurora-dsql/latest/APIReference/API_Upda
 
 # UpdateCluster
 
-The *UpdateCluster* API allows you to modify both single-Region and multi-Region cluster configurations. With the *multiRegionProperties* parameter, you can set the witness Region and peer clusters of a multi-Region cluster.
+The *UpdateCluster* API allows you to modify both single-Region and multi-Region cluster configurations. Use the *multiRegionProperties* parameter to set the peer clusters of a multi-Region cluster. For a cluster that has a witness Region, you can also set the witness Region.
 
 **Note**
  *UpdateCluster* accepts *multiRegionProperties* when a multi-Region cluster is in the `PENDING_SETUP` state. After peering completes, *UpdateCluster* rejects any request that includes *multiRegionProperties*. To use a different witness Region or peer clusters, create a new multi-Region cluster.
@@ -67,6 +67,7 @@ Content-type: application/json
    ],
    "multiRegionProperties": {
       "clusters": [ "{{string}}" ],
+      "multiRegionEnabled": {{boolean}},
       "witnessRegion": "{{string}}"
    },
    "recoveryPeriodInDays": {{number}}

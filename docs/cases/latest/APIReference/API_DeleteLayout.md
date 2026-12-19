@@ -15,7 +15,7 @@ After a layout is deleted:
 <a name="API_connect-cases_DeleteLayout_RequestSyntax"></a>
 
 ```
-DELETE /domains/{{domainId}}/layouts/{{layoutId}} HTTP/1.1
+DELETE /domains/{{domainId}}/layouts/{{layoutId}}?identifierType={{identifierType}} HTTP/1.1
 ```
 
 ## URI Request Parameters
@@ -27,6 +27,10 @@ The request uses the following URI parameters.
 The unique identifier of the Cases domain.
 Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: Yes
+
+ ** [identifierType](#API_connect-cases_DeleteLayout_RequestSyntax) **   <a name="connect-connect-cases_DeleteLayout-request-uri-identifierType"></a>
+Specifies how to read `layoutId`. To identify the layout by its name, set this to `NAME`. The default is `ID`.
+Valid Values: `ID | NAME`
 
  ** [layoutId](#API_connect-cases_DeleteLayout_RequestSyntax) **   <a name="connect-connect-cases_DeleteLayout-request-uri-layoutId"></a>
 The unique identifier of the layout.

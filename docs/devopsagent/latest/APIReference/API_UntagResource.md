@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_Unta
 
 # UntagResource
 
-Removes tags from the specified AWS DevOps Agent resource.
+Removes tags from the specified AWS Ops Agent resource.
 
 ## Request Syntax
 <a name="API_UntagResource_RequestSyntax"></a>

@@ -99,3 +99,6 @@ Amazon Chime SDK Voice Connectors have the following bandwidth requirements:
 + T.38 fax
   + With V.34: \~40 kbps. This includes media payload and packet overhead.
   + Without V.34: \~20 kbps. This includes media payload and packet overhead.
+
+**Important**
+For Voice Connectors that will support fax calling, contact [AWS Support](chime-getting-admin-support.md) to enable your account.

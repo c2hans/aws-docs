@@ -4,16 +4,23 @@ source_url: https://docs.aws.amazon.com/cases/latest/APIReference/API_FieldIdent
 
 # FieldIdentifier
 
-Object for unique identifier of a field.
+Object for unique identifier of a field. Identify the field by `id` or `name`.
 
 ## Contents
 <a name="API_connect-cases_FieldIdentifier_Contents"></a>
 
  ** id **   <a name="connect-Type-connect-cases_FieldIdentifier-id"></a>
-Unique identifier of a field.
+Unique identifier of a field. Provide `id` or `name`, not both.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 500.
-Required: Yes
+Required: No
+
+ ** name **   <a name="connect-Type-connect-cases_FieldIdentifier-name"></a>
+The name of the field. You can provide `name` instead of `id`. `PutCaseEventConfiguration` and `StartMergeCases` don't support `name`.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 100.
+Pattern: `.*[\S]`
+Required: No
 
 ## See Also
 <a name="API_connect-cases_FieldIdentifier_SeeAlso"></a>

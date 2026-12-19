@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/anthropic-efs-enterprise-data-controls.html
 ---
 
-# Enterprise Frontier Safeguards and Enterprise Data Controls on Amazon Bedrock (preview)
+# Enterprise Frontier Safeguards and Enterprise Data Controls for Anthropic models (preview)
 
 ## Introduction
 <a name="efs-edc-intro"></a>

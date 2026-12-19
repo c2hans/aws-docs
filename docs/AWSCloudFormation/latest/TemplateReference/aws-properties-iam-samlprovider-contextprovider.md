@@ -49,7 +49,7 @@ A list of source-to-target key mappings that define how keys from the external i
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `SubjectSourceKey`  <a name="cfn-iam-samlprovider-contextprovider-subjectsourcekey"></a>
-The source key that is used to derive the subject for the injected trusted context. This value identifies the claim or attribute in the external identity provider's assertion or token that supplies the subject.
+The source key that is used to derive the subject for the attached TIP context. This value identifies the claim or attribute in the external identity provider's assertion or token that supplies the subject.
 The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single spaces, and the following characters: `_ . : / = + - @ #`. It can't start or end with a space or contain two spaces in a row.
 *Required*: Yes
 *Type*: String

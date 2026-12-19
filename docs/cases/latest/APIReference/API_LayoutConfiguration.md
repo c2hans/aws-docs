@@ -10,9 +10,16 @@ Object to store configuration of layouts associated to the template.
 <a name="API_connect-cases_LayoutConfiguration_Contents"></a>
 
  ** defaultLayout **   <a name="connect-Type-connect-cases_LayoutConfiguration-defaultLayout"></a>
- Unique identifier of a layout.
+ Unique identifier of a layout. In a request, provide `defaultLayout` or `defaultLayoutName`, not both.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 500.
+Required: No
+
+ ** defaultLayoutName **   <a name="connect-Type-connect-cases_LayoutConfiguration-defaultLayoutName"></a>
+The name of the default layout. In a request, you can provide `defaultLayoutName` instead of `defaultLayout`.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 100.
+Pattern: `.*[\S]`
 Required: No
 
 ## See Also

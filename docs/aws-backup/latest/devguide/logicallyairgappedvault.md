@@ -753,9 +753,9 @@ When performing logically air-gapped vault copy operations, customers can utiliz
             "Effect": "Allow",
             "Action": "kms:DescribeKey",
             "Resource": [
-                "arn:aws:kms:*:[source-resource-key-account-id]:key/*",  //[Source resource CMK]
-                "arn:aws:kms:*:[source-account-id]:key/*",  //[Source logically air-gapped vault CMK]
-                "arn:aws:kms:*:[destination-account-id]:key/*"  //[Destination logically air-gapped vault CMK]
+                "arn:aws:kms:*:[source-resource-key-account-id]:key/[source-resource-key-id]",
+                "arn:aws:kms:*:[source-vault-key-account-id]:key/[source-vault-key-id]",
+                "arn:aws:kms:*:[destination-vault-key-account-id]:key/[destination-vault-key-id]"
             ]
         },
         {
@@ -763,9 +763,9 @@ When performing logically air-gapped vault copy operations, customers can utiliz
             "Effect": "Allow",
             "Action": "kms:CreateGrant",
             "Resource": [
-                "arn:aws:kms:*:[source-resource-key-account-id]:key/*",  //[Source resource CMK]
-                "arn:aws:kms:*:[source-account-id]:key/*",  //[Source logically air-gapped vault CMK]
-                "arn:aws:kms:*:[destination-account-id]:key/*"  //[Destination logically air-gapped vault CMK]
+                "arn:aws:kms:*:[source-resource-key-account-id]:key/[source-resource-key-id]",
+                "arn:aws:kms:*:[source-vault-key-account-id]:key/[source-vault-key-id]",
+                "arn:aws:kms:*:[destination-vault-key-account-id]:key/[destination-vault-key-id]"
             ],
             "Condition": {
                 "Bool": {

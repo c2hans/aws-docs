@@ -16,7 +16,8 @@ Content-type: application/json
 {
    "fields": [
       {
-         "id": "{{string}}"
+         "id": "{{string}}",
+         "name": "{{string}}"
       }
    ]
 }

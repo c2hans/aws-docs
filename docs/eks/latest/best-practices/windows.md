@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/eks/latest/best-practices/windows.html
 ---
 
-# Best Practices for Windows
+# Best practices for Windows
 
 This guide provides advice about running windows containers and nodes.
 
@@ -11,13 +11,13 @@ This guide provides advice about running windows containers and nodes.
 + [Configure gMSA for Windows Pods and containers](windows-gmsa.md)
 + [Windows worker nodes hardening](windows-hardening.md)
 + [Container image scanning](windows-images.md)
-+ [Windows Server version and License](windows-licensing.md)
++ [Windows Server version and license](windows-licensing.md)
 + [Logging](windows-logging.md)
 + [Monitoring](windows-monitoring.md)
-+ [Windows Networking](windows-networking.md)
++ [Windows networking](windows-networking.md)
 + [Avoiding OOM errors](windows-oom.md)
-+ [Patching Windows Servers and Containers](windows-patching.md)
-+ [Running Heterogeneous workloads](windows-scheduling.md)
-+ [Pod Security Contexts](windows-security.md)
++ [Patching Windows Servers and containers](windows-patching.md)
++ [Running heterogeneous workloads](windows-scheduling.md)
++ [Pod security contexts](windows-security.md)
 + [Persistent storage options](windows-storage.md)
 + [Hardening Windows container images](windows-hardening-containers-images.md)

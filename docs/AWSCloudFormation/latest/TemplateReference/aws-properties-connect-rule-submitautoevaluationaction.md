@@ -18,7 +18,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```json
 {
-  "[EvaluationFormArn](#cfn-connect-rule-submitautoevaluationaction-evaluationformarn)" : {{String}}
+  "[EvaluationFormArn](#cfn-connect-rule-submitautoevaluationaction-evaluationformarn)" : {{String}},
+  "[ParticipantSelection](#cfn-connect-rule-submitautoevaluationaction-participantselection)" : {{AutoEvaluationParticipantSelection}}
 }
 ```
 
@@ -27,6 +28,8 @@ To declare this entity in your CloudFormation template, use the following syntax
 
 ```yaml
   [EvaluationFormArn](#cfn-connect-rule-submitautoevaluationaction-evaluationformarn): {{String}}
+  [ParticipantSelection](#cfn-connect-rule-submitautoevaluationaction-participantselection): {{
+    AutoEvaluationParticipantSelection}}
 ```
 
 ## Properties
@@ -37,4 +40,10 @@ Property description not available.
 *Required*: Yes
 *Type*: String
 *Pattern*: `^$|arn:aws[-a-z0-9]*:connect:[-a-z0-9]*:[0-9]{12}:instance/[-a-zA-Z0-9]*/evaluation-form/[-a-zA-Z0-9]*$`
+*Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
+
+`ParticipantSelection`  <a name="cfn-connect-rule-submitautoevaluationaction-participantselection"></a>
+Property description not available.
+*Required*: No
+*Type*: [AutoEvaluationParticipantSelection](aws-properties-connect-rule-autoevaluationparticipantselection.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

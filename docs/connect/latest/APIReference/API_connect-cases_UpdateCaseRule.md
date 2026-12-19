@@ -10,7 +10,7 @@ Updates a case rule. In the Connect Customer admin website, case rules are known
 <a name="API_connect-cases_UpdateCaseRule_RequestSyntax"></a>
 
 ```
-PUT /domains/{{domainId}}/case-rules/{{caseRuleId}} HTTP/1.1
+PUT /domains/{{domainId}}/case-rules/{{caseRuleId}}?identifierType={{identifierType}} HTTP/1.1
 Content-type: application/json
 
 {
@@ -34,6 +34,10 @@ Required: Yes
 Unique identifier of a Cases domain.
 Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: Yes
+
+ ** [identifierType](#API_connect-cases_UpdateCaseRule_RequestSyntax) **   <a name="connect-connect-cases_UpdateCaseRule-request-uri-identifierType"></a>
+Specifies how to read `caseRuleId`. To identify the case rule by its name, set this to `NAME`. The default is `ID`.
+Valid Values: `ID | NAME`
 
 ## Request Body
 <a name="API_connect-cases_UpdateCaseRule_RequestBody"></a>

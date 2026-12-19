@@ -21,7 +21,8 @@ Content-type: application/json
             "autoIncludeFields": "{{string}}",
             "fields": [
                {
-                  "id": "{{string}}"
+                  "id": "{{string}}",
+                  "name": "{{string}}"
                }
             ]
          },

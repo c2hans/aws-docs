@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/hiw-scope.html
 ---
 
-# Account scope and billing views
+# Which accounts and billing views a Data Hub dataset covers
 
 The account you create the dataset in decides which accounts it covers. A dataset created in the management account covers every account in the organization, including accounts that join later. A dataset created in a member account covers that account alone. Public preview has no billing view selector.
 

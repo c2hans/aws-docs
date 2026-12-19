@@ -16,7 +16,8 @@ Content-type: application/json
 {
    "caseRules": [
       {
-         "id": "{{string}}"
+         "id": "{{string}}",
+         "name": "{{string}}"
       }
    ]
 }

@@ -73,9 +73,9 @@ Aurora DSQL eliminates tablespaces and manual storage management. Storage automa
 
 Aurora DSQL encourages modern application development patterns that improve maintainability and performance:
 
-**Application-level logic instead of database triggers**
-For trigger-like functionality, implement event-driven logic in your application layer.
-**Migration strategy:** Move trigger logic to application code, use event-driven architectures with AWS services like EventBridge, or implement audit trails using application logging.
+**Triggers**
+Aurora DSQL supports PostgreSQL triggers, with trigger functions written in PL/pgSQL. For more information about triggers, see [Triggers in Aurora DSQL](working-with-triggers.md).
+Use triggers to maintain audit tables, derived columns, and validation rules inside the database. A trigger function runs as part of the statement that fires it, so no additional round trips are needed.
 
 **Functions and procedures**
 Aurora DSQL supports functions written in SQL or PL/pgSQL, and procedures written in PL/pgSQL. For more information about PL/pgSQL, see [PL/pgSQL in Aurora DSQL](working-with-plpgsql.md).

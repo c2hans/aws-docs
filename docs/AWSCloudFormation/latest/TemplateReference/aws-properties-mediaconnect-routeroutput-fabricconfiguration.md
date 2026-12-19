@@ -47,13 +47,16 @@ The recovery latency mode for the router fabric connection. Valid values include
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `SwitchingConfiguration`  <a name="cfn-mediaconnect-routeroutput-fabricconfiguration-switchingconfiguration"></a>
-Property description not available.
+The configuration settings for the switching mode.
 *Required*: No
 *Type*: [FabricSwitchingConfiguration](aws-properties-mediaconnect-routeroutput-fabricswitchingconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `SwitchingMode`  <a name="cfn-mediaconnect-routeroutput-fabricconfiguration-switchingmode"></a>
-Property description not available.
+The switching mode that the router output uses when it switches to a new router input. Valid values include the following:
++ `IMMEDIATE` (default) – Switches to the new router input immediately.
++ `KEY_FRAME` – Waits for a key frame on the new router input before it switches.
+If you specify it, it must match the switching configuration.
 *Required*: No
 *Type*: String
 *Allowed values*: `IMMEDIATE | KEY_FRAME`

@@ -26,7 +26,7 @@ A rate card is a Amazon Bedrock resource of type `rate-card`:
 arn:${Partition}:bedrock:${Region}:${Account}:rate-card/${RateCardId}
 ```
 
-A rate card ID is `rc_` followed by 20 characters, for example `arn:aws:bedrock:us-east-1:111122223333:rate-card/rc_examp234567abcdefghi`. Rate card versions don't have ARNs of their own. They are authorized on their card's ARN. See [Manage rate cards](gateway-routing.md#gateway-routing-rate-cards).
+A rate card ID is `rc_` followed by 20 characters, for example `arn:aws:bedrock:us-east-1:111122223333:rate-card/rc_examp234567abcdefghi`. Rate card versions don't have ARNs of their own. They are authorized on their card's ARN. See [Manage third-party rate cards](gateway-routing-rate-cards.md).
 
 ## Control plane actions
 <a name="gateway-iam-control-plane"></a>
@@ -137,7 +137,7 @@ Can create, configure, and delete gateways, and activate policies that pass the 
 ### Rate card administrator
 <a name="gateway-iam-rate-card-admin"></a>
 
-Can create, read, rename and delete the account's rate cards, publish versions, and see what each gateway prices with. See [Manage rate cards](gateway-routing.md#gateway-routing-rate-cards).
+Can create, read, rename and delete the account's rate cards, publish versions, and see what each gateway prices with. See [Manage third-party rate cards](gateway-routing-rate-cards.md).
 
 ```json
 {
@@ -305,7 +305,7 @@ Actions in the resource-based policy other than the four above, such as `bedrock
 ### Share a gateway with another account
 <a name="gateway-iam-cross-account"></a>
 
-Sharing a gateway lets several accounts use one set of model access rules and spend limits. The gateway owner's account is billed for the usage.
+You can host one gateway in an enrolled member account and share it across your organization. Only the owner account needs preview access. The accounts that use the gateway share its model access rules and spend limits, and the gateway owner's account is billed for the usage.
 
 1. In the owner account, add a statement to the gateway policy's `resource_based_policy`:
 
@@ -318,11 +318,11 @@ Sharing a gateway lets several accounts use one set of model access rules and sp
    }
    ```
 
-   To share with every account in your organization, use `"Principal": "*"` with a condition on `aws:PrincipalOrgID`.
+   To share with every account in your organization, use `"Principal": "*"` with a `StringEquals` condition that sets `aws:PrincipalOrgID` to your organization ID.
 
 1. Store and activate the version.
 
-1. In the calling account (`444455556666`), grant the callers an identity policy like the one in [Application or developer (invoker)](#gateway-iam-invoker), naming the owner's gateway ARN. Amazon Bedrock models are authorized under the **calling** principal's identity policies, so the caller also needs `bedrock:InvokeModel` on the models.
+1. In each calling account, grant the callers an identity policy like the one in [Application or developer (invoker)](#gateway-iam-invoker), naming the owner's gateway ARN. Amazon Bedrock models are authorized under the **calling** principal's identity policies, so the caller also needs `bedrock:InvokeModel` on the models.
 
 1. To give each account its own limits, declare a label on `aws:PrincipalAccount` and group a limit by it. See [Set spend and rate limits](gateway-spend.md).
 
@@ -340,7 +340,7 @@ Some features have the gateway act in your account through an IAM role that you 
 | Role | Named in | Trusted principal | What it needs |
 | --- | --- | --- | --- |
 | Token caller role | gateway.authorizers[0].role\_arn (CUSTOM\_JWT) | bedrock.amazonaws.com | bedrock:InvokeModel and bedrock:InvokeModelWithResponseStream on the models token callers may use, and bedrock:CallWithBearerToken on \*, scoped with bedrock:BearerTokenType set to CUSTOM\_JWT. Token callers act as sessions of this role. |
-| Log delivery role | loggingConfig destination roleArn on CreateGateway or UpdateGateway | Amazon Bedrock's gateway service principal | Write access to the destination, such as s3:PutObject on the bucket prefix. See [Monitor a gateway](gateway-monitoring.md). |
+| Log delivery role | loggingConfig destination roleArn on CreateGateway or UpdateGateway | Amazon Bedrock's gateway service principal | Write access to the destination, such as s3:PutObject on the bucket prefix. See [Configure gateway request logging](gateway-monitoring-logs.md). |
 | Provider key role | credential\_provider.api\_key\_credential\_provider.role\_arn of a third-party provider | Amazon Bedrock's gateway service principal | secretsmanager:GetSecretValue on the provider's secret. See [Route requests through a gateway](gateway-routing.md). |
 | Marketplace subscription role | gateway.owner\_role\_arn | Amazon Bedrock's gateway service principal | AWS Marketplace subscribe permissions. Restrict which products can be bought with aws-marketplace:ProductId. |
 
@@ -356,6 +356,6 @@ Scope each trust policy to the gateway with `aws:SourceAccount` and `aws:SourceA
 ## Network access
 <a name="gateway-iam-network"></a>
 
-Gateway requests can succeed through an interface VPC endpoint for Amazon Bedrock Runtime. Inbound AWS PrivateLink access is outside the supported scope of the Amazon Bedrock Gateway preview. FIPS endpoints aren't supported.
+Gateway requests are supported through an Amazon Bedrock Runtime interface VPC endpoint. FIPS endpoints are unsupported.
 
 When a request uses a VPC endpoint, `aws:SourceVpce` contains the endpoint ID. In the gateway's resource-based policy, a `Deny` statement that compares `aws:SourceVpce` to your endpoint ID with `StringNotEquals` blocks the actions in that statement when a request uses a different endpoint or no VPC endpoint.

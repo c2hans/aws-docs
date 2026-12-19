@@ -180,10 +180,10 @@ The Availability Zone that the flow was created in. These options are limited to
 The IP address that the flow listens on for incoming content.
 
 `Source.RtmpPushDetails.ApplicationName`  <a name="Source.RtmpPushDetails.ApplicationName-fn::getatt"></a>
-Property description not available.
+The name of the RTMP application. Together with the stream name, the application name forms the RTMP URL path, in the pattern `rtmp://ingestAddress/applicationName/streamName`.
 
 `Source.RtmpPushDetails.StreamName`  <a name="Source.RtmpPushDetails.StreamName-fn::getatt"></a>
-Property description not available.
+The name of the RTMP stream. The stream name forms the final segment of the RTMP URL path.
 
 `Source.SourceArn`  <a name="Source.SourceArn-fn::getatt"></a>
 The ARN of the source.

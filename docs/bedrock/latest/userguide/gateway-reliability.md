@@ -28,7 +28,7 @@ For each request, the gateway:
 
 1. If the attempt still fails and a `failover` rule covers the model and provider, the gateway sends the request once to a backup provider. The backup gets no retries.
 
-A request makes at most 4 attempts: the first attempt, up to 2 retries, and 1 failover. Every attempt counts against your limits only for the work that was served. Retries and failover never bypass your spend or rate limits, and a backup whose limits have no room is skipped.
+The gateway currently makes at most three attempts for a request. If both rules apply, it makes the initial attempt, retries once on the same provider, and then makes one attempt on the backup provider. Every attempt counts against your limits only for the work that was served. Retries and failover never bypass your spend or rate limits, and a backup whose limits have no room is skipped.
 
 ## Same-provider retries
 <a name="gateway-reliability-retry"></a>

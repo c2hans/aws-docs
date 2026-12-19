@@ -15,7 +15,6 @@ The customer responds with AcceptDelegationRenewal or RejectDelegationRenewal. W
 {
    "ClientToken": "{{string}}",
    "DelegationArn": "{{string}}",
-   "Message": "{{string}}",
    "ProposedExpiresAt": {{number}}
 }
 ```
@@ -41,13 +40,6 @@ Length Constraints: Minimum length of 1. Maximum length of 1011.
 Pattern: `arn:aws[a-z0-9-]*:coda::[0-9]{12}:delegation/[a-z0-9]{1,64}`
 Required: Yes
 
- ** [Message](#API_CreateDelegationRenewal_RequestSyntax) **   <a name="CODA-CreateDelegationRenewal-request-Message"></a>
-A message delivered to the customer with the renewal proposal.
-Type: String
-Length Constraints: Minimum length of 0. Maximum length of 4096.
-Pattern: `[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*`
-Required: No
-
  ** [ProposedExpiresAt](#API_CreateDelegationRenewal_RequestSyntax) **   <a name="CODA-CreateDelegationRenewal-request-ProposedExpiresAt"></a>
 The proposed expiration date and time. The value must be in the future, after the delegation's current `ExpiresAt`, and no later than 23:59:59 UTC (inclusive) on the date 3 calendar years after the UTC date of the request (February 28 for a request on February 29).
 Type: Timestamp
@@ -66,7 +58,6 @@ Required: Yes
       "DelegationArn": "string",
       "Description": "string",
       "ExpiresAt": number,
-      "Message": "string",
       "PackageArn": "string",
       "ProposedExpiresAt": number,
       "RenewalStatus": "string",
@@ -75,7 +66,6 @@ Required: Yes
          "string" : "string"
       },
       "Status": "string",
-      "StatusReason": "string",
       "Tags": {
          "string" : "string"
       },

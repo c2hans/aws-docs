@@ -94,7 +94,6 @@ Required: No
          "RenewalStatus": "string",
          "RevokedAt": number,
          "Status": "string",
-         "StatusReason": "string",
          "Tags": {
             "string" : "string"
          },

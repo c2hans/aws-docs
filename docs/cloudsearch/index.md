@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/cloudsearch/index.html
 title: 'Amazon CloudSearch Documentation'
 canonical_url: https://docs.aws.amazon.com/cloudsearch/
 source: aws-documentation
-generated_on: 2026-12-17
+generated_on: 2026-12-19
 ---
 
 # Amazon CloudSearch Documentation

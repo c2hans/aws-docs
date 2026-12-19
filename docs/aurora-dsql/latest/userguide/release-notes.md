@@ -12,6 +12,18 @@ This page describes new features, service launches, and important updates for Au
 ### December 2026
 <a name="release-notes-2026-12"></a>
 
+December 17, 2026
+✨ *Feature* — **Three-Region clusters** — You can now create a multi-Region cluster with three peer Regions and no witness Region. Each peer Region has its own cluster, a Regional endpoint, and a full copy of your data. For more information, see [Multi-Region cluster topologies](multi-region-topologies.html).
+
+December 17, 2026
+🐘 *PostgreSQL Compatibility* — **Triggers** — Aurora DSQL now supports PostgreSQL triggers. A trigger runs a PL/pgSQL function before or after `INSERT`, `UPDATE`, or `DELETE` on a table, for each row or once per statement, and `INSTEAD OF` triggers run on views. For more information, see [Triggers in Aurora DSQL](working-with-triggers.html).
+
+December 17, 2026
+*Monitoring* – **AuditDPU metric** – Aurora DSQL now reports audit logging DPUs as Audit DPU, separate from Compute DPU, and publishes the `AuditDPU` metric. Your total DPU usage doesn't change. See [Audit DPU](billing-metering.html#billing-audit-dpu).
+
+December 17, 2026
+*Monitoring* – **Metrics by cluster version** – Cluster metrics now also publish with a `DSQLVersion` dimension, so you can watch traffic move to the new version during an upgrade. See [Metrics by cluster version](cloudwatch-monitoring.html#cluster-version-metrics).
+
 December 16, 2026
 ✨ *Feature* – **More schemas per database** – You can now create up to 1,000 schemas per Aurora DSQL database, up from 10. See [Database limits in Aurora DSQL](CHAP_quotas.html#SECTION_database-limits).
 

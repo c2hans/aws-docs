@@ -22,12 +22,14 @@ Content-type: application/json
 {
    "description": "{{string}}",
    "layoutConfiguration": {
-      "defaultLayout": "{{string}}"
+      "defaultLayout": "{{string}}",
+      "defaultLayoutName": "{{string}}"
    },
    "name": "{{string}}",
    "requiredFields": [
       {
-         "fieldId": "{{string}}"
+         "fieldId": "{{string}}",
+         "name": "{{string}}"
       }
    ],
    "rules": [

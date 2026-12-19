@@ -17,7 +17,7 @@ Pattern: `[a-z0-9]([a-z0-9-]*[a-z0-9])?`
 Required: Yes
 
  ** runtimeRoleArn **   <a name="devopsagent-Type-PrivateNetworkAccess-runtimeRoleArn"></a>
-Role ARN that AWS DevOps Agent assumes at runtime to connect to your VPC.
+Role ARN that AWS Ops Agent assumes at runtime to connect to your VPC.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 255.
 Pattern: `arn:(aws|aws-cn|aws-us-gov):iam::\d{12}:role/[a-zA-Z0-9+=,.@_/-]+`

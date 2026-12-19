@@ -140,7 +140,7 @@ The maximum latency in milliseconds. This parameter applies only to RIST-based a
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `Name`  <a name="cfn-mediaconnect-flowoutput-name"></a>
- The name of the bridge's output.
+ The name of the output. This value must be unique within the current flow.
 *Required*: No
 *Type*: String
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
@@ -215,7 +215,7 @@ The encryption configuration for the output when router integration is enabled.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `RtmpPushSettings`  <a name="cfn-mediaconnect-flowoutput-rtmppushsettings"></a>
-Property description not available.
+The settings for an output that pushes a stream to a destination using the RTMP (Real-Time Messaging Protocol) protocol, or RTMPS (RTMP over TLS) when TLS encryption is specified.
 *Required*: No
 *Type*: [RtmpPushSettings](aws-properties-mediaconnect-flowoutput-rtmppushsettings.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

@@ -14,7 +14,7 @@ Returns the details for the requested template. Other template APIs are:
 <a name="API_connect-cases_GetTemplate_RequestSyntax"></a>
 
 ```
-POST /domains/{{domainId}}/templates/{{templateId}} HTTP/1.1
+POST /domains/{{domainId}}/templates/{{templateId}}?identifierType={{identifierType}} HTTP/1.1
 ```
 
 ## URI Request Parameters
@@ -26,6 +26,10 @@ The request uses the following URI parameters.
 The unique identifier of the Cases domain.
 Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: Yes
+
+ ** [identifierType](#API_connect-cases_GetTemplate_RequestSyntax) **   <a name="connect-connect-cases_GetTemplate-request-uri-identifierType"></a>
+Specifies how to read `templateId`. To identify the template by its name, set this to `NAME`. The default is `ID`.
+Valid Values: `ID | NAME`
 
  ** [templateId](#API_connect-cases_GetTemplate_RequestSyntax) **   <a name="connect-connect-cases_GetTemplate-request-uri-templateId"></a>
 A unique identifier of a template.
@@ -50,12 +54,14 @@ Content-type: application/json
    "description": "string",
    "lastModifiedTime": "string",
    "layoutConfiguration": {
-      "defaultLayout": "string"
+      "defaultLayout": "string",
+      "defaultLayoutName": "string"
    },
    "name": "string",
    "requiredFields": [
       {
-         "fieldId": "string"
+         "fieldId": "string",
+         "name": "string"
       }
    ],
    "rules": [

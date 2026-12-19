@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::SSM::CloudConnector GcpConfigurationTargets
 
-<a name="aws-properties-ssm-cloudconnector-gcpconfigurationtargets-description"></a>The `GcpConfigurationTargets` property type specifies Property description not available. for an [AWS::SSM::CloudConnector](aws-resource-ssm-cloudconnector.md).
+The target resources in the GCP environment.
 
 ## Syntax
 <a name="aws-properties-ssm-cloudconnector-gcpconfigurationtargets-syntax"></a>
@@ -34,7 +34,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-ssm-cloudconnector-gcpconfigurationtargets-properties"></a>
 
 `Projects`  <a name="cfn-ssm-cloudconnector-gcpconfigurationtargets-projects"></a>
-Property description not available.
+A list of GCP projects to target.
 *Required*: Yes
 *Type*: Array of [GcpProject](aws-properties-ssm-cloudconnector-gcpproject.md)
 *Minimum*: `1`

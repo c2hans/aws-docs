@@ -55,7 +55,7 @@ Pattern: `[\w+=,.@-]+`
 Required: No
 
  ** [Description](#API_CreateCapability_RequestSyntax) **   <a name="CODA-CreateCapability-request-Description"></a>
-A description of the capability, shown to the customer in each delegation that includes the capability.
+A description of the capability. In a delegation that includes the capability, it is returned only to the service provider that created the delegation.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
 Pattern: `[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*`

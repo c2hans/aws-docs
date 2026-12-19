@@ -65,4 +65,4 @@ Before you share a type, review these security notes:
 + Monitor AWS CloudTrail in the management account. Watch for `PutTypePolicy` and `DeleteTypePolicy` events. These events show changes to which accounts can use your types. A member account can run a successful `DescribeType` call on a shared type. CloudFormation also delivers that event to the management account.
  [DeleteTypePolicy](API_DeleteTypePolicy.md) \| [GetTypePolicy](API_GetTypePolicy.md) \| [PutTypePolicy](API_PutTypePolicy.md)
 
-This document was last published on December 17, 2026.
+This document was last published on December 19, 2026.

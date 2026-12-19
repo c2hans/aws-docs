@@ -2,7 +2,7 @@
 source_url: https://docs.aws.amazon.com/eks/latest/best-practices/windows-licensing.html
 ---
 
-# Windows Server version and License
+# Windows Server version and license
 
 ## Windows Server version
 <a name="_windows_server_version"></a>

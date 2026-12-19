@@ -5,8 +5,8 @@ source_url: https://docs.aws.amazon.com/awscloudtrail/latest/userguide/cloudtrai
 # Understanding CloudTrail events
 
 **Upcoming: new Amazon S3 data event types**
-Starting December 21, 2026, AWS CloudTrail will deliver two new types of Amazon S3 data events to trails that already log S3 data events: S3 Lifecycle events and S3 authentication failure events. These event types are not available yet, and CloudTrail will not deliver them before December 21, 2026.
-When these events become available, they are billed at standard CloudTrail data event rates (see [AWS CloudTrail Pricing](https://aws.amazon.com/cloudtrail/pricing/)), which can increase your CloudTrail charges. To avoid the charges, [exclude the new events](logging-s3-data-events-governance.md#logging-s3-lifecycle-authn-events) before December 21, 2026. These events provide near real-time delivery of S3 activity that was previously available only through S3 Server Access Logs.
+Starting January 18, 2027, AWS CloudTrail will deliver two new types of Amazon S3 data events to trails that already log S3 data events: S3 Lifecycle events and S3 authentication failure events. These event types are not available yet, and CloudTrail will not deliver them before January 18, 2027.
+When these events become available, they are billed at standard CloudTrail data event rates (see [AWS CloudTrail Pricing](https://aws.amazon.com/cloudtrail/pricing/)), which can increase your CloudTrail charges. To avoid the charges, [exclude the new events](logging-s3-data-events-governance.md#logging-s3-lifecycle-authn-events) before January 18, 2027. These events provide near real-time delivery of S3 activity that was previously available only through S3 Server Access Logs.
 
 An event in CloudTrail is the record of an activity in an AWS account. This activity can be an action taken by an IAM identity, or service that is monitorable by CloudTrail. CloudTrail events provide a history of both API and non-API account activity made through the AWS Management Console, AWS SDKs, command line tools, and other AWS services.
 
@@ -564,6 +564,7 @@ You can log network activity events for the following services:
 + Amazon HealthLake
 + Amazon Lookout for Equipment
 + Amazon Lookout for Vision
++ Amazon MQ
 + Amazon Q Subscriptions
 + Amazon QuickSight
 + Amazon Rekognition
@@ -578,6 +579,7 @@ You can log network activity events for the following services:
 + Athena
 + AWS Agent Registry
 + AWS AppConfig
++ AWS AppSync
 + aws assurance
 + AWS B2B Data Interchange
 + AWS Batch

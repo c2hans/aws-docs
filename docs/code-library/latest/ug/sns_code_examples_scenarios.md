@@ -25,5 +25,6 @@ Scenarios target an intermediate level of experience to help you understand serv
 + [Publish a large message](sns_example_sns_PublishLargeMessage_section.md)
 + [Publish an SMS text message](sns_example_sns_PublishTextSMS_section.md)
 + [Publish messages to queues](sns_example_sqs_Scenario_TopicsAndQueues_section.md)
++ [Send a notification when a CloudWatch alarm fires](sns_example_sns_Scenario_CloudWatchAlarmNotification_section.md)
 + [Use API Gateway to invoke a Lambda function](sns_example_cross_LambdaAPIGateway_section.md)
 + [Use scheduled events to invoke a Lambda function](sns_example_cross_LambdaScheduledEvents_section.md)

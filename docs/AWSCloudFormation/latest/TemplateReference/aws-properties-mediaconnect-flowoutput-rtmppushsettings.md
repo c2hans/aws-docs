@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::MediaConnect::FlowOutput RtmpPushSettings
 
-<a name="aws-properties-mediaconnect-flowoutput-rtmppushsettings-description"></a>The `RtmpPushSettings` property type specifies Property description not available. for an [AWS::MediaConnect::FlowOutput](aws-resource-mediaconnect-flowoutput.md).
+The settings for an output that pushes a stream to a destination using the RTMP (Real-Time Messaging Protocol) protocol, or RTMPS (RTMP over TLS) when TLS encryption is specified. These settings include the application and stream names, and optional TLS encryption configuration.
 
 ## Syntax
 <a name="aws-properties-mediaconnect-flowoutput-rtmppushsettings-syntax"></a>
@@ -38,19 +38,19 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-mediaconnect-flowoutput-rtmppushsettings-properties"></a>
 
 `ApplicationName`  <a name="cfn-mediaconnect-flowoutput-rtmppushsettings-applicationname"></a>
-Property description not available.
+The name of the RTMP application on the destination server. Together with the stream name, the application name forms the RTMP URL path, in the pattern `rtmp://destinationAddress/applicationName/streamName`.
 *Required*: Yes
 *Type*: String
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `StreamName`  <a name="cfn-mediaconnect-flowoutput-rtmppushsettings-streamname"></a>
-Property description not available.
+The name of the RTMP stream that the output publishes to the destination application. The stream name forms the final segment of the RTMP URL path.
 *Required*: Yes
 *Type*: String
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `TlsEncryption`  <a name="cfn-mediaconnect-flowoutput-rtmppushsettings-tlsencryption"></a>
-Property description not available.
+The TLS encryption settings for the output. When you specify these settings, the output uses RTMPS (RTMP over TLS) to establish a secure, encrypted connection to the destination server.
 *Required*: No
 *Type*: [TlsEncryption](aws-properties-mediaconnect-flowoutput-tlsencryption.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

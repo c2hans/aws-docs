@@ -46,7 +46,7 @@ Properties:
 <a name="aws-resource-mediaconnect-bridgesource-properties"></a>
 
 `BridgeArn`  <a name="cfn-mediaconnect-bridgesource-bridgearn"></a>
- The ARN of the bridge feeding this flow.
+ The Amazon Resource Name (ARN) of the bridge that you want to update.
 *Required*: Yes
 *Type*: String
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)

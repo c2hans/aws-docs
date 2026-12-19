@@ -12,7 +12,7 @@ This data type is used as a request parameter in the [CreateOpenIDConnectProvide
 <a name="API_ContextProvider_Contents"></a>
 
  ** SubjectSourceKey **
-The source key that is used to derive the subject for the injected trusted context. This value identifies the claim or attribute in the external identity provider's assertion or token that supplies the subject.
+The source key that is used to derive the subject for the attached TIP context. This value identifies the claim or attribute in the external identity provider's assertion or token that supplies the subject.
 The key can contain only ASCII letters (A-Z, a-z), numbers (0-9), single spaces, and the following characters: `_ . : / = + - @ #`. It can't start or end with a space or contain two spaces in a row.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 128.

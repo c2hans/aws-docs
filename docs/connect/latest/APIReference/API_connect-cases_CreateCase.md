@@ -9,10 +9,12 @@ If you provide a value for `PerformedBy.UserArn`, you must also have the [connec
 
 Creates a case in the specified Cases domain. Case system and custom fields are taken as an array id/value pairs with a declared data types.
 
+You can also set the title, status, and customer profile of the case through the top-level `title`, `status`, and `customerId` parameters. Don't set the same value both at the top level and in `fields`.
+
 When creating a case from a template that has tag propagation configurations, the specified tags are automatically applied to the case.
 
 The following field is always required when creating a case:
-+  `title`
++  `title` - Provide it in `fields` or through the top-level `title` parameter.
 
 The following field may be required depending on the template configuration:
 +  `customer_id` - Required only if the template's `requiredFields` list includes `customer_id`. When required, provide the full customer profile ARN in this format: `arn:aws:profile:your_AWS_Region:your_AWS_account_ID:domains/your_profiles_domain_name/profiles/profile_ID`. When not required, the field is optional and can be omitted, added, changed, or removed after case creation.
@@ -26,17 +28,22 @@ Content-type: application/json
 
 {
    "clientToken": "{{string}}",
+   "customerId": "{{string}}",
    "fields": [
       {
          "id": "{{string}}",
+         "name": "{{string}}",
          "value": { ... }
       }
    ],
    "performedBy": { ... },
+   "status": "{{string}}",
    "tags": {
       "{{string}}" : "{{string}}"
    },
-   "templateId": "{{string}}"
+   "templateId": "{{string}}",
+   "templateName": "{{string}}",
+   "title": "{{string}}"
 }
 ```
 
@@ -61,16 +68,30 @@ Type: String
 Length Constraints: Minimum length of 0. Maximum length of 64.
 Required: No
 
+ ** [customerId](#API_connect-cases_CreateCase_RequestSyntax) **   <a name="connect-connect-cases_CreateCase-request-customerId"></a>
+The ARN of the customer profile to associate with the case. You can set it here or as the `customer_id` field in `fields`, but not both.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 500.
+Pattern: `[a-zA-Z0-9/_\-:.]+`
+Required: No
+
  ** [fields](#API_connect-cases_CreateCase_RequestSyntax) **   <a name="connect-connect-cases_CreateCase-request-fields"></a>
-An array of objects with field ID (matching ListFields/DescribeField) and value union data.
+An array of objects with field ID (matching ListFields/DescribeField) and value union data. You can identify a field by its name instead of its ID. You can omit this list when the top-level `title`, `status`, and `customerId` parameters provide all the values that you set.
 Type: Array of [FieldValue](API_connect-cases_FieldValue.md) objects
 Array Members: Minimum number of 0 items. Maximum number of 220 items.
-Required: Yes
+Required: No
 
  ** [performedBy](#API_connect-cases_CreateCase_RequestSyntax) **   <a name="connect-connect-cases_CreateCase-request-performedBy"></a>
 Represents the entity that performed the action.
 Type: [UserUnion](API_connect-cases_UserUnion.md) object
  **Note: **This object is a Union. Only one member of this object can be specified or returned.
+Required: No
+
+ ** [status](#API_connect-cases_CreateCase_RequestSyntax) **   <a name="connect-connect-cases_CreateCase-request-status"></a>
+The status of the case. You can set the status here or as the `status` field in `fields`, but not both.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 100.
+Pattern: `[a-zA-Z0-9_\-\s]+`
 Required: No
 
  ** [tags](#API_connect-cases_CreateCase_RequestSyntax) **   <a name="connect-connect-cases_CreateCase-request-tags"></a>
@@ -84,10 +105,24 @@ Value Pattern: `([a-zA-Z0-9 _.:/=+\-@]*)`
 Required: No
 
  ** [templateId](#API_connect-cases_CreateCase_RequestSyntax) **   <a name="connect-connect-cases_CreateCase-request-templateId"></a>
-A unique identifier of a template.
+A unique identifier of a template. Provide `templateId` or `templateName`, not both.
 Type: String
 Length Constraints: Minimum length of 1. Maximum length of 500.
-Required: Yes
+Required: No
+
+ ** [templateName](#API_connect-cases_CreateCase_RequestSyntax) **   <a name="connect-connect-cases_CreateCase-request-templateName"></a>
+The name of the template. You can provide `templateName` instead of `templateId`.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 100.
+Pattern: `.*[\S]`
+Required: No
+
+ ** [title](#API_connect-cases_CreateCase_RequestSyntax) **   <a name="connect-connect-cases_CreateCase-request-title"></a>
+The title of the case. You can set the title here or as the `title` field in `fields`, but not both.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 500.
+Pattern: `[\s\S]*`
+Required: No
 
 ## Response Syntax
 <a name="API_connect-cases_CreateCase_ResponseSyntax"></a>

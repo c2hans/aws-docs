@@ -16,7 +16,7 @@ When you create the IAM OIDC provider, you specify the following:
 + A list of tags that are attached to the specified IAM OIDC provider
 + A list of thumbprints of one or more server certificates that the IdP uses
 + A trusted identity propagation context provider that defines how the subject is derived and how keys from the provider's token are mapped into trusted context keys. Specifying a context provider enables trusted identity propagation for the provider. For more information, see [ContextProvider](https://docs.aws.amazon.com/IAM/latest/APIReference/API_ContextProvider.html).
-+ The ARN of an IAM Identity Center instance to associate with the OIDC provider. If you specify an IAM Identity Center instance, you must also specify a context provider.
++ The ARN of an AWS IAM Identity Center instance to associate with the OIDC provider. If you specify an IAM Identity Center instance, you must also specify a context provider.
 
 You get the URL, client IDs, and thumbprints from the OIDC IdP you want to use to access AWS.
 

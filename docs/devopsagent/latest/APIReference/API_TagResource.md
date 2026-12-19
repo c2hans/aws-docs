@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_TagR
 
 # TagResource
 
-Adds or overwrites tags for the specified AWS DevOps Agent resource.
+Adds or overwrites tags for the specified AWS Ops Agent resource.
 
 ## Request Syntax
 <a name="API_TagResource_RequestSyntax"></a>

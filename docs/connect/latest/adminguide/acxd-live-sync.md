@@ -567,6 +567,8 @@ Use the manual Context API for advanced or custom control, when your implementat
 
 The Context API lets your frontend send real-time page context to the active Live Sync conversation.
 
+Send the Live Sync context in the `acxd:liveSyncContext` key of the `context` object. The API also accepts the legacy `nlx:vpContext` key, but if a request contains both, it uses only `acxd:liveSyncContext`.
+
 **Context size limit**
 The context you send to a Live Sync conversation through the Context API is limited to 8 KB per update. Keep the context focused. Advertise only the actions, fields, and destinations relevant to the current page. Trim large or unnecessary values to stay within the limit.
 
@@ -593,7 +595,7 @@ In this example, the frontend tells the agent that the user is on the room selec
 {
   "conversationId": "ACTIVE_CONVERSATION_ID",
   "context": {
-    "nlx:vpContext": {
+    "acxd:liveSyncContext": {
       "uri": "https://example.com/rooms",
       "scopes": ["room_selection"],
       "destinations": [
@@ -640,7 +642,7 @@ In this example, the frontend tells the agent which checkout form fields are ava
 {
   "conversationId": "ACTIVE_CONVERSATION_ID",
   "context": {
-    "nlx:vpContext": {
+    "acxd:liveSyncContext": {
       "uri": "https://example.com/checkout",
       "scopes": ["checkout"],
       "fields": [

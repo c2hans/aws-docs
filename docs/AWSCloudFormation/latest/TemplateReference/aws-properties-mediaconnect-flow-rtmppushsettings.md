@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::MediaConnect::Flow RtmpPushSettings
 
-<a name="aws-properties-mediaconnect-flow-rtmppushsettings-description"></a>The `RtmpPushSettings` property type specifies Property description not available. for an [AWS::MediaConnect::Flow](aws-resource-mediaconnect-flow.md).
+The settings for the RTMP (Real-Time Messaging Protocol) source.
 
 ## Syntax
 <a name="aws-properties-mediaconnect-flow-rtmppushsettings-syntax"></a>
@@ -34,7 +34,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-mediaconnect-flow-rtmppushsettings-properties"></a>
 
 `NamingConfiguration`  <a name="cfn-mediaconnect-flow-rtmppushsettings-namingconfiguration"></a>
-Property description not available.
+The configuration settings for the application and stream names.
 *Required*: Yes
 *Type*: [RtmpPushNamingConfiguration](aws-properties-mediaconnect-flow-rtmppushnamingconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

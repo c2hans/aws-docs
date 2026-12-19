@@ -51,6 +51,8 @@ A request for any other name is refused with HTTP 400 `gateway_model_not_served`
 
 An alias maps a name of your choosing to one Amazon Bedrock foundation model ID. Change the alias in a new policy version to move every caller to a new model, with no client changes.
 
+The console model picker can include models your gateway can't invoke from its Region, so verify the alias with your application's credentials and endpoint as described in [Model listings](#gateway-model-access-listings).
+
 ```json
 "models": {
   "resource_providers": [
@@ -70,7 +72,7 @@ Rules for aliases:
 + `model` is a foundation model ID, not an inference profile. Don't put a geo prefix (such as `us.`) or an inference profile ARN in `model`. The provider's `geo` decides the profile. The dry run reports an error if `model` is empty, contains a wildcard (`*`), or otherwise uses invalid model-ID syntax. A well-formed ID such as `not-a-model` produces a warning if no provider in the policy serves it.
 + `name` is at most 128 bytes of lowercase letters, digits, `.`, `_`, `-`, and `:`, and is unique in the policy.
 + An alias always serves its one model. If you need a different model when one is unavailable, see [Improve reliability with retries, failover, and circuit breakers](gateway-reliability.md). Failover keeps the same model on another provider.
-+ **Check the dry run's warnings, not just its errors.** If a dry run warns that no provider in the policy serves an alias's `model`, you can still store and activate the version. While the model is unavailable, requests naming the alias return HTTP 400 `gateway_model_not_served`. Treat that warning as a failure and fix the `model` before you activate. Confirm the exact ID a provider serves by listing the gateway's models after activation.
++ **Check the dry run's warnings, not just its errors.** If a dry run warns that no provider in the policy serves an alias's `model`, you can still store and activate the version. While the model is unavailable, requests naming the alias return HTTP 400 `gateway_model_not_served`. Treat that warning as a failure and fix the `model` before you activate. After activation, verify the alias as described in [Model listings](#gateway-model-access-listings).
 
 The third alias in the example keeps a bare model ID working for clients that already send it.
 
@@ -179,6 +181,8 @@ An identity label holds one value. You can't filter on membership in one of seve
 
 `GET /gateway/<gateway-id>/openai/v1/models` and `GET /gateway/<gateway-id>/anthropic/v1/models` list the names the gateway's policy serves the caller, after target filtering for the caller's identity. The listing includes aliases and the inference profiles that Amazon Bedrock offers the caller for each `geo` whose provider enables passthrough. It never lists a bare Amazon Bedrock model ID. If every name is filtered out for the caller, the response is `200` with an empty list.
 
+Even if the dry run returned no warnings, verify the alias after activation. List the gateway's models with the credentials and API namespace your application uses. If the alias is missing, check the active policy's target filters and whether each remaining Amazon Bedrock target has an inference profile the caller can use in the gateway's Region. If the alias is listed, send a small request to the endpoint your application uses. A listed alias can still return `gateway_model_not_served` on an API its model does not support. See [Refusals](#gateway-model-access-refusals).
+
 When you define an alias, choose a name that helps callers identify the API its target model supports. For example, use `messages-default` for an alias intended for the Messages API.
 
 Listing models requires only `bedrock:ListGatewayModels` on the gateway. Invoking a listed model requires `bedrock:InvokeModel`. A caller who lacks that permission receives HTTP 403 `access_denied`. A request for a listed model whose spend limit is used up returns HTTP 429. See [Send requests through a gateway](gateway-send-requests.md).
@@ -188,7 +192,9 @@ Listing models requires only `bedrock:ListGatewayModels` on the gateway. Invokin
 
 | Status | Code | Cause |
 | --- | --- | --- |
-| 400 | gateway\_model\_not\_served | The name isn't an alias, and passthrough is off or the name isn't a model passthrough serves. It is also returned when the model is named on an API it isn't served on, such as a Claude model on Chat Completions or an OpenAI model on Messages; the message then reads that the gateway serves the name on no provider for this API. It is also returned for an alias when any of its Amazon Bedrock targets, including a failover backup, is an inference profile the caller can't use; the message names the alias. It is returned for an inference profile when the policy declares no Amazon Bedrock provider. |
+| 400 | gateway\_model\_not\_served | The gateway serves no model named '<name>'. The gateway cannot serve the requested name. For an alias, this can also mean the caller cannot use one of its Amazon Bedrock inference profiles, including a failover target. Choose an alias or passthrough model from the gateway's model list. For a direct Amazon Bedrock request through the gateway, use a system inference profile whose provider enables passthrough. For an existing alias, check the caller's access to each target profile. |
+| 400 | gateway\_model\_not\_served | The gateway serves '<name>' on no provider for this API. The gateway recognizes the name, but none of its targets serves the requested API. Use an API the model supports, or ask the administrator to configure the alias with a target that serves this API. |
+| 400 | gateway\_model\_not\_served | The gateway cannot identify the single model target required to continue this response. More than one target matches a request to continue a previous response. Use a model name that resolves only to the original target, or start a new response without referencing the previous one. |
 | 400 | gateway\_unroutable\_request | Target filtering removed every target. The message reads: The gateway's policy does not route this model for your request. Ask the gateway's administrator, or name another model. |
 | 403 | access\_denied | IAM denied the caller the gateway, or denied a model the request could run on. The message doesn't name the denied principal or resource. |
 | 404 | (none) | "The model '<name>' does not exist." for a direct inference profile that isn't offered in the Region or isn't visible to the caller. Also returned for an in-Region inference profile ID, such as us-east-1.anthropic.claude-haiku-4-5, which no gateway serves. |

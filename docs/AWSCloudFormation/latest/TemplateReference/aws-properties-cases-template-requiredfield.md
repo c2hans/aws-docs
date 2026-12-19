@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::Cases::Template RequiredField
 
-List of fields that must have a value provided to create a case.
+List of fields that must have a value provided to create a case. In a request, identify the field by `fieldId` or `name`.
 
 ## Syntax
 <a name="aws-properties-cases-template-requiredfield-syntax"></a>
@@ -33,7 +33,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-cases-template-requiredfield-properties"></a>
 
 `FieldId`  <a name="cfn-cases-template-requiredfield-fieldid"></a>
-Unique identifier of a field.
+Unique identifier of a field. In a request, provide `fieldId` or `name`, not both.
 *Required*: Yes
 *Type*: String
 *Minimum*: `1`

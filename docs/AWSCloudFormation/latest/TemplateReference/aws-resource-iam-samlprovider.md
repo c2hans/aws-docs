@@ -92,6 +92,7 @@ The trusted identity propagation context provider configuration to associate wit
 `IdentityCenterInstanceArn`  <a name="cfn-iam-samlprovider-identitycenterinstancearn"></a>
 The Amazon Resource Name (ARN) of the IAM Identity Center instance to associate with the SAML provider. If you specify this parameter, you must also specify `ContextProvider`.
 For the format, see [InstanceMetadata](https://docs.aws.amazon.com/singlesignon/latest/APIReference/API_InstanceMetadata.html) in the *IAM Identity Center API Reference*.
+You can use this property only in AWS Regions where AWS IAM Identity Center is generally available.
 *Required*: No
 *Type*: String
 *Minimum*: `10`
@@ -171,3 +172,62 @@ This element is returned only when an IAM Identity Center instance is associated
 
 `SamlProviderUUID`  <a name="SamlProviderUUID-fn::getatt"></a>
 The unique identifier assigned to the SAML provider.
+
+## Examples
+<a name="aws-resource-iam-samlprovider--examples"></a>
+
+### To create a SAML provider with trusted identity propagation
+<a name="aws-resource-iam-samlprovider--examples--To_create_a_SAML_provider_with_trusted_identity_propagation"></a>
+
+The following example creates a SAML provider with a context provider that uses the email attribute as the subject and maps the department attribute to a trusted context key. It also associates an IAM Identity Center instance with the provider.
+
+The IAM Identity Center association is optional and is needed only for [group-based access](https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_providers_tip_federation_configure_group_access.html). With group-based access, the value of the `email` attribute must match the user's username in the IAM Identity Center identity store.
+
+#### JSON
+<a name="aws-resource-iam-samlprovider--examples--To_create_a_SAML_provider_with_trusted_identity_propagation--json"></a>
+
+```json
+{
+    "AWSTemplateFormatVersion": "2010-09-09",
+    "Resources": {
+        "MySAMLProvider": {
+            "Type": "AWS::IAM::SAMLProvider",
+            "Properties": {
+                "Name": "MyUniversity",
+                "SamlMetadataDocument": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><md:EntityDescriptor xmlns:md=\"urn:oasis:names:tc:SAML:2.0:metadata\" entityID=\"https://idp.example.com/saml\"><md:IDPSSODescriptor WantAuthnRequestsSigned=\"false\" protocolSupportEnumeration=\"urn:oasis:names:tc:SAML:2.0:protocol\"><md:KeyDescriptor use=\"signing\"><ds:KeyInfo xmlns:ds=\"http://www.w3.org/2000/09/xmldsig#\"><ds:X509Data><ds:X509Certificate>MIIDdzCCAl+gAwIBAgIEbySuqTANBgkqhkiG9w0BAQsFADBsMRAwDgYDVQQGEwdVbmtub3duMRAwDgYDVQQIEwdVbmtub3duMRAwDgYDVQQHEwdVbmtub3duMRAwDgYDVQQKEwdVbmtub3duMRAwDgYDVQQLEwdVbmtub3duMRAwDgYDVQQDEwdFWEFNUExFMB4XDTI2MTEwMTAwMDAwMFoXDTM2MTEwMTAwMDAwMFowbDEQMA4GA1UEBhMHVW5rbm93bjEQMA4GA1UECBMHVW5rbm93bjEQMA4GA1UEBxMHVW5rbm93bjEQMA4GA1UEChMHVW5rbm93bjEQMA4GA1UECxMHVW5rbm93bjEQMA4GA1UEAxMHRVhBTVBMRTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAEXAMPLE</ds:X509Certificate></ds:X509Data></ds:KeyInfo></md:KeyDescriptor><md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress</md:NameIDFormat><md:SingleSignOnService Binding=\"urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect\" Location=\"https://idp.example.com/saml/sso\"/></md:IDPSSODescriptor></md:EntityDescriptor>",
+                "ContextProvider": {
+                    "SubjectSourceKey": "email",
+                    "SubjectTypeValue": "user",
+                    "KeyDefinitionList": [
+                        {
+                            "SourceKey": "department",
+                            "TargetKey": "department"
+                        }
+                    ]
+                },
+                "IdentityCenterInstanceArn": "arn:aws:sso:::instance/ssoins-1234567890abcdef"
+            }
+        }
+    }
+}
+```
+
+#### YAML
+<a name="aws-resource-iam-samlprovider--examples--To_create_a_SAML_provider_with_trusted_identity_propagation--yaml"></a>
+
+```yaml
+AWSTemplateFormatVersion: "2010-09-09"
+Resources:
+  MySAMLProvider:
+    Type: AWS::IAM::SAMLProvider
+    Properties:
+      Name: MyUniversity
+      SamlMetadataDocument: '<?xml version="1.0" encoding="UTF-8"?><md:EntityDescriptor xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata" entityID="https://idp.example.com/saml"><md:IDPSSODescriptor WantAuthnRequestsSigned="false" protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"><md:KeyDescriptor use="signing"><ds:KeyInfo xmlns:ds="http://www.w3.org/2000/09/xmldsig#"><ds:X509Data><ds:X509Certificate>MIIDdzCCAl+gAwIBAgIEbySuqTANBgkqhkiG9w0BAQsFADBsMRAwDgYDVQQGEwdVbmtub3duMRAwDgYDVQQIEwdVbmtub3duMRAwDgYDVQQHEwdVbmtub3duMRAwDgYDVQQKEwdVbmtub3duMRAwDgYDVQQLEwdVbmtub3duMRAwDgYDVQQDEwdFWEFNUExFMB4XDTI2MTEwMTAwMDAwMFoXDTM2MTEwMTAwMDAwMFowbDEQMA4GA1UEBhMHVW5rbm93bjEQMA4GA1UECBMHVW5rbm93bjEQMA4GA1UEBxMHVW5rbm93bjEQMA4GA1UEChMHVW5rbm93bjEQMA4GA1UECxMHVW5rbm93bjEQMA4GA1UEAxMHRVhBTVBMRTCCASIwDQYJKoZIhvcNAQEBBQADggEPADCCAQoCggEBAEXAMPLE</ds:X509Certificate></ds:X509Data></ds:KeyInfo></md:KeyDescriptor><md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:emailAddress</md:NameIDFormat><md:SingleSignOnService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect" Location="https://idp.example.com/saml/sso"/></md:IDPSSODescriptor></md:EntityDescriptor>'
+      ContextProvider:
+        SubjectSourceKey: email
+        SubjectTypeValue: user
+        KeyDefinitionList:
+          - SourceKey: department
+            TargetKey: department
+      IdentityCenterInstanceArn: arn:aws:sso:::instance/ssoins-1234567890abcdef
+```

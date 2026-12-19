@@ -212,8 +212,12 @@ Properties:
             "Version": "2012-10-17",
             "Statement": [
                 {
+                    "Sid": "IamListAccess",
                     "Effect": "Allow",
-                    "Action": "*",
+                    "Action": [
+                        "iam:ListRoles",
+                        "iam:ListUsers"
+                    ],
                     "Resource": "*"
                 }
             ]
@@ -237,8 +241,11 @@ Properties:
   PolicyDocument:
     Version: "2012-10-17"
     Statement:
-      - Effect: Allow
-        Action: '*'
+      - Sid: IamListAccess
+        Effect: Allow
+        Action:
+          - 'iam:ListRoles'
+          - 'iam:ListUsers'
         Resource: '*'
   Roles:
     - !Ref RootRole

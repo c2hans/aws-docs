@@ -24,6 +24,10 @@ Your AWS account has the following cluster quotas in Aurora DSQL. To request an 
 | Maximum CDC streams per cluster | 5 streams | No | API error code `ServiceQuotaExceededException : 402` | `You have reached the stream limit.` |
 | Maximum successive point-in-time restores per restore chain | 25 restores | Yes | API error code `ServiceQuotaExceededException : 402` | `Aurora DSQL can't create the cluster from the source because the source cluster has reached the limit of 25 successive point-in-time recoveries. Recover from a cluster earlier in the chain of recoveries, or contact AWS Support to request a limit increase.` |
 
+**Note**
+Each peer cluster of a multi-Region cluster counts against this quota in its own AWS Region. For example, a three-Region cluster has a peer cluster in each of its three Regions, so it uses one cluster toward the quota in each of those Regions.
+A cluster that you create with `multiRegionEnabled` counts against this quota as soon as you create it, before you peer it. If you never peer it, the cluster stays in the **Pending Setup** status and counts against the quota until you delete it.
+
 ## Database limits in Aurora DSQL
 <a name="SECTION_database-limits"></a>
 

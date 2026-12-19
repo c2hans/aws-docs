@@ -282,49 +282,51 @@ If your account is enrolled in ZDR, the supported models keep ZDR when you enrol
 ## Enforcing retention policy with IAM
 <a name="data-retention-iam"></a>
 
-You can enforce a data retention policy across your organization using IAM policies or service control policies (SCPs). The write actions publish a `bedrock-mantle:DataRetentionMode` condition key that lets you restrict which modes can be set.
+You can enforce a data retention policy across your organization using IAM policies or service control policies (SCPs). To restrict the modes that users in your organization can set, use the `bedrock-mantle:DataRetentionMode` and `bedrock:DataRetentionMode` condition keys, which the write actions publish.
 
 **Example SCP to require zero data retention across the organization:**
 
 ```json
 {
-    "Effect": "Deny",
-    "Action": [
-        "bedrock-mantle:PutAccountDataRetention",
-        "bedrock-mantle:CreateProject",
-        "bedrock-mantle:UpdateProject"
-    ],
-    "Resource": "*",
-    "Condition": {
-        "StringNotEquals": {
-            "bedrock-mantle:DataRetentionMode": "none"
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "RequireNoneOnBedrockRuntime",
+            "Effect": "Deny",
+            "Action": [
+                "bedrock:PutAccountDataRetention",
+                "bedrock:CreateProject",
+                "bedrock:UpdateProject"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "StringNotEquals": {
+                    "bedrock:DataRetentionMode": "none"
+                },
+                "Null": {
+                    "bedrock:DataRetentionMode": "false"
+                }
+            }
         },
-        "Null": {
-            "bedrock-mantle:DataRetentionMode": "false"
+        {
+            "Sid": "RequireNoneOnBedrockMantle",
+            "Effect": "Deny",
+            "Action": [
+                "bedrock-mantle:PutAccountDataRetention",
+                "bedrock-mantle:CreateProject",
+                "bedrock-mantle:UpdateProject"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "StringNotEquals": {
+                    "bedrock-mantle:DataRetentionMode": "none"
+                },
+                "Null": {
+                    "bedrock-mantle:DataRetentionMode": "false"
+                }
+            }
         }
-    }
-}
-```
-
-**Amazon Bedrock control plane:**
-
-```json
-{
-    "Effect": "Deny",
-    "Action": [
-        "bedrock:PutAccountDataRetention",
-        "bedrock:CreateProject",
-        "bedrock:UpdateProject"
-    ],
-    "Resource": "*",
-    "Condition": {
-        "StringNotEquals": {
-            "bedrock:DataRetentionMode": "none"
-        },
-        "Null": {
-            "bedrock:DataRetentionMode": "false"
-        }
-    }
+    ]
 }
 ```
 
@@ -334,21 +336,45 @@ This prevents anyone in the organization from setting data retention to anything
 
 ```json
 {
-    "Effect": "Deny",
-    "Action": [
-        "bedrock-mantle:PutAccountDataRetention",
-        "bedrock-mantle:CreateProject",
-        "bedrock-mantle:UpdateProject"
-    ],
-    "Resource": "*",
-    "Condition": {
-        "ForAnyValue:StringEquals": {
-            "bedrock-mantle:DataRetentionMode": [
-                "aws_review",
-                "provider_data_share"
-            ]
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "DenyHumanReviewOnBedrockRuntime",
+            "Effect": "Deny",
+            "Action": [
+                "bedrock:PutAccountDataRetention",
+                "bedrock:CreateProject",
+                "bedrock:UpdateProject"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "ForAnyValue:StringEquals": {
+                    "bedrock:DataRetentionMode": [
+                        "aws_review",
+                        "provider_data_share"
+                    ]
+                }
+            }
+        },
+        {
+            "Sid": "DenyHumanReviewOnBedrockMantle",
+            "Effect": "Deny",
+            "Action": [
+                "bedrock-mantle:PutAccountDataRetention",
+                "bedrock-mantle:CreateProject",
+                "bedrock-mantle:UpdateProject"
+            ],
+            "Resource": "*",
+            "Condition": {
+                "ForAnyValue:StringEquals": {
+                    "bedrock-mantle:DataRetentionMode": [
+                        "aws_review",
+                        "provider_data_share"
+                    ]
+                }
+            }
         }
-    }
+    ]
 }
 ```
 

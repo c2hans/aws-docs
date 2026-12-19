@@ -115,8 +115,12 @@ This example shows an inline policy document in `AWS::IAM::RolePolicy`. The poli
             "Version": "2012-10-17",
             "Statement": [
                 {
+                    "Sid": "IamListAccess",
                     "Effect": "Allow",
-                    "Action": "*",
+                    "Action": [
+                        "iam:ListRoles",
+                        "iam:ListUsers"
+                    ],
                     "Resource": "*"
                 }
             ]
@@ -136,8 +140,11 @@ Properties:
   PolicyDocument:
     Version: "2012-10-17"
     Statement:
-      - Effect: Allow
-        Action: '*'
+      - Sid: IamListAccess
+        Effect: Allow
+        Action:
+          - 'iam:ListRoles'
+          - 'iam:ListUsers'
         Resource: '*'
   RoleName: RootRole
 ```
@@ -159,8 +166,12 @@ This example shows an inline policy document in `AWS::IAM::RolePolicy`. The exam
             "Version": "2012-10-17",
             "Statement": [
                 {
+                    "Sid": "IamListAccess",
                     "Effect": "Allow",
-                    "Action": "*",
+                    "Action": [
+                        "iam:ListRoles",
+                        "iam:ListUsers"
+                    ],
                     "Resource": "*"
                 }
             ]
@@ -182,8 +193,11 @@ Properties:
   PolicyDocument:
     Version: "2012-10-17"
     Statement:
-      - Effect: Allow
-        Action: '*'
+      - Sid: IamListAccess
+        Effect: Allow
+        Action:
+          - 'iam:ListRoles'
+          - 'iam:ListUsers'
         Resource: '*'
   RoleName: !Ref RootRole
 ```

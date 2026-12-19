@@ -2,7 +2,9 @@
 source_url: https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/what-is-concepts.html
 ---
 
-# Concepts
+# Data Hub concepts and terms
+
+The following table describes the terms that you see when you set up and use Data Hub.
 
 | Term | Description |
 | --- | --- |

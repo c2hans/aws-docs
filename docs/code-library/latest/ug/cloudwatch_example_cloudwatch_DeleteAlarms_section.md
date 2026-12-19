@@ -13,6 +13,7 @@ Action examples are code excerpts from larger programs and must be run in contex
 +  [Get started with alarms](cloudwatch_example_cloudwatch_Scenario_GettingStarted_section.md)
 +  [Manage custom metrics and alarms](cloudwatch_example_cloudwatch_Usage_MetricsAlarms_section.md)
 +  [Run CPU stress tests on virtual machine instances using fault injection](cloudwatch_example_iam_GettingStarted_069_section.md)
++  [Send a notification when a CloudWatch alarm fires](cloudwatch_example_sns_Scenario_CloudWatchAlarmNotification_section.md)
 +  [Send OpenTelemetry metrics and alarm on them with PromQL](cloudwatch_example_cloudwatch_Scenario_OTelMetrics_section.md)
 
 ------

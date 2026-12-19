@@ -8,6 +8,9 @@ There are more AWS SDK examples available in the [AWS Doc SDK Examples](https://
 
 The following code examples show how to use `SetTopicAttributes`.
 
+Action examples are code excerpts from larger programs and must be run in context. You can see this action in context in the following code example:
++  [Send a notification when a CloudWatch alarm fires](sns_example_sns_Scenario_CloudWatchAlarmNotification_section.md)
+
 ------
 #### [ CLI ]
 

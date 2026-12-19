@@ -9,6 +9,8 @@ If you provide a value for `PerformedBy.UserArn`, you must also have the [connec
 
 Updates the values of fields on a case. Fields to be updated are received as an array of id/value pairs identical to the `CreateCase` input.
 
+You can also update the title, status, and customer profile of the case through the top-level `title`, `status`, and `customerId` parameters. Don't set the same value both at the top level and in `fields`.
+
 If the case is the secondary case of a merge that is running, the request fails with a `ConflictException`. For more information, see [StartMergeCases](https://docs.aws.amazon.com/connect/latest/APIReference/API_connect-cases_StartMergeCases.html).
 
 If the action is successful, the service sends back an HTTP 200 response with an empty HTTP body.
@@ -17,17 +19,21 @@ If the action is successful, the service sends back an HTTP 200 response with an
 <a name="API_connect-cases_UpdateCase_RequestSyntax"></a>
 
 ```
-PUT /domains/{{domainId}}/cases/{{caseId}} HTTP/1.1
+PUT /domains/{{domainId}}/cases/{{caseId}}?identifierType={{identifierType}} HTTP/1.1
 Content-type: application/json
 
 {
+   "customerId": "{{string}}",
    "fields": [
       {
          "id": "{{string}}",
+         "name": "{{string}}",
          "value": { ... }
       }
    ],
-   "performedBy": { ... }
+   "performedBy": { ... },
+   "status": "{{string}}",
+   "title": "{{string}}"
 }
 ```
 
@@ -47,21 +53,46 @@ The unique identifier of the Cases domain.
 Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: Yes
 
+ ** [identifierType](#API_connect-cases_UpdateCase_RequestSyntax) **   <a name="connect-connect-cases_UpdateCase-request-uri-identifierType"></a>
+Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
+Valid Values: `ID | NAME`
+
 ## Request Body
 <a name="API_connect-cases_UpdateCase_RequestBody"></a>
 
 The request accepts the following data in JSON format.
 
+ ** [customerId](#API_connect-cases_UpdateCase_RequestSyntax) **   <a name="connect-connect-cases_UpdateCase-request-customerId"></a>
+The ARN of the customer profile to associate with the case. You can set it here or as the `customer_id` field in `fields`, but not both.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 500.
+Pattern: `[a-zA-Z0-9/_\-:.]+`
+Required: No
+
  ** [fields](#API_connect-cases_UpdateCase_RequestSyntax) **   <a name="connect-connect-cases_UpdateCase-request-fields"></a>
-An array of objects with `fieldId` (matching ListFields/DescribeField) and value union data, structured identical to `CreateCase`.
+An array of objects with `fieldId` (matching ListFields/DescribeField) and value union data, structured identical to `CreateCase`. You can omit this list when you update only the top-level `title`, `status`, or `customerId` parameters.
 Type: Array of [FieldValue](API_connect-cases_FieldValue.md) objects
 Array Members: Minimum number of 0 items. Maximum number of 220 items.
-Required: Yes
+Required: No
 
  ** [performedBy](#API_connect-cases_UpdateCase_RequestSyntax) **   <a name="connect-connect-cases_UpdateCase-request-performedBy"></a>
 Represents the entity that performed the action.
 Type: [UserUnion](API_connect-cases_UserUnion.md) object
  **Note: **This object is a Union. Only one member of this object can be specified or returned.
+Required: No
+
+ ** [status](#API_connect-cases_UpdateCase_RequestSyntax) **   <a name="connect-connect-cases_UpdateCase-request-status"></a>
+The new status of the case. You can set the status here or as the `status` field in `fields`, but not both.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 100.
+Pattern: `[a-zA-Z0-9_\-\s]+`
+Required: No
+
+ ** [title](#API_connect-cases_UpdateCase_RequestSyntax) **   <a name="connect-connect-cases_UpdateCase-request-title"></a>
+The new title of the case. You can set the title here or as the `title` field in `fields`, but not both.
+Type: String
+Length Constraints: Minimum length of 1. Maximum length of 500.
+Pattern: `[\s\S]*`
 Required: No
 
 ## Response Syntax

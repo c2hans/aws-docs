@@ -59,7 +59,7 @@ The rules that apply everywhere in a document:
 + **IDs are unique and lowercase.** Every `id` in `target_filtering`, `limits`, and `routing` is unique across all three, is made of lowercase letters, digits, and `-`, and is never `serve` or `refuse`.
 + **Size.** A document is at most 256 KiB of text.
 
-For every field, its type, and its allowed values, see [Gateway policy reference](gateway-policy-reference.md).
+For every policy field, its type, and its allowed values, see [Gateway policy reference](gateway-policy-reference.md). Gateway settings such as `loggingConfig` are configured separately. After changing log delivery, use `GetGateway` to verify which destination settings were saved. See [Destinations](gateway-monitoring-logs.md#gateway-monitoring-destinations).
 
 ## Policy versions
 <a name="gateway-policies-versions"></a>
@@ -270,6 +270,7 @@ The response's `policyWarnings` lists the policy's own warnings, as a dry run wo
 ### Limits of simulation
 <a name="gateway-policies-simulate-limits"></a>
 + **It checks the policy only.** It doesn't check the caller's IAM permissions on the gateway or its models (use the IAM policy simulator for those), or quotas enforced outside the policy, such as Amazon Bedrock service quotas.
++ A routed result identifies the provider selected by the policy. A live request can still fail if the model does not support the requested API. For example, a simulation can select a provider for Claude Haiku 4.5 on Responses, although the model requires Messages.
 + **It uses the attributes you give it.** Supply the values a real request produces. For example, for an IAM role session, `aws:PrincipalArn` is the role's ARN (`arn:aws:iam::111122223333:role/MyAppRole`), not the session's assumed-role ARN, and `aws:userid` is `<role ID>:<session name>`. If a simulation is routed but live requests are refused, compare the labels in `caller.labels` with what the caller really presents.
 + **Weighted routing is random** unless you pin it with `routingPins`.
 + **Balances are assumed, not read.** A simulation never reads real balances.

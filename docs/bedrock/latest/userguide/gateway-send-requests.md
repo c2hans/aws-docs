@@ -7,7 +7,7 @@ source_url: https://docs.aws.amazon.com/bedrock/latest/userguide/gateway-send-re
 **Note**
 Amazon Bedrock Gateway is in preview release and is subject to change. To request access, complete the [Amazon Bedrock Gateway preview access form](https://pages.awscloud.com/Amazon-Bedrock-Gateway-Preview.html).
 
-A gateway only governs requests that name it in the URL path. This page covers the endpoint and paths a gateway serves, how to authenticate, and how to name models. It also covers the response headers that report the gateway's decision, and how to point Claude Code and Codex at a gateway.
+A gateway only governs requests that name it in the URL path. This page covers the endpoint and paths a gateway serves, how to authenticate, and how to name models. The response headers report the gateway's decision. For client setup, see [Connect a coding tool to a Bedrock gateway](gateway-coding-tools.md).
 
 ## How a request reaches a gateway
 <a name="gateway-send-requests-path"></a>
@@ -28,6 +28,8 @@ https://bedrock-runtime.<region>.amazonaws.com/gateway/<gatewayId>/<api_namespac
 | API | Method and path | Request and response format |
 | --- | --- | --- |
 | Responses | POST /gateway/<gatewayId>/openai/v1/responses | OpenAI Responses API |
+| Retrieve a stored response | GET /gateway/<gatewayId>/openai/v1/responses/{response\_id} | OpenAI Responses API |
+| Delete a stored response | DELETE /gateway/<gatewayId>/openai/v1/responses/{response\_id} | OpenAI Responses API |
 | Chat Completions | POST /gateway/<gatewayId>/openai/v1/chat/completions | OpenAI Chat Completions API |
 | Messages | POST /gateway/<gatewayId>/anthropic/v1/messages | Anthropic Messages API. Send the anthropic-version header, for example anthropic-version: 2023-06-01. |
 | List models (OpenAI format) | GET /gateway/<gatewayId>/openai/v1/models | OpenAI model list, or the Codex model catalog when the request carries a client\_version query parameter |
@@ -37,7 +39,7 @@ When you configure multiple clients to use the same gateway, use the same Region
 + In Cursor, set the OpenAI base URL to `https://bedrock-runtime.<region>.amazonaws.com/gateway/<gatewayId>/openai/v1`. Cursor appends `/chat/completions` for Chat Completions or `/responses` for Responses.
 + In Claude Code, set `ANTHROPIC_BASE_URL` to `https://bedrock-runtime.<region>.amazonaws.com/gateway/<gatewayId>/anthropic`. Claude Code appends `/v1/messages` for Messages requests.
 
-Any other path under `/gateway/<gatewayId>/` is refused with `400 validation_error` and the message "No API is served under a gateway on this path." This includes Messages token counting (`/v1/messages/count_tokens`), single-model lookups (`/v1/models/{id}`), embeddings, and image generation. The model listing paths accept only `GET`.
+Any other path under `/gateway/<gatewayId>/` is refused with `400 validation_error` and the message "No API is served under a gateway on this path." This includes Messages token counting (`/v1/messages/count_tokens`), Responses compaction (`/responses/compact`), single-model lookups (`/v1/models/{id}`), embeddings, and image generation. The model listing paths accept only `GET`.
 
 The path is checked first, before the gateway is looked up and before any credential is checked. A request on an unserved path is refused with that `400` whatever credential it carries, and even when the gateway ID names a gateway that no longer exists. So a client pointed at the wrong base URL never reaches the `401` that would report a credential problem, and a request that is wrong in both ways reports only the path. Correct the path first, then read the next error.
 
@@ -50,7 +52,7 @@ The following aren't supported through a gateway:
 
 A gateway doesn't reshape requests or responses. Bodies use the format of the API you call. Streaming (`"stream": true`) works on all three inference APIs and returns the provider's own server-sent events.
 
-A model is served only on the APIs it supports in Amazon Bedrock. Anthropic Claude models are served on Messages; OpenAI models on Responses and Chat Completions. Naming a model on an API it doesn't support is refused with `400 gateway_model_not_served`, whether you name the model directly or through an alias, because the gateway doesn't translate between APIs. For each model's APIs, see [API compatibility](models-api-compatibility.md).
+A model is served only on the APIs it supports in Amazon Bedrock. Use Messages for Anthropic Claude models and Responses or Chat Completions for OpenAI models. An unsupported model and API combination returns HTTP 400. A gateway refusal can carry `gateway_model_not_served`. For example, a GPT request on Messages can instead return an error saying the model does not support `/anthropic/v1/messages`, with no `x-amzn-gateway-refusal` header. For each model's APIs, see [API compatibility](models-api-compatibility.md).
 
 There is one exception for Anthropic Messages. When a request's `anthropic-beta` header contains `advanced-tool-use-2025-11-20`, and an Amazon Bedrock model serves the request, the gateway sends Amazon Bedrock's equivalent tool search beta, `tool-search-tool-2025-10-19`.
 
@@ -111,7 +113,7 @@ The list is specific to the caller. It includes the policy's aliases and the inf
 
 The list reflects the gateway's policy, not the caller's IAM permissions, so it can include a name whose request is then refused:
 + A model the caller isn't allowed `bedrock:InvokeModel` on stays listed, and the request is refused with `403` `access_denied`.
-+ Choose a listed alias whose target model supports the API you call. If the target model does not support that API, the gateway returns HTTP 400 `gateway_model_not_served`.
++ Choose a listed alias whose target model supports the API you call.
 + A model whose spend limit is used up stays listed, and the request is refused with `429`.
 
 Each API's list carries its own fields:
@@ -250,90 +252,3 @@ Other headers can appear, depending on the policy:
 Browser clients can read the gateway report's headers, the retry and circuit breaker headers, and `x-amzn-gateway-refusal`. Those are the ones CORS exposes. A provider's own headers, such as `x-amzn-gateway-provider-request-id` and the `x-ratelimit-*` headers passed through from a third-party provider, aren't exposed, so read them from a server-side client rather than a browser.
 
 For a full description of refusals, see [Troubleshoot gateway errors](gateway-troubleshooting.md).
-
-## Use Claude Code with a gateway
-<a name="gateway-send-requests-claude-code"></a>
-
-Claude Code calls the gateway's Anthropic namespace. It adds `/v1/messages` and `/v1/models` to the base URL you give it.
-
-Before you start, make sure of the following:
-+ The gateway's authorizer accepts the credential Claude Code will send. That is either a Amazon Bedrock API key (`AWS_IAM` with `api_key`) or an OIDC token from your identity provider (`CUSTOM_JWT`).
-+ The caller is allowed `bedrock:InvokeModel` and `bedrock:ListGatewayModels` on the gateway, and `bedrock:InvokeModel` on the models.
-+ The policy defines aliases, or turns on passthrough, for the Claude models you want to use. Claude Code lists only model IDs that contain `claude` or `anthropic`. An Amazon Bedrock model ID such as `us.anthropic.claude-sonnet-4-5-20250929-v1:0` satisfies that and Claude Code resolves it to the model behind it, so aliases that keep the Amazon Bedrock ID need nothing further. For an alias named anything else, list it in a `modelPicker` row or in `ANTHROPIC_CUSTOM_MODEL_OPTION` rather than renaming the alias, because the alias name also appears in the gateway's model listing for every client, in gateway log records, and in the `ProviderId` and `TargetModelId` metric dimensions.
-
-**To configure Claude Code**
-
-1. List the gateway's Anthropic models and choose which ones Claude Code should use:
-
-   ```bash
-   curl -sS -H "x-api-key: $BEDROCK_API_KEY" -H "anthropic-version: 2023-06-01" \
-     "https://bedrock-runtime.us-east-1.amazonaws.com/gateway/gw_EXAMPLE1234567890abcd/anthropic/v1/models"
-   ```
-
-1. Add the settings to `.claude/settings.json` in your project, or to `~/.claude/settings.json`:
-
-   ```json
-   {
-     "env": {
-       "ANTHROPIC_BASE_URL": "https://bedrock-runtime.us-east-1.amazonaws.com/gateway/gw_EXAMPLE1234567890abcd/anthropic",
-       "ANTHROPIC_AUTH_TOKEN": "<your Amazon Bedrock API key>",
-       "ANTHROPIC_MODEL": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
-       "ANTHROPIC_DEFAULT_OPUS_MODEL": "us.anthropic.claude-opus-4-7",
-       "ANTHROPIC_DEFAULT_SONNET_MODEL": "us.anthropic.claude-sonnet-4-5-20250929-v1:0",
-       "ANTHROPIC_DEFAULT_HAIKU_MODEL": "us.anthropic.claude-haiku-4-5",
-       "CLAUDE_CODE_USE_GATEWAY": "1",
-       "CLAUDE_CODE_ENABLE_GATEWAY_MODEL_DISCOVERY": "1",
-       "CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS": "1"
-     }
-   }
-   ```
-
-   Replace the model names with names from the list in step 1.
-
-1. Don't set `CLAUDE_CODE_USE_BEDROCK`, `CLAUDE_CODE_USE_VERTEX`, or `CLAUDE_CODE_USE_FOUNDRY`. Each of them selects a provider's own API: Bedrock mode calls the Amazon Bedrock Runtime InvokeModel API, which doesn't go through a gateway. `CLAUDE_CODE_USE_GATEWAY`, in step 2, selects no provider.
-
-1. Don't also set `ANTHROPIC_API_KEY`. If it holds a different value, the gateway sees two credentials and refuses the request with `401`. Run `/logout` to remove any stored Anthropic Console key.
-
-1. Start Claude Code and send a prompt, for example `claude -p "reply with OK"`.
-+ **Set every default model.** Claude Code sends some requests, including background ones, on its default models. Set `ANTHROPIC_MODEL` and the three `ANTHROPIC_DEFAULT_*_MODEL` variables to names the gateway serves. Claude Code's built-in model IDs are bare model IDs, which the gateway refuses with `400 gateway_model_not_served`.
-+ **Disable experimental betas.** Without `CLAUDE_CODE_DISABLE_EXPERIMENTAL_BETAS=1`, Claude Code can send `anthropic-beta` values that Amazon Bedrock models refuse with `400`.
-+ **Use a token from your identity provider.** If the gateway uses a `CUSTOM_JWT` authorizer, replace `ANTHROPIC_AUTH_TOKEN` with an `apiKeyHelper` script that prints a current token from your identity provider. Set `CLAUDE_CODE_API_KEY_HELPER_TTL_MS` shorter than the token's lifetime. Claude Code sends the helper's value in both `Authorization` and `x-api-key`, which the gateway accepts as one credential.
-+ **Model list caching.** Claude Code caches the model list in `~/.claude/cache/gateway-models.json` and keeps it if a later fetch fails. After the administrator changes the policy, delete that file to refresh the list.
-+ **Aliases Claude Code doesn't recognize.** For a model ID it can't resolve to a Claude model, Claude Code assumes a context window of 1M tokens and compacts the conversation to fit, and it doesn't assume the model's capabilities. To give an alias the window and capabilities of the model behind it, map that model's Anthropic ID to your alias with a `modelOverrides` entry in the settings you distribute, such as `"claude-opus-4-6": "my-gateway-opus"`, or set `behavesAs` on the alias's `modelPicker` row. Use an Anthropic model ID as the key, not a family name such as `opus`.
-+ **Usage display.** `CLAUDE_CODE_USE_GATEWAY` tells Claude Code that the base URL is a gateway, and Claude Code then reads the gateway's `anthropic-ratelimit-unified-*` headers: `/usage` shows a spend limit bar with the percentage of the binding limit used and when it resets, and Claude Code warns as the limit passes 75% and then 95%. Claude Code reads the variable only when `ANTHROPIC_BASE_URL` and `ANTHROPIC_AUTH_TOKEN` are both set, and needs Claude Code 2.1.266 or later. Anthropic doesn't list the variable among its documented environment variables. The dollar amounts that the bar can show come from a separate request that a gateway doesn't serve, so the bar shows a percentage and no amount.
-+ **Limit refusals.** When a spend or rate limit is used up, Claude Code shows a rate-limit error. The `retry-after` value can be long for a daily limit.
-
-## Use Codex with a gateway
-<a name="gateway-send-requests-codex"></a>
-
-Codex calls the gateway's OpenAI namespace with the Responses API. Use Codex 0.166.0 or later.
-
-**To configure Codex**
-
-1. Add a custom model provider to `~/.codex/config.toml`. Put the top-level `model` and `model_provider` keys before the first table:
-
-   ```toml
-   model = "<a model name the gateway lists>"
-   model_provider = "bedrock-gateway"
-
-   [model_providers.bedrock-gateway]
-   name = "Amazon Bedrock Gateway"
-   base_url = "https://bedrock-runtime.us-east-1.amazonaws.com/gateway/gw_EXAMPLE1234567890abcd/openai/v1"
-   model_catalog_url = "https://bedrock-runtime.us-east-1.amazonaws.com/gateway/gw_EXAMPLE1234567890abcd/openai/v1/models"
-   wire_api = "responses"
-   requires_openai_auth = false
-   env_key = "BEDROCK_API_KEY"
-   http_headers = { "x-amzn-mantle-client-agent" = "codex" }
-   ```
-
-1. Export your Amazon Bedrock API key in the variable that `env_key` names, then start Codex:
-
-   ```bash
-   export BEDROCK_API_KEY=<your Amazon Bedrock API key>
-   codex
-   ```
-+ **Provider ID.** Don't use a reserved provider ID such as `openai`, `amazon-bedrock`, or `ollama`.
-+ **One credential.** Use either `env_key` or an `[auth]` command, not both. Don't add `x-api-key` to `http_headers`, or the gateway sees two credentials. Short-term Amazon Bedrock API keys expire, so supply them through an `[auth]` command with `refresh_interval_ms`.
-+ **Model picker.** With `model_catalog_url` set, Codex's picker lists the models the gateway serves to you. It only lists models that have a Codex catalog entry. Other models that the gateway serves on the Responses API still work when you name them. Catalog changes appear within about 5 minutes. Remove any `model_catalog_json` setting, which overrides the gateway's catalog.
-+ **Web search.** Set `web_search = "disabled"`. Hosted tools aren't run on third-party endpoint targets.
-+ **Usage limits.** The `x-amzn-mantle-client-agent = "codex"` header makes the gateway report its binding limit to Codex in the `x-codex-primary-*` headers. When a limit is used up, Codex shows its usage-limit message.

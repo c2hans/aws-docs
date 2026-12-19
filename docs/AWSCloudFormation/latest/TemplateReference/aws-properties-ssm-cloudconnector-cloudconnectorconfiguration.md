@@ -43,7 +43,7 @@ The Azure connection configuration.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `GcpConfiguration`  <a name="cfn-ssm-cloudconnector-cloudconnectorconfiguration-gcpconfiguration"></a>
-Property description not available.
+The access details and targets for connecting to a Google Cloud Platform (GCP) environment.
 *Required*: No
 *Type*: [GcpConfiguration](aws-properties-ssm-cloudconnector-gcpconfiguration.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

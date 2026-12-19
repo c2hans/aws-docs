@@ -93,7 +93,7 @@ The Amazon Resource Name (ARN) of the flow this source is connected to. The flow
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `GatewayBridgeSource`  <a name="cfn-mediaconnect-flowsource-gatewaybridgesource"></a>
- The bridge's source.
+ The source configuration for cloud flows receiving a stream from a bridge.
 *Required*: No
 *Type*: [GatewayBridgeSource](aws-properties-mediaconnect-flowsource-gatewaybridgesource.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
@@ -137,7 +137,7 @@ The protocol that the source uses to deliver the content to MediaConnect. Adding
 *Update requires*: [Replacement](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-replacement)
 
 `RtmpPushSettings`  <a name="cfn-mediaconnect-flowsource-rtmppushsettings"></a>
-Property description not available.
+The settings for the RTMP (Real-Time Messaging Protocol) source.
 *Required*: No
 *Type*: [RtmpPushSettings](aws-properties-mediaconnect-flowsource-rtmppushsettings.md)
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
@@ -205,10 +205,10 @@ For more information about using the `Fn::GetAtt` intrinsic function, see [`Fn::
 The IP address that the flow listens on for incoming content.
 
 `RtmpPushDetails.ApplicationName`  <a name="RtmpPushDetails.ApplicationName-fn::getatt"></a>
-Property description not available.
+The name of the RTMP application. Together with the stream name, the application name forms the RTMP URL path, in the pattern `rtmp://ingestAddress/applicationName/streamName`.
 
 `RtmpPushDetails.StreamName`  <a name="RtmpPushDetails.StreamName-fn::getatt"></a>
-Property description not available.
+The name of the RTMP stream. The stream name forms the final segment of the RTMP URL path.
 
 `SourceArn`  <a name="SourceArn-fn::getatt"></a>
 The ARN of the source.

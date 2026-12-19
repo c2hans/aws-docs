@@ -6,7 +6,7 @@ This is the new *CloudFormation Template Reference Guide*. Please update your bo
 
 # AWS::SSM::CloudConnector GcpProject
 
-<a name="aws-properties-ssm-cloudconnector-gcpproject-description"></a>The `GcpProject` property type specifies Property description not available. for an [AWS::SSM::CloudConnector](aws-resource-ssm-cloudconnector.md).
+Information about a GCP project targeted by the cloud connector.
 
 ## Syntax
 <a name="aws-properties-ssm-cloudconnector-gcpproject-syntax"></a>
@@ -35,7 +35,7 @@ To declare this entity in your CloudFormation template, use the following syntax
 <a name="aws-properties-ssm-cloudconnector-gcpproject-properties"></a>
 
 `ProjectDisplayName`  <a name="cfn-ssm-cloudconnector-gcpproject-projectdisplayname"></a>
-Property description not available.
+The display name of the GCP project.
 *Required*: No
 *Type*: String
 *Pattern*: `^([\p{L}\p{Z}\p{N}\p{P}\p{M}]*)$`
@@ -44,7 +44,7 @@ Property description not available.
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `ProjectId`  <a name="cfn-ssm-cloudconnector-gcpproject-projectid"></a>
-Property description not available.
+The ID of the GCP project.
 *Required*: Yes
 *Type*: String
 *Pattern*: `^[a-z][a-z0-9-]{4,28}[a-z0-9]$`

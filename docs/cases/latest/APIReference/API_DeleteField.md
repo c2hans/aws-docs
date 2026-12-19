@@ -24,7 +24,7 @@ After a field is deleted:
 <a name="API_connect-cases_DeleteField_RequestSyntax"></a>
 
 ```
-DELETE /domains/{{domainId}}/fields/{{fieldId}} HTTP/1.1
+DELETE /domains/{{domainId}}/fields/{{fieldId}}?identifierType={{identifierType}} HTTP/1.1
 ```
 
 ## URI Request Parameters
@@ -41,6 +41,10 @@ Required: Yes
 Unique identifier of the field.
 Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: Yes
+
+ ** [identifierType](#API_connect-cases_DeleteField_RequestSyntax) **   <a name="connect-connect-cases_DeleteField-request-uri-identifierType"></a>
+Specifies how to read `fieldId`. To identify the field by its name, set this to `NAME`. The default is `ID`.
+Valid Values: `ID | NAME`
 
 ## Request Body
 <a name="API_connect-cases_DeleteField_RequestBody"></a>

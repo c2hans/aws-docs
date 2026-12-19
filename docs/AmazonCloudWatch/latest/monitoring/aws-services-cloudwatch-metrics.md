@@ -136,7 +136,6 @@ source_url: https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/aws-s
 | Amazon Polly | `AWS/Polly` | [Integrating CloudWatch with Amazon Polly](https://docs.aws.amazon.com/polly/latest/dg/cloud-watch.html) |
 | AWS PrivateLink | `AWS/PrivateLinkEndpoints` | [CloudWatch metrics for AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-cloudwatch-metrics.html) |
 | AWS PrivateLink | `AWS/PrivateLinkServices` | [CloudWatch metrics for AWS PrivateLink](https://docs.aws.amazon.com/vpc/latest/privatelink/privatelink-cloudwatch-metrics.html) |
-| AWS Private 5G | `AWS/Private5G` | [ Amazon CloudWatch metrics](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/working_with_metrics.html) |
 | Amazon Q Apps | `AWS/QApps` | [Monitoring Amazon Q Business and Amazon Q Apps with Amazon CloudWatch ](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/monitoring-cloudwatch.html) |
 | Amazon Q Business | `AWS/QBusiness` | [Monitoring Amazon Q Business and Amazon Q Apps with Amazon CloudWatch ](https://docs.aws.amazon.com/amazonq/latest/qbusiness-ug/monitoring-cloudwatch.html) |
 | Amazon Q Developer | `AWS/Q` | [Monitoring Amazon Q Developer with Amazon CloudWatch ](https://docs.aws.amazon.com/amazonq/latest/qdeveloper-ug/monitoring-cloudwatch.html) |

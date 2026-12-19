@@ -289,6 +289,19 @@ Constraints: Must be an integer greater than 1000.
 Type: Integer
 Required: No
 
+ ** KmsKeyId **
+The AWS KMS key identifier to use to encrypt the restored DB instance.
+The AWS KMS key identifier is the key ARN, key ID, alias ARN, or alias name for the KMS key. To use a KMS key in a different AWS account, specify the key ARN or alias ARN.
+If you specify a value for the `KmsKeyId` parameter, Amazon RDS encrypts the restored DB instance with the specified KMS key. You can use this parameter to do the following:
++ Encrypt a DB instance that you restore from an unencrypted DB snapshot.
++ Re-encrypt the restored DB instance with a different KMS key from the one that encrypts the DB snapshot.
+If you don't specify a value for the `KmsKeyId` parameter, the following occurs:
++ If the DB snapshot in `DBSnapshotIdentifier` is encrypted, then Amazon RDS encrypts the restored DB instance with the KMS key that was used to encrypt the DB snapshot.
++ If the DB snapshot in `DBSnapshotIdentifier` isn't encrypted, then the restored DB instance isn't encrypted.
+If you restore from an encrypted DB snapshot that's shared from another AWS account, then you must specify a value for this parameter.
+Type: String
+Required: No
+
  ** LicenseModel **
 License model information for the restored DB instance.
 License models for RDS for Db2 require additional configuration. The bring your own license (BYOL) model requires a custom parameter group and an AWS License Manager self-managed license. The Db2 license through AWS Marketplace model requires an AWS Marketplace subscription. For more information, see [Amazon RDS for Db2 licensing options](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/db2-licensing.html) in the *Amazon RDS User Guide*.

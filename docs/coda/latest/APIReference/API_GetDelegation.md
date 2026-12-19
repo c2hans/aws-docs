@@ -59,7 +59,6 @@ Required: Yes
       "DelegationArn": "string",
       "Description": "string",
       "ExpiresAt": number,
-      "Message": "string",
       "PackageArn": "string",
       "ProposedExpiresAt": number,
       "RenewalStatus": "string",
@@ -68,7 +67,6 @@ Required: Yes
          "string" : "string"
       },
       "Status": "string",
-      "StatusReason": "string",
       "Tags": {
          "string" : "string"
       },
@@ -88,7 +86,7 @@ If the action is successful, the service sends back an HTTP 200 response.
 The following data is returned in JSON format by the service.
 
  ** [Capabilities](#API_GetDelegation_ResponseSyntax) **   <a name="CODA-GetDelegation-response-Capabilities"></a>
-The permissions that each capability of the delegation provisions, shown to the customer before acceptance.
+The permissions that each capability of the delegation provisions.
 Type: Array of [DelegationCapability](API_DelegationCapability.md) objects
 Array Members: Minimum number of 0 items. Maximum number of 50 items.
 

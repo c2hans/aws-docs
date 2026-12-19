@@ -4,7 +4,7 @@ source_url: https://docs.aws.amazon.com/devopsagent/latest/APIReference/API_List
 
 # ListTagsForResource
 
-Lists tags for the specified AWS DevOps Agent resource.
+Lists tags for the specified AWS Ops Agent resource.
 
 ## Request Syntax
 <a name="API_ListTagsForResource_RequestSyntax"></a>

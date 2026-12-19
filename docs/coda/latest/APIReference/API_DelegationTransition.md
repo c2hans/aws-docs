@@ -69,13 +69,6 @@ The date and time when the delegation was accepted.
 Type: Timestamp
 Required: No
 
- ** Description **   <a name="CODA-Type-DelegationTransition-Description"></a>
-A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.
-Type: String
-Length Constraints: Minimum length of 0. Maximum length of 1024.
-Pattern: `[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*`
-Required: No
-
  ** RenewalStatus **   <a name="CODA-Type-DelegationTransition-RenewalStatus"></a>
 The status of the delegation's most recent renewal. `Status` remains `ACCEPTED` throughout a renewal.
 Type: String
@@ -85,13 +78,6 @@ Required: No
  ** RevokedAt **   <a name="CODA-Type-DelegationTransition-RevokedAt"></a>
 The date and time when the delegation was revoked.
 Type: Timestamp
-Required: No
-
- ** StatusReason **   <a name="CODA-Type-DelegationTransition-StatusReason"></a>
-The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.
-Type: String
-Length Constraints: Minimum length of 0. Maximum length of 1024.
-Pattern: `[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*`
 Required: No
 
 ## See Also

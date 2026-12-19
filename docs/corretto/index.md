@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/corretto/index.html
 title: 'Amazon Corretto Documentation'
 canonical_url: https://docs.aws.amazon.com/corretto/
 source: aws-documentation
-generated_on: 2026-12-17
+generated_on: 2026-12-19
 ---
 
 # Amazon Corretto Documentation

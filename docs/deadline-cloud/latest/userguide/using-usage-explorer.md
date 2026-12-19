@@ -6,18 +6,28 @@ source_url: https://docs.aws.amazon.com/deadline-cloud/latest/userguide/using-us
 
 With the Deadline Cloud usage explorer, you can see real-time metrics on the activity happening on each farm. You can look at the farm's costs by different variables, such as queue, fleet, job, license product, or instance types. Select various time frames to see usage during a specific period of time, and look at usage trends over the course of time. You can also see a detailed breakdown of selected data points, allowing for a closer look into metrics. Usage can be shown by time (minutes and hours) or by cost ($USD).
 
-![The usage explorer showing filter controls, a donut chart of total cost, and a stacked bar chart of daily costs per queue.](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/images/monitor/usage-explorer.png)
+The following image shows the **Filter data** container at the top, then a donut chart of cost by queue next to a table of the same costs, then a bar chart of daily cost by queue. You can move and resize the charts and the table.
+
+![The usage explorer showing cost broken down by queue as a donut chart, a table, and a daily bar chart.](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/images/monitor/usage-explorer.png)
 
 To try the usage explorer with sample data, open the [demo usage explorer](https://_demo.us-east-1.deadlinecloud.amazonaws.com/us-west-2/farms/farm-94d29d9475dd814529b87a52f20ff9cb/usage?filterBy=QUEUES&groupBy=JOB_ID&units=COST&interval=DAILY&range=last-7-days&demo=moonrise).
 
 The following sections show you the steps for accessing and using the Deadline Cloud usage explorer.
 
 **Topics**
++ [Prerequisite](#usage-explorer-prereqs)
 + [How the usage explorer and budgets estimate costs](#manage-costs-assumptions)
 + [Adjust usage explorer and budget estimates with the cost scale factor](#cost-scale-factor)
-+ [Prerequisite](#usage-explorer-prereqs)
 + [Open the usage explorer](#access-usage-explorer)
 + [Use the usage explorer](#usage-explorer-use)
+
+## Prerequisite
+<a name="usage-explorer-prereqs"></a>
+
+To use the Deadline Cloud usage explorer, you must have either `MANAGER` or `OWNER` farm permissions. For more information, see [How permissions work in Deadline Cloud](permissions-overview.md).
+
+**Note**
+If your time zone doesn't align to a full hour, such as India Standard Time (UTC\+5:30), the usage explorer doesn't show usage metrics. To see metrics, set your time zone to a zone that aligns to a full hour.
 
 ## How the usage explorer and budgets estimate costs
 <a name="manage-costs-assumptions"></a>
@@ -85,14 +95,6 @@ After you configure a cost scale factor, the value affects the cost tools in the
 + **New budgets** – Budgets created after the change use the new value for all cost calculations.
 + **Existing budgets** – Existing budgets use the new value for future calculations, but Deadline Cloud doesn't recalculate their accumulated cost history. To recalculate accumulated costs, delete and recreate the budget.
 
-## Prerequisite
-<a name="usage-explorer-prereqs"></a>
-
-To use the Deadline Cloud usage explorer, you must have either `MANAGER` or `OWNER` farm permissions. For more information, see [How permissions work in Deadline Cloud](permissions-overview.md).
-
-**Note**
-If your time zone doesn't align to a full hour, such as India Standard Time (UTC\+5:30), the usage explorer doesn't show usage metrics. To see metrics, set your time zone to a zone that aligns to a full hour.
-
 ## Open the usage explorer
 <a name="access-usage-explorer"></a>
 
@@ -128,6 +130,7 @@ The usage explorer returns only 100 results based on the filter criteria that yo
 + [Use visual graphs to review data](#visual-graphs)
 + [View a breakdown of metrics](#breakdown)
 + [View approximate runtime of queues and fleets](#approximate-runtime)
++ [Customize the layout](#usage-explorer-board)
 
 ### Use visual graphs to review data
 <a name="visual-graphs"></a>
@@ -135,16 +138,16 @@ The usage explorer returns only 100 results based on the filter criteria that yo
 You can review data in a visual format to identify trends and potential areas that might need more analysis or attention. Usage explorer offers a pie chart that displays overall usage and cost with the option to group the totals into smaller subtotals.
 
 **Note**
-The chart *only* displays the top five results with other results combined in an "others" section. You can view all results in the breakdown section below the chart.
+The chart *only* displays the top five results with other results combined in an **Others** section. To view all results, use the **Usage breakdown** table.
 
-![A pie chart showing a breakdown of the time spent running jobs is three different queues in a farm.](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/images/cost-explorer-graph.png)
+![A pie chart showing a breakdown of the time spent running jobs in three different queues in a farm.](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/images/cost-explorer-graph.png)
 
 ### View a breakdown of metrics
 <a name="breakdown"></a>
 
-Beneath the pie chart, usage explorer offers a more detailed breakdown of specific metrics, which will change as parameters change. By default, five results display in the usage explorer. You can scroll through results using the pagination arrows in the breakdown section.
+The **Usage breakdown** table shows a more detailed breakdown of specific metrics, which changes as you change parameters. By default, the table shows 10 results on each page. To see more results, use the pagination arrows in the table.
 
-Breakdown is minimized by default. To expand and display the results, select the **View all breakdown** arrow. To download the breakdown, choose **Download data**.
+To download the breakdown, choose **Download data**.
 
 ### View approximate runtime of queues and fleets
 <a name="approximate-runtime"></a>
@@ -152,3 +155,12 @@ Breakdown is minimized by default. To expand and display the results, select the
 You can also view the approximate runtime of your queues or fleets based on different intervals that you specify. The interval options are hourly, daily, weekly, and monthly. After you select an interval, the graph displays the approximate runtime of your queues or fleets.
 
 ![A bar chart showing the approximate runtime of a queue or fleet using a daily interval.](https://docs.aws.amazon.com/deadline-cloud/latest/userguide/images/usage-explorer-approximate-runtime.png)
+
+### Customize the layout
+<a name="usage-explorer-board"></a>
+
+You can move and resize the summary, the usage breakdown, and the time series chart. To move an item, drag the drag handle next to its title. To resize an item, drag the resize handle in its lower-right corner.
+
+To use the keyboard, select the drag handle or the resize handle and press Space or Enter. Use the arrow keys to move or resize the item, and then press Space or Enter to confirm, or Esc to cancel.
+
+The usage explorer saves your layout in your browser. To restore the default layout, choose **Reset to default layout**, and then choose **Reset**.

@@ -47,13 +47,13 @@ The ARN of the CloudWatch Logs log group for each type of Apache Airflow log typ
 
 `Enabled`  <a name="cfn-mwaa-environment-moduleloggingconfiguration-enabled"></a>
 Indicates whether to enable the Apache Airflow log type (e.g. `DagProcessingLogs`) in CloudWatch Logs.
-*Required*: No
+*Required*: Yes
 *Type*: Boolean
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)
 
 `LogLevel`  <a name="cfn-mwaa-environment-moduleloggingconfiguration-loglevel"></a>
 Defines the Apache Airflow logs to send for the log type (e.g. `DagProcessingLogs`) to CloudWatch Logs.
-*Required*: No
+*Required*: Yes
 *Type*: String
 *Allowed values*: `CRITICAL | ERROR | WARNING | INFO | DEBUG`
 *Update requires*: [No interruption](https://docs.aws.amazon.com/AWSCloudFormation/latest/UserGuide/using-cfn-updating-stacks-update-behaviors.html#update-no-interrupt)

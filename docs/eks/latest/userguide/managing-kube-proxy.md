@@ -20,12 +20,12 @@ The `kube-proxy` add-on is deployed on each Amazon EC2 node in your Amazon EKS c
 <a name="kube-proxy-versions"></a>
 
 The following list shows the latest version of the Amazon EKS add-on type for each Kubernetes version:
-+ Kubernetes version 1.37 – `kube-proxy` version v1.37.0-eksbuild.39
-+ Kubernetes version 1.36 – `kube-proxy` version v1.36.0-eksbuild.65
-+ Kubernetes version 1.35 – `kube-proxy` version v1.35.3-eksbuild.69
-+ Kubernetes version 1.34 – `kube-proxy` version v1.34.6-eksbuild.69
-+ Kubernetes version 1.33 – `kube-proxy` version v1.33.10-eksbuild.69
-+ Kubernetes version 1.32 – `kube-proxy` version v1.32.13-eksbuild.72
++ Kubernetes version 1.37 – `kube-proxy` version v1.37.0-eksbuild.51
++ Kubernetes version 1.36 – `kube-proxy` version v1.36.0-eksbuild.77
++ Kubernetes version 1.35 – `kube-proxy` version v1.35.3-eksbuild.81
++ Kubernetes version 1.34 – `kube-proxy` version v1.34.6-eksbuild.81
++ Kubernetes version 1.33 – `kube-proxy` version v1.33.10-eksbuild.81
++ Kubernetes version 1.32 – `kube-proxy` version v1.32.13-eksbuild.84
 
 **Note**
 If you’re self-managing this add-on, the versions in the preceding list might not be the same as the available self-managed versions.

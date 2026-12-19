@@ -10,13 +10,13 @@ source_url: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/f
 | --- |--- |
 | **Time to read** | 14 minutes |
 | **Purpose** | Help determine which AWS services to use when building your web or mobile application. |
-| **Last updated** | June 25, 2024 |
-| **Services covered** |  +  [AWS Amplify](https://docs.amplify.aws/how-amplify-works/) <br />+  [Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) <br />+  [AWS AppSync](https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html) <br />+  [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) <br />+  [AWS Device Farm](https://docs.aws.amazon.com/devicefarm/latest/developerguide/welcome.html) <br />+  [Amazon Location Service](https://docs.aws.amazon.com/location/latest/developerguide/welcome.html) <br />+  [Amazon Pinpoint](https://docs.aws.amazon.com/pinpoint/latest/userguide/welcome.html)   |
+| **Last updated** | December 18, 2026 |
+| **Services covered** |  +  [AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html) <br />+  [Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html) <br />+  [AWS AppSync](https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html) <br />+  [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html) <br />+  [AWS Device Farm](https://docs.aws.amazon.com/devicefarm/latest/developerguide/welcome.html) <br />+  [Amazon Location Service](https://docs.aws.amazon.com/location/latest/developerguide/welcome.html) <br />+  [AWS End User Messaging](https://docs.aws.amazon.com/sms-voice/latest/userguide/what-is-sms-mms.html) <br />+  [Amazon Simple Email Service](https://docs.aws.amazon.com/ses/latest/dg/getting-started.html) <br />+  [Connect Customer](https://docs.aws.amazon.com/connect/latest/adminguide/enable-outbound-campaigns.html)   |
 
 ## Introduction
 <a name="intro"></a>
 
-AWS offers purpose-built tools and services to support frontend development workflows for native iOS, Android, React Native, and JavaScript developers. You can use these tools to develop, deploy, test, operate, and monitor your app.
+AWS offers purpose-built tools and services to support frontend development workflows for web application developers. These developers use JavaScript frameworks such as React, Next.js, Vue, Angular, Astro, and Svelte. You can use these tools to develop, deploy, test, operate, and monitor your app.
 
 In addition to using these services and tools to develop your app, you can:
 + Take advantage of a built-in software development lifecycle
@@ -25,30 +25,26 @@ In addition to using these services and tools to develop your app, you can:
 
 This decision guide helps you ask the right questions to build your web or mobile app on AWS. It explores how to articulate your business requirements and guides you through the architecture and hosting decisions you’ll need to make as you use AWS services to build your app.
 
-[![AWS Videos](https://img.youtube.com/vi/ihEZmQsz8zE/0.jpg)](https://www.youtube.com/watch?v=ihEZmQsz8zE&t=168s)
-
-In this five minute clip from a 2023 re:Invent talk, Mohit Srivastava, senior manager of product management for AWS Amplify, explores some of the challenges to consider in choosing a frontend web and mobile service.
-
 ## Understand
 <a name="understand"></a>
 
 Modern web and mobile apps require high performance and an engaging user experience. In addition, you probably have your own set of business requirements that support or extend upon these common needs. Along the app lifecycle, you develop, deliver, test, and monitor your app, and engage with end users, as shown in the following image.
 
-![Diagram showing the options available for running front-end and mobile services on AWS](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/images/front-end-mobile-services.png)
+![Four lifecycle stages for AWS frontend and mobile services. Develop: AWS Amplify, AWS AppSync, and Amazon API Gateway. Deliver: AWS Amplify. Test and Monitor: AWS Device Farm and Amazon CloudWatch. Engage: AWS End User Messaging, Amazon SES, Connect Customer, and Amazon Location Service.](https://docs.aws.amazon.com/decision-guides/latest/decision-guides/images/front-end-mobile-services.png)
 
 AWS offers a variety of services to support each stage of this lifecycle. The following provides a high-level description of these services. Later, this document guides you through choosing which services you want to use.
 
-**What AWS services can you use to develop your app frontend?**
+**What AWS services can you use to develop your app frontend and connect it to APIs?**
 
 |  |  |  |
 | --- |--- |--- |
-| [AWS Amplify](https://docs.amplify.aws/react/how-amplify-works/)<br />AWS service service for frontend developers to develop and deploy fullstack applications. Amplify provides a fully managed CI/CD and hosting service to deploy your frontend, along with libraries that make it easy to add cloud services to your app for features such as authentication, real-time data, files, and generative AI. | [AWS AppSync](https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html)<br />Fully managed API service that automates the operation and maintenance of GraphQL backends. | [Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html)<br />AWS service for creating, publishing, maintaining, monitoring, and securing REST, HTTP, and WebSocket APIs. |
+| [AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html)<br />AWS service for frontend developers to build fullstack web apps. Amplify provides an optional managed backend for your app, including a managed PostgreSQL database, user sign-in, and a Data API. For native and cross-platform mobile apps, you can use Amplify Gen 2. | [AWS AppSync](https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html)<br />Fully managed API service for GraphQL and real-time Pub/Sub APIs. | [Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html)<br />AWS service for creating, publishing, maintaining, monitoring, and securing REST, HTTP, and WebSocket APIs. |
 
 **What AWS services can you use to deliver your app frontend?**
 
 |  |
 | --- |
-| [AWS Amplify](https://docs.amplify.aws/react/how-amplify-works/)<br />Fully managed service for deploying and hosting full stack web applications, with built-in CI/CD workflows that accelerate your application release cycle. Choose from flexible deployment options, including custom pipelines, monorepos, or multiple repos. |
+| [AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html)<br />Fully managed hosting service for fullstack web apps. Amplify builds and deploys your app from a Git repository with built-in CI/CD workflows, and offers flexible deployment options such as custom pipelines, monorepos, or multiple repos. |
 
 **What AWS services can you use to test and monitor your app frontend?**
 
@@ -60,7 +56,7 @@ AWS offers a variety of services to support each stage of this lifecycle. The fo
 
 |  |
 | --- |
-| [Amazon Pinpoint](https://docs.aws.amazon.com/pinpoint/latest/userguide/welcome.html)<br />AWS service that helps you send push notifications, in-app notifications, emails, text messages, and voice messages. |
+| [AWS End User Messaging](https://docs.aws.amazon.com/sms-voice/latest/userguide/what-is-sms-mms.html)<br />AWS service that helps you send SMS, MMS, RCS, voice, WhatsApp, and push messages to your end users. To set up push, see [Get started with AWS End User Messaging Push](https://docs.aws.amazon.com/end-user-messaging/latest/userguide/push-get-set-up.html).<br />[Amazon Simple Email Service](https://docs.aws.amazon.com/ses/latest/dg/getting-started.html)<br />AWS service that helps you send marketing and transactional email to your end users.<br />[Outbound campaigns](https://docs.aws.amazon.com/connect/latest/adminguide/enable-outbound-campaigns.html)<br />A feature of Connect Customer that helps you design customer journeys and run outbound campaigns across voice, SMS, and email.<br />[Amazon Location Service](https://docs.aws.amazon.com/location/latest/developerguide/getting-started.html)<br />AWS service that helps you add maps, places search, and tracking to your app so you can engage users with location-based features. |
 
 ## Consider
 <a name="consider"></a>
@@ -92,12 +88,12 @@ Your choice of framework is important, but it’s worth noting that it might act
 ------
 #### [ Hosting strategy ]
 
-To keep your app’s asset delivery times quick, you’ll want to **host your static assets close to your users**. Consider using [AWS Amplify Hosting](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html), a fully managed hosting service, powered by Amazon CloudFrontwith hundreds of points of presence globally, for static and server-side rendered apps.
+To keep your app’s asset delivery times quick, you’ll want to **host your static assets close to your users**. Consider using [AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html). With Amplify, you can host static and server-side rendered apps on infrastructure powered by Amazon CloudFront with hundreds of points of presence globally, and Amplify detects your framework automatically.
 
-AWS Amplify Hosting supports:
-+ Client-side rendered (single-page application), including frameworks such as React, Angular, and Vue
-+ Server-side rendered (SSR), including frameworks such as Next, Nuxt, and Gatsby
-+ Static site generators (SSGs), including solutions such as Gatsby, Eleventy, Hugo, VuePress, and Jekyll
+With Amplify, you can host frameworks such as:
++ Client-side rendered (CSR) apps, including frameworks such as React, Angular, and Vue
++ Server-side rendered (SSR) apps, including frameworks such as Next.js and Nuxt
++ Static site generated (SSG) apps, including frameworks such as Gatsby, Eleventy, Hugo, VuePress, and Jekyll
 
 ------
 #### [ Data querying ]
@@ -113,7 +109,7 @@ You’ll probably design an [application programming interface](https://aws.amaz
 
 Another key consideration is **how your client will communicate with your server**—and how quickly. Consider how often your client will request or need data, and how fresh that data needs to be. You'll likely communicate using one of two common scenarios:
 + **In real time** – If you need real-time or near real-time communication, such as with a chat app or a dashboard for monitoring IoT device health, consider using the following communication models:
-  + Constantly active WebSockets
+  + Constantly active WebSockets, such as [AWS AppSync Events](https://docs.aws.amazon.com/appsync/latest/eventapi/event-api-welcome.html), [AWS AppSync GraphQL subscriptions](https://docs.aws.amazon.com/appsync/latest/devguide/aws-appsync-real-time-data.html), or [Amazon API Gateway WebSocket APIs](https://docs.aws.amazon.com/apigateway/latest/developerguide/apigateway-websocket-api.html)
   + Very frequent timed polling
 
   Keep in mind that these options require more battery life and memory usage, so they’ll probably increase your cost.
@@ -124,14 +120,16 @@ Your choice will help guide you when you start looking at the capabilities of ea
 ------
 #### [ Database services ]
 
-Consider what kind of **database** best supports your use case. If you have flexibility in choosing your database, consider what native integrations exist with AWS services. For example, both AWS Amplify and AWS AppSync natively support integration with [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) and [Amazon Aurora Serverless](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html). Read [Choosing an AWS database service](https://docs.aws.amazon.com/decision-guides/latest/databases-on-aws-how-to-choose/databases-on-aws-how-to-choose.html) for more information about the database options that AWS offers.
+Consider what kind of **database** best supports your use case. If you have flexibility in choosing your database, consider what native integrations exist with AWS services. For example, AWS AppSync natively supports integration with [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) and [Amazon Aurora Serverless](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html). Read [Choosing an AWS database service](https://docs.aws.amazon.com/decision-guides/latest/databases-on-aws-how-to-choose/databases-on-aws-how-to-choose.html) for more information about the database options that AWS offers.
+
+AWS Amplify (Amplify Gen 3) includes a built-in managed PostgreSQL database that you can provision as part of your app's backend. The backend also provides sign-in and a Data API. Consider this managed database when you choose a database for an Amplify app.
 
 Your database selection might not be an option. If this is the case, consider how to connect your existing database to the AWS services for building and deploying your app.
 
 ------
 #### [ User profile ]
 
-**Do you want users to have access to their data when they're offline?** If so, you might want to build offline support for the app and asynchronous data loading into the app to help users get what they need in near real time. [Amplify DataStore](https://docs.amplify.aws/lib/datastore/getting-started/), for example, provides a persistent on-device storage engine to support offline access.
+**Do you want users to have access to their data when they're offline?** If so, you might want to build offline support for the app and asynchronous data loading into the app to help users get what they need in near real time.
 
 **Where will your users be located when they use your app?** Consider where your app users will need to access their data. If you plan to support users globally or in a specific locale, that information will help you plan your latency and your required points of presence.
 
@@ -154,20 +152,21 @@ Now that you know the criteria for evaluating your options, you're ready to choo
 The following table highlights which services are optimized for which circumstances. Use the table to help determine which services might best fit your organization and use case.
 
 - **Develop**
-  - **Capabilities:** Develop your Android, iOS, or web app with features such as authentication, on-device and cloud storage, analytics, AI/ML, IoT, and notifications. Natively integrate with other AWS services. / **AWS tools and services:** [AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/getting-started.html)
-  - **Capabilities:** Use GraphQL APIs, and choose from supported frameworks and protocols. / **AWS tools and services:** [AWS AppSync](https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html)
-  - **Capabilities:** Use REST APIs, and choose from supported frameworks and protocols. / **AWS tools and services:** [Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html)
+  - **Capabilities:** Develop and host a fullstack web app with a managed PostgreSQL database, user sign-in, and a Data API. / **AWS tools and services:** [AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/getting-started.html)
+  - **Capabilities:** Develop native or cross-platform mobile apps for Android, iOS, Flutter, or React Native with authentication, storage, and GraphQL data. / **AWS tools and services:** [Amplify Gen 2](https://docs.amplify.aws/)
+  - **Capabilities:** Connect your frontend to data sources by using GraphQL and real-time Pub/Sub APIs. / **AWS tools and services:** [AWS AppSync](https://docs.aws.amazon.com/appsync/latest/devguide/what-is-appsync.html)
+  - **Capabilities:** Connect your frontend to backend services by using REST, HTTP, or WebSocket APIs. / **AWS tools and services:** [Amazon API Gateway](https://docs.aws.amazon.com/apigateway/latest/developerguide/welcome.html)
 
 - ** Deliver **
-  - **Capabilities:** Deliver your app using a git-based workflow. Connect private and public repositories from GitHub, BitBucket, GitLab, and AWS CodeCommit.
-  - **AWS tools and services:** [AWS Amplify Hosting](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html)
+  - **Capabilities:** Deliver your app using a Git-based workflow. Connect repositories from GitHub and GitLab.
+  - **AWS tools and services:** [AWS Amplify](https://docs.aws.amazon.com/amplify/latest/userguide/welcome.html)
 
 - **Test and monitor**
   - **Capabilities:** Test your app by using automated testing or remote access. / **AWS tools and services:** [AWS Device Farm](https://docs.aws.amazon.com/devicefarm/latest/developerguide/welcome.html)
   - **Capabilities:** Monitor app health with traces, metrics, logs, alarms, and other resources. / **AWS tools and services:** [Amazon CloudWatch](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/WhatIsCloudWatch.html)
 
 - ** Engage **
-  - **Capabilities:** Engage with customers by designing user journeys and analyzing user behavior. / **AWS tools and services:** [Amazon Pinpoint](https://docs.aws.amazon.com/pinpoint/latest/userguide/welcome.html)
+  - **Capabilities:** Engage with customers by designing user journeys and analyzing user behavior. / **AWS tools and services:** [Connect Customer](https://docs.aws.amazon.com/connect/latest/adminguide/enable-outbound-campaigns.html)<br />[AWS End User Messaging](https://docs.aws.amazon.com/sms-voice/latest/userguide/what-is-sms-mms.html)<br />[Amazon Simple Email Service](https://docs.aws.amazon.com/ses/latest/dg/getting-started.html)
   - **Capabilities:** Use maps, points of interest, geocoding, and tracking to target your audience. / **AWS tools and services:** [Amazon Location Service](https://docs.aws.amazon.com/location/latest/developerguide/welcome.html)
 
 ## Use
@@ -181,29 +180,9 @@ To explore how to use and learn more about each of these services, we have provi
 #### [ AWS Amplify ]
 + **Getting started with AWS Amplify**
 
-  Learn how to continuously build, deploy, and host a modern web app.
+  Learn how to build, deploy, host, and scale a modern web app.
 
   [Get started with the tutorial](https://docs.aws.amazon.com/amplify/latest/userguide/getting-started.html)
-+ **Develop your mobile or web app with Amplify Studio **
-
-  Develop a "to-do app" that syncs app data to the cloud and take off from there.
-
-  [Explore the guide](https://sandbox.amplifyapp.com/getting-started)
-+ **Build a GraphQL API in the Amplify Dev Center**
-
-  Define a GraphQL schema that you can use to provision backend resources, store data locally, sync to a cloud database, as well as receive updates over a real-time subscription.
-
-  [Get started with the tutorial](https://docs.amplify.aws/start/q/integration/ios/)
-+ **Build an iOS app using a cloud-based backend**
-
-  Create a data-driven native iOS app, integrated with a cloud-based backend.
-
-  [Explore the workshop](https://amplify-ios-workshop.go-aws.com/)
-+ **Dive deep with the AWS Amplify Core workshop**
-
-  Build a retail store web application in React using Amplify.
-
-  [Explore the workshop](https://catalog.workshops.aws/amplify-core/en-US)
 
 ------
 #### [ AWS AppSync ]
@@ -255,7 +234,7 @@ To explore how to use and learn more about each of these services, we have provi
 
   Use the CloudWatch console to see key metrics from all AWS services, and focus on specific metrics and alarms.
 
-  [Explore the guide](https://docs.aws.amazon.com/appsync/latest/devguide/quickstart.html)
+  [Explore the guide](https://docs.aws.amazon.com/AmazonCloudWatch/latest/monitoring/GettingStarted.html)
 + **Analyzing log data with CloudWatch Logs Insights**
 
   Use CloudWatch Logs Insights to search and analyze your log data. Query for operational issues, identify potential causes, and validate deployed fixes.
@@ -292,16 +271,21 @@ To explore how to use and learn more about each of these services, we have provi
 
 ------
 #### [ Amazon Location Service ]
-+ **Quick start: Creating a web app**
++ **Get started with Amazon Location Service**
 
-  Create a static webpage with a map and the ability to search at a location.
+  Add a map and the ability to search for a location to your web app.
 
-  [Get started with the tutorial](https://docs.aws.amazon.com/location/latest/developerguide/qs-web.html)
-+ **Creating an Android app**
+  [Build a web app with Amazon Location Service](https://docs.aws.amazon.com/location/latest/developerguide/getting-started.html)
++ **Build a mobile app with Amazon Location Service**
 
-  Create an Android application with a map and the ability to search at a location.
+  Add a map and the ability to search for a location to your Android or iOS app.
 
-  [Get started with the tutorial](https://docs.aws.amazon.com/location/latest/developerguide/qs-android.html)
+  [Build a mobile app with Amazon Location Service](https://docs.aws.amazon.com/location/latest/developerguide/getting-started.html)
++ **Amazon Location Service API Playground**
+
+  Experiment with Amazon Location Service API requests, such as geocoding and route calculation, directly in the console.
+
+  [Open the Amazon Location Service API Playground](https://docs.aws.amazon.com/location/latest/developerguide/api-playground.html)
 + **Create a Custom Map Style with Amazon Location Service**
 
   Style an existing map using Maputnik to help visualize the changes in real-time.
@@ -309,22 +293,32 @@ To explore how to use and learn more about each of these services, we have provi
   [Read the blog](https://aws.amazon.com/blogs/mobile/create-a-custom-map-style-with-amazon-location-service/)
 
 ------
-#### [ Amazon Pinpoint ]
-+ **Getting started with Amazon Pinpoint**
+#### [ End user messaging and engagement ]
++ **Getting started with AWS End User Messaging**
 
-  Start sending targeted messages in Amazon Pinpoint, including creating segments that target certain customers and using analytics dashboards.
+  Register with the SMS, MMS, and RCS channels, request a phone number, and send your first text message to your end users.
 
-  [Explore the guide](https://docs.aws.amazon.com/pinpoint/latest/userguide/gettingstarted.html)
-+ **Using Postman with the Amazon Pinpoint API**
+  [Explore the guide](https://docs.aws.amazon.com/sms-voice/latest/userguide/getting-started.html)
++ **Get started with AWS End User Messaging Push**
 
-  Set up and use Postman with Amazon Pinpoint. Postman is a popular tool for testing APIs in an easy-to-use graphical environment.
+  Set up the push notification channel and send push notifications to your app's end users.
 
-  [Get started with the tutorial](https://docs.aws.amazon.com/pinpoint/latest/developerguide/tutorials-using-postman.html)
-+ **Setting up an SMS registration system**
+  [Explore the guide](https://docs.aws.amazon.com/end-user-messaging/latest/userguide/push-get-set-up.html)
++ **Get started with AWS End User Messaging Social**
 
-  Set up a web form to capture customers' contact information. Amazon Pinpoint then sends the customer a message asking them to confirm their subscription and opts them in to receiving your messages.
+  Connect a WhatsApp Business Account and send your first WhatsApp message to your end users.
 
-  [Get started with the tutorial](https://docs.aws.amazon.com/pinpoint/latest/developerguide/tutorials-two-way-sms.html)
+  [Explore the guide](https://docs.aws.amazon.com/social-messaging/latest/userguide/getting-started-whatsapp.html)
++ **Getting started with Amazon Simple Email Service**
+
+  Verify an identity, choose a sending method, and send your first email with Amazon SES.
+
+  [Explore the guide](https://docs.aws.amazon.com/ses/latest/dg/getting-started.html)
++ **Set up Connect Customer outbound campaigns**
+
+  Enable outbound campaigns to design customer journeys and reach customers through voice, SMS, and email.
+
+  [Explore the guide](https://docs.aws.amazon.com/connect/latest/adminguide/enable-outbound-campaigns.html)
 
 ------
 

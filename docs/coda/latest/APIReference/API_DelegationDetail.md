@@ -79,16 +79,9 @@ Pattern: `arn:aws[a-z0-9-]*:coda::[0-9]{12}:access-group/[a-z0-9]{1,64}`
 Required: No
 
  ** Description **   <a name="CODA-Type-DelegationDetail-Description"></a>
-A description of the delegation, set by the service provider and shown to the customer. It cannot be changed after creation.
+A description of the delegation, set by the service provider. It is returned only to the service provider that created the delegation and cannot be changed after creation.
 Type: String
 Length Constraints: Minimum length of 0. Maximum length of 1024.
-Pattern: `[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*`
-Required: No
-
- ** Message **   <a name="CODA-Type-DelegationDetail-Message"></a>
-The message most recently delivered to the customer: from the original offer, or the latest renewal proposal.
-Type: String
-Length Constraints: Minimum length of 0. Maximum length of 4096.
 Pattern: `[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*`
 Required: No
 
@@ -116,13 +109,6 @@ Key Length Constraints: Minimum length of 1. Maximum length of 128.
 Key Pattern: `([\p{L}\p{Z}\p{N}_.:/=+\-@]*)`
 Value Length Constraints: Minimum length of 0. Maximum length of 256.
 Value Pattern: `([\p{L}\p{Z}\p{N}_.:/=+\-@]*)`
-Required: No
-
- ** StatusReason **   <a name="CODA-Type-DelegationDetail-StatusReason"></a>
-The reason most recently given when the delegation was rejected or revoked, or when a renewal was rejected.
-Type: String
-Length Constraints: Minimum length of 0. Maximum length of 1024.
-Pattern: `[^\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F-\u009F]*`
 Required: No
 
  ** Tags **   <a name="CODA-Type-DelegationDetail-Tags"></a>

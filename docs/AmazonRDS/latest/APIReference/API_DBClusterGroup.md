@@ -121,7 +121,7 @@ Valid Values:
 +  `deleting` - Amazon RDS is deleting the DB cluster group.
 +  `incompatible-restore` - Amazon RDS couldn't restore the DB cluster group.
 Type: String
-Valid Values: `creating | available | deleting | modifying | incompatible-restore`
+Valid Values: `creating | available | deleting | modifying | incompatible-restore | upgrading`
 Required: No
 
  ** TagList.Tag.N **

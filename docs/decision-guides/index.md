@@ -6,7 +6,7 @@ source_url: https://docs.aws.amazon.com/decision-guides/index.html
 title: 'AWS Decision Guides'
 canonical_url: https://docs.aws.amazon.com/decision-guides/
 source: aws-documentation
-generated_on: 2026-12-17
+generated_on: 2026-12-19
 ---
 
 # AWS Decision Guides
@@ -21,6 +21,10 @@ Decision guides provide structured comparisons and guidance to help you evaluate
 
 ## Recently updated
 
+- [Choosing an AWS identity service](/decision-guides/latest/decision-guides/identity-on-aws-how-to-choose.html): Compare identity services for managing authentication, authorization, and user access. **Last updated: December 2026**
+- [Choosing an AWS cryptography service](/decision-guides/latest/decision-guides/guide.html): Evaluate encryption key management, hardware security modules, and certificate services. **Last updated: December 2026**
+- [Choosing AWS frontend web and mobile services](/decision-guides/latest/decision-guides/front-end-mobile.html): Evaluate services for building, deploying, and hosting frontend web and mobile applications with authentication, APIs, and hosting. **Last updated: December 2026**
+- [Choosing an AWS IoT service](/decision-guides/latest/decision-guides/iot.html): Compare IoT services for connecting devices, processing data at the edge, and building end-to-end IoT solutions. **Last updated: December 2026**
 - [Choosing an AWS storage service](/decision-guides/latest/decision-guides/choosing-aws-storage-service.html): Compare block, file, and object storage services to choose the right storage solution for your data access patterns. **Last updated: November 2026**
 - [Choosing an AWS application integration service](/decision-guides/latest/decision-guides/application-integration-on-aws-how-to-choose.html): Evaluate services for connecting applications through messaging, events, workflows, and API management. **Last updated: November 2026**
 - [Choosing an AWS database service](/decision-guides/latest/decision-guides/databases-on-aws-how-to-choose.html): Evaluate relational, key-value, document, graph, and other purpose-built database services to match your data model. **Last updated: November 2026**
@@ -64,7 +68,7 @@ Choose the right AWS compute service for your modern app development. Whether yo
 
 Build your web or mobile app on AWS. This guide helps you explore business requirements and guides you through the architecture and hosting decisions you'll need to make.
 
-- [Choosing AWS frontend web and mobile services](/decision-guides/latest/decision-guides/front-end-mobile.html): Evaluate services for building, deploying, and hosting frontend web and mobile applications with authentication, APIs, and hosting. **Last updated: March 2025**
+- [Choosing AWS frontend web and mobile services](/decision-guides/latest/decision-guides/front-end-mobile.html): Evaluate services for building, deploying, and hosting frontend web and mobile applications with authentication, APIs, and hosting. **Last updated: December 2026**
 
 ## Machine Learning
 
@@ -89,7 +93,7 @@ Choose AWS monitoring, observability, governance, and cost management services. 
 Choose the right tools for migrating workloads to AWS or building IoT solutions. AWS offers tools for diverse migration strategies and purpose-built IoT services for device connectivity, data ingestion, and edge inference.
 
 - [Choosing AWS migration services and tools](/decision-guides/latest/decision-guides/migration-on-aws-how-to-choose.html): Evaluate migration tools based on your workload type, migration strategy, and timeline. **Last updated: March 2025**
-- [Choosing an AWS IoT service](/decision-guides/latest/decision-guides/iot.html): Compare IoT services for connecting devices, processing data at the edge, and building end-to-end IoT solutions. **Last updated: December 2024**
+- [Choosing an AWS IoT service](/decision-guides/latest/decision-guides/iot.html): Compare IoT services for connecting devices, processing data at the edge, and building end-to-end IoT solutions. **Last updated: December 2026**
 
 ## Networking & Content Delivery
 
@@ -102,8 +106,8 @@ Choose the networking and content delivery services that fit your needs. This gu
 AWS offers tools and services across five domains to help you achieve and maintain robust security. Use these guides to choose services for protecting workloads, managing identities, and meeting compliance requirements.
 
 - [Choosing AWS security, identity, and governance services](/decision-guides/latest/decision-guides/choosing-aws-security-services.html): Evaluate services for protecting workloads, managing access, and meeting compliance requirements. **Last updated: June 2025**
-- [Choosing an AWS identity service](/decision-guides/latest/decision-guides/identity-on-aws-how-to-choose.html): Compare identity services for managing authentication, authorization, and user access. **Last updated: June 2025**
-- [Choosing an AWS cryptography service](/decision-guides/latest/decision-guides/guide.html): Evaluate encryption key management, hardware security modules, and certificate services. **Last updated: January 2025**
+- [Choosing an AWS identity service](/decision-guides/latest/decision-guides/identity-on-aws-how-to-choose.html): Compare identity services for managing authentication, authorization, and user access. **Last updated: December 2026**
+- [Choosing an AWS cryptography service](/decision-guides/latest/decision-guides/guide.html): Evaluate encryption key management, hardware security modules, and certificate services. **Last updated: December 2026**
 - [AWS WAF or AWS Shield?](/decision-guides/latest/decision-guides/waf-or-shield.html): Choose between web application firewall and DDoS protection services. **Last updated: November 2026**
 
 ## Serverless & Application Integration

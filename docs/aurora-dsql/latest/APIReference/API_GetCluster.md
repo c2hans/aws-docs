@@ -58,6 +58,7 @@ Content-type: application/json
    ],
    "multiRegionProperties": {
       "clusters": [ "string" ],
+      "multiRegionEnabled": boolean,
       "witnessRegion": "string"
    },
    "recoveryDetails": {
@@ -125,7 +126,7 @@ Type: Array of [MetricGroupResponse](API_MetricGroupResponse.md) objects
 Array Members: Minimum number of 0 items. Maximum number of 20 items.
 
  ** [multiRegionProperties](#API_GetCluster_ResponseSyntax) **   <a name="auroradsql-GetCluster-response-multiRegionProperties"></a>
-Returns the current multi-Region cluster configuration, including witness region and linked cluster information.
+The current multi-Region cluster configuration, which includes the peer clusters and, for a cluster that has a witness Region, the witness Region.
 Type: [MultiRegionProperties](API_MultiRegionProperties.md) object
 
  ** [recoveryDetails](#API_GetCluster_ResponseSyntax) **   <a name="auroradsql-GetCluster-response-recoveryDetails"></a>

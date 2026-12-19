@@ -9,8 +9,8 @@ source_url: https://docs.aws.amazon.com/decision-guides/latest/decision-guides/d
 |  |  |
 | --- |--- |
 | **Purpose** |  Help determine which AWS database or databases are the best fit for your organization.  |
-| **Last updated** | November 24, 2026 |
-| **Covered services** |  +  [Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html) <br />+  [Amazon Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html) <br />+  [Amazon Aurora PostgreSQL Limitless Database](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/limitless.html) <br />+  [Amazon DocumentDB (with MongoDB compatibility)](https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html) <br />+  [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) <br />+  [Amazon ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html) <br />+  [Amazon Keyspaces (for Apache Cassandra)](https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html) <br />+  [Amazon MemoryDB](https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb.html) <br />+  [Amazon Neptune](https://docs.aws.amazon.com/neptune/latest/userguide/intro.html) <br />+  [Amazon Relational Database Service (Amazon RDS)](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html) <br />+  [Amazon Timestream](https://docs.aws.amazon.com/timestream/latest/developerguide/what-is-timestream.html)   |
+| **Last updated** | December 17, 2026 |
+| **Covered services** |  +  [Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html) <br />+  [Amazon Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html) <br />+  [Amazon Aurora PostgreSQL Limitless Database](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/limitless.html) <br />+  [Amazon DocumentDB (with MongoDB compatibility)](https://docs.aws.amazon.com/documentdb/latest/developerguide/what-is.html) <br />+  [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html) <br />+  [Amazon ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html) <br />+  [Amazon Keyspaces (for Apache Cassandra)](https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html) <br />+  [Amazon MemoryDB](https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb.html) <br />+  [Amazon Neptune](https://docs.aws.amazon.com/neptune/latest/userguide/intro.html) <br />+  [Amazon Relational Database Service (Amazon RDS)](https://docs.aws.amazon.com/AmazonRDS/latest/UserGuide/Welcome.html) <br />+  [Amazon Timestream for InfluxDB](https://docs.aws.amazon.com/timestream/latest/developerguide/timestream-for-influxdb.html)   |
 
 ## Introduction
 <a name="db-intro"></a>
@@ -96,7 +96,7 @@ Alternatively, you might want to migrate from your commercially licensed databas
 
  Finally, AWS offers serverless databases, which can scale to an application's demands with a pay-for-use pricing model and built-in high availability. With serverless databases, you can increase agility and optimize costs. In addition to removing the need to provision, patch, or manage servers, many AWS serverless databases provide maintenance options that reduce downtime.
 
- AWS serverless offerings include Amazon Aurora DSQL, Amazon Aurora Serverless, Amazon DynamoDB, Amazon ElastiCache, Amazon Keyspaces (for Apache Cassandra), Amazon Timestream for LiveAnalytics, and Amazon Neptune Serverless.
+ AWS serverless offerings include Amazon Aurora DSQL, Amazon Aurora Serverless, Amazon DocumentDB (with MongoDB compatibility) serverless, Amazon DynamoDB, Amazon ElastiCache, Amazon Keyspaces (for Apache Cassandra), and Amazon Neptune Serverless.
 
 ------
 #### [ Characteristics of your data ]
@@ -114,7 +114,7 @@ Your primary operational considerations are where your data is going to be locat
 +  **Will your database be self-hosted or fully managed?**: The core question here is where is your team going to provide the most value to the business? If your database is self-hosted, you'll be responsible for the day-to-day maintenance, monitoring, and patching of the database.
 
   Choosing a fully managed AWS database simplifies your work by removing undifferentiated database management tasks. This option allows your team to focus on delivering value by improving schema design, query construction, and query optimization. Your team can also develop applications that align with your business objectives.
-+  **Do you need a serverless or provisioned database?**: To start with, review these links to [Amazon Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html), [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html), [Amazon Keyspaces (for Apache Cassandra)](https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html), [Amazon Timestream for LiveAnalytics](https://docs.aws.amazon.com/timestream/latest/developerguide/what-is-timestream.html), [Amazon ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html), [Amazon Neptune](https://docs.aws.amazon.com/neptune/latest/userguide/intro.html), and [Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html); documentation on how to think about provisioned throughput capacity and scaling. Additionally, this guidance for [Amazon Aurora Serverless v2](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html) explains why it is suitable for highly variable workloads (meaning, for example, that your database usage might be heavy for a short period of time, followed by long periods of light activity or no activity at all).
++  **Do you need a serverless or provisioned database?**: To start with, review these links to [Amazon Aurora DSQL](https://docs.aws.amazon.com/aurora-dsql/latest/userguide/what-is-aurora-dsql.html), [Amazon DynamoDB](https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Introduction.html), [Amazon Keyspaces (for Apache Cassandra)](https://docs.aws.amazon.com/keyspaces/latest/devguide/what-is-keyspaces.html), [Amazon ElastiCache](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html), [Amazon Neptune](https://docs.aws.amazon.com/neptune/latest/userguide/intro.html), and [Amazon Aurora](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/CHAP_AuroraOverview.html); documentation on how to think about provisioned throughput capacity and scaling. Additionally, this guidance for [Amazon Aurora Serverless v2](https://docs.aws.amazon.com/AmazonRDS/latest/AuroraUserGuide/aurora-serverless-v2.html) explains why it is suitable for highly variable workloads (meaning, for example, that your database usage might be heavy for a short period of time, followed by long periods of light activity or no activity at all). [Amazon Timestream for InfluxDB](https://docs.aws.amazon.com/timestream/latest/developerguide/timestream-for-influxdb.html) is provisioned: you choose an instance class, or a cluster node class and node count, and scale them as your workload changes.
 +  **Which PostgreSQL-compatible engine fits your workload?**: Both Amazon Aurora DSQL and Amazon Aurora PostgreSQL are PostgreSQL-compatible. The decision comes down to how much of the PostgreSQL feature surface your workload needs, and how much database infrastructure you want to operate.
   + **Amazon Aurora DSQL fits when**: Your workload needs no VPC to configure and no instances to size, needs write throughput beyond the limits of a single instance, or needs active-active multi-Region replication with strong consistency. An intermittent workload also benefits from scaling to zero when idle.
   + **Amazon Aurora PostgreSQL fits when**: Your workload depends on PostgreSQL extensions such as pgvector for vector search, PostGIS for geospatial data, or pg\_trgm for fuzzy text matching. It also fits when your workload uses procedural languages or triggers, needs multiple databases in one cluster or temporary tables, uses a collation other than `C`, or is migrating from an existing PostgreSQL database.
@@ -191,7 +191,7 @@ This table lists each AWS database engine along with its data model, use cases, 
 | [**Amazon ElastiCache**](https://docs.aws.amazon.com/AmazonElastiCache/latest/dg/WhatIs.html) | In-memory | Use for a caching layer to improve read performance, as a durable in-memory primary store with durability enabled, or for real-time workloads such as session stores, leaderboards, rate limiting, pub/sub, and vector search.<br />Supports Valkey, Memcached, and Redis OSS engines with serverless and node-based deployment options. Durability requires a node-based cluster on Valkey 9.0 or later. Vector search is available on serverless, and on a node-based cluster on Valkey 8.2 or later. | Microsecond reads and sub-millisecond writes as a cache. With durability on a node-based cluster, also a durable primary store. |
 |  [**Amazon MemoryDB**](https://docs.aws.amazon.com/memorydb/latest/devguide/what-is-memorydb.html)  |  In-memory  |  Use when you need an in-memory primary database that accepts active-active writes in more than one Region. For single-Region workloads, a node-based Amazon ElastiCache for Valkey cluster with durability enabled also provides durable writes and microsecond reads.  |  Durable in-memory database with active-active multi-Region writes, microsecond reads, and single-digit millisecond writes. Replica reads are eventually consistent.  |
 | --- |--- |--- |--- |
-| [**Amazon Timestream**](https://docs.aws.amazon.com/timestream/latest/developerguide/what-is-timestream.html) | Time series | Use when you have a large amount of time series data, potentially from a number of sources, such as Internet of Things (IoT) data, application metrics, and asset tracking. | Optimized for storing and querying data that is associated with timestamps and trend lines. |
+| [**Amazon Timestream for InfluxDB**](https://docs.aws.amazon.com/timestream/latest/developerguide/timestream-for-influxdb.html) | Time series | Use for Internet of Things (IoT), metrics, or telemetry data with open-source InfluxDB APIs. Offers InfluxDB 2 instances for low-latency operational workloads and InfluxDB 3 Core or Enterprise clusters. Choose Enterprise for multi-node clusters and compaction for long retention. | Optimized for real-time ingestion and queries on time series data. |
 
 ## Use
 <a name="db-use"></a>
@@ -399,32 +399,22 @@ Prioritize based on the considerations covered in this guide, your own specific 
    [Read the blog](https://aws.amazon.com/blogs/database/build-a-real-time-fraud-detection-solution-using-amazon-neptune-ml/)
 
 ------
-#### [ Amazon Timestream ]
-+  **Getting started with Amazon Timestream **
+#### [ Amazon Timestream for InfluxDB ]
++  **Getting started with Amazon Timestream for InfluxDB**
 
-   We help you get started with Amazon Timestream. This guide provides instructions for setting up a fully functional sample application.
+  Learn how to set up and connect to an InfluxDB 2 instance and create an operator token. InfluxDB 3 setup is in the next guide.
 
-   [Explore the guide](https://docs.aws.amazon.com/timestream/latest/developerguide/getting-started.html)
-+  **Best practices with Amazon Timestream **
-
-   We explore best practices, including the practices that relate to data modeling, security, configuration, data ingestion, queries, client applications, and supported integrations.
-
-   [Explore the guide](https://docs.aws.amazon.com/timestream/latest/developerguide/best-practices.html)
-+  **Accessing Amazon Timestream using AWS SDKs **
-
-   Learn how to access Amazon Timestream using the AWS SDKs in the language of your choice: Java, Go, Python, Node.js, or .NET.
-
-   [Explore the guide](https://docs.aws.amazon.com/timestream/latest/developerguide/getting-started-sdks.html)
-+  **Understanding time-series data and why it matters **
-
-   Explore the nature of time-series data, its presence across different types of industries and various use cases it enables.
-
-   [Read the blog](https://aws.amazon.com/blogs/database/understanding-time-series-data-and-why-it-matters/)
+   [Explore the guide](https://docs.aws.amazon.com/timestream/latest/developerguide/timestream-for-influx-getting-started.html)
 +  **Amazon Timestream for InfluxDB 3**
 
-  A managed time series database service based on InfluxDB 3, providing enhanced performance and capabilities for time series workloads.
+  Learn how InfluxDB 3 Core and Enterprise clusters work, including cluster classes, storage, sizing, and billing.
 
    [Explore the guide](https://docs.aws.amazon.com/timestream/latest/developerguide/influxdb3.html)
++  **Moving from Amazon Timestream for LiveAnalytics**
+
+  Amazon Timestream for LiveAnalytics closed to new customers on June 20, 2025. Learn how to migrate to Amazon Timestream for InfluxDB.
+
+   [Explore the guide](https://docs.aws.amazon.com/timestream/latest/developerguide/migration-guide.html)
 
 ------
 

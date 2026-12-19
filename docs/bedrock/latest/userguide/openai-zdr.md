@@ -76,7 +76,7 @@ Keep the following in mind when you set your mode:
 + Meet the [Prerequisites](trusted-access-programs.md#tap-prerequisites) for trusted access programs.
 + If your AWS account team already turned on OpenAI ZDR for your account, your account is already enrolled. Check your status in step 1 of [Turn on ZDR](#zdr-turn-on).
 + Use a commercial AWS Region where Amazon Bedrock is available. OpenAI ZDR isn't available in AWS GovCloud (US) Regions during the preview.
-+ To be eligible for ZDR, the AWS account that is billed for your usage (if your account is in an organization, the management account) must have AWS Business Support or a higher support plan.
++ To be eligible for ZDR, the AWS account that is billed for your usage (if your account is in an organization, the management account) must have AWS Business Support, AWS Business Support\+, or a higher support plan.
 + A ZDR approval for the OpenAI API might not automatically apply to Amazon Bedrock.
 + If you have questions about ZDR, contact your AWS account team.
 
@@ -130,7 +130,11 @@ You opted in, or AWS turned on ZDR for you, so ZDR is on. Amazon Bedrock doesn't
        --opt-in enabled
    ```
 
-   When the command succeeds, your status changes to `enabled`, and ZDR applies to the supported models in every AWS Region where trusted access programs are available, on both the `bedrock-runtime` and `bedrock-mantle` endpoints. The change can take several minutes to reach every Region. If the command fails with a `ConflictException` error, your account isn't approved for ZDR. For more information, see step 2.
+   When the command succeeds, your status changes to `enabled`, and ZDR applies to the supported models in every AWS Region where trusted access programs are available, on both the `bedrock-runtime` and `bedrock-mantle` endpoints. The change can take several minutes to reach every Region.
+
+   If the command fails with an `AccessDeniedException` error, your IAM identity doesn't have permission to opt in, or a policy denies it. For more information, see [Controlling enrollment with IAM](trusted-access-programs.md#tap-iam).
+
+   If the command fails with a `ConflictException` error, run the command in step 1 again. If your status is `requestable`, see step 2.
 
 1. (Optional) Set your data retention mode to `none`. ZDR already applies after you opt in, but under other modes the Responses API stores responses when `store` is `true`, which is the default. Do this step for workloads that require zero data retention. Opting in doesn't change your mode. Set the mode in each AWS Region where you want ZDR, for each endpoint that you use. The examples use `us-east-1`.
    + For the `bedrock-runtime` endpoint, run the following command to set the mode on a project. This keeps your other workloads on their current mode. Replace {{proj\_abcdefghijklmnopqrst}} with your project ID.
@@ -255,4 +259,4 @@ The SCP doesn't change modes that are already set, so check existing settings wi
 ## ZDR with other OpenAI programs
 <a name="zdr-other-programs"></a>
 + **Daybreak.** Some Daybreak models support ZDR. After you're enrolled in ZDR, you can use the Daybreak models in [Supported models](#zdr-models) under `none`. For more information, see [Daybreak for OpenAI models (preview)](openai-daybreak.md).
-+ **Private Safety Processing (PSP).** For OpenAI models that require data retention and that ZDR doesn't support, such as GPT-6 Cyber, PSP lets you store retained inputs and outputs in your own Amazon S3 bucket. PSP has the same eligibility criteria as ZDR. If you're enrolled in both, ZDR applies to the supported models, and PSP applies to the other OpenAI models. Those models need `default` or `aws_review`, so if you set `none` for your ZDR workloads, call PSP models from a separate project. For more information, see [Private Safety Processing (PSP) for OpenAI models on Amazon Bedrock (preview)](openai-private-safety-processing.md).
++ **Private Safety Processing (PSP).** For OpenAI models that require data retention and that ZDR doesn't support, such as GPT-6 Cyber, PSP lets you store retained inputs and outputs in your own Amazon S3 bucket. PSP has the same eligibility criteria as ZDR. If you're enrolled in both, ZDR applies to the supported models, and PSP applies to the other OpenAI models. Those models need `default` or `aws_review`, so if you set `none` for your ZDR workloads, call PSP models from a separate project. For more information, see [Private Safety Processing (PSP) for OpenAI models (preview)](openai-private-safety-processing.md).

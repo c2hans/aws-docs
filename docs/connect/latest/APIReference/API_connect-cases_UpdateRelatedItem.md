@@ -21,7 +21,7 @@ Updates the content of a related item associated with a case. The following rela
 <a name="API_connect-cases_UpdateRelatedItem_RequestSyntax"></a>
 
 ```
-PUT /domains/{{domainId}}/cases/{{caseId}}/related-items/{{relatedItemId}} HTTP/1.1
+PUT /domains/{{domainId}}/cases/{{caseId}}/related-items/{{relatedItemId}}?identifierType={{identifierType}} HTTP/1.1
 Content-type: application/json
 
 {
@@ -45,6 +45,10 @@ Required: Yes
 The unique identifier of the Cases domain.
 Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: Yes
+
+ ** [identifierType](#API_connect-cases_UpdateRelatedItem_RequestSyntax) **   <a name="connect-connect-cases_UpdateRelatedItem-request-uri-identifierType"></a>
+Specifies how to read `caseId`. To identify the case by its reference ID, set this to `NAME`. The default is `ID`.
+Valid Values: `ID | NAME`
 
  ** [relatedItemId](#API_connect-cases_UpdateRelatedItem_RequestSyntax) **   <a name="connect-connect-cases_UpdateRelatedItem-request-uri-relatedItemId"></a>
 Unique identifier of a related item.

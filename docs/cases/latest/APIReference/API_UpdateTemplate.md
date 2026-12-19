@@ -16,18 +16,20 @@ Other template APIs are:
 <a name="API_connect-cases_UpdateTemplate_RequestSyntax"></a>
 
 ```
-PUT /domains/{{domainId}}/templates/{{templateId}} HTTP/1.1
+PUT /domains/{{domainId}}/templates/{{templateId}}?identifierType={{identifierType}} HTTP/1.1
 Content-type: application/json
 
 {
    "description": "{{string}}",
    "layoutConfiguration": {
-      "defaultLayout": "{{string}}"
+      "defaultLayout": "{{string}}",
+      "defaultLayoutName": "{{string}}"
    },
    "name": "{{string}}",
    "requiredFields": [
       {
-         "fieldId": "{{string}}"
+         "fieldId": "{{string}}",
+         "name": "{{string}}"
       }
    ],
    "rules": [
@@ -57,6 +59,10 @@ The request uses the following URI parameters.
 The unique identifier of the Cases domain.
 Length Constraints: Minimum length of 1. Maximum length of 500.
 Required: Yes
+
+ ** [identifierType](#API_connect-cases_UpdateTemplate_RequestSyntax) **   <a name="connect-connect-cases_UpdateTemplate-request-uri-identifierType"></a>
+Specifies how to read `templateId`. To identify the template by its name, set this to `NAME`. The default is `ID`.
+Valid Values: `ID | NAME`
 
  ** [templateId](#API_connect-cases_UpdateTemplate_RequestSyntax) **   <a name="connect-connect-cases_UpdateTemplate-request-uri-templateId"></a>
 A unique identifier for the template.

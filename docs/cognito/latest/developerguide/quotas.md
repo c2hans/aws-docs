@@ -154,11 +154,7 @@ To request a higher account-level max limit, use the Service Quotas console or t
 
 **Note**
 Only adjustable quotas can be increased.
-
-**Note**
 Quota increases are regional configurations. A quota increase in one AWS Region doesn't affect your quotas in other Regions. If you require higher API quotas in multiple Regions, you must request a quota increase in each Region separately.
-
-**Note**
 Requesting an account-level max limit increase is only the first step. After your request is approved, you must call `UpdateProvisionedLimit` or use the Amazon Cognito console to set your provisioned limit. For more information, see [Managing provisioned limits](#provisioned-quotas).
 
 ### Managing provisioned limits

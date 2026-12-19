@@ -54,6 +54,7 @@ The following code examples show you how to use Amazon Simple Notification Servi
   + [Publish a large message](sns_example_sns_PublishLargeMessage_section.md)
   + [Publish an SMS text message](sns_example_sns_PublishTextSMS_section.md)
   + [Publish messages to queues](sns_example_sqs_Scenario_TopicsAndQueues_section.md)
+  + [Send a notification when a CloudWatch alarm fires](sns_example_sns_Scenario_CloudWatchAlarmNotification_section.md)
   + [Use API Gateway to invoke a Lambda function](sns_example_cross_LambdaAPIGateway_section.md)
   + [Use scheduled events to invoke a Lambda function](sns_example_cross_LambdaScheduledEvents_section.md)
 + [Serverless examples](sns_code_examples_serverless_examples.md)
