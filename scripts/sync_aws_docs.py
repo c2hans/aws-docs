@@ -32,6 +32,7 @@ import argparse
 import fcntl
 import hashlib
 import json
+import random
 import re
 import subprocess
 import sys
@@ -40,6 +41,7 @@ import time
 from contextlib import contextmanager
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from dataclasses import dataclass, field
+from email.utils import parsedate_to_datetime
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import unquote, urljoin, urlparse, urlunparse
@@ -90,8 +92,17 @@ XML_NAMESPACES = (
     "{https://www.sitemaps.org/schemas/sitemap/0.9}",
 )
 MAX_REDIRECTS = 10
-# Abort the page phase after this many 403s in a row: docs.aws.amazon.com is
-# blocking this client, and continuing only prolongs the block.
+# docs.aws.amazon.com (CloudFront) throttles this client with HTTP 403 rather
+# than 429. A single 403 is therefore treated as rate-limiting, not a hard
+# block: the request is retried after a polite, exponentially growing wait
+# (honouring any Retry-After the server sends) before it is finally reported.
+# Only pages that are STILL 403 after all of these waits count as "blocked".
+RATE_LIMIT_MAX_RETRIES = 6
+RATE_LIMIT_BACKOFF_BASE = 2.0  # seconds; doubles each attempt
+RATE_LIMIT_BACKOFF_MAX = 60.0  # cap on a single wait
+# Abort the page phase after this many pages in a row are still 403 even after
+# the per-request backoff above: the throttling is not clearing and continuing
+# only prolongs the block.
 MAX_CONSECUTIVE_BLOCKED = 50
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -138,6 +149,57 @@ def session() -> requests.Session:
     if not hasattr(_thread_local, "session"):
         _thread_local.session = make_session()
     return _thread_local.session
+
+
+def retry_after_seconds(resp: requests.Response) -> float | None:
+    """Seconds to wait per the response's Retry-After header, or None if absent.
+
+    Accepts both the delta-seconds form ("120") and an HTTP-date.
+    """
+    value = (resp.headers.get("Retry-After") or "").strip()
+    if not value:
+        return None
+    if value.isdigit():
+        return float(value)
+    try:
+        when = parsedate_to_datetime(value)
+    except (TypeError, ValueError):
+        return None
+    if when is None:
+        return None
+    return max(0.0, when.timestamp() - time.time())
+
+
+def rate_limited_get(
+    url: str, *, timeout: float, headers: dict | None = None, allow_redirects: bool = True
+) -> requests.Response:
+    """GET that treats HTTP 403 as rate-limiting: wait and retry.
+
+    docs.aws.amazon.com answers with 403 (not 429) when it is throttling this
+    client. Rather than give up on the first one, wait a polite, exponentially
+    growing amount of time -- honouring a Retry-After header if the server sends
+    one -- and retry, up to RATE_LIMIT_MAX_RETRIES times. The final response is
+    returned either way, so a page that is still 403 after every wait is handled
+    by the caller exactly as before. Non-403 responses return immediately.
+    """
+    for attempt in range(RATE_LIMIT_MAX_RETRIES + 1):
+        resp = session().get(
+            url, timeout=timeout, headers=headers, allow_redirects=allow_redirects
+        )
+        if resp.status_code != 403 or attempt == RATE_LIMIT_MAX_RETRIES:
+            return resp
+        wait = retry_after_seconds(resp)
+        if wait is None:
+            wait = min(RATE_LIMIT_BACKOFF_BASE * (2 ** attempt), RATE_LIMIT_BACKOFF_MAX)
+        # Jitter so parallel workers that all got throttled don't retry in lockstep.
+        wait += random.uniform(0, min(1.0, wait))
+        print(
+            f"WARN: HTTP 403 (rate-limited) for {url}; waiting {wait:.1f}s then "
+            f"retrying (attempt {attempt + 1}/{RATE_LIMIT_MAX_RETRIES})",
+            file=sys.stderr,
+        )
+        time.sleep(wait)
+    return resp
 
 
 # --------------------------------------------------------------------------
@@ -387,7 +449,7 @@ def classify_missing_export(
 ) -> FetchResult | None:
     """Explain a page whose .md URL did not return markdown, or None if unexplained."""
     try:
-        html_resp = session().get(url, timeout=timeout, allow_redirects=False)
+        html_resp = rate_limited_get(url, timeout=timeout, allow_redirects=False)
     except requests.RequestException as e:
         return FetchResult(url, local_path, None, "error", error=str(e))
 
@@ -445,7 +507,7 @@ def fetch_page(url: str, timeout: float, cache_entry: dict | None) -> FetchResul
             headers["If-Modified-Since"] = cache_entry["last_modified"]
 
     try:
-        resp = session().get(md_url, timeout=timeout, headers=headers)
+        resp = rate_limited_get(md_url, timeout=timeout, headers=headers)
     except requests.RequestException as e:
         return FetchResult(url, local_path, None, "error", error=str(e))
 
@@ -997,9 +1059,10 @@ def run_sync(args: argparse.Namespace) -> int:
                         print(f"ERROR {info}", file=sys.stderr)
                     if consecutive_blocked >= MAX_CONSECUTIVE_BLOCKED:
                         print(
-                            f"ERROR: {consecutive_blocked} consecutive HTTP 403s; "
-                            "docs.aws.amazon.com appears to be rate-limiting this client. "
-                            "Aborting; retry later, with fewer --workers.",
+                            f"ERROR: {consecutive_blocked} pages in a row still HTTP 403 "
+                            "after backoff; docs.aws.amazon.com is hard-throttling this "
+                            "client and the waits are not clearing it. Aborting; retry "
+                            "later (the cache resumes), with fewer --workers.",
                             file=sys.stderr,
                         )
                         pool.shutdown(wait=True, cancel_futures=True)

@@ -291,13 +291,18 @@ class MissingExportTests(unittest.TestCase):
     MD = "https://docs.aws.amazon.com/guide/latest/ug/page.md"
 
     def fetch(self, md_resp, html_resp):
+        responses = {self.MD: md_resp, self.URL: html_resp}
         fake = mock.Mock()
-        fake.get.side_effect = [md_resp, html_resp]
-        with mock.patch.object(sync, "session", return_value=fake):
+        fake.get.side_effect = lambda u, **kw: responses[u]
+        with mock.patch.object(sync, "session", return_value=fake), mock.patch.object(
+            sync.time, "sleep"
+        ):
             result = sync.fetch_page(self.URL, 1, None)
         # The HTML page must be fetched without following redirects, so a
         # moved page is seen as the redirect it is.
-        self.assertFalse(fake.get.call_args_list[1].kwargs["allow_redirects"])
+        html_calls = [c for c in fake.get.call_args_list if c.args[0] == self.URL]
+        self.assertTrue(html_calls)
+        self.assertFalse(html_calls[0].kwargs["allow_redirects"])
         return result
 
     def test_md_redirecting_to_offsite_refresh_stub_is_offsite(self):
@@ -352,16 +357,23 @@ class MissingExportTests(unittest.TestCase):
         self.assertEqual(result.source, "gone")
 
     def test_html_403_is_blocked(self):
+        # Reached only after the .md was non-403; the HTML probe's own 403 is
+        # retried (with backoff) and, still 403, finally reported as blocked.
         result = self.fetch(page_response(404, url=self.MD), page_response(403))
         self.assertEqual(result.source, "blocked")
 
     def test_md_403_is_blocked_without_fetching_html(self):
+        # A persistent 403 on the .md is retried RATE_LIMIT_MAX_RETRIES times
+        # and only then reported as blocked; the HTML page is never fetched.
         fake = mock.Mock()
         fake.get.return_value = page_response(403, url=self.MD)
-        with mock.patch.object(sync, "session", return_value=fake):
+        with mock.patch.object(sync, "session", return_value=fake), mock.patch.object(
+            sync.time, "sleep"
+        ):
             result = sync.fetch_page(self.URL, 1, None)
         self.assertEqual(result.source, "blocked")
-        fake.get.assert_called_once()
+        self.assertEqual({c.args[0] for c in fake.get.call_args_list}, {self.MD})
+        self.assertEqual(fake.get.call_count, sync.RATE_LIMIT_MAX_RETRIES + 1)
 
 
 class LinkExtractionTests(unittest.TestCase):
@@ -488,6 +500,68 @@ class FollowLinksRunTests(unittest.TestCase):
         rc, fetched = self.run_sync(pages)
         self.assertIn(f"{B}/g/latest/u/broken.html", fetched)
         self.assertEqual(rc, 0)
+
+
+class RateLimitTests(unittest.TestCase):
+    """HTTP 403 (CloudFront throttling) is waited out and retried, not fatal."""
+
+    URL = "https://docs.aws.amazon.com/g/latest/ug/p.html"
+    MD = "https://docs.aws.amazon.com/g/latest/ug/p.md"
+
+    def test_retry_after_seconds_parses_delta_date_and_absent(self):
+        resp = mock.Mock()
+        resp.headers = {"Retry-After": "12"}
+        self.assertEqual(sync.retry_after_seconds(resp), 12.0)
+        resp.headers = {}
+        self.assertIsNone(sync.retry_after_seconds(resp))
+        resp.headers = {"Retry-After": "Wed, 21 Oct 2099 07:28:00 GMT"}
+        self.assertGreater(sync.retry_after_seconds(resp), 0)
+        resp.headers = {"Retry-After": "not-a-date"}
+        self.assertIsNone(sync.retry_after_seconds(resp))
+
+    def test_403_is_retried_with_backoff_then_succeeds(self):
+        ok = page_response(200, "# doc", content_type="text/markdown", url=self.MD)
+        responses = [
+            page_response(403, url=self.MD),
+            page_response(403, url=self.MD),
+            ok,
+        ]
+        fake = mock.Mock()
+        fake.get.side_effect = responses
+        with mock.patch.object(sync, "session", return_value=fake), mock.patch.object(
+            sync.time, "sleep"
+        ) as slept:
+            result = sync.fetch_page(self.URL, 1, None)
+        self.assertEqual(result.source, "md")
+        self.assertEqual(fake.get.call_count, 3)
+        self.assertEqual(slept.call_count, 2)  # waited before each retry
+
+    def test_retry_after_header_controls_the_wait(self):
+        throttled = page_response(403, url=self.MD)
+        throttled.headers["Retry-After"] = "7"
+        responses = [
+            throttled,
+            page_response(200, "# doc", content_type="text/markdown", url=self.MD),
+        ]
+        fake = mock.Mock()
+        fake.get.side_effect = responses
+        waits = []
+        with mock.patch.object(sync, "session", return_value=fake), mock.patch.object(
+            sync.time, "sleep", side_effect=waits.append
+        ):
+            result = sync.fetch_page(self.URL, 1, None)
+        self.assertEqual(result.source, "md")
+        self.assertEqual(len(waits), 1)
+        self.assertGreaterEqual(waits[0], 7.0)  # server's Retry-After honoured
+
+    def test_persistent_403_eventually_reported_blocked(self):
+        fake = mock.Mock()
+        fake.get.return_value = page_response(403, url=self.MD)
+        with mock.patch.object(sync, "session", return_value=fake), mock.patch.object(
+            sync.time, "sleep"
+        ):
+            result = sync.fetch_page(self.URL, 1, None)
+        self.assertEqual(result.source, "blocked")
 
 
 if __name__ == "__main__":
