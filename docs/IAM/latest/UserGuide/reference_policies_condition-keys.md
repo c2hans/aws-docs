@@ -25,9 +25,9 @@ If you use condition keys that are available only in some circumstances, you can
 **Important**
 To compare your condition against a request context with multiple key values, you must use the `ForAllValues` or `ForAnyValue` set operators. Use set operators only with multivalued condition keys. Do not use set operators with single-valued condition keys. For more information, see [Set operators for multivalued context keys](reference_policies_condition-single-vs-multi-valued-context-keys.md#reference_policies_condition-multi-valued-context-keys).
 
-| Properties of the principal | Properties of a role session | Properties of the network | Properties of the resource | Properties of the request | Properties of an agent or workload identity |
+| Properties of the principal | Properties of a role session | Properties of the network | Properties of the resource | Properties of the request | Properties of the user, agent, or workload identity behind a role session |
 | --- | --- | --- | --- | --- | --- |
-| `aws:PrincipalArn`<br />`aws:PrincipalAccount`<br />`aws:PrincipalOrgPaths`<br />`aws:PrincipalOrgID`<br />`aws:PrincipalTag/*tag-key*`<br />`aws:PrincipalIsAWSService`<br />`aws:PrincipalServiceName`<br />`aws:PrincipalServiceNamesList`<br />`aws:PrincipalType`<br />`aws:userid`<br />`aws:username` | `aws:AssumedRoot`<br />`aws:FederatedProvider`<br />`aws:CrossPartitionSourceRegion`<br />`aws:TokenIssueTime`<br />`aws:SignInSessionArn`<br />`aws:MultiFactorAuthAge`<br />`aws:MultiFactorAuthPresent`<br />`aws:ChatbotSourceArn`<br />`aws:Ec2InstanceSourceVpc`<br />`aws:Ec2InstanceSourcePrivateIPv4`<br />`aws:SourceIdentity`<br />`aws:ViaCustomerDomain`<br />`aws:CodaOperatorEntity`<br />`aws:CodaOperatorDepartment`<br />`aws:CodaOperatorTeam`<br />`aws:CodaDelegationArn`<br />`aws:CodaOperator`<br />`ec2:RoleDelivery`<br />`ec2:SourceInstanceArn`<br />`glue:RoleAssumedBy`<br />`glue:CredentialIssuingService`<br />`codebuild:BuildArn`<br />`codebuild:ProjectArn`<br />`lambda:SourceFunctionArn`<br />`ssm:SourceInstanceArn`<br />`identitystore:UserId` | `aws:SourceIp`<br />`aws:SourceVpc`<br />`aws:SourceVpcArn`<br />`aws:SourceVpce`<br />`aws:VpceAccount`<br />`aws:VpceOrgID`<br />`aws:VpceOrgPaths`<br />`aws:VpcSourceIp` | `aws:ResourceAccount`<br />`aws:ResourceOrgID`<br />`aws:ResourceOrgPaths`<br />`aws:ResourceTag/*tag-key*` | `aws:CalledVia`<br />`aws:CalledViaFirst`<br />`aws:CalledViaLast`<br />`aws:CalledViaAWSMCP`<br />`aws:ViaAWSService`<br />`aws:ViaAWSMCPService`<br />`aws:CurrentTime`<br />`aws:EpochTime`<br />`aws:referer`<br />`aws:RequestedRegion`<br />`aws:RequestTag/*tag-key*`<br />`aws:TagKeys`<br />`aws:SecureTransport`<br />`aws:SourceAccount`<br />`aws:SourceArn`<br />`aws:SourceOrgID`<br />`aws:SourceOrgPaths`<br />`aws:UserAgent`<br />`aws:IsMcpServiceAction` | `aws:OriginIdentity/Subject`<br />`aws:OriginIdentity/SubjectType`<br />`aws:OriginIdentity/Issuer`<br />`aws:OriginIdentity/WorkloadIdentityTemplateArn`<br />`aws:OriginIdentity/IssuedFor`<br />`aws:OriginIdentity/IdentityProviderAccount`<br />`aws:OriginIdentity/IdentityProviderOrgID`<br />`aws:WorkloadAttestation/<tier>/<provider>/<key>` |
+| `aws:PrincipalArn`<br />`aws:PrincipalAccount`<br />`aws:PrincipalOrgPaths`<br />`aws:PrincipalOrgID`<br />`aws:PrincipalTag/*tag-key*`<br />`aws:PrincipalIsAWSService`<br />`aws:PrincipalServiceName`<br />`aws:PrincipalServiceNamesList`<br />`aws:PrincipalType`<br />`aws:userid`<br />`aws:username` | `aws:AssumedRoot`<br />`aws:FederatedProvider`<br />`aws:CrossPartitionSourceRegion`<br />`aws:TokenIssueTime`<br />`aws:SignInSessionArn`<br />`aws:MultiFactorAuthAge`<br />`aws:MultiFactorAuthPresent`<br />`aws:ChatbotSourceArn`<br />`aws:Ec2InstanceSourceVpc`<br />`aws:Ec2InstanceSourcePrivateIPv4`<br />`aws:SourceIdentity`<br />`aws:ViaCustomerDomain`<br />`aws:CodaOperatorEntity`<br />`aws:CodaOperatorDepartment`<br />`aws:CodaOperatorTeam`<br />`aws:CodaDelegationArn`<br />`aws:CodaOperator`<br />`ec2:RoleDelivery`<br />`ec2:SourceInstanceArn`<br />`glue:RoleAssumedBy`<br />`glue:CredentialIssuingService`<br />`codebuild:BuildArn`<br />`codebuild:ProjectArn`<br />`lambda:SourceFunctionArn`<br />`ssm:SourceInstanceArn`<br />`identitystore:UserId` | `aws:SourceIp`<br />`aws:SourceVpc`<br />`aws:SourceVpcArn`<br />`aws:SourceVpce`<br />`aws:VpceAccount`<br />`aws:VpceOrgID`<br />`aws:VpceOrgPaths`<br />`aws:VpcSourceIp` | `aws:ResourceAccount`<br />`aws:ResourceOrgID`<br />`aws:ResourceOrgPaths`<br />`aws:ResourceTag/*tag-key*` | `aws:CalledVia`<br />`aws:CalledViaFirst`<br />`aws:CalledViaLast`<br />`aws:CalledViaAWSMCP`<br />`aws:ViaAWSService`<br />`aws:ViaAWSMCPService`<br />`aws:CurrentTime`<br />`aws:EpochTime`<br />`aws:referer`<br />`aws:RequestedRegion`<br />`aws:RequestTag/*tag-key*`<br />`aws:TagKeys`<br />`aws:SecureTransport`<br />`aws:SourceAccount`<br />`aws:SourceArn`<br />`aws:SourceOrgID`<br />`aws:SourceOrgPaths`<br />`aws:UserAgent`<br />`aws:IsMcpServiceAction`<br />`aws:BackgroundJobResource` | `aws:OriginIdentity/Subject`<br />`aws:OriginIdentity/SubjectType`<br />`aws:OriginIdentity/Issuer`<br />`aws:OriginIdentity/FederatedProviderArn`<br />`aws:OriginIdentity/IdentityProviderAccount`<br />`aws:OriginIdentity/IdentityProviderOrgID`<br />`aws:OriginIdentity/InitialAWSSessionIssueTime`<br />`aws:OriginIdentity/InitialAWSSessionAge`<br />`aws:TransactionContext/IdentityProvider/<TargetKey>`<br />`aws:IdentityCenterInstanceArn`<br />`aws:IdentityStoreArn`<br />`aws:OriginIdentity/WorkloadIdentityTemplateArn`<br />`aws:OriginIdentity/IssuedFor`<br />`aws:WorkloadAttestation/<tier>/<provider>/<key>` |
 
 ## Sensitive condition keys
 <a name="condition-keys-sensitive"></a>
@@ -1069,28 +1069,27 @@ Use this key to compare IAM Identity Center workforce identity in the signed req
 
 You can find the UserId of a user in IAM Identity Center by making a request to the [GetUserId](https://docs.aws.amazon.com/singlesignon/latest/IdentityStoreAPIReference/API_GetUserId.html) API using the AWS CLI, AWS API, or AWS SDK.
 
-## Properties of an agent or workload identity
+## Properties of the user, agent, or workload identity behind a role session
 <a name="condition-keys-agent-workload-identity-properties"></a>
 
-**Preview release**
-Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
-
-These keys are present on role sessions that carry an agent or workload identity. For details, see [Condition keys for agent and workload identity](workload-identity-condition-keys.md).
+Use the following condition keys to compare details about the identity that started a request, and the source that verified that identity, with the values that you specify in the policy. These keys are present on role sessions that carry an identity from trusted identity propagation (TIP) with IAM federation, IAM Identity Center, or IAM Roles Anywhere, or from agent and workload identity. The identity can be a user, an agent, or a workload. When present, `aws:OriginIdentity/SubjectType` is `user` for a user and `workload` for an agent or workload. `aws:WorkloadAttestation` keys are available only in attestation policies and in the role trust policy of the `AssumeRole` request. When the IAM identity provider has TIP configured, AWS STS also evaluates these keys in the role trust policy of the `AssumeRoleWithSAML` or `AssumeRoleWithWebIdentity` request. Except for `aws:OriginIdentity/Issuer`, these keys are absent from requests that don't carry the identity. `aws:OriginIdentity/Issuer` is present when AWS STS evaluates the role trust policy for every `AssumeRoleWithSAML` request and every `AssumeRoleWithWebIdentity` request from an OIDC identity provider, even when TIP isn't configured. With a negated condition operator such as `StringNotEquals`, an absent key matches. Add `"Null": {"<key>": "false"}` to a Deny statement that should apply only to requests that carry the key. A `Null` guard doesn't keep a `Deny` with a negated operator on `aws:OriginIdentity/Issuer` off federation without TIP, because the key is present on those requests. For details, see [Trusted identity propagation with IAM](id_roles_providers_tip.md) and [Condition keys for agent and workload identity](workload-identity-condition-keys.md).
 
 ### aws:OriginIdentity/Subject
 <a name="condition-keys-originidentity-subject"></a>
 
 Use this key to compare the identifier of the identity that started the call chain with the identifier that you specify in the policy. Always use it together with `aws:OriginIdentity/Issuer`.
-+ **Availability** – Present in the request context when the role session carries an agent or workload identity or a propagated user identity.
++ **Availability** – Present when the role session carries TIP context from IAM federation, IAM Roles Anywhere, or IAM Identity Center with the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html), or carries an agent or workload identity.
 + **Data type** – String
 + **Value type** – Single-valued
 + **Example value** – `spiffe://corp.example.com/retail-payments/eks/prod-cluster-1/ns/payments/sa/checkout`
+
+The value depends on how the identity was established. For IAM federation, it is the SAML NameID or assertion attribute, or the OIDC token claim, that identifies the end user, workload, or agent. For IAM Identity Center, it is the user's username. For IAM Roles Anywhere, it is the certificate field that the profile uses. For agent and workload identity, it is the workload identifier.
 
 ### aws:OriginIdentity/SubjectType
 <a name="condition-keys-originidentity-subjecttype"></a>
 
 Use this key to check whether the origin identity is a workload or a user.
-+ **Availability** – Always present, with the value `workload`, when the role session carries an agent or workload identity. Optional for a trusted identity propagation session from IAM federation.
++ **Availability** – The value depends on how the identity was established. For IAM Identity Center sessions that use the [simplified experience for trusted identity propagation](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-overview.html), the key is always present with the value `user`. For IAM federation and IAM Roles Anywhere, the value is `user` or `workload`, depending on whether the TIP configuration identifies the end entity as a user or a workload. IAM federation takes the value from a fixed setting or from a SAML assertion attribute or OIDC token claim. IAM Roles Anywhere takes it from the profile. When the configuration doesn't set a subject type, the key is absent. For agent and workload identity, the key is always present with the value `workload`.
 + **Data type** – String
 + **Value type** – Single-valued
 + **Values** – `workload` \| `user`
@@ -1098,16 +1097,109 @@ Use this key to check whether the origin identity is a workload or a user.
 ### aws:OriginIdentity/Issuer
 <a name="condition-keys-originidentity-issuer"></a>
 
-For an agent or workload identity session, the value is the ARN of the workload identity provider. For a trusted identity propagation session from IAM federation, see [TIP context keys and runtime claims for IAM federation](id_roles_providers_tip_federation_context_keys.md).
+Use this key to compare the source that verified the identity with the value that you specify in the policy. A Subject value is unique only within the source that issued it, and two sources can issue the same Subject value. To allow or deny one specific identity, match this key together with `aws:OriginIdentity/Subject`. The value depends on the source:
++ IAM federation with OIDC: the `iss` claim without the `https://` prefix.
++ IAM federation with SAML: the lowercase hexadecimal SHA-384 hash of the DER-encoded public key that AWS STS used to verify the assertion's signature. It isn't the assertion's `<Issuer>` entity ID.
++ IAM Roles Anywhere: the lowercase hexadecimal SHA-384 hash of the DER-encoded CA certificate in the trust anchor.
++ IAM Identity Center: the ARN of the IAM Identity Center instance.
++ Agent and workload identity: the ARN of the workload identity provider.
 
 Use string condition operators, such as `StringEquals` or `StringLike`, with this key, including for workload identity provider ARNs. The value isn't always an ARN, and a statement that uses an ARN condition operator might not take effect when it isn't.
-+ **Availability** – Present when `aws:OriginIdentity/Subject` is present.
++ **Availability** – Present when `aws:OriginIdentity/Subject` is present. Also present when AWS STS evaluates the role trust policy for an `AssumeRoleWithSAML` request, or for an `AssumeRoleWithWebIdentity` request from an OIDC identity provider, even when TIP isn't configured. Absent for Login with Amazon and Facebook tokens.
 + **Data type** – String
 + **Value type** – Single-valued
 + **Example value** – `arn:aws:iam::o-a1b2c3d4e5:workload-identity-provider/corp-example-prod`
 
+### aws:OriginIdentity/FederatedProviderArn
+<a name="condition-keys-originidentity-federatedproviderarn"></a>
+
+Use this key to compare the ARN of the IAM identity provider or IAM Roles Anywhere trust anchor that the TIP context originated from with the ARN that you specify in the policy.
++ **Availability** – Present when the role session carries TIP context from IAM federation or IAM Roles Anywhere. Absent for IAM Identity Center sessions and for agent and workload identity sessions, which carry `aws:OriginIdentity/WorkloadIdentityTemplateArn` instead.
++ **Data type** – ARN
++ **Value type** – Single-valued
++ **Example value** – `arn:aws:iam::111122223333:saml-provider/ExampleProvider`
+
+For more information, see [TIP context keys and runtime claims for IAM federation](id_roles_providers_tip_federation_context_keys.md).
+
+### aws:OriginIdentity/IdentityProviderAccount
+<a name="condition-keys-originidentity-idpaccount"></a>
+
+The AWS account where the identity provider that issued the origin identity is configured. Use this key to anchor a policy on the account that configured the provider, instead of the account of the calling role, which role chaining changes.
++ **Availability** – Present when the role session carries TIP context from IAM federation, IAM Roles Anywhere, or IAM Identity Center, or carries an agent or workload identity issued under an account-level template. For IAM Identity Center, the value is the account that owns the instance, whether it's an account instance or an organization instance. Absent for organization-level templates.
++ **Data type** – String
++ **Value type** – Single-valued
++ **Example value** – `111122223333`
+
+AWS STS uses this key and `aws:OriginIdentity/IdentityProviderOrgID` to decide whether TIP context propagates when the session assumes another role. For details, see [Understand where TIP context propagates](id_roles_providers_tip.md#id_roles_providers_tip_propagation).
+
+### aws:OriginIdentity/IdentityProviderOrgID
+<a name="condition-keys-originidentity-idporgid"></a>
+
+The organization of the account in `aws:OriginIdentity/IdentityProviderAccount`, or the organization that owns an organization-level workload identity template. Use this key to trust every account in that organization, which `aws:OriginIdentity/IdentityProviderAccount` alone can't express. When this key is absent, `StringEquals` evaluates as false and `StringNotEquals` as true, so an Allow on `StringEquals` doesn't admit the session and a Deny on `StringNotEquals` refuses it. Add `"Null": { "aws:OriginIdentity/IdentityProviderOrgID": "false" }` to keep such a Deny off sessions that don't carry the key.
++ **Availability** – Present when `aws:OriginIdentity/IdentityProviderAccount` is present and that account is in an organization. For an agent or workload identity issued under an organization-level template, this key is present without `aws:OriginIdentity/IdentityProviderAccount` and names the organization that owns the template. Absent, never blank, otherwise.
++ **Data type** – String
++ **Value type** – Single-valued
++ **Example value** – `o-a1b2c3d4e5`
+
+### aws:OriginIdentity/InitialAWSSessionIssueTime
+<a name="condition-keys-originidentity-initialawssessionissuetime"></a>
+
+Use this key to compare when AWS STS created the initial IAM federation session with the date and time that you specify in the policy. Use date condition operators with this key.
++ **Availability** – Present on every role session with TIP context from IAM federation, including sessions created by role chaining or by an AWS service on the user's behalf. AWS STS doesn't reset the value when the session assumes another role. Absent for TIP context from IAM Identity Center or IAM Roles Anywhere, and for agent and workload identity sessions.
++ **Data type** – Date
++ **Value type** – Single-valued
++ **Example value** – `1790000000` (whole epoch seconds)
+
+For more information, see [Evaluate the age of the initial IAM federation session](id_roles_providers_tip_federation_context_keys.md#id_roles_providers_tip_federation_context_keys_evaluate_initial_session_age).
+
+### aws:OriginIdentity/InitialAWSSessionAge
+<a name="condition-keys-originidentity-initialawssessionage"></a>
+
+Use this key to compare how many seconds have passed since AWS STS created the initial IAM federation session with the number that you specify in the policy. Use numeric condition operators with this key.
++ **Availability** – AWS derives this key for each request made with a session that carries `aws:OriginIdentity/InitialAWSSessionIssueTime`. The key is absent when AWS STS evaluates the role trust policy for the initial `AssumeRoleWithSAML` or `AssumeRoleWithWebIdentity` request, and when an AWS service assumes a role with an extracted context assertion. AWS doesn't store the value in the role session.
++ **Data type** – Numeric
++ **Value type** – Single-valued
++ **Example value** – `3600`
+
+For more information, see [Evaluate the age of the initial IAM federation session](id_roles_providers_tip_federation_context_keys.md#id_roles_providers_tip_federation_context_keys_evaluate_initial_session_age).
+
+### aws:TransactionContext/IdentityProvider/<TargetKey>
+<a name="condition-keys-transactioncontext-identityprovider"></a>
+
+Use this key to compare an identity provider claim that you mapped into TIP context with the value that you specify in the policy. Replace `<TargetKey>` with the target key that you configured. If the mapping omits the target key, AWS uses the source key.
++ **Availability** – Present when the role session carries TIP context from IAM federation that includes the mapped claim. There is one key for each mapped claim. When a target key ends with `IssueTime`, AWS also derives a matching key that ends with `Age`, such as `loginAge` for `loginIssueTime`. The suffix is case-sensitive, and the claim must contain an integer number of epoch seconds. Otherwise, the federation request fails. A federation request fails if a mapped target key matches, without regard to case, an `Age` key derived from another target key ending in `IssueTime`. For example, `loginIssueTime` reserves the derived key `loginAge`. The value of the `Age` key is the number of seconds since the issue time. AWS derives the `Age` key for policy evaluation and doesn't store or propagate it.
++ **Data type** – String. The `Age` keys that AWS derives are Numeric. Use numeric condition operators with them.
++ **Value type** – Single-valued
+
+For more information, see [Map identity provider runtime claims](id_roles_providers_tip_federation_context_keys.md#id_roles_providers_tip_federation_context_keys_map_identity_provider_runtime_claims).
+
+### aws:IdentityCenterInstanceArn
+<a name="condition-keys-identitycenterinstancearn"></a>
+
+Use this key to compare the ARN of the IAM Identity Center instance associated with the end user or workload with the ARN that you specify in the policy.
++ **Availability** – Present when the role session carries TIP context from IAM Identity Center, or TIP context from IAM federation when group-based access is configured for the IAM identity provider.
++ **Data type** – ARN
++ **Value type** – Single-valued
++ **Example value** – `arn:aws:sso:::instance/ssoins-1111111111111111`
+
+For more information, see [Use the identity context for IAM policies](https://docs.aws.amazon.com/singlesignon/latest/userguide/simplified-tip-iam-policies.html) in the *IAM Identity Center User Guide* and [Configure group-based access for TIP](id_roles_providers_tip_federation_configure_group_access.md).
+
+### aws:IdentityStoreArn
+<a name="condition-keys-identitystorearn"></a>
+
+Use this key to compare the ARN of the identity store associated with the end user or workload with the ARN that you specify in the policy.
++ **Availability** – Present when the role session carries TIP context from IAM Identity Center, or TIP context from IAM federation when group-based access is configured for the IAM identity provider.
++ **Data type** – ARN
++ **Value type** – Single-valued
++ **Example value** – `arn:aws:identitystore::111122223333:identitystore/d-1111111111`
+
+IAM Identity Center sessions also carry `identitystore:IdentityStoreArn` with the same value. Use `aws:IdentityStoreArn` in new policies, because it is the same key on the IAM Identity Center and IAM federation paths.
+
 ### aws:OriginIdentity/WorkloadIdentityTemplateArn
 <a name="condition-keys-originidentity-templatearn"></a>
+
+**Preview release**
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
 
 The ARN of the template that built the identity of a workload origin. Agent and workload identity sessions carry this key instead of `aws:OriginIdentity/FederatedProviderArn`.
 + **Availability** – Present when the role session carries an agent or workload identity. Absent for a propagated user identity.
@@ -1117,32 +1209,20 @@ The ARN of the template that built the identity of a workload origin. Agent and 
 ### aws:OriginIdentity/IssuedFor
 <a name="condition-keys-originidentity-issuedfor"></a>
 
+**Preview release**
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
+
 The member account that used an organization-level template. Use this key to tell one member account's use of a shared template from another's.
 + **Availability** – Present when the role session carries an agent or workload identity that was created from an organization-level template. Absent for an account-level template.
 + **Data type** – String
 + **Value type** – Single-valued
 + **Example value** – `111122223333`
 
-### aws:OriginIdentity/IdentityProviderAccount
-<a name="condition-keys-originidentity-idpaccount"></a>
-
-The AWS account where the identity provider that issued the origin identity is configured. Use this key to anchor a policy on the account that configured the provider, instead of the account of the calling role, which role chaining changes.
-+ **Availability** – Present when the role session carries an agent or workload identity created from an account-level resource, or a propagated user identity from IAM federation. Absent for an organization-level template.
-+ **Data type** – String
-+ **Value type** – Single-valued
-+ **Example value** – `111122223333`
-
-### aws:OriginIdentity/IdentityProviderOrgID
-<a name="condition-keys-originidentity-idporgid"></a>
-
-The organization of `aws:OriginIdentity/IdentityProviderAccount`. Use this key to trust every account in that organization, which `aws:OriginIdentity/IdentityProviderAccount` alone can't express. When this key is absent, `StringEquals` evaluates as false and `StringNotEquals` as true, so an Allow on `StringEquals` doesn't admit the session and a Deny on `StringNotEquals` refuses it. Add `"Null": { "aws:OriginIdentity/IdentityProviderOrgID": "false" }` to keep such a Deny off sessions that don't carry the key.
-+ **Availability** – Present when `aws:OriginIdentity/IdentityProviderAccount` is present and that account is in an organization. Absent, never blank, when it isn't.
-+ **Data type** – String
-+ **Value type** – Single-valued
-+ **Example value** – `o-a1b2c3d4e5`
-
 ### aws:WorkloadAttestation/<tier>/<provider>/<key>
 <a name="condition-keys-workloadattestation"></a>
+
+**Preview release**
+Agent and workload identity is in preview release for AWS Identity and Access Management (IAM) and is subject to change.
 
 A fact about the workload reported by the service that attested it. Available in attestation policies and role trust policies. For the keys available, see [Condition keys for agent and workload identity](workload-identity-condition-keys.md).
 + **Data type** – String
@@ -2673,6 +2753,16 @@ Use this key to verify that the action being authorized is an MCP Service action
 + **Availability** – This key is included in the request context and set to True only when the MCP service is authorizing an MCP service action.
 + **Data type** – [Boolean](reference_policies_elements_condition_operators.md#Conditions_Boolean)
 + **Value type** – Single-valued
+
+### aws:BackgroundJobResource
+<a name="condition-keys-backgroundjobresource"></a>
+
+Use this key to compare the job resource that a context assertion is bound to with the value that you specify in the policy. A supported AWS service binds a context assertion to a job resource when it runs work for a user or workload after the initiating session would normally expire.
++ **Availability** – Present only when an AWS service assumes a role with a context assertion that is bound to a background job. For TIP context from IAM federation or IAM Roles Anywhere, and for IAM Identity Center context that carries `aws:OriginIdentity/Subject`, the key is present only when AWS STS attaches the assertion's TIP context within the TIP propagation boundary. The key is absent when AWS STS drops that context outside the boundary. For IAM Identity Center context that identifies the user only by `identitystore:UserId`, the key remains present outside the boundary. AWS STS doesn't add this key to the resulting role session.
++ **Data type** – String
++ **Value type** – Single-valued
+
+For more information, see [Control background role sessions](id_roles_providers_tip.md#id_roles_providers_tip_background).
 
 ## Other cross-service condition keys
 <a name="condition-keys-other"></a>

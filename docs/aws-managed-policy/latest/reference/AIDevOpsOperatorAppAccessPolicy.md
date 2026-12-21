@@ -17,13 +17,13 @@ You can attach `AIDevOpsOperatorAppAccessPolicy` to your users, groups, and role
 <a name="AIDevOpsOperatorAppAccessPolicy-details"></a>
 + **Type**: AWS managed policy
 + **Creation time**: March 26, 2026, 03:42 UTC
-+ **Edited time:** December 10, 2026, 19:17 UTC
++ **Edited time:** December 19, 2026, 20:15 UTC
 + **ARN**: `arn:aws:iam::aws:policy/AIDevOpsOperatorAppAccessPolicy`
 
 ## Policy version
 <a name="AIDevOpsOperatorAppAccessPolicy-version"></a>
 
-**Policy version:** v14 (default)
+**Policy version:** v15 (default)
 
 The policy's default version is the version that defines the permissions for the policy. When a user or role with the policy makes a request to access an AWS resource, AWS checks the default version of the policy to determine whether to allow the request.
 
@@ -38,6 +38,7 @@ The policy's default version is the version that defines the permissions for the
       "Sid" : "AllowOperatorAgentSpaceActions",
       "Effect" : "Allow",
       "Action" : [
+        "aidevops:CompleteUserAssociation",
         "aidevops:CreateAccessToken",
         "aidevops:CreateAsset",
         "aidevops:CreateAssetFile",
@@ -49,6 +50,7 @@ The policy's default version is the version that defines the permissions for the
         "aidevops:DeleteAssetFile",
         "aidevops:DeleteKnowledgeItem",
         "aidevops:DeleteTrigger",
+        "aidevops:DeleteUserAssociation",
         "aidevops:DescribeServices",
         "aidevops:DescribeSupportLevel",
         "aidevops:DiscoverTopology",
@@ -66,7 +68,9 @@ The policy's default version is the version that defines the permissions for the
         "aidevops:GetPlan",
         "aidevops:GetRecommendation",
         "aidevops:GetTrigger",
+        "aidevops:GetUserAssociation",
         "aidevops:InitiateChatForCase",
+        "aidevops:InitiateUserAssociation",
         "aidevops:ListAccessTokens",
         "aidevops:ListAgentSpaceMetrics",
         "aidevops:ListAssetChanges",
@@ -85,6 +89,7 @@ The policy's default version is the version that defines the permissions for the
         "aidevops:ListPendingMessages",
         "aidevops:ListRecommendations",
         "aidevops:ListTriggers",
+        "aidevops:ListUserAssociations",
         "aidevops:ListWebhooks",
         "aidevops:RevokeAccessToken",
         "aidevops:RotateAccessToken",
@@ -99,7 +104,8 @@ The policy's default version is the version that defines the permissions for the
         "aidevops:UpdateGoal",
         "aidevops:UpdateKnowledgeItem",
         "aidevops:UpdateRecommendation",
-        "aidevops:UpdateTrigger"
+        "aidevops:UpdateTrigger",
+        "aidevops:UpdateUserAssociation"
       ],
       "Resource" : [
         "arn:aws:aidevops:*:*:agentspace/${aws:PrincipalTag/AgentSpaceId}",

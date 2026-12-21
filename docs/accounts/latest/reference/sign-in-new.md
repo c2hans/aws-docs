@@ -51,7 +51,7 @@ To start sign-up from the AWS Command Line Interface (AWS CLI) instead, see [Sig
 
 1. Enter your contact details and choose **Continue**.
 
-1. AWS will provision your first project in one of three AWS Regions with a new name. For more information, see [AWS Regions for your projects](project-regions.md). You can change the name at any time.
+1. AWS will provision your first project in one of seven AWS Regions with a new name. For more information, see [AWS Regions for your projects](project-regions.md). You can change the name at any time.
 
 You can now access the AWS Management Console. To access AWS Settings, choose **Manage projects** from the AWS Management Console. In AWS Settings, you can invite team members, create new projects, and modify your billing and other settings.
 

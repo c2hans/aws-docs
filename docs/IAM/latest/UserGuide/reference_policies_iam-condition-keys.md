@@ -1754,7 +1754,7 @@ The resource scope of a workload identity template action, either `ACCOUNT` or `
 **sts:RequestContextProviders**
 Works with [ARN operators](reference_policies_elements_condition_operators.md#Conditions_ARN).
 Use this key to identify the context provider whose context AWS STS is evaluating for attachment to a role session.
-**Availability** – This key is present when an `AssumeRole` request supplies a context assertion through the `ProvidedContexts` parameter. It is also present for `AssumeRoleWithSAML` and `AssumeRoleWithWebIdentity` requests when the IAM identity provider has TIP configured. This key is multivalued. On an `AssumeRole` request, it contains the context provider ARN of each assertion in the `ProvidedContexts` parameter, for example `arn:aws:iam::aws:contextProvider/IdentityCenter`.
+**Availability** – This key is present when an `AssumeRole` request supplies a context assertion through the `ProvidedContexts` parameter. It is also present for `AssumeRoleWithSAML` and `AssumeRoleWithWebIdentity` requests when the IAM identity provider has TIP configured. This key is multivalued. On an `AssumeRole` request, it contains the context provider ARN of each assertion in the `ProvidedContexts` parameter that names one, for example `arn:aws:iam::aws:contextProvider/IdentityCenter`.
 For federation requests, AWS STS uses these AWS-owned context-provider ARN formats:
 
 ```
